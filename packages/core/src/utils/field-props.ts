@@ -25,6 +25,16 @@ export const fieldProps = <B extends MixedInCtor>(Base: B) => {
     /** Désactivé par un groupe de champs (fieldset) : tenu à part de `disabled`, dont l'attribut empêcherait le groupe de le réactiver. */
     @State() groupDisabled = false;
 
+    /** Validité du champ, comme sur un champ natif (lecture seule). */
+    get validity(): ValidityState | undefined {
+      return (this as { internals?: ElementInternals }).internals?.validity;
+    }
+
+    /** Message de validation du champ, vide s'il est valide, comme sur un champ natif (lecture seule). */
+    get validationMessage(): string {
+      return (this as { internals?: ElementInternals }).internals?.validationMessage ?? '';
+    }
+
     /** Désactivé par sa propriété ou par son groupe. */
     get isDisabled() {
       return this.disabled || this.groupDisabled;

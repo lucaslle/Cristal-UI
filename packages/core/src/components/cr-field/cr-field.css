@@ -1,0 +1,8 @@
+:host {
+  display: block;
+}
+
+/* Un clic sur le libellé met le focus sur le contrôle. */
+.label {
+  cursor: default;
+}

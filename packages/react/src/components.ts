@@ -1,6 +1,6 @@
 'use client';
 
-import { createElement, forwardRef } from 'react';
+import { Children, cloneElement, createElement, forwardRef, isValidElement, type ReactNode } from 'react';
 import * as elements from '@cristal-ui/core/dist/components';
 import * as generated from './generated/components.js';
 
@@ -82,3 +82,20 @@ export const CrKbd = withAttributes(generated.CrKbd, elements.CrKbd);
 export const CrConfirm = withAttributes(generated.CrConfirm, elements.CrConfirm);
 export const CrHoverCard = withAttributes(generated.CrHoverCard, elements.CrHoverCard);
 export const CrCodeBlock = withAttributes(generated.CrCodeBlock, elements.CrCodeBlock);
+const Field = withAttributes(generated.CrField, elements.CrField);
+
+// cr-field relie le contrôle à ses textes dès sa définition, avant l'hydratation : React ne doit pas signaler ces attributs.
+const quiet = (children: ReactNode) => {
+  let found = false;
+  return Children.map(children, (child) => {
+    if (found || !isValidElement(child) || typeof child.type !== 'string' || (child.props as { slot?: string }).slot) return child;
+    found = true;
+    return cloneElement(child, { suppressHydrationWarning: true } as object);
+  });
+};
+
+export const CrField = forwardRef<unknown, Record<string, unknown>>(({ children, ...props }, ref) =>
+  createElement(Field as never, { ...props, ref }, quiet(children as ReactNode)),
+) as unknown as typeof Field;
+export const CrFieldset = withAttributes(generated.CrFieldset, elements.CrFieldset);
+export const CrErrorSummary = withAttributes(generated.CrErrorSummary, elements.CrErrorSummary);

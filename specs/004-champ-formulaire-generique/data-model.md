@@ -11,14 +11,14 @@
 
 | Effet sur le contrôle | Natif (`input`, `select`, `textarea`) | Tiers |
 |---|---|---|
-| Nom | `aria-labelledby` → texte du libellé (light DOM) | idem |
+| Nom | `aria-labelledby` → texte du libellé (bloc masqué en fin de page) | idem |
 | Description | `aria-describedby` → erreur puis aide | idem |
 | Invalide | `aria-invalid` + `setCustomValidity(error)` | `aria-invalid` |
 | Obligatoire | `required` | `aria-required` |
 | Désactivé, lecture seule | `disabled`, `readOnly` | `aria-disabled`, `aria-readonly` |
 | Message automatique | après `invalid` ou `change`, message de Cristal | aucun |
 
-**Textes créés dans le light DOM** : trois `span` (`slot="label"`, `slot="hint"`, `slot="error"`) avec un identifiant unique, mis à jour à chaque changement. Les enveloppes du shadow DOM portent `part="label"`, `part="hint"` et `part="error"`.
+**Textes référencés** : trois `span` avec un identifiant unique, dans un bloc masqué ajouté en fin de page (hors du contenu que React hydrate), mis à jour à chaque changement et retirés avec le champ. Le texte visible est dans le shadow DOM, avec `part="label"`, `part="hint"` et `part="error"`.
 
 **États** :
 
@@ -34,7 +34,7 @@ en erreur ──(error vidé)──▶ retour à la validation automatique
 |---|---|---|
 | `label` | `string` | Obligatoire. Titre du groupe (`legend`), annoncé à l'entrée. |
 | `hint`, `error` | `string?` | Sous le titre, reliés au `fieldset` interne par `aria-describedby`. |
-| `required` | `boolean` | Marque sous forme d'astérisque, annoncée (`aria-required` sur le groupe). Aucune validation propre. |
+| `required` | `boolean` | Marque sous forme d'astérisque, annoncée par un texte masqué dans le nom du groupe (`aria-required` n'est pas permis sur un `fieldset`). Aucune validation propre. |
 | `disabled` | `boolean` | Pose `disabled` sur les champs descendants qui ne l'avaient pas, et le retire seulement de ceux-là. |
 
 `error` n'empêche pas l'envoi à lui seul. Il figure dans le récapitulatif quand celui-ci s'affiche.

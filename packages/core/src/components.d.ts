@@ -716,6 +716,94 @@ export namespace Components {
         "illustration": 'none' | 'search' | 'inbox' | 'error';
     }
     /**
+     * Récapitulatif des erreurs, placé dans un formulaire (en haut, en général). Masqué tant qu'il n'y a rien à récapituler.
+     * À un envoi refusé, il liste les champs en erreur dans l'ordre du formulaire, avec un lien vers chacun, et prend le focus.
+     * Les messages restent aussi affichés à côté des champs. Il ne change qu'au prochain envoi ou au prochain show().
+     */
+    interface CrErrorSummary {
+        /**
+          * Présente les erreurs actuelles du formulaire (par exemple celles renvoyées par le serveur), puis prend le focus.
+         */
+        "show": () => Promise<void>;
+    }
+    /**
+     * Champ générique : pose le libellé, l'aide, l'erreur et la marque obligatoire des champs Cristal autour d'un contrôle
+     * natif ou d'une autre bibliothèque, placé directement à l'intérieur. Le libellé devient le nom du contrôle, l'aide et
+     * l'erreur sa description. Un contrôle natif suit la validation de Cristal ; pour un autre contrôle, seule l'erreur posée
+     * par le code s'applique.
+     */
+    interface CrField {
+        /**
+          * Désactive le champ : ni focus, ni modification, ni envoi.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
+         */
+        "error"?: string;
+        /**
+          * Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble.
+          * @default 'none'
+         */
+        "errorAnimation": ErrorAnimation;
+        /**
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
+         */
+        "hint"?: string;
+        /**
+          * Libellé du contrôle, et son nom pour les lecteurs d'écran (obligatoire).
+         */
+        "label": string;
+        /**
+          * Nom envoyé avec le formulaire.
+         */
+        "name"?: string;
+        /**
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
+    }
+    /**
+     * Groupe de champs titré : une adresse, une date en trois parties, un ensemble de cases à cocher.
+     * Le titre est annoncé quand la personne entre dans le groupe, avec l'aide et l'erreur commune.
+     * Désactivé, il désactive tous les champs qu'il contient (Cristal, natifs ou habillés par cr-field).
+     */
+    interface CrFieldset {
+        /**
+          * Désactive tous les champs du groupe : ni focus, ni modification, ni envoi.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Erreur commune au groupe (« La date de naissance est incomplète ») ; elle figure dans le récapitulatif des erreurs.
+         */
+        "error"?: string;
+        /**
+          * Texte d'aide sous le titre.
+         */
+        "hint"?: string;
+        /**
+          * Titre du groupe, annoncé à l'entrée dans le groupe (obligatoire).
+         */
+        "label": string;
+        /**
+          * Affiche et annonce la marque obligatoire ; la validation reste celle des champs du groupe.
+          * @default false
+         */
+        "required": boolean;
+    }
+    /**
      * Dépôt de fichiers : une zone où glisser des fichiers, qui est aussi un vrai sélecteur de fichiers natif, atteignable au clavier.
      * Les fichiers choisis s'affichent en liste, avec leur taille et un bouton Retirer. La zone respire quand on y glisse des fichiers.
      */
@@ -2569,6 +2657,40 @@ declare global {
         prototype: HTMLCrEmptyStateElement;
         new (): HTMLCrEmptyStateElement;
     };
+    /**
+     * Récapitulatif des erreurs, placé dans un formulaire (en haut, en général). Masqué tant qu'il n'y a rien à récapituler.
+     * À un envoi refusé, il liste les champs en erreur dans l'ordre du formulaire, avec un lien vers chacun, et prend le focus.
+     * Les messages restent aussi affichés à côté des champs. Il ne change qu'au prochain envoi ou au prochain show().
+     */
+    interface HTMLCrErrorSummaryElement extends Components.CrErrorSummary, HTMLStencilElement {
+    }
+    var HTMLCrErrorSummaryElement: {
+        prototype: HTMLCrErrorSummaryElement;
+        new (): HTMLCrErrorSummaryElement;
+    };
+    /**
+     * Champ générique : pose le libellé, l'aide, l'erreur et la marque obligatoire des champs Cristal autour d'un contrôle
+     * natif ou d'une autre bibliothèque, placé directement à l'intérieur. Le libellé devient le nom du contrôle, l'aide et
+     * l'erreur sa description. Un contrôle natif suit la validation de Cristal ; pour un autre contrôle, seule l'erreur posée
+     * par le code s'applique.
+     */
+    interface HTMLCrFieldElement extends Components.CrField, HTMLStencilElement {
+    }
+    var HTMLCrFieldElement: {
+        prototype: HTMLCrFieldElement;
+        new (): HTMLCrFieldElement;
+    };
+    /**
+     * Groupe de champs titré : une adresse, une date en trois parties, un ensemble de cases à cocher.
+     * Le titre est annoncé quand la personne entre dans le groupe, avec l'aide et l'erreur commune.
+     * Désactivé, il désactive tous les champs qu'il contient (Cristal, natifs ou habillés par cr-field).
+     */
+    interface HTMLCrFieldsetElement extends Components.CrFieldset, HTMLStencilElement {
+    }
+    var HTMLCrFieldsetElement: {
+        prototype: HTMLCrFieldsetElement;
+        new (): HTMLCrFieldsetElement;
+    };
     interface HTMLCrFileUploadElementEventMap {
         "crChange": File[];
         "crInput": File[];
@@ -3215,6 +3337,9 @@ declare global {
         "cr-dialog": HTMLCrDialogElement;
         "cr-drawer": HTMLCrDrawerElement;
         "cr-empty-state": HTMLCrEmptyStateElement;
+        "cr-error-summary": HTMLCrErrorSummaryElement;
+        "cr-field": HTMLCrFieldElement;
+        "cr-fieldset": HTMLCrFieldsetElement;
         "cr-file-upload": HTMLCrFileUploadElement;
         "cr-grid-item": HTMLCrGridItemElement;
         "cr-grid-layout": HTMLCrGridLayoutElement;
@@ -3984,6 +4109,90 @@ declare namespace LocalJSX {
           * @default 'none'
          */
         "illustration"?: 'none' | 'search' | 'inbox' | 'error';
+    }
+    /**
+     * Récapitulatif des erreurs, placé dans un formulaire (en haut, en général). Masqué tant qu'il n'y a rien à récapituler.
+     * À un envoi refusé, il liste les champs en erreur dans l'ordre du formulaire, avec un lien vers chacun, et prend le focus.
+     * Les messages restent aussi affichés à côté des champs. Il ne change qu'au prochain envoi ou au prochain show().
+     */
+    interface CrErrorSummary {
+    }
+    /**
+     * Champ générique : pose le libellé, l'aide, l'erreur et la marque obligatoire des champs Cristal autour d'un contrôle
+     * natif ou d'une autre bibliothèque, placé directement à l'intérieur. Le libellé devient le nom du contrôle, l'aide et
+     * l'erreur sa description. Un contrôle natif suit la validation de Cristal ; pour un autre contrôle, seule l'erreur posée
+     * par le code s'applique.
+     */
+    interface CrField {
+        /**
+          * Désactive le champ : ni focus, ni modification, ni envoi.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
+         */
+        "error"?: string;
+        /**
+          * Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble.
+          * @default 'none'
+         */
+        "errorAnimation"?: ErrorAnimation;
+        /**
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
+         */
+        "hint"?: string;
+        /**
+          * Libellé du contrôle, et son nom pour les lecteurs d'écran (obligatoire).
+         */
+        "label": string;
+        /**
+          * Nom envoyé avec le formulaire.
+         */
+        "name"?: string;
+        /**
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
+    }
+    /**
+     * Groupe de champs titré : une adresse, une date en trois parties, un ensemble de cases à cocher.
+     * Le titre est annoncé quand la personne entre dans le groupe, avec l'aide et l'erreur commune.
+     * Désactivé, il désactive tous les champs qu'il contient (Cristal, natifs ou habillés par cr-field).
+     */
+    interface CrFieldset {
+        /**
+          * Désactive tous les champs du groupe : ni focus, ni modification, ni envoi.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Erreur commune au groupe (« La date de naissance est incomplète ») ; elle figure dans le récapitulatif des erreurs.
+         */
+        "error"?: string;
+        /**
+          * Texte d'aide sous le titre.
+         */
+        "hint"?: string;
+        /**
+          * Titre du groupe, annoncé à l'entrée dans le groupe (obligatoire).
+         */
+        "label": string;
+        /**
+          * Affiche et annonce la marque obligatoire ; la validation reste celle des champs du groupe.
+          * @default false
+         */
+        "required"?: boolean;
     }
     /**
      * Dépôt de fichiers : une zone où glisser des fichiers, qui est aussi un vrai sélecteur de fichiers natif, atteignable au clavier.
@@ -5759,6 +5968,24 @@ declare namespace LocalJSX {
         "heading": string;
         "illustration": 'none' | 'search' | 'inbox' | 'error';
     }
+    interface CrFieldAttributes {
+        "name": string;
+        "hint": string;
+        "error": string;
+        "required": boolean;
+        "disabled": boolean;
+        "readonly": boolean;
+        "size": FieldSize;
+        "errorAnimation": ErrorAnimation;
+        "label": string;
+    }
+    interface CrFieldsetAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "required": boolean;
+        "disabled": boolean;
+    }
     interface CrFileUploadAttributes {
         "name": string;
         "hint": string;
@@ -6097,6 +6324,9 @@ declare namespace LocalJSX {
         "cr-dialog": Omit<CrDialog, keyof CrDialogAttributes> & { [K in keyof CrDialog & keyof CrDialogAttributes]?: CrDialog[K] } & { [K in keyof CrDialog & keyof CrDialogAttributes as `attr:${K}`]?: CrDialogAttributes[K] } & { [K in keyof CrDialog & keyof CrDialogAttributes as `prop:${K}`]?: CrDialog[K] } & OneOf<"label", CrDialog["label"], CrDialogAttributes["label"]>;
         "cr-drawer": Omit<CrDrawer, keyof CrDrawerAttributes> & { [K in keyof CrDrawer & keyof CrDrawerAttributes]?: CrDrawer[K] } & { [K in keyof CrDrawer & keyof CrDrawerAttributes as `attr:${K}`]?: CrDrawerAttributes[K] } & { [K in keyof CrDrawer & keyof CrDrawerAttributes as `prop:${K}`]?: CrDrawer[K] } & OneOf<"label", CrDrawer["label"], CrDrawerAttributes["label"]>;
         "cr-empty-state": Omit<CrEmptyState, keyof CrEmptyStateAttributes> & { [K in keyof CrEmptyState & keyof CrEmptyStateAttributes]?: CrEmptyState[K] } & { [K in keyof CrEmptyState & keyof CrEmptyStateAttributes as `attr:${K}`]?: CrEmptyStateAttributes[K] } & { [K in keyof CrEmptyState & keyof CrEmptyStateAttributes as `prop:${K}`]?: CrEmptyState[K] } & OneOf<"heading", CrEmptyState["heading"], CrEmptyStateAttributes["heading"]>;
+        "cr-error-summary": CrErrorSummary;
+        "cr-field": Omit<CrField, keyof CrFieldAttributes> & { [K in keyof CrField & keyof CrFieldAttributes]?: CrField[K] } & { [K in keyof CrField & keyof CrFieldAttributes as `attr:${K}`]?: CrFieldAttributes[K] } & { [K in keyof CrField & keyof CrFieldAttributes as `prop:${K}`]?: CrField[K] } & OneOf<"label", CrField["label"], CrFieldAttributes["label"]>;
+        "cr-fieldset": Omit<CrFieldset, keyof CrFieldsetAttributes> & { [K in keyof CrFieldset & keyof CrFieldsetAttributes]?: CrFieldset[K] } & { [K in keyof CrFieldset & keyof CrFieldsetAttributes as `attr:${K}`]?: CrFieldsetAttributes[K] } & { [K in keyof CrFieldset & keyof CrFieldsetAttributes as `prop:${K}`]?: CrFieldset[K] } & OneOf<"label", CrFieldset["label"], CrFieldsetAttributes["label"]>;
         "cr-file-upload": Omit<CrFileUpload, keyof CrFileUploadAttributes> & { [K in keyof CrFileUpload & keyof CrFileUploadAttributes]?: CrFileUpload[K] } & { [K in keyof CrFileUpload & keyof CrFileUploadAttributes as `attr:${K}`]?: CrFileUploadAttributes[K] } & { [K in keyof CrFileUpload & keyof CrFileUploadAttributes as `prop:${K}`]?: CrFileUpload[K] } & OneOf<"label", CrFileUpload["label"], CrFileUploadAttributes["label"]>;
         "cr-grid-item": Omit<CrGridItem, keyof CrGridItemAttributes> & { [K in keyof CrGridItem & keyof CrGridItemAttributes]?: CrGridItem[K] } & { [K in keyof CrGridItem & keyof CrGridItemAttributes as `attr:${K}`]?: CrGridItemAttributes[K] } & { [K in keyof CrGridItem & keyof CrGridItemAttributes as `prop:${K}`]?: CrGridItem[K] } & OneOf<"label", CrGridItem["label"], CrGridItemAttributes["label"]>;
         "cr-grid-layout": Omit<CrGridLayout, keyof CrGridLayoutAttributes> & { [K in keyof CrGridLayout & keyof CrGridLayoutAttributes]?: CrGridLayout[K] } & { [K in keyof CrGridLayout & keyof CrGridLayoutAttributes as `attr:${K}`]?: CrGridLayoutAttributes[K] } & { [K in keyof CrGridLayout & keyof CrGridLayoutAttributes as `prop:${K}`]?: CrGridLayout[K] };
@@ -6250,6 +6480,25 @@ declare module "@stencil/core" {
              * L'illustration flotte doucement trois fois, puis s'arrête.
              */
             "cr-empty-state": LocalJSX.IntrinsicElements["cr-empty-state"] & JSXBase.HTMLAttributes<HTMLCrEmptyStateElement>;
+            /**
+             * Récapitulatif des erreurs, placé dans un formulaire (en haut, en général). Masqué tant qu'il n'y a rien à récapituler.
+             * À un envoi refusé, il liste les champs en erreur dans l'ordre du formulaire, avec un lien vers chacun, et prend le focus.
+             * Les messages restent aussi affichés à côté des champs. Il ne change qu'au prochain envoi ou au prochain show().
+             */
+            "cr-error-summary": LocalJSX.IntrinsicElements["cr-error-summary"] & JSXBase.HTMLAttributes<HTMLCrErrorSummaryElement>;
+            /**
+             * Champ générique : pose le libellé, l'aide, l'erreur et la marque obligatoire des champs Cristal autour d'un contrôle
+             * natif ou d'une autre bibliothèque, placé directement à l'intérieur. Le libellé devient le nom du contrôle, l'aide et
+             * l'erreur sa description. Un contrôle natif suit la validation de Cristal ; pour un autre contrôle, seule l'erreur posée
+             * par le code s'applique.
+             */
+            "cr-field": LocalJSX.IntrinsicElements["cr-field"] & JSXBase.HTMLAttributes<HTMLCrFieldElement>;
+            /**
+             * Groupe de champs titré : une adresse, une date en trois parties, un ensemble de cases à cocher.
+             * Le titre est annoncé quand la personne entre dans le groupe, avec l'aide et l'erreur commune.
+             * Désactivé, il désactive tous les champs qu'il contient (Cristal, natifs ou habillés par cr-field).
+             */
+            "cr-fieldset": LocalJSX.IntrinsicElements["cr-fieldset"] & JSXBase.HTMLAttributes<HTMLCrFieldsetElement>;
             /**
              * Dépôt de fichiers : une zone où glisser des fichiers, qui est aussi un vrai sélecteur de fichiers natif, atteignable au clavier.
              * Les fichiers choisis s'affichent en liste, avec leur taille et un bouton Retirer. La zone respire quand on y glisse des fichiers.

@@ -5,6 +5,9 @@ description: The settings shared by the 16 form fields, written the same way eve
 
 import FieldsSizes from '@/demos/en/fields-sizes';
 import FieldsStates from '@/demos/en/fields-states';
+import FieldGeneric from '@/demos/en/field-generic';
+import FieldsetBasic from '@/demos/en/fieldset-basic';
+import ErrorSummaryBasic from '@/demos/en/error-summary-basic';
 
 ## Shared settings
 
@@ -14,6 +17,8 @@ The 16 fields take the same settings:
 - [checkbox](/docs/composants/case-a-cocher), [switch](/docs/composants/interrupteur), [radio buttons](/docs/composants/boutons-radio), [segmented control](/docs/composants/controle-segmente);
 - [slider](/docs/composants/curseur), [rating](/docs/composants/notation), [quantity](/docs/composants/quantite), [one-time code](/docs/composants/code);
 - [date picker](/docs/composants/selecteur-de-date), [file upload](/docs/composants/depot-de-fichiers), [tags](/docs/composants/etiquettes), [card](/docs/composants/carte-bancaire).
+
+For a native control or one from another library, a group of fields or the list of errors on submit: [wrapping another control](#wrapping-another-control), [field group](#field-group), [error summary](#error-summary).
 
 | Property | Role |
 |---|---|
@@ -106,6 +111,61 @@ The text field, text area, select, date picker and search accept content inside 
 ```
 
 Hide decorative content from screen readers (`aria-hidden`); a button in a slot stays reachable with the keyboard, right after the field.
+
+## Wrapping another control
+
+`cr-field` gives a native control (`input type="color"`, `select`, checkbox…) or a control from another library the label, hint, error and required mark of the 16 fields, with the same properties, the same look and the same styling parts. The label becomes the control's name, and the hint and error its description: you write no link yourself.
+
+<Preview>
+  <FieldGeneric />
+</Preview>
+
+<include>../../demos/en/field-generic.tsx</include>
+
+- Put the control **directly** inside: the first child without a `slot` is the one wrapped.
+- **Native control**: `required`, `disabled` and `readonly` are applied to it, and it follows Cristal's validation (message in English or French, submit blocked, `error` first).
+- **Control from another library**: it must be able to take the focus. It receives `aria-required`, `aria-disabled` and `aria-readonly`, and only the error set by code (`error`) applies. If it has its own shadow DOM, it must forward `aria-labelledby` and `aria-describedby` to its focusable element, or delegate the focus with a role on its host.
+- Do not wrap a Cristal field: it already has all of this.
+
+A click on the label focuses the control.
+
+## Field group
+
+`cr-fieldset` gathers fields under a title: an address, a date in three parts, a set of checkboxes. The title is announced when the person enters the group, with the hint and the shared error. It takes `label`, `hint`, `error`, `required` and `disabled`.
+
+<Preview>
+  <FieldsetBasic />
+</Preview>
+
+<include>../../demos/en/fieldset-basic.tsx</include>
+
+`required` shows and announces the required mark; validation stays with each field.
+
+`disabled` disables the whole block: Cristal, native and wrapped fields, including those added later. They are not sent. When the group is enabled again, a field the page had disabled itself stays disabled. Drive disabling on the group **or** on its fields, not both: in React, a field that receives `disabled={false}` can be enabled again on its next render while the group is disabled.
+
+## Error summary
+
+Put `cr-error-summary` inside the form, usually at the top. It stays hidden while there is nothing to sum up. When a submit is refused, it lists the fields in error in form order (Cristal fields, wrapped or native controls, groups in error), with a title giving their number, and takes the focus. Each link leads to the field and focuses it. The messages also stay shown next to the fields.
+
+<Preview>
+  <ErrorSummaryBasic />
+</Preview>
+
+<include>../../demos/en/error-summary-basic.tsx</include>
+
+The list only changes at the next submit: fixing a field does not change it. It goes away when the submit succeeds, or on reset.
+
+**Server errors.** Set them as `error` on the fields or groups concerned, then call `show()`: the summary presents them and takes the focus.
+
+```tsx
+const summary = useRef<HTMLCrErrorSummaryElement>(null);
+
+useEffect(() => {
+  if (Object.keys(serverErrors).length) summary.current?.show();
+}, [serverErrors]);
+```
+
+Without a summary in the form, a refused submit focuses the first field in error, as before.
 
 ## Reset and restore
 

@@ -1,0 +1,48 @@
+:host {
+  display: block;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+.summary {
+  padding: var(--cr-spacing-lg);
+  color: var(--cr-color-text);
+  background: color-mix(in oklab, var(--cr-color-danger) 7%, var(--cr-color-surface));
+  border: 1px solid var(--cr-color-danger);
+  border-left-width: 4px;
+  border-radius: var(--cr-radius-l);
+}
+
+.summary:focus-visible,
+.summary:focus {
+  outline: 2px solid var(--cr-color-focus);
+  outline-offset: 2px;
+}
+
+.title {
+  margin: 0 0 var(--cr-spacing-sm);
+  font-size: var(--cr-font-size-m);
+  font-weight: var(--cr-font-weight-bold);
+}
+
+.list {
+  display: grid;
+  gap: var(--cr-spacing-xs);
+  margin: 0;
+  padding-left: var(--cr-spacing-lg);
+}
+
+a {
+  color: var(--cr-color-danger);
+  font-weight: var(--cr-font-weight-medium);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--cr-color-focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}

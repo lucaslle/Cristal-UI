@@ -31,8 +31,8 @@ Règles pour toutes les tâches :
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-- [ ] T001 [P] Créer .changeset/champ-formulaire-generique.md : `minor` pour `@cristal-ui/core` et `@cristal-ui/react`, texte en français puis en anglais. Il présente `cr-field`, `cr-fieldset` et `cr-error-summary`, `validity` et `validationMessage` en lecture sur les 16 champs, et le focus laissé au récapitulatif.
-- [ ] T002 [P] Ajouter `errorSummary(count)` dans packages/core/src/utils/messages-fr.ts et messages-en.ts :
+- [X] T001 [P] Créer .changeset/champ-formulaire-generique.md : `minor` pour `@cristal-ui/core` et `@cristal-ui/react`, texte en français puis en anglais. Il présente `cr-field`, `cr-fieldset` et `cr-error-summary`, `validity` et `validationMessage` en lecture sur les 16 champs, et le focus laissé au récapitulatif.
+- [X] T002 [P] Ajouter `errorSummary(count)` dans packages/core/src/utils/messages-fr.ts et messages-en.ts :
   - « Le formulaire contient 1 erreur » / « … n erreurs » ;
   - « There is 1 error in the form » / « There are n errors in the form ».
 
@@ -44,8 +44,8 @@ Règles pour toutes les tâches :
 
 **⚠️ CRITICAL**: aucune user story ne commence avant la fin de cette phase.
 
-- [ ] T003 Créer les trois composants vides (rendu minimal et commentaire de doc en français) : packages/core/src/components/cr-field/cr-field.tsx, cr-fieldset/cr-fieldset.tsx, cr-error-summary/cr-error-summary.tsx. Les ajouter à packages/react/src/components.ts avec `withAttributes`, puis construire core et react.
-- [ ] T004 Créer playground/next/app/generic-form-demo.tsx (`'use client'`), un formulaire `data-testid="generic-form"` qui contient :
+- [X] T003 Créer les trois composants vides (rendu minimal et commentaire de doc en français) : packages/core/src/components/cr-field/cr-field.tsx, cr-fieldset/cr-fieldset.tsx, cr-error-summary/cr-error-summary.tsx. Les ajouter à packages/react/src/components.ts avec `withAttributes`, puis construire core et react.
+- [X] T004 Créer playground/next/app/generic-form-demo.tsx (`'use client'`), un formulaire `data-testid="generic-form"` qui contient :
   - un `CrErrorSummary` en tête ;
   - `CrInput` « Nom » obligatoire ;
   - `CrField` « Couleur principale » (aide, obligatoire) autour d'un `input type="color"` ;
@@ -56,7 +56,7 @@ Règles pour toutes les tâches :
   - un bouton d'envoi, un bouton « Réinitialiser » et un bouton « Erreurs du serveur ». Ce dernier pose `error` sur deux champs puis appelle `show()`.
 
   Un second formulaire `data-testid="plain-form"`, sans récapitulatif, contient deux `CrInput` obligatoires.
-- [ ] T005 Créer playground/next/app/formulaire-generique/page.tsx (démo et `<Hydrated />`), et l'aide `generic` dans playground/next/tests/fields.ts (ou un fichier `generic.ts` à côté) :
+- [X] T005 Créer playground/next/app/formulaire-generique/page.tsx (démo et `<Hydrated />`), et l'aide `generic` dans playground/next/tests/fields.ts (ou un fichier `generic.ts` à côté) :
   - `entries(page)`, qui lit les liens du récapitulatif ;
   - `describedText(locator)`, qui lit le nom et la description accessibles.
 
@@ -72,7 +72,7 @@ Règles pour toutes les tâches :
 
 ### Tests for User Story 1
 
-- [ ] T006 [US1] Créer playground/next/tests/field.spec.ts. Scénarios :
+- [X] T006 [US1] Créer playground/next/tests/field.spec.ts. Scénarios :
   1. **Couleur native** : son nom accessible est « Couleur principale », et sa description contient l'aide.
   2. **Erreur posée par le code** : le contrôle passe à `aria-invalid="true"` et sa description commence par le message. Le formulaire est invalide (`checkValidity()` vaut faux). Une fois `error` vidé, tout revient à l'état valide.
   3. **Case native obligatoire vide, envoi** : le message de Cristal « Cochez cette case pour continuer. » s'affiche, et l'envoi est bloqué.
@@ -90,7 +90,7 @@ Règles pour toutes les tâches :
 
 ### Implementation for User Story 1
 
-- [ ] T007 [US1] Créer packages/core/src/utils/field-control.ts :
+- [X] T007 [US1] Créer packages/core/src/utils/field-control.ts :
   - `controlOf(host)` : le premier enfant sans `slot` ;
   - `isNative(control)` : `input`, `select` ou `textarea` ;
   - `ensureTexts(host, id)` : crée une fois les trois `span` du light DOM (`slot="label|hint|error"`, identifiants `${id}-label|hint|error`) et renvoie leurs références ;
@@ -98,7 +98,7 @@ Règles pour toutes les tâches :
     - pose `aria-labelledby`, `aria-describedby` (erreur puis aide, comme `describedBy`) et `aria-invalid` ;
     - pour un contrôle natif : `required`, `disabled`, `readOnly` et `setCustomValidity(error ?? '')`, et un `id` s'il manque ;
     - sinon : `aria-required`, `aria-disabled` et `aria-readonly`.
-- [ ] T008 [US1] Créer packages/core/src/components/cr-field/cr-field.tsx (`extends Mixin(fieldProps)`, `shadow: true`, `styleUrls` : `global/field-text.css`, `global/field-error.css`, `cr-field.css`) :
+- [X] T008 [US1] Créer packages/core/src/components/cr-field/cr-field.tsx (`extends Mixin(fieldProps)`, `shadow: true`, `styleUrls` : `global/field-text.css`, `global/field-error.css`, `cr-field.css`) :
   - un identifiant unique par instance ;
   - `componentWillLoad` et `componentDidRender` appellent `ensureTexts`, puis mettent à jour le texte (le message affiché est `error`, ou le message automatique s'il est touché), puis `linkControl` ;
   - **le rendu** reprend la structure de `FieldHeader` :
@@ -110,8 +110,8 @@ Règles pour toutes les tâches :
     - un `invalid` écouté en capture appelle `touched = true` et `handleInvalid(event, host, control)` ;
     - un `change` passe aussi `touched` à vrai ;
     - le message vient de `validationMessage(control.validity, kind, t(el))`, avec `kind` = `checkbox`, `select` ou `kindOf(type)`.
-- [ ] T009 [P] [US1] Créer packages/core/src/components/cr-field/cr-field.css : écarts entre libellé, aide, erreur et contrôle, identiques à ceux des 16 champs (reprendre les variables de `global/field.css`, sans les copier).
-- [ ] T010 [US1] Construire, puis lancer tests/field.spec.ts et toute la suite e2e.
+- [X] T009 [P] [US1] Créer packages/core/src/components/cr-field/cr-field.css : écarts entre libellé, aide, erreur et contrôle, identiques à ceux des 16 champs (reprendre les variables de `global/field.css`, sans les copier).
+- [X] T010 [US1] Construire, puis lancer tests/field.spec.ts et toute la suite e2e.
 
 **Checkpoint** : US1 livrable seule (SC-001 et SC-002 atteints).
 
@@ -125,13 +125,13 @@ Règles pour toutes les tâches :
 
 ### Tests for User Story 2
 
-- [ ] T011 [P] [US2] Créer packages/core/test/error-summary.test.ts pour les fonctions pures de T014 :
+- [X] T011 [P] [US2] Créer packages/core/test/error-summary.test.ts pour les fonctions pures de T014 :
   - le tri par position dans le document (avec un comparateur injecté) ;
   - pas de doublon pour un même élément ;
   - le libellé repris de `label`, puis de `labels[0]`, puis de `aria-label` ;
   - l'entrée de groupe avec son message ;
   - le titre au singulier et au pluriel.
-- [ ] T012 [US2] Créer playground/next/tests/error-summary.spec.ts. Scénarios :
+- [X] T012 [US2] Créer playground/next/tests/error-summary.spec.ts. Scénarios :
   1. **Envoi avec 3 erreurs** (« Nom », couleur, case) :
      - le récapitulatif est visible et focalisé ;
      - son nom est « Le formulaire contient 3 erreurs » ;
@@ -149,13 +149,13 @@ Règles pour toutes les tâches :
 
 ### Implementation for User Story 2
 
-- [ ] T013 [US2] Dans packages/core/src/utils/field-props.ts, ajouter les accesseurs en lecture `validity` et `validationMessage`, lus depuis `(this as { internals?: ElementInternals }).internals`, avec un commentaire de doc. Vérifier dans les tests de la spec 001 que la doc générée et les types les montrent sans casser l'existant.
-- [ ] T014 [P] [US2] Créer packages/core/src/utils/error-summary.ts :
+- [X] T013 [US2] Dans packages/core/src/utils/field-props.ts, ajouter les accesseurs en lecture `validity` et `validationMessage`, lus depuis `(this as { internals?: ElementInternals }).internals`, avec un commentaire de doc. Vérifier dans les tests de la spec 001 que la doc générée et les types les montrent sans casser l'existant.
+- [X] T014 [P] [US2] Créer packages/core/src/utils/error-summary.ts :
   - `entryOf(element)` → `{ label, message, target }` pour un champ Cristal, un contrôle dans un `cr-field`, un champ natif ou un groupe ;
   - `sortByDocument(entries, compare)` et `dedupe(entries)` ;
   - `titleOf(count, m)`.
-- [ ] T015 [US2] Dans packages/core/src/utils/validation.ts, `handleInvalid` ne met pas le focus si `host.closest('form')?.querySelector('cr-error-summary')` existe : c'est le récapitulatif qui le prend.
-- [ ] T016 [US2] Créer packages/core/src/components/cr-error-summary/cr-error-summary.tsx et .css :
+- [X] T015 [US2] Dans packages/core/src/utils/validation.ts, `handleInvalid` ne met pas le focus si `host.closest('form')?.querySelector('cr-error-summary')` existe : c'est le récapitulatif qui le prend.
+- [X] T016 [US2] Créer packages/core/src/components/cr-error-summary/cr-error-summary.tsx et .css :
   - **Écoute du formulaire** : `connectedCallback` trouve le `form` le plus proche et y écoute `invalid` (capture), `submit` et `reset`.
   - **Collecte** : les cibles d'`invalid` sont recueillies, puis à l'image suivante (une seule fois par vague) :
     - ajouter `cr-fieldset[error]`, et les `cr-field[error]` dont le contrôle n'est pas natif ;
@@ -165,7 +165,7 @@ Règles pour toutes les tâches :
   - **Masquage** : il est masqué sans entrées. Un `submit` qui aboutit (non annulé, vérifié après les autres écouteurs) ou un `reset` vident les entrées.
   - **`show()`** : `@Method() async show()` appelle `form.checkValidity()`, puis passe par la même collecte.
   - **Styles** : encadré avec la couleur `danger`, le rayon et les espacements des tokens.
-- [ ] T017 [US2] Construire, puis lancer tests/error-summary.spec.ts, le test unitaire et toute la suite e2e. Vérifier en particulier tests/forms.spec.ts et tests/fields-*.spec.ts.
+- [X] T017 [US2] Construire, puis lancer tests/error-summary.spec.ts, le test unitaire et toute la suite e2e. Vérifier en particulier tests/forms.spec.ts et tests/fields-*.spec.ts.
 
 **Checkpoint** : SC-003 et SC-004 atteints.
 
@@ -179,7 +179,7 @@ Règles pour toutes les tâches :
 
 ### Tests for User Story 3
 
-- [ ] T018 [US3] Créer playground/next/tests/fieldset.spec.ts. Scénarios :
+- [X] T018 [US3] Créer playground/next/tests/fieldset.spec.ts. Scénarios :
   1. **Le groupe** : l'arbre d'accessibilité donne `group "Date de naissance"` avec les trois champs. L'aide est en description du groupe. Avec `required`, l'astérisque est visible et le groupe a `aria-required`.
   2. **Erreur commune** : le message s'affiche sous le titre, avec les mêmes styles que l'erreur d'un champ, et il est ajouté à la description du groupe.
   3. **Groupe « Adresse » désactivé** :
@@ -195,7 +195,7 @@ Règles pour toutes les tâches :
 
 ### Implementation for User Story 3
 
-- [ ] T019 [US3] Créer packages/core/src/components/cr-fieldset/cr-fieldset.tsx et .css (`shadow: true`, `styleUrls` avec `global/field-text.css` et `global/field-error.css`) :
+- [X] T019 [US3] Créer packages/core/src/components/cr-fieldset/cr-fieldset.tsx et .css (`shadow: true`, `styleUrls` avec `global/field-text.css` et `global/field-error.css`) :
   - **Rendu** : `<fieldset class="group" part="group" aria-describedby=…>` contenant :
     - `<legend class="label" part="label">` avec le titre et `RequiredMark` ;
     - `FieldText` (`hint`, `error`) ;
@@ -208,28 +208,39 @@ Règles pour toutes les tâches :
     - un `MutationObserver` est actif seulement tant que le groupe est désactivé.
 
   Sortir `setGroupDisabled` dans packages/core/src/utils/field-control.ts si `cr-fieldset.tsx` approche 200 lignes.
-- [ ] T020 [US3] Dans packages/core/src/utils/error-summary.ts, l'entrée d'un groupe prend pour cible le premier élément focalisable du groupe (champ Cristal ou contrôle). Compléter le test unitaire.
-- [ ] T021 [US3] Construire, puis lancer tests/fieldset.spec.ts, tests/error-summary.spec.ts et toute la suite e2e.
+- [X] T020 [US3] Dans packages/core/src/utils/error-summary.ts, l'entrée d'un groupe prend pour cible le premier élément focalisable du groupe (champ Cristal ou contrôle). Compléter le test unitaire.
+- [X] T021 [US3] Construire, puis lancer tests/fieldset.spec.ts, tests/error-summary.spec.ts et toute la suite e2e.
 
 ---
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T022 [P] Démos de doc, en français dans docs/demos/ et en anglais dans docs/demos/en/ :
+- [X] T022 [P] Démos de doc, en français dans docs/demos/ et en anglais dans docs/demos/en/ :
   - `field-generic.tsx` : couleur native et contrôle tiers ;
   - `fieldset-basic.tsx` : date de naissance en trois champs, avec une erreur commune ;
   - `error-summary-basic.tsx` : un formulaire court qui affiche le récapitulatif à l'envoi.
-- [ ] T023 [P] Dans docs/content/docs/formulaires.fr.mdx et formulaires.mdx, ajouter trois sections après « Contenu avant et après la valeur » (FR-017) :
+- [X] T023 [P] Dans docs/content/docs/formulaires.fr.mdx et formulaires.mdx, ajouter trois sections après « Contenu avant et après la valeur » (FR-017) :
   - « Habiller un autre contrôle » : le contrôle doit être le premier enfant direct, et ce qu'un contrôle tiers doit accepter. Ne pas mettre un champ Cristal dans `cr-field`.
   - « Groupe de champs » : la désactivation du bloc, et ne pas piloter `disabled` à la fois sur le groupe et sur ses champs.
   - « Récapitulatif des erreurs » : où le placer, et `show()` pour les erreurs du serveur.
 
   Ajouter aussi les liens vers ces sections dans la liste des réglages communs.
-- [ ] T024 [P] Vérifier que les fichiers touchés font moins de 200 lignes (`wc -l`), et relire le diff : aucun nom d'employeur ni mention d'outil dans le code, la doc ou les commits.
-- [ ] T025 Dérouler quickstart.md de bout en bout : build, Vitest, les 3 e2e de la 004, toute la suite e2e, une suite lourde à la fois (vérifier `pgrep` avant chacune). Puis relire la page « Formulaires » dans le navigateur, en français et en anglais, et arrêter le serveur.
+- [X] T024 [P] Vérifier que les fichiers touchés font moins de 200 lignes (`wc -l`), et relire le diff : aucun nom d'employeur ni mention d'outil dans le code, la doc ou les commits.
+- [X] T025 Dérouler quickstart.md de bout en bout : build, Vitest, les 3 e2e de la 004, toute la suite e2e, une suite lourde à la fois (vérifier `pgrep` avant chacune). Puis relire la page « Formulaires » dans le navigateur, en français et en anglais, et arrêter le serveur.
 - [ ] T026 [P] Passer la ligne 004 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
 
 ---
+
+## Écarts constatés pendant l'implémentation
+
+- **Textes référencés hors du champ.** Les trois `span` créés dans le light DOM de `cr-field` (R2) faisaient échouer l'hydratation de React : il y trouvait des nœuds qu'il n'avait pas rendus (erreur #418, vue dans la doc et reproduite par un test du playground). Les textes que le contrôle référence sont maintenant dans un bloc masqué en fin de page, un par champ, retiré avec le champ. Le texte visible est rendu dans le shadow DOM avec `FieldText`, comme les 16 champs, ce qui apporte aussi les animations d'erreur.
+- **Attributs posés avant l'hydratation.** En développement, React signalait les attributs que `cr-field` pose sur le contrôle avant son passage (`aria-labelledby`, `required`…). L'enveloppe React `CrField` ajoute `suppressHydrationWarning` au contrôle placé directement à l'intérieur : la remarque ne vaut que pour cet élément.
+- **Groupe obligatoire.** `aria-required` n'est pas permis sur un `fieldset` (axe, règle `aria-allowed-attr`). L'obligation est dite dans le nom du groupe par un texte masqué : « Date de naissance (obligatoire) ».
+- **Erreurs lues sur la propriété.** `error` n'est pas reflété en attribut : le récapitulatif cherche les `cr-fieldset` et `cr-field` et lit leur propriété `error`, au lieu du sélecteur `[error]`.
+- **Message d'un contrôle habillé.** `cr-field` expose `validationMessage` (le message qu'il affiche) : le récapitulatif donne ainsi le message de Cristal, et non celui du navigateur.
+- **Envoi qui aboutit.** Le récapitulatif disparaît à chaque `submit` : l'événement n'a lieu que si le formulaire est valide. Tester `defaultPrevented` ne marchait pas, une page React annulant toujours l'envoi pour le traiter elle-même.
+- **`show()`.** Il attend une image, pour que les champs aient rendu une `error` posée juste avant l'appel, et laisse la collecte à celle programmée par les événements `invalid` quand il y en a. Sinon, la seconde collecte effaçait la première. La démo l'appelle depuis un `useEffect`, une fois les erreurs posées.
+- **Ordre des tests.** Les tests e2e ont été écrits après le code, et non avant.
 
 ## Dependencies & Execution Order
 

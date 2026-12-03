@@ -5,6 +5,9 @@ description: Les réglages communs aux 16 champs de formulaire, qui s'écrivent 
 
 import FieldsSizes from '@/demos/fields-sizes';
 import FieldsStates from '@/demos/fields-states';
+import FieldGeneric from '@/demos/field-generic';
+import FieldsetBasic from '@/demos/fieldset-basic';
+import ErrorSummaryBasic from '@/demos/error-summary-basic';
 
 ## Les réglages communs
 
@@ -14,6 +17,8 @@ Les 16 champs se règlent de la même façon :
 - [case à cocher](/docs/composants/case-a-cocher), [interrupteur](/docs/composants/interrupteur), [boutons radio](/docs/composants/boutons-radio), [contrôle segmenté](/docs/composants/controle-segmente) ;
 - [curseur](/docs/composants/curseur), [notation](/docs/composants/notation), [quantité](/docs/composants/quantite), [code](/docs/composants/code) ;
 - [sélecteur de date](/docs/composants/selecteur-de-date), [dépôt de fichiers](/docs/composants/depot-de-fichiers), [étiquettes](/docs/composants/etiquettes), [carte bancaire](/docs/composants/carte-bancaire).
+
+Pour un contrôle natif ou d'une autre bibliothèque, un groupe de champs ou la liste des erreurs à l'envoi : [habiller un autre contrôle](#habiller-un-autre-contrôle), [groupe de champs](#groupe-de-champs), [récapitulatif des erreurs](#récapitulatif-des-erreurs).
 
 | Propriété | Rôle |
 |---|---|
@@ -106,6 +111,61 @@ Le champ texte, la zone de texte, la liste déroulante, le sélecteur de date et
 ```
 
 Masquez un contenu décoratif aux lecteurs d'écran (`aria-hidden`) ; un bouton placé dans un slot reste atteignable au clavier, juste après le champ.
+
+## Habiller un autre contrôle
+
+`cr-field` donne à un contrôle natif (`input type="color"`, `select`, case à cocher…) ou à un contrôle d'une autre bibliothèque le libellé, l'aide, l'erreur et la marque obligatoire des 16 champs, avec les mêmes propriétés, le même aspect et les mêmes zones stylables. Le libellé devient le nom du contrôle, l'aide et l'erreur sa description : vous n'écrivez aucun lien vous-même.
+
+<Preview>
+  <FieldGeneric />
+</Preview>
+
+<include>../../demos/field-generic.tsx</include>
+
+- Placez le contrôle **directement** à l'intérieur : c'est le premier enfant sans `slot` qui est habillé.
+- **Contrôle natif** : `required`, `disabled` et `readonly` lui sont appliqués, et il suit la validation de Cristal (message en français ou en anglais, envoi bloqué, `error` prioritaire).
+- **Contrôle d'une autre bibliothèque** : il doit pouvoir prendre le focus. Il reçoit `aria-required`, `aria-disabled` et `aria-readonly`, et seule l'erreur posée par le code (`error`) s'applique. S'il a lui-même un shadow DOM, il doit relayer `aria-labelledby` et `aria-describedby` vers son élément focalisable, ou déléguer le focus avec un rôle sur son hôte.
+- N'habillez pas un champ Cristal : il a déjà tout cela.
+
+Un clic sur le libellé met le focus sur le contrôle.
+
+## Groupe de champs
+
+`cr-fieldset` réunit des champs sous un titre : une adresse, une date en trois parties, un ensemble de cases à cocher. Le titre est annoncé quand la personne entre dans le groupe, avec l'aide et l'erreur commune. Il accepte `label`, `hint`, `error`, `required` et `disabled`.
+
+<Preview>
+  <FieldsetBasic />
+</Preview>
+
+<include>../../demos/fieldset-basic.tsx</include>
+
+`required` affiche et annonce la marque obligatoire ; la validation reste celle de chaque champ.
+
+`disabled` désactive tout le bloc : champs Cristal, natifs et habillés, y compris ceux ajoutés ensuite. Ils ne sont pas envoyés. À la réactivation, un champ que la page avait désactivé elle-même le reste. Pilotez la désactivation sur le groupe **ou** sur ses champs, pas les deux : en React, un champ qui reçoit `disabled={false}` peut être réactivé à son rendu suivant alors que le groupe est désactivé.
+
+## Récapitulatif des erreurs
+
+Placez `cr-error-summary` dans le formulaire, en haut en général. Il reste masqué tant qu'il n'y a rien à récapituler. À un envoi refusé, il liste les champs en erreur dans l'ordre du formulaire (champs Cristal, contrôles habillés ou natifs, groupes en erreur), avec un titre qui donne leur nombre, et il prend le focus. Chaque lien mène au champ et lui donne le focus. Les messages restent aussi affichés à côté des champs.
+
+<Preview>
+  <ErrorSummaryBasic />
+</Preview>
+
+<include>../../demos/error-summary-basic.tsx</include>
+
+La liste ne change qu'au prochain envoi : corriger un champ ne la modifie pas. Elle disparaît quand l'envoi aboutit, ou à la réinitialisation.
+
+**Erreurs du serveur.** Posez-les en `error` sur les champs ou les groupes concernés, puis appelez `show()` : le récapitulatif les présente et prend le focus.
+
+```tsx
+const summary = useRef<HTMLCrErrorSummaryElement>(null);
+
+useEffect(() => {
+  if (Object.keys(serverErrors).length) summary.current?.show();
+}, [serverErrors]);
+```
+
+Sans récapitulatif dans le formulaire, un envoi refusé met le focus sur le premier champ en erreur, comme avant.
 
 ## Réinitialisation et restauration
 
