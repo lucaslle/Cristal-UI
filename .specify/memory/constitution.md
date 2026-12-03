@@ -4,7 +4,7 @@ Rapport de synchronisation
 - Principes : I. Accessible par défaut, II. Web Components d'abord, III. Petit et lisible,
   IV. Personnalisable par les tokens, V. Testé à chaque niveau, VI. Bilingue, VII. Publication maîtrisée.
 - Sections ajoutées : Contraintes techniques, Flux de travail, Gouvernance.
-- Modèles à suivre : .specify/templates/plan-template.md (vérification de la constitution),
+- Modèles à suivre : .specify/templates/plan-template.md (section Constitution Check),
   spec-template.md et tasks-template.md, sans changement nécessaire.
 -->
 
@@ -71,7 +71,7 @@ Cristal est une bibliothèque de composants web accessibles (préfixe `cr-`), é
 
 ## Gouvernance
 
-- Cette constitution prime sur les habitudes ; un plan qui s'en écarte le justifie dans sa section « Vérification de la constitution ».
+- Cette constitution prime sur les habitudes ; un plan qui s'en écarte le justifie dans sa section « Constitution Check ».
 - Elle se modifie par une PR qui met à jour la version : majeure si un principe est retiré ou redéfini, mineure si un principe ou une section est ajouté, correctif pour une reformulation.
 
 **Version** : 1.0.0 | **Ratifiée** : 2026-12-03 | **Dernière modification** : 2026-12-03
