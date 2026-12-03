@@ -112,11 +112,11 @@ docs/content/docs/formulaires.mdx, formulaires.fr.mdx  # section « Réinitialis
 ## Ordre de réalisation
 
 1. **US1, la recherche** : réinitialisation et groupe désactivé (P1). C'est une petite PR livrable seule.
-2. **US3, la valeur de départ** : `utils/field-memory.ts` et son test unitaire, puis le `@Watch` sur les 16 champs et l'effacement des traces (R6). Cette étape passe avant la restauration, qui s'appuie sur la même distinction entre la page et la personne.
-3. **US2, la restauration** : état mémorisé et `formStateRestoreCallback` sur les 13 champs, état `null` sur les 4 cas sensibles, page et test e2e de restauration.
+2. **US2, la restauration** : `toState` / `fromState` dans `utils/field-memory.ts`, l'état mémorisé et `formStateRestoreCallback` sur les 13 champs, et un état `null` sur les 4 cas sensibles. La page et le test e2e de restauration viennent avec.
+3. **US3, la valeur de départ** : le `@Watch` sur les 16 champs, l'effacement des traces (R6), et `byField` autour des affectations de restauration.
 4. **Doc, changeset**, puis toute la suite e2e.
 
-L'US3 (P3) passe avant l'US2 (P2) pour une raison technique : la restauration ne doit pas changer la valeur de départ (FR-011), et ce n'est vérifiable qu'une fois la règle unique en place. L'US1 reste livrable seule.
+L'US2 ne dépend pas de l'US3 : la restauration affecte la valeur sans passer par les captures actuelles de la valeur de départ, et laisse donc celle-ci intacte (FR-011). L'US3 enveloppe ensuite ces affectations dans `byField`.
 
 ## Risques
 
