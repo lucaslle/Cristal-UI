@@ -1,4 +1,5 @@
 import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, Watch, h } from '@stencil/core';
+import { byField } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { t } from '../../utils/i18n';
 import { FieldHeader, describedBy } from '../../utils/field';
@@ -49,9 +50,12 @@ export class CrOtp extends Mixin(fieldProps) {
   private input?: HTMLInputElement;
   /** Longueur du code avant le dernier changement : les chiffres collés d'un coup arrivent en cascade, l'anneau sait dans quel sens aller. */
   private from = 0;
+  private initial = '';
+  private fromField = false;
 
   @Watch('value')
-  valueChanged(_next: string, previous: string) {
+  valueChanged(next: string, previous: string) {
+    if (!this.fromField) this.initial = next;
     this.from = previous?.length ?? 0;
   }
 
@@ -61,13 +65,13 @@ export class CrOtp extends Mixin(fieldProps) {
     handleInvalid(event, this.el, this.input);
   }
 
-  formResetCallback() {
-    this.value = '';
-    this.touched = false;
+  componentWillLoad() {
+    this.initial = this.value;
   }
 
-  formDisabledCallback(disabled: boolean) {
-    this.disabled = disabled;
+  formResetCallback() {
+    this.value = this.initial;
+    this.touched = false;
   }
 
   private message() {
@@ -78,7 +82,7 @@ export class CrOtp extends Mixin(fieldProps) {
 
   componentDidRender() {
     const message = this.message();
-    this.internals.setFormValue(this.value || null);
+    this.internals.setFormValue(this.value || null, null);
     setFieldValidity(this, message ? { patternMismatch: true } : {}, message, this.input);
   }
 
@@ -86,7 +90,7 @@ export class CrOtp extends Mixin(fieldProps) {
     const digits = (event.target as HTMLInputElement).value.replace(/\D/g, '').slice(0, this.length);
     (event.target as HTMLInputElement).value = digits;
     if (digits === this.value) return;
-    this.value = digits;
+    byField(this, () => (this.value = digits));
     this.crInput.emit(digits);
     if (digits.length < this.length) return;
     this.crComplete.emit(digits);
@@ -113,7 +117,7 @@ export class CrOtp extends Mixin(fieldProps) {
             autocomplete="one-time-code"
             required={this.required}
             readOnly={this.readonly}
-            disabled={this.disabled}
+            disabled={this.isDisabled}
             aria-invalid={error ? 'true' : undefined}
             aria-describedby={describedBy({ id, hint: this.hint, error })}
             onInput={this.onInput}

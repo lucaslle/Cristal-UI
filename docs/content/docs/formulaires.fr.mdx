@@ -106,3 +106,22 @@ Le champ texte, la zone de texte, la liste déroulante, le sélecteur de date et
 ```
 
 Masquez un contenu décoratif aux lecteurs d'écran (`aria-hidden`) ; un bouton placé dans un slot reste atteignable au clavier, juste après le champ.
+
+## Réinitialisation et restauration
+
+**Valeur de départ.** C'est la dernière valeur posée par la page, au chargement ou plus tard par le code (une fiche chargée après l'affichage, par exemple). Une saisie de la personne ne la change jamais.
+
+**Réinitialisation** (`form.reset()` ou un bouton `type="reset"`). Chaque champ revient à sa valeur de départ, ou à vide s'il n'en a pas. Elle efface aussi les erreurs de validation automatique et les indications liées à la saisie, comme « Complété pour vous » ou une étiquette tapée mais pas encore ajoutée. Elle n'émet aucun événement. Un message `error` posé par le code reste affiché : c'est à la page de le retirer.
+
+**Restauration.** Quand le navigateur recharge la page depuis l'historique (bouton « Précédent », onglet rouvert), 13 champs retrouvent la valeur que la personne avait saisie, comme des champs natifs : champ texte, zone de texte, liste déroulante, case à cocher, interrupteur, boutons radio, contrôle segmenté, curseur, notation, quantité, sélecteur de date, étiquettes et recherche. La restauration ne change pas la valeur de départ, n'affiche pas d'erreur avant une interaction et n'émet aucun événement.
+
+Quatre champs ne sont jamais restaurés, et rien de leur contenu n'est confié au navigateur :
+
+- la carte bancaire, le code à usage unique et le champ texte en `type="password"`, parce que ce sont des données sensibles ;
+- le dépôt de fichiers, parce qu'un fichier doit être choisi de nouveau par la personne.
+
+En React, un champ qui reçoit `value` (ou `checked`) suit la page : la valeur passée par le composant est reposée après la restauration et l'emporte, comme pour un champ natif contrôlé. Pour profiter de la restauration, ne passez pas de valeur contrôlée.
+
+La restauration ne concerne pas le retour instantané, où le navigateur garde la page entière en mémoire, ni la navigation interne d'une application d'une seule page.
+
+**Groupe de champs.** Les 16 champs se désactivent avec le `fieldset` qui les contient, et se réactivent avec lui.

@@ -3,12 +3,8 @@ import { fieldProps } from '../../utils/field-props';
 import { FieldText, RequiredMark, describedBy } from '../../utils/field';
 import { t } from '../../utils/i18n';
 import { handleInvalid, setFieldValidity } from '../../utils/validation';
-import { MorphIcon, NoResults, RecentSearches, flyTo } from '../../utils/search-views';
-
-const ROLL_MS = 1000;
-/** Au plus 4 changements de mot (moins de 5 s) : un défilement sans fin gênerait la lecture (RGAA 13.8). */
-const MAX_ROLLS = 4;
-const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { MAX_ROLLS, MorphIcon, NoResults, ROLL_MS, RecentSearches, RollingPlaceholder, flyTo, reducedMotion } from '../../utils/search-views';
+import { byField, restore } from '../../utils/field-memory';
 
 /**
  * Champ de recherche. En entrant dans le champ, la loupe devient une flèche qui efface la recherche.
@@ -65,8 +61,27 @@ export class CrSearch extends Mixin(fieldProps) {
   private root?: HTMLElement;
   private input?: HTMLInputElement;
   private timer?: number;
+  private initial = '';
+  private fromField = false;
+
+  @Watch('value')
+  remember() {
+    if (!this.fromField) this.initial = this.value;
+  }
+
+  formResetCallback() {
+    this.value = this.initial;
+    // Le rendu peut ne pas avoir encore montré la dernière frappe : sans changement visible pour lui, il ne réécrirait pas le champ.
+    if (this.input) this.input.value = this.initial;
+    this.touched = false;
+  }
+
+  formStateRestoreCallback(state: string) {
+    restore(this, () => (this.value = state));
+  }
 
   componentDidLoad() {
+    this.initial = this.value;
     this.roll();
   }
 
@@ -99,7 +114,7 @@ export class CrSearch extends Mixin(fieldProps) {
   }
 
   private set(value: string) {
-    this.value = value;
+    byField(this, () => (this.value = value));
     this.crInput.emit(value);
   }
 
@@ -144,23 +159,14 @@ export class CrSearch extends Mixin(fieldProps) {
             tabIndex={open ? 0 : -1}
             aria-hidden={open ? undefined : 'true'}
             aria-label={m.searchClear}
-            disabled={this.disabled || this.readonly}
+            disabled={this.isDisabled || this.readonly}
             onClick={this.clear}
           >
             <MorphIcon />
           </button>
           <slot name="start" />
           <span class="entry">
-          {rolling && (
-            <span class="placeholder" aria-hidden="true">
-              {this.placeholder}{' '}
-              <span class="window">
-                <span class="word" key={this.word}>
-                  {words[this.word]}
-                </span>
-              </span>
-            </span>
-          )}
+          {rolling && <RollingPlaceholder placeholder={this.placeholder} word={words[this.word]} index={this.word} />}
           <input
             ref={(el) => (this.input = el)}
             part="control"
@@ -171,7 +177,7 @@ export class CrSearch extends Mixin(fieldProps) {
             aria-label={this.label}
             required={this.required}
             readOnly={this.readonly}
-            disabled={this.disabled}
+            disabled={this.isDisabled}
             aria-invalid={error ? 'true' : undefined}
             aria-describedby={describedBy({ id: 'control', hint: this.hint, error })}
             autocomplete="off"
@@ -184,7 +190,7 @@ export class CrSearch extends Mixin(fieldProps) {
           <RequiredMark required={this.required} />
         </div>
         <FieldText id="control" hint={this.hint} error={error} animation={this.errorAnimation} />
-        {!this.value && this.recent?.length ? <RecentSearches recent={this.recent} m={m} disabled={this.disabled || this.readonly} onPick={(query, text) => this.pick(query, text)} /> : null}
+        {!this.value && this.recent?.length ? <RecentSearches recent={this.recent} m={m} disabled={this.isDisabled || this.readonly} onPick={(query, text) => this.pick(query, text)} /> : null}
         <div role="status">{this.noResults && this.value && <NoResults query={this.value} m={m} />}</div>
         <slot />
       </div>

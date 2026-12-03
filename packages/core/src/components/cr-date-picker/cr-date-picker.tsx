@@ -1,4 +1,5 @@
 import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, Watch, h } from '@stencil/core';
+import { byField, restore } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { CalendarPanel } from '../../utils/calendar-view';
 import { addMonths, clampDate, dateForKey, datePattern, dateProblem, formatDate, formatLong, fromIso, monthDirection, parseDate, toIso, today } from '../../utils/date';
@@ -55,7 +56,8 @@ export class CrDatePicker extends Mixin(fieldProps) {
   private toggle?: HTMLButtonElement;
   private panel?: HTMLElement;
   private popup?: Popup;
-  private initialValue?: string;
+  private initialValue = '';
+  private fromField = false;
   private valueBeforeTyping?: string;
   private focusDay = false;
 
@@ -68,10 +70,12 @@ export class CrDatePicker extends Mixin(fieldProps) {
   // Une valeur posée de l'extérieur réécrit le champ ; celle qui vient de la saisie le laisse tel quel.
   @Watch('value')
   valueChanged(next: string) {
+    if (!this.fromField) this.initialValue = next;
     if (toIso(parseDate(this.locale(), this.text)) !== next) this.text = formatDate(this.locale(), fromIso(next));
   }
 
   componentWillLoad() {
+    this.initialValue = this.value;
     this.text = formatDate(this.locale(), fromIso(this.value));
   }
 
@@ -97,13 +101,13 @@ export class CrDatePicker extends Mixin(fieldProps) {
   }
 
   formResetCallback() {
-    if (this.initialValue !== undefined) this.value = this.initialValue;
+    this.value = this.initialValue;
     this.text = formatDate(this.locale(), fromIso(this.value));
     this.touched = false;
   }
 
-  formDisabledCallback(disabled: boolean) {
-    this.disabled = disabled;
+  formStateRestoreCallback(state: string) {
+    restore(this, () => (this.value = state));
   }
 
   private locale = () => t(this.el).locale;
@@ -113,10 +117,9 @@ export class CrDatePicker extends Mixin(fieldProps) {
   private onInput = (event: Event) => {
     this.text = (event.target as HTMLInputElement).value;
     this.valueBeforeTyping ??= this.value;
-    this.initialValue ??= this.value;
     const value = toIso(parseDate(this.locale(), this.text));
     if (value === this.value) return;
-    this.value = value;
+    byField(this, () => (this.value = value));
     this.crInput.emit(value);
   };
 
@@ -143,8 +146,7 @@ export class CrDatePicker extends Mixin(fieldProps) {
     this.text = formatDate(this.locale(), date);
     this.touched = true;
     if (toIso(date) !== this.value) {
-      this.initialValue ??= this.value;
-      this.value = toIso(date);
+      byField(this, () => (this.value = toIso(date)));
       this.crInput.emit(this.value);
       this.crChange.emit(this.value);
     }
@@ -173,7 +175,7 @@ export class CrDatePicker extends Mixin(fieldProps) {
       <div class="field">
         <FieldHeader id="control" label={this.label} required={this.required} hint={hint} error={error} animation={this.errorAnimation} />
         <DateBox
-          {...{ text: this.text, required: this.required, readonly: this.readonly, disabled: this.disabled, open: this.open, error }}
+          {...{ text: this.text, required: this.required, readonly: this.readonly, disabled: this.isDisabled, open: this.open, error }}
           inputRef={(el) => (this.input = el)}
           toggleRef={(el) => (this.toggle = el)}
           describedBy={describedBy({ id: 'control', hint, error })}

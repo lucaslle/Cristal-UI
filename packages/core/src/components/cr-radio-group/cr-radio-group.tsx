@@ -1,4 +1,5 @@
-import { AttachInternals, Build, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, h } from '@stencil/core';
+import { AttachInternals, Build, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, Watch, h } from '@stencil/core';
+import { byField, restore } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { FieldText, RequiredMark, describedBy } from '../../utils/field';
 import { t } from '../../utils/i18n';
@@ -42,6 +43,7 @@ export class CrRadioGroup extends Mixin(fieldProps) {
   private unwatch?: () => void;
   private resize?: ResizeObserver;
   private initial = '';
+  private fromField = false;
   private focusChecked = false;
 
   @Listen('invalid')
@@ -80,13 +82,18 @@ export class CrRadioGroup extends Mixin(fieldProps) {
     this.focusChecked = false;
   }
 
+  @Watch('value')
+  remember() {
+    if (!this.fromField) this.initial = this.value;
+  }
+
   formResetCallback() {
     this.value = this.initial;
     this.touched = false;
   }
 
-  formDisabledCallback(disabled: boolean) {
-    this.disabled = disabled;
+  formStateRestoreCallback(state: string) {
+    restore(this, () => (this.value = state));
   }
 
   /** Le point s'étend par le bord qui va vers la nouvelle option, puis l'autre bord le rejoint (délais dans le CSS). */
@@ -109,8 +116,8 @@ export class CrRadioGroup extends Mixin(fieldProps) {
   }
 
   private select(value: string) {
-    if (this.disabled || this.readonly || value === this.value) return;
-    this.value = value;
+    if (this.isDisabled || this.readonly || value === this.value) return;
+    byField(this, () => (this.value = value));
     this.crInput.emit(value);
     this.crChange.emit(value);
   }
@@ -118,7 +125,7 @@ export class CrRadioGroup extends Mixin(fieldProps) {
   private onKeyDown = (event: KeyboardEvent) => {
     const step = ({ ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 } as Record<string, number>)[event.key];
     const enabled = this.options.filter((option) => !option.disabled);
-    if (!step || !enabled.length || this.disabled) return;
+    if (!step || !enabled.length || this.isDisabled) return;
     event.preventDefault();
     const index = Math.max(0, enabled.findIndex((option) => option.value === this.value));
     this.focusChecked = true;
@@ -144,7 +151,7 @@ export class CrRadioGroup extends Mixin(fieldProps) {
           aria-readonly={this.readonly ? 'true' : undefined}
           aria-invalid={error ? 'true' : undefined}
           aria-describedby={describedBy({ id: 'group', hint: this.hint, error })}
-          aria-disabled={this.disabled ? 'true' : undefined}
+          aria-disabled={this.isDisabled ? 'true' : undefined}
           ref={(el) => (this.group = el)}
           onKeyDown={this.onKeyDown}
         >
@@ -157,7 +164,7 @@ export class CrRadioGroup extends Mixin(fieldProps) {
               part="option"
               aria-checked={option.value === this.value ? 'true' : 'false'}
               tabIndex={option.value === focusable ? 0 : -1}
-              disabled={this.disabled || option.disabled}
+              disabled={this.isDisabled || option.disabled}
               onClick={() => this.select(option.value)}
             >
               <span class="circle" />

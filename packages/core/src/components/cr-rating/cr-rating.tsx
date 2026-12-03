@@ -1,4 +1,5 @@
-import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, Watch, h } from '@stencil/core';
+import { byField, restore } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { FieldText, RequiredMark, describedBy } from '../../utils/field';
 import { t } from '../../utils/i18n';
@@ -48,7 +49,8 @@ export class CrRating extends Mixin(fieldProps) {
   @State() touched = false;
 
   private group?: HTMLElement;
-  private initialValue?: number;
+  private initialValue = 0;
+  private fromField = false;
   private focusChecked = false;
 
   @Listen('invalid')
@@ -65,22 +67,30 @@ export class CrRating extends Mixin(fieldProps) {
     this.focusChecked = false;
   }
 
+  componentWillLoad() {
+    this.initialValue = this.value;
+  }
+
+  @Watch('value')
+  remember() {
+    if (!this.fromField) this.initialValue = this.value;
+  }
+
   formResetCallback() {
-    if (this.initialValue !== undefined) this.value = this.initialValue;
+    this.value = this.initialValue;
     this.touched = false;
   }
 
-  formDisabledCallback(disabled: boolean) {
-    this.disabled = disabled;
+  formStateRestoreCallback(state: string) {
+    restore(this, () => (this.value = Number(state)));
   }
 
   // shortcut: pas de demi-étoile, une moyenne (4,3) s'affiche arrondie ; ajouter un remplissage partiel si on en a besoin.
   private current = () => Math.round(Math.min(this.max, Math.max(0, this.value)));
 
   private select(value: number) {
-    if (this.disabled || this.readonly || value === this.current()) return;
-    this.initialValue ??= this.value;
-    this.value = value;
+    if (this.isDisabled || this.readonly || value === this.current()) return;
+    byField(this, () => (this.value = value));
     this.crInput.emit(value);
     this.crChange.emit(value);
     // L'étoile choisie rebondit quand la vague de remplissage l'atteint.
@@ -92,7 +102,7 @@ export class CrRating extends Mixin(fieldProps) {
   private onKeyDown = (event: KeyboardEvent) => {
     const value = this.current();
     const target = ({ ArrowRight: value + 1, ArrowUp: value + 1, ArrowLeft: value - 1, ArrowDown: value - 1, Home: 1, End: this.max } as Record<string, number>)[event.key];
-    if (target === undefined || this.disabled) return;
+    if (target === undefined || this.isDisabled) return;
     event.preventDefault();
     this.focusChecked = true;
     this.select(target < 1 ? this.max : target > this.max ? 1 : target);
@@ -133,7 +143,7 @@ export class CrRating extends Mixin(fieldProps) {
           aria-required={this.required ? 'true' : undefined}
           aria-invalid={error ? 'true' : undefined}
           aria-describedby={describedBy({ id: 'group', hint: this.hint, error })}
-          aria-disabled={this.disabled ? 'true' : undefined}
+          aria-disabled={this.isDisabled ? 'true' : undefined}
           ref={(el) => (this.group = el)}
           onKeyDown={this.onKeyDown}
         >
@@ -146,7 +156,7 @@ export class CrRating extends Mixin(fieldProps) {
               aria-checked={star === value ? 'true' : 'false'}
               aria-label={m.ratingStar(star, this.max)}
               tabIndex={star === (value || 1) ? 0 : -1}
-              disabled={this.disabled}
+              disabled={this.isDisabled}
               onClick={() => this.select(star)}
             >
               <Star index={star - 1} />

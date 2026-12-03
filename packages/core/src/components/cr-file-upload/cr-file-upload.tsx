@@ -56,7 +56,7 @@ export class CrFileUpload extends Mixin(fieldProps) {
   componentDidRender() {
     const data = new FormData();
     this.files.forEach((file) => data.append(this.name!, file));
-    this.internals.setFormValue(this.name && this.files.length ? data : null);
+    this.internals.setFormValue(this.name && this.files.length ? data : null, null);
     const missing = this.required && !this.files.length;
     setFieldValidity(this, { valueMissing: missing }, missing ? t(this.el).files : '', this.input);
     if (this.focusAfterRemove === undefined) return;
@@ -71,10 +71,6 @@ export class CrFileUpload extends Mixin(fieldProps) {
     this.rejected = [];
     this.status = '';
     this.touched = false;
-  }
-
-  formDisabledCallback(disabled: boolean) {
-    this.disabled = disabled;
   }
 
   private add(picked: File[]) {
@@ -141,7 +137,7 @@ export class CrFileUpload extends Mixin(fieldProps) {
             multiple={this.multiple}
             required={this.required}
             onClick={(event: Event) => this.readonly && event.preventDefault()}
-            disabled={this.disabled}
+            disabled={this.isDisabled}
             aria-invalid={error ? 'true' : undefined}
             aria-describedby={describedBy({ id, hint: this.hint, error })}
             onChange={this.onChange}
@@ -150,7 +146,7 @@ export class CrFileUpload extends Mixin(fieldProps) {
             onDrop={this.onDrop}
           />
         </div>
-        <FileList files={this.files} m={m} disabled={this.disabled || this.readonly} onRemove={this.remove} />
+        <FileList files={this.files} m={m} disabled={this.isDisabled || this.readonly} onRemove={this.remove} />
         <span class="sr-only" role="status">
           {this.status}
         </span>

@@ -109,3 +109,25 @@ export const interactions: Record<FieldTag, (page: Page) => Promise<void>> = {
   },
   'cr-segmented': (page) => field(page, 'cr-segmented').getByRole('radio', { name: 'CSV' }).click(),
 };
+
+/** Pose une propriété comme le ferait la page (une valeur chargée après l'affichage), puis attend le rendu. */
+export const setProp = async (page: Page, tag: FieldTag, prop: string, value: unknown, testId = 'fields-form') => {
+  await page.getByTestId(testId).locator(tag).first().evaluate((el, [prop, value]) => ((el as any)[prop as string] = value), [prop, value] as const);
+  await page.evaluate(() => new Promise(requestAnimationFrame));
+};
+
+/** Les données que le formulaire enverrait : { nom: valeurs } (les fichiers par leur nom). */
+export const formEntries = (page: Page, testId = 'fields-form') =>
+  page.getByTestId(testId).evaluate((el) => {
+    const entries: Record<string, string[]> = {};
+    for (const [name, value] of new FormData(el as HTMLFormElement)) (entries[name] ??= []).push(typeof value === 'string' ? value : value.name);
+    return entries;
+  });
+
+/** Compte les crInput et crChange reçus par la page à partir de maintenant ; lire avec `recordedEvents`. */
+export const recordEvents = (page: Page) =>
+  page.evaluate(() => {
+    const log: string[] = ((window as any).recorded = []);
+    for (const type of ['crInput', 'crChange']) document.addEventListener(type, (event) => log.push(`${type} ${(event.target as Element).localName}`), true);
+  });
+export const recordedEvents = (page: Page) => page.evaluate(() => (window as any).recorded as string[]);

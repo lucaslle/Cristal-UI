@@ -69,10 +69,6 @@ export class CrCardInput extends Mixin(fieldProps) {
     this.left = [];
   }
 
-  formDisabledCallback(disabled: boolean) {
-    this.disabled = disabled;
-  }
-
   /** Champ dont parle le message d'erreur courant. */
   private errorField() {
     const m = t(this.el);
@@ -92,7 +88,7 @@ export class CrCardInput extends Mixin(fieldProps) {
     const data = new FormData();
     const fields = [['', this.digits], ['-expiry', this.expiry], ['-cvc', this.cvc], ...(this.holder ? [['-holder', this.holderName.trim()]] : [])];
     if (this.name && this.digits) fields.forEach(([suffix, value]) => data.append(`${this.name}${suffix}`, value));
-    this.internals.setFormValue(this.digits ? data : null);
+    this.internals.setFormValue(this.digits ? data : null, null);
     setFieldValidity(this, message ? { customError: true } : {}, message, this.input);
   }
 
@@ -125,7 +121,7 @@ export class CrCardInput extends Mixin(fieldProps) {
   /** Attributs des quatre champs, partagés par les deux présentations. */
   private inputs(described: string | undefined, wrong: string): CardInputs {
     const blur = (field: string) => () => !this.left.includes(field) && (this.left = [...this.left, field]);
-    const common = { disabled: this.disabled, readOnly: this.readonly, 'aria-describedby': described };
+    const common = { disabled: this.isDisabled, readOnly: this.readonly, 'aria-describedby': described };
     const typed = (set: (value: string) => string) => (event: Event) => {
       const input = event.target as HTMLInputElement;
       input.value = set(input.value);

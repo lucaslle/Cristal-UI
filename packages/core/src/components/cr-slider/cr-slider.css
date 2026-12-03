@@ -107,7 +107,8 @@
   color: var(--cr-color-surface);
 }
 
-:host([disabled]) .label {
+:host([disabled]) .label,
+:host(:disabled) .label {
   color: var(--cr-color-on-disabled);
 }
 

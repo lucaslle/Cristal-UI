@@ -106,3 +106,22 @@ The text field, text area, select, date picker and search accept content inside 
 ```
 
 Hide decorative content from screen readers (`aria-hidden`); a button in a slot stays reachable with the keyboard, right after the field.
+
+## Reset and restore
+
+**Default value.** It is the last value set by the page, on load or later by code (a record loaded after the page is shown, for example). Something the person types never changes it.
+
+**Reset** (`form.reset()` or a `type="reset"` button). Each field goes back to its default value, or to empty if it has none. A reset also clears the automatic validation errors and the hints tied to what was typed, such as "Filled in for you" or a tag typed but not added yet. It emits no event. An `error` message set by code stays: removing it is up to the page.
+
+**Restore.** When the browser reloads the page from history ("Back" button, reopened tab), 13 fields get back what the person had typed, like native fields: text field, text area, select, checkbox, switch, radio buttons, segmented control, slider, rating, quantity, date picker, tags and search. Restoring does not change the default value, shows no error before an interaction, and emits no event.
+
+Four fields are never restored, and nothing they contain is handed to the browser:
+
+- the card, the one-time code and the text field with `type="password"`, because they hold sensitive data;
+- the file upload, because a file must be chosen again by the person.
+
+In React, a field that receives `value` (or `checked`) follows the page: the value passed by the component is set again after the restore and wins, as with a controlled native field. To benefit from restoring, do not pass a controlled value.
+
+Restoring does not apply to the instant back navigation, where the browser keeps the whole page in memory, nor to the internal navigation of a single-page application.
+
+**Field group.** The 16 fields are disabled with the `fieldset` that contains them, and enabled again with it.

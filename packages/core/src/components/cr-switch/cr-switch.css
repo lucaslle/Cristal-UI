@@ -96,7 +96,8 @@
   color: var(--cr-color-on-disabled);
 }
 
-:host([disabled]) .label {
+:host([disabled]) .label,
+:host(:disabled) .label {
   color: var(--cr-color-on-disabled);
   cursor: not-allowed;
 }

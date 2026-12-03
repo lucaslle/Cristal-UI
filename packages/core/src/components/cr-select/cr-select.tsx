@@ -1,9 +1,10 @@
-import { AttachInternals, Build, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, h } from '@stencil/core';
+import { AttachInternals, Build, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, Watch, h } from '@stencil/core';
+import { byField, listFromState, restore, toState } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { Affix, FieldHeader, describedBy } from '../../utils/field';
 import { watchAffixes } from '../../utils/affix';
 import { ListOption, readOptions, revealInList, watchOptions } from '../../utils/listbox';
-import { firstEnabled, formValue, summary, toggle, visibleIndices } from '../../utils/selection';
+import { firstEnabled, formValue, restoredSelection, selectionOf, summary, toggle, visibleIndices } from '../../utils/selection';
 import { selectKeyboard } from '../../utils/select-keyboard';
 import { selectPopup } from '../../utils/select-popup';
 import { PopupAnimation } from '../../utils/popup';
@@ -71,7 +72,8 @@ export class CrSelect extends Mixin(fieldProps) {
   private listbox?: HTMLElement;
   search?: HTMLInputElement;
   private unwatch?: () => void;
-  private initial?: string[];
+  private initial: string[] = [];
+  private fromField = false;
   private labels = new Map<string, string>();
   private keys = selectKeyboard(this);
   private popup = selectPopup(this);
@@ -92,6 +94,7 @@ export class CrSelect extends Mixin(fieldProps) {
 
   componentWillLoad() {
     this.options = readOptions(this.el);
+    this.initial = this.selection();
   }
 
   componentDidRender() {
@@ -99,18 +102,25 @@ export class CrSelect extends Mixin(fieldProps) {
     const chosen = this.selection();
     this.options.forEach((option) => chosen.includes(option.value) && this.labels.set(option.value, option.label));
     const missing = this.required && !this.selection().length;
-    this.internals.setFormValue(formValue(this.name, this.selection(), this.multiple));
+    this.internals.setFormValue(formValue(this.name, this.selection(), this.multiple), toState(this.multiple ? this.values : this.value));
     setFieldValidity(this, { valueMissing: missing }, missing ? missingMessage(this.kind(), t(this.el)) : '', this.trigger);
     if (this.open) revealInList(this.listbox?.querySelector<HTMLElement>('[data-active]'));
   }
 
+  @Watch('value')
+  @Watch('values')
+  remember() {
+    if (!this.fromField) this.initial = this.selection();
+  }
+
   formResetCallback() {
-    if (this.initial) this.setSelection(this.initial);
+    this.setSelection(this.initial);
+    this.query = '';
     this.touched = false;
   }
 
-  formDisabledCallback(disabled: boolean) {
-    this.disabled = disabled;
+  formStateRestoreCallback(state: string) {
+    restore(this, () => this.setSelection(restoredSelection(this.multiple ? listFromState(state) : [state], this.options) ?? this.selection()));
   }
 
   @Listen('invalid')
@@ -121,11 +131,7 @@ export class CrSelect extends Mixin(fieldProps) {
 
   private kind = () => (this.multiple ? 'select-multiple' : 'select');
 
-  selection(): string[] {
-    if (this.multiple) return this.values;
-    const value = this.value || (this.placeholder ? '' : (this.options.find((option) => !option.disabled)?.value ?? ''));
-    return value ? [value] : [];
-  }
+  selection = () => selectionOf(this);
 
   private setSelection = (next: string[]) => (this.multiple ? (this.values = next) : (this.value = next[0] ?? ''));
 
@@ -138,8 +144,7 @@ export class CrSelect extends Mixin(fieldProps) {
     const current = this.selection();
     const next = this.multiple ? toggle(current, option.value) : [option.value];
     if (next.join('\n') !== current.join('\n')) {
-      this.initial ??= current;
-      this.setSelection(next);
+      byField(this, () => this.setSelection(next));
       this.crInput.emit(this.multiple ? next : next[0]);
       this.crChange.emit(this.multiple ? next : next[0]);
     }
@@ -168,7 +173,7 @@ export class CrSelect extends Mixin(fieldProps) {
           active={this.searchable ? -1 : this.active}
           required={this.required}
           readonly={this.readonly}
-          disabled={this.disabled}
+          disabled={this.isDisabled}
           error={error}
           describedBy={describedBy({ id, hint: this.hint, error })}
           text={text || this.placeholder}

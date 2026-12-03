@@ -2,6 +2,23 @@ import { h } from '@stencil/core';
 import type { Messages } from './i18n';
 import { Magnifier } from './illustrations';
 
+export const ROLL_MS = 1000;
+/** Au plus 4 changements de mot (moins de 5 s) : un défilement sans fin gênerait la lecture (RGAA 13.8). */
+export const MAX_ROLLS = 4;
+export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** Texte indicatif suivi d'un mot qui défile (« Rechercher » puis « chaussures », « sacs »…). */
+export const RollingPlaceholder = ({ placeholder, word, index }: { placeholder?: string; word: string; index: number }) => (
+  <span class="placeholder" aria-hidden="true">
+    {placeholder}{' '}
+    <span class="window">
+      <span class="word" key={index}>
+        {word}
+      </span>
+    </span>
+  </span>
+);
+
 /** Loupe dont le cercle s'efface, le manche pivote en tige et la pointe se trace : elle devient une flèche retour. */
 export const MorphIcon = () => (
   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

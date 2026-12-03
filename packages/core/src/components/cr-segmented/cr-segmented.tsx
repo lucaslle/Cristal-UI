@@ -1,8 +1,9 @@
 import { AttachInternals, Build, Component, Element, Event, EventEmitter, Host, Mixin, Prop, State, Watch, h } from '@stencil/core';
+import { byField, restore } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { FieldText, RequiredMark } from '../../utils/field';
 import { ListOption, watchOptions } from '../../utils/listbox';
-import { countUp, placeThumb, readSegments, tabPanels } from '../../utils/segmented-segments';
+import { countUp, observeThumb, placeThumb, readSegments, tabPanels } from '../../utils/segmented-segments';
 import { SegmentContent, fieldAria, segmentRole, tabPanel } from '../../utils/segmented-tabs';
 import { setFieldValidity } from '../../utils/validation';
 
@@ -61,6 +62,7 @@ export class CrSegmented extends Mixin(fieldProps) {
   private resize?: ResizeObserver;
   private stopCount?: () => void;
   private initial = '';
+  private fromField = false;
   private focusChecked = false;
 
   connectedCallback() {
@@ -81,6 +83,7 @@ export class CrSegmented extends Mixin(fieldProps) {
 
   @Watch('value')
   valueChanged(next: string, previous: string) {
+    if (!this.fromField) this.initial = next;
     const index = (value: string) => this.options.findIndex((option) => option.value === value);
     this.direction = index(next) > index(previous) ? 'next' : 'prev';
   }
@@ -92,12 +95,7 @@ export class CrSegmented extends Mixin(fieldProps) {
     else setFieldValidity(this, {}, '', this.group?.querySelector<HTMLElement>('button.checked') ?? undefined);
     if (!Build.isBrowser || !this.group) return;
     this.place();
-    if (!this.resize) {
-      this.resize = new ResizeObserver(() => this.place());
-      this.resize.observe(this.group);
-      // Une image plus tard : la première position est posée sans glissement.
-      requestAnimationFrame(() => this.el.setAttribute('data-ready', ''));
-    }
+    this.resize ??= observeThumb(this.el, this.group, this.place);
     if (this.focusChecked) this.group.querySelector<HTMLElement>('button.checked')?.focus();
     this.focusChecked = false;
   }
@@ -106,8 +104,8 @@ export class CrSegmented extends Mixin(fieldProps) {
     if (!this.tabs()) this.value = this.initial;
   }
 
-  formDisabledCallback(disabled: boolean) {
-    this.disabled = disabled;
+  formStateRestoreCallback(state: string) {
+    restore(this, () => (this.value = state));
   }
 
   private tabs = () => tabPanels(this.el).length > 0;
@@ -117,8 +115,8 @@ export class CrSegmented extends Mixin(fieldProps) {
   private place = () => placeThumb(this.group, this.thumb, this.overlay);
 
   private select(value: string) {
-    if (this.disabled || this.readonly || value === this.selected()) return;
-    this.value = value;
+    if (this.isDisabled || this.readonly || value === this.selected()) return;
+    byField(this, () => (this.value = value));
     this.crInput.emit(value);
     this.crChange.emit(value);
     this.stopCount?.();
@@ -157,7 +155,7 @@ export class CrSegmented extends Mixin(fieldProps) {
           role={tabs ? 'tablist' : 'radiogroup'}
           aria-label={this.label}
           {...(tabs ? {} : fieldAria(this))}
-          aria-disabled={this.disabled ? 'true' : undefined}
+          aria-disabled={this.isDisabled ? 'true' : undefined}
           ref={(el) => (this.group = el)}
           onKeyDown={this.onKeyDown}
         >
@@ -172,7 +170,7 @@ export class CrSegmented extends Mixin(fieldProps) {
                 part="segment"
                 aria-label={option.count !== undefined ? `${option.label} (${option.count})` : undefined}
                 tabIndex={checked ? 0 : -1}
-                disabled={this.disabled || option.disabled}
+                disabled={this.isDisabled || option.disabled}
                 onClick={() => this.select(option.value)}
               >
                 {this.content(option, checked)}

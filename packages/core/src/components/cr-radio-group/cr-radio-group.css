@@ -88,7 +88,8 @@
   transform: none;
 }
 
-:host([disabled]) .dot {
+:host([disabled]) .dot,
+:host(:disabled) .dot {
   background: var(--cr-color-on-disabled);
 }
 
