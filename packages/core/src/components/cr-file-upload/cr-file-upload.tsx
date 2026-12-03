@@ -56,7 +56,7 @@ export class CrFileUpload extends Mixin(fieldProps) {
   componentDidRender() {
     const data = new FormData();
     this.files.forEach((file) => data.append(this.name!, file));
-    this.internals.setFormValue(this.name && this.files.length ? data : null);
+    this.internals.setFormValue(this.name && this.files.length ? data : null, null);
     const missing = this.required && !this.files.length;
     setFieldValidity(this, { valueMissing: missing }, missing ? t(this.el).files : '', this.input);
     if (this.focusAfterRemove === undefined) return;
@@ -71,10 +71,6 @@ export class CrFileUpload extends Mixin(fieldProps) {
     this.rejected = [];
     this.status = '';
     this.touched = false;
-  }
-
-  formDisabledCallback(disabled: boolean) {
-    this.groupDisabled = disabled;
   }
 
   private add(picked: File[]) {

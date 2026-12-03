@@ -1,4 +1,5 @@
-import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, Watch, h } from '@stencil/core';
+import { byField, listFromState, restore, toState } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { t } from '../../utils/i18n';
 import { FieldHeader, describedBy } from '../../utils/field';
@@ -42,7 +43,8 @@ export class CrTagInput extends Mixin(fieldProps) {
 
   private input?: HTMLInputElement;
   private list?: HTMLElement;
-  private initial?: string[];
+  private initial: string[] = [];
+  private fromField = false;
 
   @Listen('invalid')
   onInvalid(event: Event) {
@@ -50,26 +52,36 @@ export class CrTagInput extends Mixin(fieldProps) {
     handleInvalid(event, this.el, this.input);
   }
 
+  componentWillLoad() {
+    this.initial = this.values;
+  }
+
+  @Watch('values')
+  remember() {
+    if (!this.fromField) this.initial = this.values;
+  }
+
   formResetCallback() {
-    if (this.initial) this.values = this.initial;
+    this.values = this.initial;
+    if (this.input) this.input.value = '';
+    this.message = '';
     this.touched = false;
   }
 
-  formDisabledCallback(disabled: boolean) {
-    this.groupDisabled = disabled;
+  formStateRestoreCallback(state: string) {
+    restore(this, () => (this.values = listFromState(state) ?? this.values));
   }
 
   componentDidRender() {
     const data = new FormData();
     if (this.name) this.values.forEach((value) => data.append(this.name!, value));
-    this.internals.setFormValue(this.values.length ? data : null);
+    this.internals.setFormValue(this.values.length ? data : null, toState(this.values));
     const missing = this.required && !this.values.length;
     setFieldValidity(this, missing ? { valueMissing: true } : {}, missing ? t(this.el).tagsMissing : '', this.input);
   }
 
   private update(next: string[], message: string) {
-    this.initial ??= this.values;
-    this.values = next;
+    byField(this, () => (this.values = next));
     this.message = message;
     this.crInput.emit(next);
     this.crChange.emit(next);

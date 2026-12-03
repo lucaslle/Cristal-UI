@@ -1,4 +1,5 @@
 import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, Watch, h } from '@stencil/core';
+import { byField, restore } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { t } from '../../utils/i18n';
 import { FieldHeader, describedBy } from '../../utils/field';
@@ -56,6 +57,7 @@ export class CrQuantity extends Mixin(fieldProps) {
 
   private input?: HTMLInputElement;
   private initial?: number;
+  private fromField = false;
   private committed?: number;
   private replay = false;
 
@@ -76,6 +78,11 @@ export class CrQuantity extends Mixin(fieldProps) {
     handleInvalid(event, this.el, this.input);
   }
 
+  @Watch('value')
+  remember() {
+    if (!this.fromField) this.initial = this.value;
+  }
+
   formResetCallback() {
     this.value = this.committed = this.initial;
     this.draft = undefined;
@@ -83,8 +90,8 @@ export class CrQuantity extends Mixin(fieldProps) {
     this.touched = false;
   }
 
-  formDisabledCallback(disabled: boolean) {
-    this.groupDisabled = disabled;
+  formStateRestoreCallback(state: string) {
+    restore(this, () => (this.value = this.committed = Number(state)));
   }
 
   componentDidRender() {
@@ -106,7 +113,7 @@ export class CrQuantity extends Mixin(fieldProps) {
 
   /** Nouvelle valeur : crInput si elle change ; crChange en plus si elle est validée (pas, Entrée, sortie du champ) et a changé depuis la dernière. */
   private set(next: number | undefined, commit: boolean) {
-    if (next !== this.value) this.crInput.emit((this.value = next));
+    if (next !== this.value) byField(this, () => this.crInput.emit((this.value = next)));
     if (commit && this.value !== this.committed) this.crChange.emit((this.committed = this.value));
   }
 

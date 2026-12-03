@@ -29,6 +29,11 @@ export const fieldProps = <B extends MixedInCtor>(Base: B) => {
     get isDisabled() {
       return this.disabled || this.groupDisabled;
     }
+
+    /** Appelé par le navigateur quand le groupe de champs (fieldset) qui contient le champ est désactivé ou réactivé. */
+    formDisabledCallback(disabled: boolean) {
+      this.groupDisabled = disabled;
+    }
   }
   return FieldProps;
 };

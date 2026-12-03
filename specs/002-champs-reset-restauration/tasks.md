@@ -94,7 +94,7 @@ Règles pour toutes les tâches :
 
 ### Tests for User Story 2
 
-- [ ] T009 [P] [US2] Créer la démo de restauration :
+- [X] T009 [P] [US2] Créer la démo de restauration :
   - **Fichier** : playground/next/app/fields-restore-demo.tsx.
   - **Formulaire principal** (`data-testid="fields-form"`, pour réutiliser `interactions`) : les 16 champs, chacun avec un `name`, et **aucune valeur contrôlée** (pas de `value` ni de `checked` passé en React, research R8).
   - **Second formulaire** (`data-testid="extras"`) :
@@ -102,10 +102,10 @@ Règles pour toutes les tâches :
     - un `CrSelect multiple name="r-multi"` à trois options ;
     - un `cr-date-picker` en anglais (`lang="en"`), pour FR-012.
   - **Lien plein** : un `<a href="/champs/restauration/suite">`.
-- [ ] T010 [P] [US2] Créer les deux pages, chacune avec `<Hydrated />` :
+- [X] T010 [P] [US2] Créer les deux pages, chacune avec `<Hydrated />` :
   - playground/next/app/champs/restauration/page.tsx, qui affiche la démo ;
   - playground/next/app/champs/restauration/suite/page.tsx, une page simple.
-- [ ] T011 [US2] Créer playground/next/tests/fields-restore.spec.ts. Parcours : remplir les 16 champs avec `interactions`, remplir les extras, suivre le lien, `page.goBack()`, puis attendre l'hydratation (fixture `goto`, ou `waitForFunction` sur `data-hydrated`).
+- [X] T011 [US2] Créer playground/next/tests/fields-restore.spec.ts. Parcours : remplir les 16 champs avec `interactions`, remplir les extras, suivre le lien, `page.goBack()`, puis attendre l'hydratation (fixture `goto`, ou `waitForFunction` sur `data-hydrated`).
 
   Vérifications :
   - **Les 13 champs restaurables** (FR-009 ; input, textarea, select, checkbox, switch, radio-group, segmented, slider, rating, quantity, date-picker, tag-input, search) retrouvent la valeur saisie, affichée et présente dans `formEntries`. Le select multiple retrouve ses choix.
@@ -119,7 +119,7 @@ Règles pour toutes les tâches :
 
 ### Implementation for User Story 2
 
-- [ ] T012 [US2] Ajouter à packages/core/src/utils/field-memory.ts les deux fonctions de l'état mémorisé (research R2) :
+- [X] T012 [US2] Ajouter à packages/core/src/utils/field-memory.ts les deux fonctions de l'état mémorisé (research R2) :
   - `toState(value: string | number | boolean | string[] | undefined | null): string | null` :
     - `null` ou `undefined` donne `null` ;
     - un booléen donne `'true'` ou `'false'` ;
@@ -127,29 +127,29 @@ Règles pour toutes les tâches :
     - sinon `String(value)`.
   - `fromState(state)` pour la relecture inverse : la chaîne, le booléen ou le tableau, et `undefined` si l'état est illisible.
   Compléter packages/core/test/field-memory.test.ts avec l'aller-retour de chaque forme et un état illisible.
-- [ ] T013 [P] [US2] cr-input :
+- [X] T013 [P] [US2] cr-input :
   - passer en second argument de `setFormValue` `toState(this.value)`, ou `null` si `type === 'password'` ;
   - ajouter `formStateRestoreCallback(state)`, qui ignore le mot de passe et affecte `value` via `byField` sans toucher `touched`.
 
   Fichier : packages/core/src/components/cr-input/cr-input.tsx.
-- [ ] T014 [P] [US2] Même chose pour packages/core/src/components/cr-textarea/cr-textarea.tsx
-- [ ] T015 [P] [US2] cr-select, dans packages/core/src/components/cr-select/cr-select.tsx :
+- [X] T014 [P] [US2] Même chose pour packages/core/src/components/cr-textarea/cr-textarea.tsx
+- [X] T015 [P] [US2] cr-select, dans packages/core/src/components/cr-select/cr-select.tsx :
   - l'état est `toState` de `value`, ou de `values` en choix multiple ;
   - à la restauration, ignorer toute valeur absente des options (data-model, règles de validation) ;
   - appliquer via `setSelection` dans `byField`.
-- [ ] T016 [P] [US2] cr-checkbox et cr-switch : état `toState(this.checked)` (`'true'` ou `'false'`), et restauration de `checked`. Fichiers : packages/core/src/components/cr-checkbox/cr-checkbox.tsx et packages/core/src/components/cr-switch/cr-switch.tsx.
-- [ ] T017 [P] [US2] cr-radio-group : état et restauration de `value`. Fichier : packages/core/src/components/cr-radio-group/cr-radio-group.tsx.
-- [ ] T018 [P] [US2] cr-segmented : état et restauration de `value`, sauf en mode onglets, où l'état est `null`. Fichier : packages/core/src/components/cr-segmented/cr-segmented.tsx (198 lignes : extraire d'abord si besoin).
-- [ ] T019 [P] [US2] cr-slider et cr-rating : état du nombre en texte, et restauration avec `Number(state)`. Fichiers : packages/core/src/components/cr-slider/cr-slider.tsx et packages/core/src/components/cr-rating/cr-rating.tsx.
-- [ ] T020 [P] [US2] cr-quantity : état du nombre en texte, ou `null` si la valeur est vide. La restauration recale aussi `committed` et efface le brouillon. Fichier : packages/core/src/components/cr-quantity/cr-quantity.tsx.
-- [ ] T021 [P] [US2] cr-date-picker : l'état est la date ISO. À la restauration, affecter `value`, puis recalculer le texte affiché avec `formatDate(this.locale(), fromIso(value))` (FR-012). Fichier : packages/core/src/components/cr-date-picker/cr-date-picker.tsx (197 lignes : extraire d'abord si besoin).
-- [ ] T022 [P] [US2] cr-tag-input : l'état est le JSON des étiquettes, restauré dans `values`. Fichier : packages/core/src/components/cr-tag-input/cr-tag-input.tsx.
-- [ ] T023 [P] [US2] cr-search : état et restauration de `value`. Fichier : packages/core/src/components/cr-search/cr-search.tsx.
-- [ ] T024 [P] [US2] Champs sensibles : passer **explicitement** `null` en second argument de `setFormValue`. Sans second argument, le navigateur mémoriserait la valeur (research R3). Aucun `formStateRestoreCallback` pour ces champs. Fichiers :
+- [X] T016 [P] [US2] cr-checkbox et cr-switch : état `toState(this.checked)` (`'true'` ou `'false'`), et restauration de `checked`. Fichiers : packages/core/src/components/cr-checkbox/cr-checkbox.tsx et packages/core/src/components/cr-switch/cr-switch.tsx.
+- [X] T017 [P] [US2] cr-radio-group : état et restauration de `value`. Fichier : packages/core/src/components/cr-radio-group/cr-radio-group.tsx.
+- [X] T018 [P] [US2] cr-segmented : état et restauration de `value`, sauf en mode onglets, où l'état est `null`. Fichier : packages/core/src/components/cr-segmented/cr-segmented.tsx (198 lignes : extraire d'abord si besoin).
+- [X] T019 [P] [US2] cr-slider et cr-rating : état du nombre en texte, et restauration avec `Number(state)`. Fichiers : packages/core/src/components/cr-slider/cr-slider.tsx et packages/core/src/components/cr-rating/cr-rating.tsx.
+- [X] T020 [P] [US2] cr-quantity : état du nombre en texte, ou `null` si la valeur est vide. La restauration recale aussi `committed` et efface le brouillon. Fichier : packages/core/src/components/cr-quantity/cr-quantity.tsx.
+- [X] T021 [P] [US2] cr-date-picker : l'état est la date ISO. À la restauration, affecter `value`, puis recalculer le texte affiché avec `formatDate(this.locale(), fromIso(value))` (FR-012). Fichier : packages/core/src/components/cr-date-picker/cr-date-picker.tsx (197 lignes : extraire d'abord si besoin).
+- [X] T022 [P] [US2] cr-tag-input : l'état est le JSON des étiquettes, restauré dans `values`. Fichier : packages/core/src/components/cr-tag-input/cr-tag-input.tsx.
+- [X] T023 [P] [US2] cr-search : état et restauration de `value`. Fichier : packages/core/src/components/cr-search/cr-search.tsx.
+- [X] T024 [P] [US2] Champs sensibles : passer **explicitement** `null` en second argument de `setFormValue`. Sans second argument, le navigateur mémoriserait la valeur (research R3). Aucun `formStateRestoreCallback` pour ces champs. Fichiers :
   - packages/core/src/components/cr-otp/cr-otp.tsx ;
   - packages/core/src/components/cr-card-input/cr-card-input.tsx ;
   - packages/core/src/components/cr-file-upload/cr-file-upload.tsx.
-- [ ] T025 [US2] Construire, puis lancer tests/fields-restore.spec.ts et toute la suite e2e.
+- [X] T025 [US2] Construire, puis lancer tests/fields-restore.spec.ts et toute la suite e2e.
 
 **Checkpoint** : SC-003 et SC-004 atteints.
 
@@ -163,7 +163,7 @@ Règles pour toutes les tâches :
 
 ### Tests for User Story 3
 
-- [ ] T026 [US3] Compléter playground/next/tests/fields-reset.spec.ts avec une boucle sur `fields` (tests/fields.ts). Pour chaque champ :
+- [X] T026 [US3] Compléter playground/next/tests/fields-reset.spec.ts avec une boucle sur `fields` (tests/fields.ts). Pour chaque champ :
   - **Valeur posée après l'affichage** : `setProp` pose une valeur de départ, sauf pour card-input et file-upload, qui n'en ont pas. `interactions[tag]` modifie le champ, puis `form.reset()`.
     - Le champ revient à la valeur posée, affichée et dans `formEntries`. Card-input et file-upload reviennent vides.
     - `recordEvents` ne compte aucun signal pendant la réinitialisation.
@@ -185,34 +185,42 @@ Pour chaque champ, remplacer les `initialValue ??= …` et `initial ??= …` par
 
 Envelopper aussi dans `byField` l'affectation faite dans `formStateRestoreCallback` (US2), pour qu'une restauration ne change pas la valeur de départ (FR-011). Ensuite, compléter `formResetCallback` selon research R6.
 
-- [ ] T027 [P] [US3] cr-input : règle de départ sur `value`. La réinitialisation remet aussi `filled = false`. Fichier : packages/core/src/components/cr-input/cr-input.tsx.
-- [ ] T028 [P] [US3] cr-textarea : règle de départ sur `value`. Fichier : packages/core/src/components/cr-textarea/cr-textarea.tsx.
-- [ ] T029 [P] [US3] cr-select : règle de départ sur `value` et `values`. La réinitialisation efface aussi le texte de recherche de la liste. Fichier : packages/core/src/components/cr-select/cr-select.tsx.
-- [ ] T030 [P] [US3] cr-checkbox et cr-switch : règle de départ sur `checked`. Fichiers : packages/core/src/components/cr-checkbox/cr-checkbox.tsx et packages/core/src/components/cr-switch/cr-switch.tsx.
-- [ ] T031 [P] [US3] cr-radio-group et cr-segmented : règle de départ sur `value`, à la place de la capture à l'affichage. Le mode onglets de cr-segmented reste sans réinitialisation. Fichiers : packages/core/src/components/cr-radio-group/cr-radio-group.tsx et packages/core/src/components/cr-segmented/cr-segmented.tsx.
-- [ ] T032 [P] [US3] cr-slider et cr-rating : règle de départ sur `value`. Fichiers : packages/core/src/components/cr-slider/cr-slider.tsx et packages/core/src/components/cr-rating/cr-rating.tsx.
-- [ ] T033 [P] [US3] cr-quantity : règle de départ sur `value`, à la place de la capture à l'affichage. Brouillon, `committed` et sens d'animation restent remis à zéro. Fichier : packages/core/src/components/cr-quantity/cr-quantity.tsx.
-- [ ] T034 [P] [US3] cr-otp : règle de départ sur `value`. La réinitialisation revient à la valeur de départ au lieu de `''`. Fichier : packages/core/src/components/cr-otp/cr-otp.tsx.
-- [ ] T035 [P] [US3] cr-date-picker : règle de départ sur `value`, en retirant les deux `initialValue ??=` des gestionnaires de saisie et de calendrier. Fichier : packages/core/src/components/cr-date-picker/cr-date-picker.tsx.
-- [ ] T036 [P] [US3] cr-tag-input : règle de départ sur `values`. La réinitialisation vide aussi le texte en cours de saisie et l'annonce en attente. Fichier : packages/core/src/components/cr-tag-input/cr-tag-input.tsx.
-- [ ] T037 [P] [US3] cr-file-upload et cr-card-input : la réinitialisation est inchangée (retour à vide). Vérifier seulement qu'aucun signal n'est émis et qu'`error` reste. Fichiers : packages/core/src/components/cr-file-upload/cr-file-upload.tsx et packages/core/src/components/cr-card-input/cr-card-input.tsx.
-- [ ] T038 [US3] Construire, puis lancer tests/fields-reset.spec.ts, tests/fields-restore.spec.ts et toute la suite e2e.
+- [X] T027 [P] [US3] cr-input : règle de départ sur `value`. La réinitialisation remet aussi `filled = false`. Fichier : packages/core/src/components/cr-input/cr-input.tsx.
+- [X] T028 [P] [US3] cr-textarea : règle de départ sur `value`. Fichier : packages/core/src/components/cr-textarea/cr-textarea.tsx.
+- [X] T029 [P] [US3] cr-select : règle de départ sur `value` et `values`. La réinitialisation efface aussi le texte de recherche de la liste. Fichier : packages/core/src/components/cr-select/cr-select.tsx.
+- [X] T030 [P] [US3] cr-checkbox et cr-switch : règle de départ sur `checked`. Fichiers : packages/core/src/components/cr-checkbox/cr-checkbox.tsx et packages/core/src/components/cr-switch/cr-switch.tsx.
+- [X] T031 [P] [US3] cr-radio-group et cr-segmented : règle de départ sur `value`, à la place de la capture à l'affichage. Le mode onglets de cr-segmented reste sans réinitialisation. Fichiers : packages/core/src/components/cr-radio-group/cr-radio-group.tsx et packages/core/src/components/cr-segmented/cr-segmented.tsx.
+- [X] T032 [P] [US3] cr-slider et cr-rating : règle de départ sur `value`. Fichiers : packages/core/src/components/cr-slider/cr-slider.tsx et packages/core/src/components/cr-rating/cr-rating.tsx.
+- [X] T033 [P] [US3] cr-quantity : règle de départ sur `value`, à la place de la capture à l'affichage. Brouillon, `committed` et sens d'animation restent remis à zéro. Fichier : packages/core/src/components/cr-quantity/cr-quantity.tsx.
+- [X] T034 [P] [US3] cr-otp : règle de départ sur `value`. La réinitialisation revient à la valeur de départ au lieu de `''`. Fichier : packages/core/src/components/cr-otp/cr-otp.tsx.
+- [X] T035 [P] [US3] cr-date-picker : règle de départ sur `value`, en retirant les deux `initialValue ??=` des gestionnaires de saisie et de calendrier. Fichier : packages/core/src/components/cr-date-picker/cr-date-picker.tsx.
+- [X] T036 [P] [US3] cr-tag-input : règle de départ sur `values`. La réinitialisation vide aussi le texte en cours de saisie et l'annonce en attente. Fichier : packages/core/src/components/cr-tag-input/cr-tag-input.tsx.
+- [X] T037 [P] [US3] cr-file-upload et cr-card-input : la réinitialisation est inchangée (retour à vide). Vérifier seulement qu'aucun signal n'est émis et qu'`error` reste. Fichiers : packages/core/src/components/cr-file-upload/cr-file-upload.tsx et packages/core/src/components/cr-card-input/cr-card-input.tsx.
+- [X] T038 [US3] Construire, puis lancer tests/fields-reset.spec.ts, tests/fields-restore.spec.ts et toute la suite e2e.
 
 **Checkpoint** : SC-005 atteint, SC-001 confirmé sur les 16 champs.
+
+**Écarts constatés pendant l'implémentation (US2 et US3)** :
+- **`formDisabledCallback` dans les réglages communs.** Le rappel est identique sur les 16 champs. Il est passé dans `utils/field-props.ts`, puisque Stencil cherche les rappels de formulaire dans toute la chaîne de prototypes. Cela libère 4 lignes par champ.
+- **Restauration différée.** Le navigateur peut rendre la valeur avant le premier rendu. `restore()` attend donc `componentOnReady()`, pour que la valeur de départ prise au chargement reste celle de la page.
+- **Liste déroulante.** Une valeur restaurée absente des options est ignorée : le champ garde son choix courant. Le calcul du choix (`selectionOf`) et le filtrage (`restoredSelection`) sont passés dans `utils/selection.ts`, avec leur test unitaire.
+- **Contrôle segmenté.** Le suivi de la pastille est passé dans `utils/segmented-segments.ts` (`observeThumb`), pour rester sous 200 lignes.
+- **Rendu en retard d'une image.** Stencil ne réécrit un champ natif que si sa propre valeur a changé depuis le dernier rendu. La réinitialisation réécrit donc directement le champ natif pour la recherche, le champ texte et la zone de texte. Pour les autres champs, une réinitialisation lancée par le code dans la même image qu'une saisie peut laisser l'affichage en retard. Une personne ne peut pas être aussi rapide, et les tests attendent une image après chaque saisie.
+- **Ordre des tests.** Le test en boucle de l'US3 (T026) a été écrit après le code des champs, et non avant. Il couvre les 16 champs et passe 3 fois sur 3.
 
 ---
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T039 [P] (FR-014) Ajouter une section « Réinitialisation et restauration » à docs/content/docs/formulaires.fr.mdx et formulaires.mdx :
+- [X] T039 [P] (FR-014) Ajouter une section « Réinitialisation et restauration » à docs/content/docs/formulaires.fr.mdx et formulaires.mdx :
   - la valeur de départ, qui est la dernière valeur posée par la page ;
   - ce que la réinitialisation efface, et ce qu'elle garde (`error`) ;
   - les 13 champs restaurés ;
   - les 4 jamais restaurés, avec la raison ;
   - un champ React qui reçoit `value` ou `checked` suit la page et n'est pas restauré, comme un champ natif contrôlé ;
   - le cache de pages et la navigation interne d'une application d'une seule page ne sont pas concernés.
-- [ ] T040 [P] Vérifier que les fichiers touchés font moins de 200 lignes (`wc -l`), et relire le diff : aucun nom d'employeur ni mention d'outil dans le code, la doc ou les commits.
-- [ ] T041 Dérouler quickstart.md de bout en bout : build, Vitest, les deux e2e de la 002, puis toute la suite e2e, une suite lourde à la fois.
+- [X] T040 [P] Vérifier que les fichiers touchés font moins de 200 lignes (`wc -l`), et relire le diff : aucun nom d'employeur ni mention d'outil dans le code, la doc ou les commits.
+- [X] T041 Dérouler quickstart.md de bout en bout : build, Vitest, les deux e2e de la 002, puis toute la suite e2e, une suite lourde à la fois.
 - [ ] T042 [P] Passer la ligne 002 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
 
 ---

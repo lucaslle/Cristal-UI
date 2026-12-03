@@ -1,5 +1,5 @@
 import { expect, test, type Page } from './fixtures';
-import { a11yState, field, fields, form, formEntries, setProp } from './fields';
+import { a11yState, field, fields, form, formEntries, interactions, recordEvents, recordedEvents, setProp, type FieldTag } from './fields';
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/champs');
@@ -69,4 +69,73 @@ test('a disabled field group disables the 16 fields, and enables them again', as
   await expect.poll(disabledInside).toEqual(fields.map(() => true));
   await toggle(false);
   await expect.poll(disabledInside).toEqual(fields.map(() => false));
+});
+
+/** Valeur posée par la page après l'affichage ; la carte et les fichiers n'ont pas de valeur de départ. */
+const pageValues: Partial<Record<FieldTag, [string, unknown]>> = {
+  'cr-input': ['value', 'Grace Hopper'],
+  'cr-textarea': ['value', 'Appeler avant'],
+  'cr-select': ['value', 'fr'],
+  'cr-checkbox': ['checked', true],
+  'cr-switch': ['checked', true],
+  'cr-radio-group': ['value', 'standard'],
+  'cr-slider': ['value', 30],
+  'cr-rating': ['value', 2],
+  'cr-quantity': ['value', 4],
+  'cr-otp': ['value', '5678'],
+  'cr-date-picker': ['value', '2026-01-15'],
+  'cr-tag-input': ['values', ['client']],
+  'cr-search': ['value', 'sacs'],
+  'cr-segmented': ['value', 'csv'],
+};
+/** Modifications qui changent forcément la valeur posée par la page. */
+const changes: Partial<Record<FieldTag, (page: Page) => Promise<unknown>>> = {
+  'cr-otp': (page) => field(page, 'cr-otp').getByRole('textbox').fill('1234'),
+  'cr-segmented': (page) => field(page, 'cr-segmented').getByRole('radio', { name: 'PDF' }).click(),
+};
+const nameOf = (page: Page, tag: FieldTag) => field(page, tag).evaluate((el) => el.getAttribute('name')!);
+const entriesOf = async (page: Page, name: string) => Object.entries(await formEntries(page)).filter(([key]) => key.startsWith(name));
+const nextFrame = (page: Page) => page.evaluate(() => new Promise(requestAnimationFrame));
+
+for (const { tag } of fields) {
+  test(`${tag}: a reset goes back to the last value set by the page, without error nor event`, async ({ page }) => {
+    const set = pageValues[tag];
+    if (set) await setProp(page, tag, set[0], set[1]);
+    const name = await nameOf(page, tag);
+    const expected = await entriesOf(page, name);
+    await (changes[tag] ?? interactions[tag])(page);
+    // Une personne ne réinitialise pas dans la même image que sa saisie : on laisse le champ se rendre.
+    await nextFrame(page);
+    expect(await entriesOf(page, name)).not.toEqual(expected);
+    await recordEvents(page);
+    await reset(page);
+    await expect.poll(() => entriesOf(page, name)).toEqual(expected);
+    expect((await a11yState(page, tag)).error).toBe('');
+    expect(await recordedEvents(page)).toEqual([]);
+  });
+
+  test(`${tag}: a reset keeps an error set by the code`, async ({ page }) => {
+    await setProp(page, tag, 'error', 'Refusé par le serveur');
+    await reset(page);
+    await nextFrame(page);
+    expect((await a11yState(page, tag)).error).toBe('Refusé par le serveur');
+  });
+}
+
+test('cr-input: a reset removes the "filled for you" hint', async ({ page }) => {
+  await setProp(page, 'cr-input', 'completions', ['Ada Lovelace']);
+  const box = field(page, 'cr-input').getByRole('textbox');
+  await box.fill('Ad');
+  await box.press('ArrowRight');
+  const hint = field(page, 'cr-input').locator('.filled-hint');
+  await expect(hint).toHaveCount(1);
+  await reset(page);
+  await expect(hint).toHaveCount(0);
+});
+
+test('cr-tag-input: a reset empties the text typed but not added', async ({ page }) => {
+  const box = field(page, 'cr-tag-input').getByRole('textbox');
+  await box.fill('brouillon');
+  await reset(page);
+  await expect(box).toHaveValue('');
 });

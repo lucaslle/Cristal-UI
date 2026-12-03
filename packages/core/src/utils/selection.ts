@@ -53,3 +53,16 @@ export const firstEnabled = (options: ListOption[], visible: number[]) => visibl
 
 export const openingIndex = (options: ListOption[], visible: number[], selection: string[]) =>
   visible.find((index) => selection.includes(options[index].value)) ?? firstEnabled(options, visible);
+
+type SelectState = { multiple: boolean; values: string[]; value: string; placeholder?: string; options: ListOption[] };
+
+/** Choix d'une liste : toutes les valeurs en choix multiple ; sinon la valeur, ou la première option disponible quand il n'y a pas de texte indicatif. */
+export const selectionOf = ({ multiple, values, value, placeholder, options }: SelectState): string[] => {
+  if (multiple) return values;
+  const chosen = value || (placeholder ? '' : (options.find((option) => !option.disabled)?.value ?? ''));
+  return chosen ? [chosen] : [];
+};
+
+/** Choix rendu par le navigateur (retour par l'historique), gardé seulement si toutes ses valeurs existent encore dans la liste. */
+export const restoredSelection = (next: string[] | undefined, options: ListOption[]) =>
+  next?.every((value) => options.some((option) => option.value === value)) ? next : undefined;

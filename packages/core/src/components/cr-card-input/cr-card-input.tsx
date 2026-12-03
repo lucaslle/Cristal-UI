@@ -69,10 +69,6 @@ export class CrCardInput extends Mixin(fieldProps) {
     this.left = [];
   }
 
-  formDisabledCallback(disabled: boolean) {
-    this.groupDisabled = disabled;
-  }
-
   /** Champ dont parle le message d'erreur courant. */
   private errorField() {
     const m = t(this.el);
@@ -92,7 +88,7 @@ export class CrCardInput extends Mixin(fieldProps) {
     const data = new FormData();
     const fields = [['', this.digits], ['-expiry', this.expiry], ['-cvc', this.cvc], ...(this.holder ? [['-holder', this.holderName.trim()]] : [])];
     if (this.name && this.digits) fields.forEach(([suffix, value]) => data.append(`${this.name}${suffix}`, value));
-    this.internals.setFormValue(this.digits ? data : null);
+    this.internals.setFormValue(this.digits ? data : null, null);
     setFieldValidity(this, message ? { customError: true } : {}, message, this.input);
   }
 

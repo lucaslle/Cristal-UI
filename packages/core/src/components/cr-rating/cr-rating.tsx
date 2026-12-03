@@ -1,4 +1,5 @@
-import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, Watch, h } from '@stencil/core';
+import { byField, restore } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { FieldText, RequiredMark, describedBy } from '../../utils/field';
 import { t } from '../../utils/i18n';
@@ -48,7 +49,8 @@ export class CrRating extends Mixin(fieldProps) {
   @State() touched = false;
 
   private group?: HTMLElement;
-  private initialValue?: number;
+  private initialValue = 0;
+  private fromField = false;
   private focusChecked = false;
 
   @Listen('invalid')
@@ -65,13 +67,22 @@ export class CrRating extends Mixin(fieldProps) {
     this.focusChecked = false;
   }
 
+  componentWillLoad() {
+    this.initialValue = this.value;
+  }
+
+  @Watch('value')
+  remember() {
+    if (!this.fromField) this.initialValue = this.value;
+  }
+
   formResetCallback() {
-    if (this.initialValue !== undefined) this.value = this.initialValue;
+    this.value = this.initialValue;
     this.touched = false;
   }
 
-  formDisabledCallback(disabled: boolean) {
-    this.groupDisabled = disabled;
+  formStateRestoreCallback(state: string) {
+    restore(this, () => (this.value = Number(state)));
   }
 
   // shortcut: pas de demi-étoile, une moyenne (4,3) s'affiche arrondie ; ajouter un remplissage partiel si on en a besoin.
@@ -79,8 +90,7 @@ export class CrRating extends Mixin(fieldProps) {
 
   private select(value: number) {
     if (this.isDisabled || this.readonly || value === this.current()) return;
-    this.initialValue ??= this.value;
-    this.value = value;
+    byField(this, () => (this.value = value));
     this.crInput.emit(value);
     this.crChange.emit(value);
     // L'étoile choisie rebondit quand la vague de remplissage l'atteint.

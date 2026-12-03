@@ -1,4 +1,5 @@
-import { AttachInternals, Component, Element, Event, EventEmitter, Mixin, Prop, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, EventEmitter, Mixin, Prop, Watch, h } from '@stencil/core';
+import { byField, restore } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { FieldHeader, describedBy } from '../../utils/field';
 import { t } from '../../utils/i18n';
@@ -40,7 +41,8 @@ export class CrSlider extends Mixin(fieldProps) {
   @Event() crChange: EventEmitter<number>;
 
   private input?: HTMLInputElement;
-  private initialValue?: number;
+  private initialValue = 0;
+  private fromField = false;
 
   componentDidRender() {
     this.internals.setFormValue(this.input?.value ?? String(this.value));
@@ -48,17 +50,25 @@ export class CrSlider extends Mixin(fieldProps) {
     setFieldValidity(this, {}, '', this.input);
   }
 
-  formResetCallback() {
-    if (this.initialValue !== undefined) this.value = this.initialValue;
+  componentWillLoad() {
+    this.initialValue = this.value;
   }
 
-  formDisabledCallback(disabled: boolean) {
-    this.groupDisabled = disabled;
+  @Watch('value')
+  remember() {
+    if (!this.fromField) this.initialValue = this.value;
+  }
+
+  formResetCallback() {
+    this.value = this.initialValue;
+  }
+
+  formStateRestoreCallback(state: string) {
+    restore(this, () => (this.value = Number(state)));
   }
 
   private onInput = (event: Event) => {
-    this.initialValue ??= this.value;
-    this.value = (event.target as HTMLInputElement).valueAsNumber;
+    byField(this, () => (this.value = (event.target as HTMLInputElement).valueAsNumber));
     this.crInput.emit(this.value);
   };
 

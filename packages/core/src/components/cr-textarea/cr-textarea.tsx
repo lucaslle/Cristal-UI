@@ -1,4 +1,5 @@
-import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, Watch, h } from '@stencil/core';
+import { byField, restore } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { Affix, FieldHeader, describedBy } from '../../utils/field';
 import { watchAffixes } from '../../utils/affix';
@@ -46,7 +47,8 @@ export class CrTextarea extends Mixin(fieldProps) {
 
   private textarea?: HTMLTextAreaElement;
   private mirror?: HTMLElement;
-  private initialValue?: string;
+  private initialValue = '';
+  private fromField = false;
 
   @Listen('invalid')
   onInvalid(event: Event) {
@@ -54,13 +56,23 @@ export class CrTextarea extends Mixin(fieldProps) {
     handleInvalid(event, this.el, this.textarea);
   }
 
+  componentWillLoad() {
+    this.initialValue = this.value;
+  }
+
+  @Watch('value')
+  remember() {
+    if (!this.fromField) this.initialValue = this.value;
+  }
+
   formResetCallback() {
-    if (this.initialValue !== undefined) this.value = this.initialValue;
+    this.value = this.initialValue;
+    if (this.textarea) this.textarea.value = this.initialValue;
     this.touched = false;
   }
 
-  formDisabledCallback(disabled: boolean) {
-    this.groupDisabled = disabled;
+  formStateRestoreCallback(state: string) {
+    restore(this, () => (this.value = state));
   }
 
   componentDidRender() {
@@ -79,8 +91,7 @@ export class CrTextarea extends Mixin(fieldProps) {
   }
 
   private onInput = (event: Event) => {
-    this.initialValue ??= this.value;
-    this.value = (event.target as HTMLTextAreaElement).value;
+    byField(this, () => (this.value = (event.target as HTMLTextAreaElement).value));
     this.crInput.emit(this.value);
   };
 

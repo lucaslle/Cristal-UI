@@ -1,4 +1,5 @@
-import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, Watch, h } from '@stencil/core';
+import { byField, restore } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { Affix, FieldHeader, describedBy } from '../../utils/field';
 import { watchAffixes } from '../../utils/affix';
@@ -52,7 +53,8 @@ export class CrInput extends Mixin(fieldProps) {
   @State() filled = false;
 
   private input?: HTMLInputElement;
-  private initialValue?: string;
+  private initialValue = '';
+  private fromField = false;
 
   @Listen('invalid')
   onInvalid(event: Event) {
@@ -64,23 +66,33 @@ export class CrInput extends Mixin(fieldProps) {
     this.syncForm();
   }
 
+  componentWillLoad() {
+    this.initialValue = this.value;
+  }
+
+  @Watch('value')
+  remember() {
+    if (!this.fromField) this.initialValue = this.value;
+  }
+
   formResetCallback() {
-    if (this.initialValue !== undefined) this.value = this.initialValue;
+    this.value = this.initialValue;
+    if (this.input) this.input.value = this.initialValue;
+    this.filled = false;
     this.touched = false;
   }
 
-  formDisabledCallback(disabled: boolean) {
-    this.groupDisabled = disabled;
+  formStateRestoreCallback(state: string) {
+    restore(this, () => (this.value = state));
   }
 
   private syncForm() {
-    this.internals.setFormValue(this.value);
+    this.internals.setFormValue(this.value, this.type === 'password' ? null : this.value);
     if (this.input) setFieldValidity(this, this.input.validity, validationMessage(this.input.validity, kindOf(this.type), t(this.el)), this.input);
   }
 
   private onInput = (event: Event) => {
-    this.initialValue ??= this.value;
-    this.value = (event.target as HTMLInputElement).value;
+    byField(this, () => (this.value = (event.target as HTMLInputElement).value));
     this.syncForm();
     this.crInput.emit(this.value);
   };
@@ -88,8 +100,7 @@ export class CrInput extends Mixin(fieldProps) {
   private accept = () => {
     const completion = completionFor(this.value, this.completions);
     if (!completion) return;
-    this.initialValue ??= this.value;
-    this.value = completion;
+    byField(this, () => (this.value = completion));
     this.filled = true;
     this.crInput.emit(this.value);
   };

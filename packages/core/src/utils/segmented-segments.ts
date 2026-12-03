@@ -39,3 +39,11 @@ export const placeThumb = (group?: HTMLElement, thumb?: HTMLElement, overlay?: H
   if (thumb) Object.assign(thumb.style, { transform: `translateX(${left}px)`, width: `${button.offsetWidth}px` });
   if (overlay) overlay.style.clipPath = `inset(0 ${right}px 0 ${left}px round 999px)`;
 };
+
+/** Replace la pastille quand le groupe change de taille ; une image plus tard, marque le contrôle prêt (la première position est posée sans glissement). */
+export const observeThumb = (host: HTMLElement, group: HTMLElement, place: () => void) => {
+  const resize = new ResizeObserver(place);
+  resize.observe(group);
+  requestAnimationFrame(() => host.setAttribute('data-ready', ''));
+  return resize;
+};

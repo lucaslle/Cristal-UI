@@ -1,4 +1,5 @@
-import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, Watch, h } from '@stencil/core';
+import { byField, restore, toState } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { FieldText, RequiredMark, describedBy } from '../../utils/field';
 import { handleInvalid, setFieldValidity, validationMessage } from '../../utils/validation';
@@ -38,7 +39,8 @@ export class CrCheckbox extends Mixin(fieldProps) {
   @State() touched = false;
 
   private input?: HTMLInputElement;
-  private initialChecked?: boolean;
+  private initialChecked = false;
+  private fromField = false;
 
   @Listen('invalid')
   onInvalid(event: Event) {
@@ -51,24 +53,32 @@ export class CrCheckbox extends Mixin(fieldProps) {
     this.syncForm();
   }
 
+  componentWillLoad() {
+    this.initialChecked = this.checked;
+  }
+
+  @Watch('checked')
+  remember() {
+    if (!this.fromField) this.initialChecked = this.checked;
+  }
+
   formResetCallback() {
-    if (this.initialChecked !== undefined) this.checked = this.initialChecked;
+    this.checked = this.initialChecked;
     this.touched = false;
   }
 
-  formDisabledCallback(disabled: boolean) {
-    this.groupDisabled = disabled;
+  formStateRestoreCallback(state: string) {
+    restore(this, () => (this.checked = state === 'true'));
   }
 
   private syncForm() {
-    this.internals.setFormValue(this.checked ? this.value : null);
+    this.internals.setFormValue(this.checked ? this.value : null, toState(this.checked));
     if (this.input) setFieldValidity(this, this.input.validity, validationMessage(this.input.validity, 'checkbox', t(this.el)), this.input);
   }
 
   private onChange = (event: Event) => {
-    this.initialChecked ??= this.checked;
     this.touched = true;
-    this.checked = (event.target as HTMLInputElement).checked;
+    byField(this, () => (this.checked = (event.target as HTMLInputElement).checked));
     this.syncForm();
     this.crInput.emit(this.checked);
     this.crChange.emit(this.checked);

@@ -1,4 +1,5 @@
-import { AttachInternals, Build, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, h } from '@stencil/core';
+import { AttachInternals, Build, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, Watch, h } from '@stencil/core';
+import { byField, restore } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { FieldText, RequiredMark, describedBy } from '../../utils/field';
 import { t } from '../../utils/i18n';
@@ -42,6 +43,7 @@ export class CrRadioGroup extends Mixin(fieldProps) {
   private unwatch?: () => void;
   private resize?: ResizeObserver;
   private initial = '';
+  private fromField = false;
   private focusChecked = false;
 
   @Listen('invalid')
@@ -80,13 +82,18 @@ export class CrRadioGroup extends Mixin(fieldProps) {
     this.focusChecked = false;
   }
 
+  @Watch('value')
+  remember() {
+    if (!this.fromField) this.initial = this.value;
+  }
+
   formResetCallback() {
     this.value = this.initial;
     this.touched = false;
   }
 
-  formDisabledCallback(disabled: boolean) {
-    this.groupDisabled = disabled;
+  formStateRestoreCallback(state: string) {
+    restore(this, () => (this.value = state));
   }
 
   /** Le point s'étend par le bord qui va vers la nouvelle option, puis l'autre bord le rejoint (délais dans le CSS). */
@@ -110,7 +117,7 @@ export class CrRadioGroup extends Mixin(fieldProps) {
 
   private select(value: string) {
     if (this.isDisabled || this.readonly || value === this.value) return;
-    this.value = value;
+    byField(this, () => (this.value = value));
     this.crInput.emit(value);
     this.crChange.emit(value);
   }
