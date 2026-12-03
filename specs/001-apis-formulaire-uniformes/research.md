@@ -99,7 +99,7 @@ Décisions techniques prises pour le plan, à partir du code de `main` (Stencil 
 
 - **Decision**:
   - Une démo du playground, `app/fields-common-demo.tsx`, avec les 16 champs. Un sélecteur d'état fixe ensemble l'aide, l'erreur, obligatoire, lecture seule, désactivé et la taille.
-  - Un fichier e2e paramétré, `tests/fields-common.spec.ts`, boucle sur les 16 champs pour chaque exigence : aide et erreur reliées et annoncées, blocage de l'envoi, tailles et alignement avec un bouton, événements (journal), lecture seule (focus, envoi, refus), zones stylables, axe dans les 6 états et les 2 thèmes.
+  - Un fichier e2e par user story (`tests/fields-help.spec.ts`, `fields-size`, `fields-events`, `fields-parts`, `fields-readonly`, `fields-slots`, et `fields-a11y` pour axe), qui boucle sur les 16 champs décrits dans `tests/fields.ts`. Chaque story se vérifie donc seule : aide et erreur reliées et annoncées, blocage de l'envoi, tailles et alignement avec un bouton, événements (journal), lecture seule (focus, envoi, refus), zones stylables, axe dans les 6 états et les 2 thèmes.
   - Des tests unitaires Vitest si une logique pure est extraite (par exemple une résolution de validité commune).
   - Les tests e2e existants ne changent pas (SC-006).
 - **Rationale**: une boucle sur les 16 champs mesure directement SC-001, SC-004, SC-005 et SC-007.

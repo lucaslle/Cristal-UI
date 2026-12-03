@@ -37,7 +37,7 @@ Les réglages sont déclarés une seule fois dans un Mixin Stencil, que les cham
 - WCAG 2.1 AA, cible d'au moins 24 × 24 px ;
 - textes en français et en anglais.
 
-**Scale/Scope**: 16 composants, 1 Mixin, 2 utilitaires partagés touchés (`utils/field.tsx`, `global/field.css`), 1 page de doc bilingue, 1 démo et 1 fichier e2e paramétré.
+**Scale/Scope**: 16 composants, 1 Mixin, 2 utilitaires partagés touchés (`utils/field.tsx`, `global/field.css`), 1 page de doc bilingue, 1 démo et un fichier e2e par user story, en boucle sur les 16 champs.
 
 ## Constitution Check
 
@@ -93,7 +93,8 @@ packages/react/src/generated/          # régénéré par le build Stencil
 
 playground/next/
 ├── app/fields-common-demo.tsx        # NOUVEAU : les 16 champs, états et tailles
-└── tests/fields-common.spec.ts       # NOUVEAU : e2e paramétré sur les 16 champs
+├── tests/fields.ts                   # NOUVEAU : liste des 16 champs pour les tests
+└── tests/fields-{help,size,events,parts,readonly,slots,a11y}.spec.ts  # NOUVEAU : un e2e par story, en boucle sur les 16 champs
 
 docs/
 ├── content/docs/formulaires.mdx       # NOUVEAU (en)

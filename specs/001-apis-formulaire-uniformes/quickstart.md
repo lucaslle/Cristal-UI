@@ -30,7 +30,7 @@ Attendu : build sans l'avertissement « Component classes can only extend from o
 ## 2. Les réglages communs sur les 16 champs
 
 ```bash
-cd playground/next && npx playwright test --workers=2 tests/fields-common.spec.ts
+cd playground/next && npx playwright test --workers=2 tests/fields-*.spec.ts
 ```
 
 Attendu, pour chacun des 16 champs :
