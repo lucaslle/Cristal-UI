@@ -1,5 +1,6 @@
-import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Prop, State, h } from '@stencil/core';
-import { FieldHeader, describedBy, ErrorAnimation } from '../../utils/field';
+import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, h } from '@stencil/core';
+import { fieldProps } from '../../utils/field-props';
+import { FieldHeader, describedBy } from '../../utils/field';
 import { handleInvalid, validationMessage } from '../../utils/validation';
 import { t } from '../../utils/i18n';
 
@@ -15,32 +16,20 @@ import { t } from '../../utils/i18n';
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class CrTextarea {
+export class CrTextarea extends Mixin(fieldProps) {
   @Element() el!: HTMLElement;
   @AttachInternals() internals: ElementInternals;
 
   /** Libellé affiché au-dessus du champ. */
   @Prop() label!: string;
-  /** Nom envoyé avec le formulaire. */
-  @Prop({ reflect: true }) name?: string;
   /** Texte saisi. */
   @Prop({ mutable: true }) value = '';
   /** Nombre de lignes au départ. */
   @Prop() rows = 1;
   /** Nombre de lignes au-delà duquel le champ défile au lieu de grandir. */
   @Prop() maxRows = 8;
-  /** Texte d'aide, lu par les lecteurs d'écran. */
-  @Prop() hint?: string;
-  /** Message d'erreur ; remplace le message automatique. */
-  @Prop() error?: string;
   /** Texte indicatif affiché quand le champ est vide. */
   @Prop() placeholder?: string;
-  /** Rend la saisie obligatoire. */
-  @Prop({ reflect: true }) required = false;
-  /** Désactive le champ. */
-  @Prop({ reflect: true }) disabled = false;
-  /** Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble. */
-  @Prop({ reflect: true }) errorAnimation: ErrorAnimation = 'none';
 
   /** Émis à chaque frappe ; detail : le texte. */
   @Event() crInput: EventEmitter<string>;

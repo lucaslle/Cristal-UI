@@ -1,6 +1,7 @@
-import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Prop, State, Watch, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, Watch, h } from '@stencil/core';
+import { fieldProps } from '../../utils/field-props';
 import { t } from '../../utils/i18n';
-import { FieldHeader, describedBy, ErrorAnimation } from '../../utils/field';
+import { FieldHeader, describedBy } from '../../utils/field';
 import { handleInvalid } from '../../utils/validation';
 
 /**
@@ -14,28 +15,16 @@ import { handleInvalid } from '../../utils/validation';
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class CrOtp {
+export class CrOtp extends Mixin(fieldProps) {
   @Element() el!: HTMLElement;
   @AttachInternals() internals: ElementInternals;
 
   /** Libellé affiché au-dessus des cases. */
   @Prop() label!: string;
-  /** Nom envoyé avec le formulaire. */
-  @Prop({ reflect: true }) name?: string;
   /** Code saisi (chiffres). */
   @Prop({ mutable: true }) value = '';
   /** Nombre de chiffres. */
   @Prop() length = 6;
-  /** Texte d'aide, lu par les lecteurs d'écran. */
-  @Prop() hint?: string;
-  /** Message d'erreur ; remplace le message automatique. */
-  @Prop() error?: string;
-  /** Rend la saisie obligatoire. */
-  @Prop({ reflect: true }) required = false;
-  /** Désactive le champ. */
-  @Prop({ reflect: true }) disabled = false;
-  /** Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble. */
-  @Prop({ reflect: true }) errorAnimation: ErrorAnimation = 'none';
   /**
    * Animation de la saisie : pop (le chiffre apparaît, vague verte à la fin, par défaut), bounce (le chiffre tombe, la case s'écrase et rebondit),
    * stretch (un seul anneau de focus s'étire de case en case, puis entoure tout le code), spin (les chiffres défilent comme une machine à sous),

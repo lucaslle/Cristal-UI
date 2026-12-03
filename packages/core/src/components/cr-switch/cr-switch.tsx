@@ -1,4 +1,5 @@
-import { AttachInternals, Component, Element, Event, EventEmitter, Prop, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, EventEmitter, Mixin, Prop, h } from '@stencil/core';
+import { fieldProps } from '../../utils/field-props';
 
 /** Croix quand le contrôle est désactivé (off), coche quand il est activé : mêmes commandes, pour que les traits glissent de l'un à l'autre. */
 const marks = {
@@ -19,20 +20,16 @@ const marks = {
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class CrSwitch {
+export class CrSwitch extends Mixin(fieldProps) {
   @Element() el!: HTMLCrSwitchElement;
   @AttachInternals() internals: ElementInternals;
 
   /** Libellé affiché à côté de l'interrupteur. */
   @Prop() label!: string;
-  /** Nom envoyé avec le formulaire. */
-  @Prop({ reflect: true }) name?: string;
   /** Valeur envoyée quand l'interrupteur est activé. */
   @Prop() value = 'on';
   /** État activé. */
   @Prop({ mutable: true, reflect: true }) checked = false;
-  /** Désactive l'interrupteur. */
-  @Prop({ reflect: true }) disabled = false;
 
   /** Émis quand l'interrupteur change ; detail : l'état activé. */
   @Event() crChange: EventEmitter<boolean>;

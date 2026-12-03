@@ -1,6 +1,7 @@
-import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Prop, State, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, h } from '@stencil/core';
+import { fieldProps } from '../../utils/field-props';
 import { t } from '../../utils/i18n';
-import { FieldHeader, describedBy, ErrorAnimation } from '../../utils/field';
+import { FieldHeader, describedBy } from '../../utils/field';
 import { reducedMotion } from '../../utils/popup';
 import { handleInvalid } from '../../utils/validation';
 
@@ -15,28 +16,16 @@ import { handleInvalid } from '../../utils/validation';
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class CrTagInput {
+export class CrTagInput extends Mixin(fieldProps) {
   @Element() el!: HTMLElement;
   @AttachInternals() internals: ElementInternals;
 
   /** Libellé affiché au-dessus du champ. */
   @Prop() label!: string;
-  /** Nom envoyé avec le formulaire, une fois par étiquette. */
-  @Prop({ reflect: true }) name?: string;
   /** Étiquettes saisies. */
   @Prop({ mutable: true }) values: string[] = [];
   /** Texte indicatif affiché quand le champ est vide. */
   @Prop() placeholder?: string;
-  /** Texte d'aide, lu par les lecteurs d'écran. */
-  @Prop() hint?: string;
-  /** Message d'erreur ; remplace le message automatique. */
-  @Prop() error?: string;
-  /** Demande au moins une étiquette. */
-  @Prop({ reflect: true }) required = false;
-  /** Désactive le champ. */
-  @Prop({ reflect: true }) disabled = false;
-  /** Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble. */
-  @Prop({ reflect: true }) errorAnimation: ErrorAnimation = 'none';
 
   /** Émis quand la liste change ; detail : les étiquettes. */
   @Event() crChange: EventEmitter<string[]>;

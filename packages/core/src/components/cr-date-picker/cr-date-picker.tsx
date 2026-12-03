@@ -1,8 +1,9 @@
-import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Prop, State, Watch, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, Watch, h } from '@stencil/core';
+import { fieldProps } from '../../utils/field-props';
 import { CalendarPanel } from '../../utils/calendar-view';
 import { addMonths, clampDate, dateForKey, datePattern, dateProblem, formatDate, formatLong, fromIso, monthDirection, parseDate, toIso, today } from '../../utils/date';
 import { DateBox } from '../../utils/date-field';
-import { FieldHeader, describedBy, ErrorAnimation } from '../../utils/field';
+import { FieldHeader, describedBy } from '../../utils/field';
 import { t } from '../../utils/i18n';
 import { Popup, createPopup } from '../../utils/popup';
 import { handleInvalid } from '../../utils/validation';
@@ -24,26 +25,18 @@ import { handleInvalid } from '../../utils/validation';
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class CrDatePicker {
+export class CrDatePicker extends Mixin(fieldProps) {
   @Element() el!: HTMLCrDatePickerElement;
   @AttachInternals() internals: ElementInternals;
 
   /** Libellé affiché au-dessus du champ (obligatoire). */
   @Prop() label!: string;
-  /** Nom envoyé avec le formulaire. */
-  @Prop({ reflect: true }) name?: string;
   /** Date choisie, au format ISO AAAA-MM-JJ ; chaîne vide sans date. */
   @Prop({ mutable: true }) value = '';
   /** Première date possible, au format ISO AAAA-MM-JJ. */
   @Prop() min?: string;
   /** Dernière date possible, au format ISO AAAA-MM-JJ. */
   @Prop() max?: string;
-  /** Rend la date obligatoire. */
-  @Prop({ reflect: true }) required = false;
-  /** Désactive le champ et le calendrier. */
-  @Prop({ reflect: true }) disabled = false;
-  /** Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble. */
-  @Prop({ reflect: true }) errorAnimation: ErrorAnimation = 'none';
 
   /** Émis quand la date change (choix dans le calendrier, ou champ quitté après saisie) ; detail : la date ISO, ou une chaîne vide. */
   @Event() crChange: EventEmitter<string>;

@@ -1,4 +1,5 @@
-import { AttachInternals, Component, Element, Event, EventEmitter, Prop, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, EventEmitter, Mixin, Prop, h } from '@stencil/core';
+import { fieldProps } from '../../utils/field-props';
 import { t } from '../../utils/i18n';
 
 const STAR = 'M12 3.2l2.7 5.5 6 .9-4.4 4.3 1 6-5.3-2.8-5.4 2.8 1-6-4.3-4.3 6-.9z';
@@ -23,22 +24,16 @@ const Star = ({ index }: { index: number }) => (
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class CrRating {
+export class CrRating extends Mixin(fieldProps) {
   @Element() el!: HTMLCrRatingElement;
   @AttachInternals() internals: ElementInternals;
 
   /** Titre affiché au-dessus des étoiles, et nom du groupe pour les lecteurs d'écran (obligatoire). */
   @Prop() label!: string;
-  /** Nom envoyé avec le formulaire. */
-  @Prop({ reflect: true }) name?: string;
   /** Note choisie, de 0 (aucune) à max ; arrondie à l'entier. */
   @Prop({ mutable: true }) value = 0;
   /** Nombre d'étoiles, donc note maximale. */
   @Prop() max = 5;
-  /** Désactive la notation. */
-  @Prop({ reflect: true }) disabled = false;
-  /** Affiche la note sans permettre de la changer. */
-  @Prop({ reflect: true }) readonly = false;
 
   /** Émis quand l'utilisateur change la note ; detail : la nouvelle note. */
   @Event() crChange: EventEmitter<number>;

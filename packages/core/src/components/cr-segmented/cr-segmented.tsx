@@ -1,4 +1,5 @@
-import { AttachInternals, Build, Component, Element, Event, EventEmitter, Host, Prop, State, Watch, h } from '@stencil/core';
+import { AttachInternals, Build, Component, Element, Event, EventEmitter, Host, Mixin, Prop, State, Watch, h } from '@stencil/core';
+import { fieldProps } from '../../utils/field-props';
 import { ListOption, watchOptions } from '../../utils/listbox';
 import { countUp, readSegments, tabPanels } from '../../utils/segmented-segments';
 import { segmentRole, tabPanel } from '../../utils/segmented-tabs';
@@ -19,14 +20,12 @@ import { segmentRole, tabPanel } from '../../utils/segmented-tabs';
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class CrSegmented {
+export class CrSegmented extends Mixin(fieldProps) {
   @Element() el!: HTMLCrSegmentedElement;
   @AttachInternals() internals: ElementInternals;
 
   /** Nom lu par les lecteurs d'écran (le contrôle, ou la barre d'onglets, n'a pas de libellé visible). */
   @Prop() label!: string;
-  /** Nom envoyé avec le formulaire ; sans effet en mode onglets. */
-  @Prop({ reflect: true }) name?: string;
   /**
    * Valeur de l'option choisie ; la première option disponible par défaut.
    * En mode onglets : value du cr-tab-panel choisi, ou à défaut sa position en texte ("0", "1"…).
@@ -39,8 +38,6 @@ export class CrSegmented {
   @Prop({ reflect: true }) variant: 'thumb' | 'clip' | 'underline' | 'outline' = 'thumb';
   /** Segments à la largeur de leur libellé, la pastille change de largeur en glissant ; sinon largeurs égales. */
   @Prop({ reflect: true }) fit = false;
-  /** Désactive le contrôle. */
-  @Prop({ reflect: true }) disabled = false;
 
   /** Émis quand l'option (ou l'onglet) choisie change ; detail : sa valeur. */
   @Event() crChange: EventEmitter<string>;

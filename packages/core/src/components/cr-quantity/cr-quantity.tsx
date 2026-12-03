@@ -1,6 +1,7 @@
-import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Prop, State, Watch, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, Watch, h } from '@stencil/core';
+import { fieldProps } from '../../utils/field-props';
 import { t } from '../../utils/i18n';
-import { FieldHeader, describedBy, ErrorAnimation } from '../../utils/field';
+import { FieldHeader, describedBy } from '../../utils/field';
 import { handleInvalid } from '../../utils/validation';
 import { QuantityAnimation, clamp, formatter, parse, precision, keyTarget, limits, quantityValidity, replayStep, stepBy } from '../../utils/quantity';
 import { NumberView, StepButton } from '../../utils/quantity-views';
@@ -17,14 +18,12 @@ import { NumberView, StepButton } from '../../utils/quantity-views';
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class CrQuantity {
+export class CrQuantity extends Mixin(fieldProps) {
   @Element() el!: HTMLElement;
   @AttachInternals() internals: ElementInternals;
 
   /** Libellé affiché au-dessus du sélecteur ; il nomme aussi les boutons (« Augmenter Quantité »). */
   @Prop() label!: string;
-  /** Nom envoyé avec le formulaire. */
-  @Prop({ reflect: true }) name?: string;
   /** Quantité choisie ; undefined quand l'utilisateur a vidé le champ. Par défaut : 0 ramené entre min et max. */
   @Prop({ mutable: true }) value?: number;
   /** Valeur minimale ; les pas partent d'elle. */
@@ -33,16 +32,6 @@ export class CrQuantity {
   @Prop() max?: number;
   /** Écart entre deux valeurs permises ; ses décimales donnent celles du nombre affiché. */
   @Prop() step = 1;
-  /** Texte d'aide, lu par les lecteurs d'écran. */
-  @Prop() hint?: string;
-  /** Message d'erreur ; remplace le message automatique de validation. */
-  @Prop() error?: string;
-  /** Rend la saisie obligatoire (le champ ne peut pas rester vide). */
-  @Prop({ reflect: true }) required = false;
-  /** Désactive le sélecteur. */
-  @Prop({ reflect: true }) disabled = false;
-  /** Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble. */
-  @Prop({ reflect: true }) errorAnimation: ErrorAnimation = 'none';
   /**
    * Animation d'un pas (bouton ou flèches) : press (le bouton s'écrase, le nombre surgit en grandissant, par défaut), slide (le nombre arrive du côté du bouton),
    * ripple (une onde part du bouton et dévoile le nombre), stretch (la pastille s'étire, le nombre tangue), spin (le signe tourne, le nombre bascule) ou halo (un anneau jaillit, le nombre descend).

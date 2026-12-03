@@ -1,5 +1,6 @@
-import { AttachInternals, Build, Component, Element, Event, EventEmitter, Listen, Prop, State, h } from '@stencil/core';
-import { FieldHeader, describedBy, ErrorAnimation } from '../../utils/field';
+import { AttachInternals, Build, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, h } from '@stencil/core';
+import { fieldProps } from '../../utils/field-props';
+import { FieldHeader, describedBy } from '../../utils/field';
 import { ListOption, readOptions, revealInList, watchOptions } from '../../utils/listbox';
 import { firstEnabled, formValue, summary, toggle, visibleIndices } from '../../utils/selection';
 import { selectKeyboard } from '../../utils/select-keyboard';
@@ -27,14 +28,12 @@ import { t } from '../../utils/i18n';
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class CrSelect {
+export class CrSelect extends Mixin(fieldProps) {
   @Element() el!: HTMLElement;
   @AttachInternals() internals: ElementInternals;
 
   /** Libellé affiché au-dessus de la liste. */
   @Prop() label!: string;
-  /** Nom envoyé avec le formulaire. */
-  @Prop({ reflect: true }) name?: string;
   /** Valeur de l'option sélectionnée (liste simple). */
   @Prop({ mutable: true }) value = '';
   /** Valeurs des options sélectionnées (avec multiple). */
@@ -49,16 +48,6 @@ export class CrSelect {
   @Prop() loading = false;
   /** Texte affiché tant qu'aucune option n'est choisie. */
   @Prop() placeholder?: string;
-  /** Texte d'aide, lu par les lecteurs d'écran. */
-  @Prop() hint?: string;
-  /** Message d'erreur ; remplace le message automatique de validation. */
-  @Prop() error?: string;
-  /** Rend le choix obligatoire. */
-  @Prop({ reflect: true }) required = false;
-  /** Désactive la liste. */
-  @Prop({ reflect: true }) disabled = false;
-  /** Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble. */
-  @Prop({ reflect: true }) errorAnimation: ErrorAnimation = 'none';
   /** Animation d'ouverture et de fermeture de la liste. */
   @Prop() animation: PopupAnimation = 'fade';
 

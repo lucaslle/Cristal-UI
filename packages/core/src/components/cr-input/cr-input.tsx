@@ -1,5 +1,6 @@
-import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Prop, State, h } from '@stencil/core';
-import { FieldHeader, describedBy, ErrorAnimation } from '../../utils/field';
+import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, h } from '@stencil/core';
+import { fieldProps } from '../../utils/field-props';
+import { FieldHeader, describedBy } from '../../utils/field';
 import { Ghost, StrengthMeter, completionFor } from '../../utils/input-extras';
 import { handleInvalid, kindOf, validationMessage } from '../../utils/validation';
 import { t } from '../../utils/i18n';
@@ -19,32 +20,20 @@ export type InputType = 'text' | 'email' | 'password' | 'number' | 'tel' | 'url'
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class CrInput {
+export class CrInput extends Mixin(fieldProps) {
   @Element() el!: HTMLElement;
   @AttachInternals() internals: ElementInternals;
 
   /** Libellé affiché au-dessus du champ. */
   @Prop() label!: string;
-  /** Nom envoyé avec le formulaire. */
-  @Prop({ reflect: true }) name?: string;
   /** Valeur du champ. */
   @Prop({ mutable: true }) value = '';
   /** Type de saisie. */
   @Prop() type: InputType = 'text';
-  /** Texte d'aide, lu par les lecteurs d'écran. */
-  @Prop() hint?: string;
-  /** Message d'erreur ; remplace le message automatique de validation. */
-  @Prop() error?: string;
   /** Texte indicatif affiché quand le champ est vide. */
   @Prop() placeholder?: string;
   /** Indication de remplissage automatique du navigateur. */
   @Prop() autocomplete?: string;
-  /** Rend la saisie obligatoire. */
-  @Prop({ reflect: true }) required = false;
-  /** Désactive le champ. */
-  @Prop({ reflect: true }) disabled = false;
-  /** Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble. */
-  @Prop({ reflect: true }) errorAnimation: ErrorAnimation = 'none';
   /** Affiche une jauge de sécurité sous le champ (pour type="password"). */
   @Prop() strength = false;
   /** Suggestions : la suite de la première qui prolonge la saisie s'affiche en gris ; flèche droite ou clic pour l'accepter. */

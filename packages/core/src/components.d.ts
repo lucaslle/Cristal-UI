@@ -11,6 +11,7 @@ import { BackgroundVariant } from "./components/cr-background/cr-background";
 import { BadgeVariant } from "./components/cr-badge/cr-badge";
 import { BoxDisplay } from "./components/cr-box/cr-box";
 import { ButtonSize, ButtonType, ButtonVariant } from "./components/cr-button/cr-button";
+import { FieldSize } from "./utils/field-props";
 import { ErrorAnimation } from "./utils/field";
 import { CardValue } from "./components/cr-card-input/cr-card-input";
 import { ChartSeries, ChartType } from "./utils/chart-scale";
@@ -35,6 +36,7 @@ export { BackgroundVariant } from "./components/cr-background/cr-background";
 export { BadgeVariant } from "./components/cr-badge/cr-badge";
 export { BoxDisplay } from "./components/cr-box/cr-box";
 export { ButtonSize, ButtonType, ButtonVariant } from "./components/cr-button/cr-button";
+export { FieldSize } from "./utils/field-props";
 export { ErrorAnimation } from "./utils/field";
 export { CardValue } from "./components/cr-card-input/cr-card-input";
 export { ChartSeries, ChartType } from "./utils/chart-scale";
@@ -350,12 +352,12 @@ export namespace Components {
      */
     interface CrCardInput {
         /**
-          * Désactive les champs.
+          * Désactive le champ : ni focus, ni modification, ni envoi.
           * @default false
          */
         "disabled": boolean;
         /**
-          * Message d'erreur ; remplace le message automatique.
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
          */
         "error"?: string;
         /**
@@ -364,7 +366,7 @@ export namespace Components {
          */
         "errorAnimation": ErrorAnimation;
         /**
-          * Texte d'aide, lu par les lecteurs d'écran.
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
          */
         "hint"?: string;
         /**
@@ -377,7 +379,7 @@ export namespace Components {
          */
         "label": string;
         /**
-          * Nom envoyé avec le formulaire (name, name-expiry, name-cvc).
+          * Nom envoyé avec le formulaire.
          */
         "name"?: string;
         /**
@@ -386,10 +388,19 @@ export namespace Components {
          */
         "preview": boolean;
         /**
-          * Rend la saisie obligatoire.
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
           * @default false
          */
         "required": boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
         /**
           * fields : champs classiques ; card : tout se saisit directement sur la carte dessinée.
           * @default 'fields'
@@ -440,12 +451,12 @@ export namespace Components {
          */
         "checked": boolean;
         /**
-          * Désactive la case.
+          * Désactive le champ : ni focus, ni modification, ni envoi.
           * @default false
          */
         "disabled": boolean;
         /**
-          * Message d'erreur ; remplace le message automatique de validation.
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
          */
         "error"?: string;
         /**
@@ -454,7 +465,7 @@ export namespace Components {
          */
         "errorAnimation": ErrorAnimation;
         /**
-          * Texte d'aide, lu par les lecteurs d'écran.
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
          */
         "hint"?: string;
         /**
@@ -471,10 +482,19 @@ export namespace Components {
          */
         "name"?: string;
         /**
-          * Rend la case obligatoire.
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
           * @default false
          */
         "required": boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
         /**
           * Valeur envoyée quand la case est cochée.
           * @default 'on'
@@ -548,15 +568,23 @@ export namespace Components {
      */
     interface CrDatePicker {
         /**
-          * Désactive le champ et le calendrier.
+          * Désactive le champ : ni focus, ni modification, ni envoi.
           * @default false
          */
         "disabled": boolean;
+        /**
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
+         */
+        "error"?: string;
         /**
           * Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble.
           * @default 'none'
          */
         "errorAnimation": ErrorAnimation;
+        /**
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
+         */
+        "hint"?: string;
         /**
           * Libellé affiché au-dessus du champ (obligatoire).
          */
@@ -574,10 +602,19 @@ export namespace Components {
          */
         "name"?: string;
         /**
-          * Rend la date obligatoire.
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
           * @default false
          */
         "required": boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
         /**
           * Date choisie, au format ISO AAAA-MM-JJ ; chaîne vide sans date.
           * @default ''
@@ -677,17 +714,21 @@ export namespace Components {
          */
         "accept"?: string;
         /**
-          * Désactive le champ.
+          * Désactive le champ : ni focus, ni modification, ni envoi.
           * @default false
          */
         "disabled": boolean;
+        /**
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
+         */
+        "error"?: string;
         /**
           * Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble.
           * @default 'none'
          */
         "errorAnimation": ErrorAnimation;
         /**
-          * Texte d'aide (formats, taille), lu par les lecteurs d'écran.
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
          */
         "hint"?: string;
         /**
@@ -700,9 +741,23 @@ export namespace Components {
          */
         "multiple": boolean;
         /**
-          * Nom envoyé avec le formulaire, une fois par fichier.
+          * Nom envoyé avec le formulaire.
          */
         "name"?: string;
+        /**
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
     }
     /**
      * Élément d'un cr-grid-layout. Se déplace par sa poignée ou sa surface et se redimensionne par son coin ou ses bords.
@@ -924,12 +979,12 @@ export namespace Components {
          */
         "completions"?: string[];
         /**
-          * Désactive le champ.
+          * Désactive le champ : ni focus, ni modification, ni envoi.
           * @default false
          */
         "disabled": boolean;
         /**
-          * Message d'erreur ; remplace le message automatique de validation.
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
          */
         "error"?: string;
         /**
@@ -938,7 +993,7 @@ export namespace Components {
          */
         "errorAnimation": ErrorAnimation;
         /**
-          * Texte d'aide, lu par les lecteurs d'écran.
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
          */
         "hint"?: string;
         /**
@@ -954,10 +1009,19 @@ export namespace Components {
          */
         "placeholder"?: string;
         /**
-          * Rend la saisie obligatoire.
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
           * @default false
          */
         "required": boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
         /**
           * Affiche une jauge de sécurité sous le champ (pour type="password").
           * @default false
@@ -1053,12 +1117,12 @@ export namespace Components {
          */
         "animation": 'pop' | 'bounce' | 'stretch' | 'spin' | 'merge' | 'zoom' | 'tint';
         /**
-          * Désactive le champ.
+          * Désactive le champ : ni focus, ni modification, ni envoi.
           * @default false
          */
         "disabled": boolean;
         /**
-          * Message d'erreur ; remplace le message automatique.
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
          */
         "error"?: string;
         /**
@@ -1067,7 +1131,7 @@ export namespace Components {
          */
         "errorAnimation": ErrorAnimation;
         /**
-          * Texte d'aide, lu par les lecteurs d'écran.
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
          */
         "hint"?: string;
         /**
@@ -1084,10 +1148,19 @@ export namespace Components {
          */
         "name"?: string;
         /**
-          * Rend la saisie obligatoire.
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
           * @default false
          */
         "required": boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
         /**
           * Code saisi (chiffres).
           * @default ''
@@ -1184,12 +1257,12 @@ export namespace Components {
          */
         "animation": QuantityAnimation;
         /**
-          * Désactive le sélecteur.
+          * Désactive le champ : ni focus, ni modification, ni envoi.
           * @default false
          */
         "disabled": boolean;
         /**
-          * Message d'erreur ; remplace le message automatique de validation.
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
          */
         "error"?: string;
         /**
@@ -1198,7 +1271,7 @@ export namespace Components {
          */
         "errorAnimation": ErrorAnimation;
         /**
-          * Texte d'aide, lu par les lecteurs d'écran.
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
          */
         "hint"?: string;
         /**
@@ -1219,10 +1292,19 @@ export namespace Components {
          */
         "name"?: string;
         /**
-          * Rend la saisie obligatoire (le champ ne peut pas rester vide).
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
           * @default false
          */
         "required": boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
         /**
           * Écart entre deux valeurs permises ; ses décimales donnent celles du nombre affiché.
           * @default 1
@@ -1239,15 +1321,23 @@ export namespace Components {
      */
     interface CrRadioGroup {
         /**
-          * Désactive le groupe.
+          * Désactive le champ : ni focus, ni modification, ni envoi.
           * @default false
          */
         "disabled": boolean;
+        /**
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
+         */
+        "error"?: string;
         /**
           * Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble.
           * @default 'none'
          */
         "errorAnimation": ErrorAnimation;
+        /**
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
+         */
+        "hint"?: string;
         /**
           * Titre affiché au-dessus des options, et nom du groupe pour les lecteurs d'écran.
          */
@@ -1257,10 +1347,19 @@ export namespace Components {
          */
         "name"?: string;
         /**
-          * Rend le choix obligatoire.
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
           * @default false
          */
         "required": boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
         /**
           * Valeur de l'option choisie ; aucune par défaut.
           * @default ''
@@ -1274,10 +1373,23 @@ export namespace Components {
      */
     interface CrRating {
         /**
-          * Désactive la notation.
+          * Désactive le champ : ni focus, ni modification, ni envoi.
           * @default false
          */
         "disabled": boolean;
+        /**
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
+         */
+        "error"?: string;
+        /**
+          * Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble.
+          * @default 'none'
+         */
+        "errorAnimation": ErrorAnimation;
+        /**
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
+         */
+        "hint"?: string;
         /**
           * Titre affiché au-dessus des étoiles, et nom du groupe pour les lecteurs d'écran (obligatoire).
          */
@@ -1292,10 +1404,19 @@ export namespace Components {
          */
         "name"?: string;
         /**
-          * Affiche la note sans permettre de la changer.
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
           * @default false
          */
         "readonly": boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
         /**
           * Note choisie, de 0 (aucune) à max ; arrondie à l'entier.
           * @default 0
@@ -1308,10 +1429,23 @@ export namespace Components {
      */
     interface CrSearch {
         /**
-          * Désactive le champ.
+          * Désactive le champ : ni focus, ni modification, ni envoi.
           * @default false
          */
         "disabled": boolean;
+        /**
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
+         */
+        "error"?: string;
+        /**
+          * Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble.
+          * @default 'none'
+         */
+        "errorAnimation": ErrorAnimation;
+        /**
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
+         */
+        "hint"?: string;
         /**
           * Nom du champ lu par les lecteurs d'écran (le champ n'a pas de libellé visible).
          */
@@ -1334,9 +1468,23 @@ export namespace Components {
          */
         "placeholderWords"?: string[];
         /**
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
           * Recherches récentes, en puces sous le champ vide ; un clic fait voler la puce dans le champ.
          */
         "recent"?: string[];
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
         /**
           * Texte recherché.
           * @default ''
@@ -1356,23 +1504,50 @@ export namespace Components {
      */
     interface CrSegmented {
         /**
-          * Désactive le contrôle.
+          * Désactive le champ : ni focus, ni modification, ni envoi.
           * @default false
          */
         "disabled": boolean;
+        /**
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
+         */
+        "error"?: string;
+        /**
+          * Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble.
+          * @default 'none'
+         */
+        "errorAnimation": ErrorAnimation;
         /**
           * Segments à la largeur de leur libellé, la pastille change de largeur en glissant ; sinon largeurs égales.
           * @default false
          */
         "fit": boolean;
         /**
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
+         */
+        "hint"?: string;
+        /**
           * Nom lu par les lecteurs d'écran (le contrôle, ou la barre d'onglets, n'a pas de libellé visible).
          */
         "label": string;
         /**
-          * Nom envoyé avec le formulaire ; sans effet en mode onglets.
+          * Nom envoyé avec le formulaire.
          */
         "name"?: string;
+        /**
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
         /**
           * Valeur de l'option choisie ; la première option disponible par défaut. En mode onglets : value du cr-tab-panel choisi, ou à défaut sa position en texte ("0", "1"…).
           * @default ''
@@ -1394,12 +1569,12 @@ export namespace Components {
          */
         "animation": PopupAnimation;
         /**
-          * Désactive la liste.
+          * Désactive le champ : ni focus, ni modification, ni envoi.
           * @default false
          */
         "disabled": boolean;
         /**
-          * Message d'erreur ; remplace le message automatique de validation.
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
          */
         "error"?: string;
         /**
@@ -1408,7 +1583,7 @@ export namespace Components {
          */
         "errorAnimation": ErrorAnimation;
         /**
-          * Texte d'aide, lu par les lecteurs d'écran.
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
          */
         "hint"?: string;
         /**
@@ -1434,12 +1609,17 @@ export namespace Components {
          */
         "placeholder"?: string;
         /**
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
           * Recherche côté serveur (avec searchable) : pas de filtre local, l'application remplace les options à chaque crSearch.
           * @default false
          */
         "remote": boolean;
         /**
-          * Rend le choix obligatoire.
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
           * @default false
          */
         "required": boolean;
@@ -1448,6 +1628,10 @@ export namespace Components {
           * @default false
          */
         "searchable": boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
         /**
           * Valeur de l'option sélectionnée (liste simple).
           * @default ''
@@ -1484,10 +1668,23 @@ export namespace Components {
      */
     interface CrSlider {
         /**
-          * Désactive le curseur.
+          * Désactive le champ : ni focus, ni modification, ni envoi.
           * @default false
          */
         "disabled": boolean;
+        /**
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
+         */
+        "error"?: string;
+        /**
+          * Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble.
+          * @default 'none'
+         */
+        "errorAnimation": ErrorAnimation;
+        /**
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
+         */
+        "hint"?: string;
         /**
           * Libellé affiché au-dessus du curseur (obligatoire).
          */
@@ -1506,6 +1703,20 @@ export namespace Components {
           * Nom envoyé avec le formulaire.
          */
         "name"?: string;
+        /**
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
         /**
           * Écart entre deux valeurs possibles.
           * @default 1
@@ -1594,10 +1805,23 @@ export namespace Components {
          */
         "checked": boolean;
         /**
-          * Désactive l'interrupteur.
+          * Désactive le champ : ni focus, ni modification, ni envoi.
           * @default false
          */
         "disabled": boolean;
+        /**
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
+         */
+        "error"?: string;
+        /**
+          * Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble.
+          * @default 'none'
+         */
+        "errorAnimation": ErrorAnimation;
+        /**
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
+         */
+        "hint"?: string;
         /**
           * Libellé affiché à côté de l'interrupteur.
          */
@@ -1606,6 +1830,20 @@ export namespace Components {
           * Nom envoyé avec le formulaire.
          */
         "name"?: string;
+        /**
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
         /**
           * Valeur envoyée quand l'interrupteur est activé.
           * @default 'on'
@@ -1684,12 +1922,12 @@ export namespace Components {
      */
     interface CrTagInput {
         /**
-          * Désactive le champ.
+          * Désactive le champ : ni focus, ni modification, ni envoi.
           * @default false
          */
         "disabled": boolean;
         /**
-          * Message d'erreur ; remplace le message automatique.
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
          */
         "error"?: string;
         /**
@@ -1698,7 +1936,7 @@ export namespace Components {
          */
         "errorAnimation": ErrorAnimation;
         /**
-          * Texte d'aide, lu par les lecteurs d'écran.
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
          */
         "hint"?: string;
         /**
@@ -1706,7 +1944,7 @@ export namespace Components {
          */
         "label": string;
         /**
-          * Nom envoyé avec le formulaire, une fois par étiquette.
+          * Nom envoyé avec le formulaire.
          */
         "name"?: string;
         /**
@@ -1714,10 +1952,19 @@ export namespace Components {
          */
         "placeholder"?: string;
         /**
-          * Demande au moins une étiquette.
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
           * @default false
          */
         "required": boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
         /**
           * Étiquettes saisies.
           * @default []
@@ -1729,12 +1976,12 @@ export namespace Components {
      */
     interface CrTextarea {
         /**
-          * Désactive le champ.
+          * Désactive le champ : ni focus, ni modification, ni envoi.
           * @default false
          */
         "disabled": boolean;
         /**
-          * Message d'erreur ; remplace le message automatique.
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
          */
         "error"?: string;
         /**
@@ -1743,7 +1990,7 @@ export namespace Components {
          */
         "errorAnimation": ErrorAnimation;
         /**
-          * Texte d'aide, lu par les lecteurs d'écran.
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
          */
         "hint"?: string;
         /**
@@ -1764,7 +2011,12 @@ export namespace Components {
          */
         "placeholder"?: string;
         /**
-          * Rend la saisie obligatoire.
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
           * @default false
          */
         "required": boolean;
@@ -1773,6 +2025,10 @@ export namespace Components {
           * @default 1
          */
         "rows": number;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
         /**
           * Texte saisi.
           * @default ''
@@ -3278,12 +3534,12 @@ declare namespace LocalJSX {
      */
     interface CrCardInput {
         /**
-          * Désactive les champs.
+          * Désactive le champ : ni focus, ni modification, ni envoi.
           * @default false
          */
         "disabled"?: boolean;
         /**
-          * Message d'erreur ; remplace le message automatique.
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
          */
         "error"?: string;
         /**
@@ -3296,7 +3552,7 @@ declare namespace LocalJSX {
          */
         "form"?: string;
         /**
-          * Texte d'aide, lu par les lecteurs d'écran.
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
          */
         "hint"?: string;
         /**
@@ -3309,7 +3565,7 @@ declare namespace LocalJSX {
          */
         "label": string;
         /**
-          * Nom envoyé avec le formulaire (name, name-expiry, name-cvc).
+          * Nom envoyé avec le formulaire.
          */
         "name"?: string;
         /**
@@ -3322,10 +3578,19 @@ declare namespace LocalJSX {
          */
         "preview"?: boolean;
         /**
-          * Rend la saisie obligatoire.
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
           * @default false
          */
         "required"?: boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
         /**
           * fields : champs classiques ; card : tout se saisit directement sur la carte dessinée.
           * @default 'fields'
@@ -3376,12 +3641,12 @@ declare namespace LocalJSX {
          */
         "checked"?: boolean;
         /**
-          * Désactive la case.
+          * Désactive le champ : ni focus, ni modification, ni envoi.
           * @default false
          */
         "disabled"?: boolean;
         /**
-          * Message d'erreur ; remplace le message automatique de validation.
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
          */
         "error"?: string;
         /**
@@ -3394,7 +3659,7 @@ declare namespace LocalJSX {
          */
         "form"?: string;
         /**
-          * Texte d'aide, lu par les lecteurs d'écran.
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
          */
         "hint"?: string;
         /**
@@ -3415,10 +3680,19 @@ declare namespace LocalJSX {
          */
         "onCrChange"?: (event: CrCheckboxCustomEvent<boolean>) => void;
         /**
-          * Rend la case obligatoire.
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
           * @default false
          */
         "required"?: boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
         /**
           * Valeur envoyée quand la case est cochée.
           * @default 'on'
@@ -3504,10 +3778,14 @@ declare namespace LocalJSX {
      */
     interface CrDatePicker {
         /**
-          * Désactive le champ et le calendrier.
+          * Désactive le champ : ni focus, ni modification, ni envoi.
           * @default false
          */
         "disabled"?: boolean;
+        /**
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
+         */
+        "error"?: string;
         /**
           * Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble.
           * @default 'none'
@@ -3517,6 +3795,10 @@ declare namespace LocalJSX {
           * The `id` of a `<form>` element to associate this element with.
          */
         "form"?: string;
+        /**
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
+         */
+        "hint"?: string;
         /**
           * Libellé affiché au-dessus du champ (obligatoire).
          */
@@ -3538,10 +3820,19 @@ declare namespace LocalJSX {
          */
         "onCrChange"?: (event: CrDatePickerCustomEvent<string>) => void;
         /**
-          * Rend la date obligatoire.
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
           * @default false
          */
         "required"?: boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
         /**
           * Date choisie, au format ISO AAAA-MM-JJ ; chaîne vide sans date.
           * @default ''
@@ -3649,10 +3940,14 @@ declare namespace LocalJSX {
          */
         "accept"?: string;
         /**
-          * Désactive le champ.
+          * Désactive le champ : ni focus, ni modification, ni envoi.
           * @default false
          */
         "disabled"?: boolean;
+        /**
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
+         */
+        "error"?: string;
         /**
           * Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble.
           * @default 'none'
@@ -3663,7 +3958,7 @@ declare namespace LocalJSX {
          */
         "form"?: string;
         /**
-          * Texte d'aide (formats, taille), lu par les lecteurs d'écran.
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
          */
         "hint"?: string;
         /**
@@ -3676,13 +3971,27 @@ declare namespace LocalJSX {
          */
         "multiple"?: boolean;
         /**
-          * Nom envoyé avec le formulaire, une fois par fichier.
+          * Nom envoyé avec le formulaire.
          */
         "name"?: string;
         /**
           * Émis quand la liste des fichiers change ; detail : les fichiers.
          */
         "onCrChange"?: (event: CrFileUploadCustomEvent<File[]>) => void;
+        /**
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
     }
     /**
      * Élément d'un cr-grid-layout. Se déplace par sa poignée ou sa surface et se redimensionne par son coin ou ses bords.
@@ -3924,12 +4233,12 @@ declare namespace LocalJSX {
          */
         "completions"?: string[];
         /**
-          * Désactive le champ.
+          * Désactive le champ : ni focus, ni modification, ni envoi.
           * @default false
          */
         "disabled"?: boolean;
         /**
-          * Message d'erreur ; remplace le message automatique de validation.
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
          */
         "error"?: string;
         /**
@@ -3942,7 +4251,7 @@ declare namespace LocalJSX {
          */
         "form"?: string;
         /**
-          * Texte d'aide, lu par les lecteurs d'écran.
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
          */
         "hint"?: string;
         /**
@@ -3966,10 +4275,19 @@ declare namespace LocalJSX {
          */
         "placeholder"?: string;
         /**
-          * Rend la saisie obligatoire.
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
           * @default false
          */
         "required"?: boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
         /**
           * Affiche une jauge de sécurité sous le champ (pour type="password").
           * @default false
@@ -4069,12 +4387,12 @@ declare namespace LocalJSX {
          */
         "animation"?: 'pop' | 'bounce' | 'stretch' | 'spin' | 'merge' | 'zoom' | 'tint';
         /**
-          * Désactive le champ.
+          * Désactive le champ : ni focus, ni modification, ni envoi.
           * @default false
          */
         "disabled"?: boolean;
         /**
-          * Message d'erreur ; remplace le message automatique.
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
          */
         "error"?: string;
         /**
@@ -4087,7 +4405,7 @@ declare namespace LocalJSX {
          */
         "form"?: string;
         /**
-          * Texte d'aide, lu par les lecteurs d'écran.
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
          */
         "hint"?: string;
         /**
@@ -4112,10 +4430,19 @@ declare namespace LocalJSX {
          */
         "onCrInput"?: (event: CrOtpCustomEvent<string>) => void;
         /**
-          * Rend la saisie obligatoire.
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
           * @default false
          */
         "required"?: boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
         /**
           * Code saisi (chiffres).
           * @default ''
@@ -4220,12 +4547,12 @@ declare namespace LocalJSX {
          */
         "animation"?: QuantityAnimation;
         /**
-          * Désactive le sélecteur.
+          * Désactive le champ : ni focus, ni modification, ni envoi.
           * @default false
          */
         "disabled"?: boolean;
         /**
-          * Message d'erreur ; remplace le message automatique de validation.
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
          */
         "error"?: string;
         /**
@@ -4238,7 +4565,7 @@ declare namespace LocalJSX {
          */
         "form"?: string;
         /**
-          * Texte d'aide, lu par les lecteurs d'écran.
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
          */
         "hint"?: string;
         /**
@@ -4267,10 +4594,19 @@ declare namespace LocalJSX {
          */
         "onCrInput"?: (event: CrQuantityCustomEvent<number | undefined>) => void;
         /**
-          * Rend la saisie obligatoire (le champ ne peut pas rester vide).
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
           * @default false
          */
         "required"?: boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
         /**
           * Écart entre deux valeurs permises ; ses décimales donnent celles du nombre affiché.
           * @default 1
@@ -4287,10 +4623,14 @@ declare namespace LocalJSX {
      */
     interface CrRadioGroup {
         /**
-          * Désactive le groupe.
+          * Désactive le champ : ni focus, ni modification, ni envoi.
           * @default false
          */
         "disabled"?: boolean;
+        /**
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
+         */
+        "error"?: string;
         /**
           * Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble.
           * @default 'none'
@@ -4300,6 +4640,10 @@ declare namespace LocalJSX {
           * The `id` of a `<form>` element to associate this element with.
          */
         "form"?: string;
+        /**
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
+         */
+        "hint"?: string;
         /**
           * Titre affiché au-dessus des options, et nom du groupe pour les lecteurs d'écran.
          */
@@ -4313,10 +4657,19 @@ declare namespace LocalJSX {
          */
         "onCrChange"?: (event: CrRadioGroupCustomEvent<string>) => void;
         /**
-          * Rend le choix obligatoire.
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
           * @default false
          */
         "required"?: boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
         /**
           * Valeur de l'option choisie ; aucune par défaut.
           * @default ''
@@ -4330,14 +4683,27 @@ declare namespace LocalJSX {
      */
     interface CrRating {
         /**
-          * Désactive la notation.
+          * Désactive le champ : ni focus, ni modification, ni envoi.
           * @default false
          */
         "disabled"?: boolean;
         /**
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
+         */
+        "error"?: string;
+        /**
+          * Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble.
+          * @default 'none'
+         */
+        "errorAnimation"?: ErrorAnimation;
+        /**
           * The `id` of a `<form>` element to associate this element with.
          */
         "form"?: string;
+        /**
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
+         */
+        "hint"?: string;
         /**
           * Titre affiché au-dessus des étoiles, et nom du groupe pour les lecteurs d'écran (obligatoire).
          */
@@ -4356,10 +4722,19 @@ declare namespace LocalJSX {
          */
         "onCrChange"?: (event: CrRatingCustomEvent<number>) => void;
         /**
-          * Affiche la note sans permettre de la changer.
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
           * @default false
          */
         "readonly"?: boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
         /**
           * Note choisie, de 0 (aucune) à max ; arrondie à l'entier.
           * @default 0
@@ -4372,14 +4747,27 @@ declare namespace LocalJSX {
      */
     interface CrSearch {
         /**
-          * Désactive le champ.
+          * Désactive le champ : ni focus, ni modification, ni envoi.
           * @default false
          */
         "disabled"?: boolean;
         /**
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
+         */
+        "error"?: string;
+        /**
+          * Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble.
+          * @default 'none'
+         */
+        "errorAnimation"?: ErrorAnimation;
+        /**
           * The `id` of a `<form>` element to associate this element with.
          */
         "form"?: string;
+        /**
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
+         */
+        "hint"?: string;
         /**
           * Nom du champ lu par les lecteurs d'écran (le champ n'a pas de libellé visible).
          */
@@ -4410,9 +4798,23 @@ declare namespace LocalJSX {
          */
         "placeholderWords"?: string[];
         /**
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
           * Recherches récentes, en puces sous le champ vide ; un clic fait voler la puce dans le champ.
          */
         "recent"?: string[];
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
         /**
           * Texte recherché.
           * @default ''
@@ -4432,10 +4834,19 @@ declare namespace LocalJSX {
      */
     interface CrSegmented {
         /**
-          * Désactive le contrôle.
+          * Désactive le champ : ni focus, ni modification, ni envoi.
           * @default false
          */
         "disabled"?: boolean;
+        /**
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
+         */
+        "error"?: string;
+        /**
+          * Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble.
+          * @default 'none'
+         */
+        "errorAnimation"?: ErrorAnimation;
         /**
           * Segments à la largeur de leur libellé, la pastille change de largeur en glissant ; sinon largeurs égales.
           * @default false
@@ -4446,17 +4857,35 @@ declare namespace LocalJSX {
          */
         "form"?: string;
         /**
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
+         */
+        "hint"?: string;
+        /**
           * Nom lu par les lecteurs d'écran (le contrôle, ou la barre d'onglets, n'a pas de libellé visible).
          */
         "label": string;
         /**
-          * Nom envoyé avec le formulaire ; sans effet en mode onglets.
+          * Nom envoyé avec le formulaire.
          */
         "name"?: string;
         /**
           * Émis quand l'option (ou l'onglet) choisie change ; detail : sa valeur.
          */
         "onCrChange"?: (event: CrSegmentedCustomEvent<string>) => void;
+        /**
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
         /**
           * Valeur de l'option choisie ; la première option disponible par défaut. En mode onglets : value du cr-tab-panel choisi, ou à défaut sa position en texte ("0", "1"…).
           * @default ''
@@ -4478,12 +4907,12 @@ declare namespace LocalJSX {
          */
         "animation"?: PopupAnimation;
         /**
-          * Désactive la liste.
+          * Désactive le champ : ni focus, ni modification, ni envoi.
           * @default false
          */
         "disabled"?: boolean;
         /**
-          * Message d'erreur ; remplace le message automatique de validation.
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
          */
         "error"?: string;
         /**
@@ -4496,7 +4925,7 @@ declare namespace LocalJSX {
          */
         "form"?: string;
         /**
-          * Texte d'aide, lu par les lecteurs d'écran.
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
          */
         "hint"?: string;
         /**
@@ -4530,12 +4959,17 @@ declare namespace LocalJSX {
          */
         "placeholder"?: string;
         /**
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
           * Recherche côté serveur (avec searchable) : pas de filtre local, l'application remplace les options à chaque crSearch.
           * @default false
          */
         "remote"?: boolean;
         /**
-          * Rend le choix obligatoire.
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
           * @default false
          */
         "required"?: boolean;
@@ -4544,6 +4978,10 @@ declare namespace LocalJSX {
           * @default false
          */
         "searchable"?: boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
         /**
           * Valeur de l'option sélectionnée (liste simple).
           * @default ''
@@ -4580,14 +5018,27 @@ declare namespace LocalJSX {
      */
     interface CrSlider {
         /**
-          * Désactive le curseur.
+          * Désactive le champ : ni focus, ni modification, ni envoi.
           * @default false
          */
         "disabled"?: boolean;
         /**
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
+         */
+        "error"?: string;
+        /**
+          * Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble.
+          * @default 'none'
+         */
+        "errorAnimation"?: ErrorAnimation;
+        /**
           * The `id` of a `<form>` element to associate this element with.
          */
         "form"?: string;
+        /**
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
+         */
+        "hint"?: string;
         /**
           * Libellé affiché au-dessus du curseur (obligatoire).
          */
@@ -4614,6 +5065,20 @@ declare namespace LocalJSX {
           * Émis pendant le glissement, à chaque nouvelle valeur ; detail : la valeur.
          */
         "onCrInput"?: (event: CrSliderCustomEvent<number>) => void;
+        /**
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
         /**
           * Écart entre deux valeurs possibles.
           * @default 1
@@ -4698,14 +5163,27 @@ declare namespace LocalJSX {
          */
         "checked"?: boolean;
         /**
-          * Désactive l'interrupteur.
+          * Désactive le champ : ni focus, ni modification, ni envoi.
           * @default false
          */
         "disabled"?: boolean;
         /**
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
+         */
+        "error"?: string;
+        /**
+          * Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble.
+          * @default 'none'
+         */
+        "errorAnimation"?: ErrorAnimation;
+        /**
           * The `id` of a `<form>` element to associate this element with.
          */
         "form"?: string;
+        /**
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
+         */
+        "hint"?: string;
         /**
           * Libellé affiché à côté de l'interrupteur.
          */
@@ -4718,6 +5196,20 @@ declare namespace LocalJSX {
           * Émis quand l'interrupteur change ; detail : l'état activé.
          */
         "onCrChange"?: (event: CrSwitchCustomEvent<boolean>) => void;
+        /**
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
         /**
           * Valeur envoyée quand l'interrupteur est activé.
           * @default 'on'
@@ -4812,12 +5304,12 @@ declare namespace LocalJSX {
      */
     interface CrTagInput {
         /**
-          * Désactive le champ.
+          * Désactive le champ : ni focus, ni modification, ni envoi.
           * @default false
          */
         "disabled"?: boolean;
         /**
-          * Message d'erreur ; remplace le message automatique.
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
          */
         "error"?: string;
         /**
@@ -4830,7 +5322,7 @@ declare namespace LocalJSX {
          */
         "form"?: string;
         /**
-          * Texte d'aide, lu par les lecteurs d'écran.
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
          */
         "hint"?: string;
         /**
@@ -4838,7 +5330,7 @@ declare namespace LocalJSX {
          */
         "label": string;
         /**
-          * Nom envoyé avec le formulaire, une fois par étiquette.
+          * Nom envoyé avec le formulaire.
          */
         "name"?: string;
         /**
@@ -4850,10 +5342,19 @@ declare namespace LocalJSX {
          */
         "placeholder"?: string;
         /**
-          * Demande au moins une étiquette.
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
           * @default false
          */
         "required"?: boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
         /**
           * Étiquettes saisies.
           * @default []
@@ -4865,12 +5366,12 @@ declare namespace LocalJSX {
      */
     interface CrTextarea {
         /**
-          * Désactive le champ.
+          * Désactive le champ : ni focus, ni modification, ni envoi.
           * @default false
          */
         "disabled"?: boolean;
         /**
-          * Message d'erreur ; remplace le message automatique.
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
          */
         "error"?: string;
         /**
@@ -4883,7 +5384,7 @@ declare namespace LocalJSX {
          */
         "form"?: string;
         /**
-          * Texte d'aide, lu par les lecteurs d'écran.
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
          */
         "hint"?: string;
         /**
@@ -4908,7 +5409,12 @@ declare namespace LocalJSX {
          */
         "placeholder"?: string;
         /**
-          * Rend la saisie obligatoire.
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
           * @default false
          */
         "required"?: boolean;
@@ -4917,6 +5423,10 @@ declare namespace LocalJSX {
           * @default 1
          */
         "rows"?: number;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
         /**
           * Texte saisi.
           * @default ''
@@ -5068,13 +5578,15 @@ declare namespace LocalJSX {
         "fullWidth": boolean;
     }
     interface CrCardInputAttributes {
-        "label": string;
         "name": string;
         "hint": string;
         "error": string;
         "required": boolean;
         "disabled": boolean;
+        "readonly": boolean;
+        "size": FieldSize;
         "errorAnimation": ErrorAnimation;
+        "label": string;
         "preview": boolean;
         "holder": boolean;
         "variant": 'fields' | 'card';
@@ -5085,16 +5597,18 @@ declare namespace LocalJSX {
         "type": ChartType;
     }
     interface CrCheckboxAttributes {
-        "label": string;
         "name": string;
-        "value": string;
-        "checked": boolean;
-        "indeterminate": boolean;
         "hint": string;
         "error": string;
         "required": boolean;
         "disabled": boolean;
+        "readonly": boolean;
+        "size": FieldSize;
         "errorAnimation": ErrorAnimation;
+        "label": string;
+        "value": string;
+        "checked": boolean;
+        "indeterminate": boolean;
     }
     interface CrCodeBlockAttributes {
         "code": string;
@@ -5112,14 +5626,18 @@ declare namespace LocalJSX {
         "cancelLabel": string;
     }
     interface CrDatePickerAttributes {
-        "label": string;
         "name": string;
+        "hint": string;
+        "error": string;
+        "required": boolean;
+        "disabled": boolean;
+        "readonly": boolean;
+        "size": FieldSize;
+        "errorAnimation": ErrorAnimation;
+        "label": string;
         "value": string;
         "min": string;
         "max": string;
-        "required": boolean;
-        "disabled": boolean;
-        "errorAnimation": ErrorAnimation;
     }
     interface CrDialogAttributes {
         "open": boolean;
@@ -5142,13 +5660,17 @@ declare namespace LocalJSX {
         "illustration": 'none' | 'search' | 'inbox' | 'error';
     }
     interface CrFileUploadAttributes {
-        "label": string;
-        "hint": string;
         "name": string;
+        "hint": string;
+        "error": string;
+        "required": boolean;
+        "disabled": boolean;
+        "readonly": boolean;
+        "size": FieldSize;
+        "errorAnimation": ErrorAnimation;
+        "label": string;
         "accept": string;
         "multiple": boolean;
-        "disabled": boolean;
-        "errorAnimation": ErrorAnimation;
     }
     interface CrGridItemAttributes {
         "label": string;
@@ -5198,17 +5720,19 @@ declare namespace LocalJSX {
         "alt": string;
     }
     interface CrInputAttributes {
-        "label": string;
         "name": string;
-        "value": string;
-        "type": InputType;
         "hint": string;
         "error": string;
-        "placeholder": string;
-        "autocomplete": string;
         "required": boolean;
         "disabled": boolean;
+        "readonly": boolean;
+        "size": FieldSize;
         "errorAnimation": ErrorAnimation;
+        "label": string;
+        "value": string;
+        "type": InputType;
+        "placeholder": string;
+        "autocomplete": string;
         "strength": boolean;
     }
     interface CrKbdAttributes {
@@ -5230,15 +5754,17 @@ declare namespace LocalJSX {
         "animation": NumberAnimation;
     }
     interface CrOtpAttributes {
-        "label": string;
         "name": string;
-        "value": string;
-        "length": number;
         "hint": string;
         "error": string;
         "required": boolean;
         "disabled": boolean;
+        "readonly": boolean;
+        "size": FieldSize;
         "errorAnimation": ErrorAnimation;
+        "label": string;
+        "value": string;
+        "length": number;
         "animation": 'pop' | 'bounce' | 'stretch' | 'spin' | 'merge' | 'zoom' | 'tint';
     }
     interface CrPaginationAttributes {
@@ -5261,66 +5787,91 @@ declare namespace LocalJSX {
         "label": string;
     }
     interface CrQuantityAttributes {
-        "label": string;
         "name": string;
-        "value": number;
-        "min": number;
-        "max": number;
-        "step": number;
         "hint": string;
         "error": string;
         "required": boolean;
         "disabled": boolean;
+        "readonly": boolean;
+        "size": FieldSize;
         "errorAnimation": ErrorAnimation;
+        "label": string;
+        "value": number;
+        "min": number;
+        "max": number;
+        "step": number;
         "animation": QuantityAnimation;
     }
     interface CrRadioGroupAttributes {
-        "label": string;
         "name": string;
-        "value": string;
+        "hint": string;
+        "error": string;
         "required": boolean;
         "disabled": boolean;
+        "readonly": boolean;
+        "size": FieldSize;
         "errorAnimation": ErrorAnimation;
+        "label": string;
+        "value": string;
     }
     interface CrRatingAttributes {
-        "label": string;
         "name": string;
-        "value": number;
-        "max": number;
+        "hint": string;
+        "error": string;
+        "required": boolean;
         "disabled": boolean;
         "readonly": boolean;
+        "size": FieldSize;
+        "errorAnimation": ErrorAnimation;
+        "label": string;
+        "value": number;
+        "max": number;
     }
     interface CrSearchAttributes {
-        "label": string;
         "name": string;
+        "hint": string;
+        "error": string;
+        "required": boolean;
+        "disabled": boolean;
+        "readonly": boolean;
+        "size": FieldSize;
+        "errorAnimation": ErrorAnimation;
+        "label": string;
         "value": string;
         "placeholder": string;
         "noResults": boolean;
         "variant": 'outline' | 'filled' | 'underline' | 'expand';
-        "disabled": boolean;
     }
     interface CrSegmentedAttributes {
-        "label": string;
         "name": string;
+        "hint": string;
+        "error": string;
+        "required": boolean;
+        "disabled": boolean;
+        "readonly": boolean;
+        "size": FieldSize;
+        "errorAnimation": ErrorAnimation;
+        "label": string;
         "value": string;
         "variant": 'thumb' | 'clip' | 'underline' | 'outline';
         "fit": boolean;
-        "disabled": boolean;
     }
     interface CrSelectAttributes {
-        "label": string;
         "name": string;
+        "hint": string;
+        "error": string;
+        "required": boolean;
+        "disabled": boolean;
+        "readonly": boolean;
+        "size": FieldSize;
+        "errorAnimation": ErrorAnimation;
+        "label": string;
         "value": string;
         "multiple": boolean;
         "searchable": boolean;
         "remote": boolean;
         "loading": boolean;
         "placeholder": string;
-        "hint": string;
-        "error": string;
-        "required": boolean;
-        "disabled": boolean;
-        "errorAnimation": ErrorAnimation;
         "animation": PopupAnimation;
     }
     interface CrSkeletonAttributes {
@@ -5329,13 +5880,19 @@ declare namespace LocalJSX {
         "height": string;
     }
     interface CrSliderAttributes {
-        "label": string;
         "name": string;
+        "hint": string;
+        "error": string;
+        "required": boolean;
+        "disabled": boolean;
+        "readonly": boolean;
+        "size": FieldSize;
+        "errorAnimation": ErrorAnimation;
+        "label": string;
         "min": number;
         "max": number;
         "step": number;
         "value": number;
-        "disabled": boolean;
     }
     interface CrSparklineAttributes {
         "label": string;
@@ -5351,11 +5908,17 @@ declare namespace LocalJSX {
         "label": string;
     }
     interface CrSwitchAttributes {
-        "label": string;
         "name": string;
+        "hint": string;
+        "error": string;
+        "required": boolean;
+        "disabled": boolean;
+        "readonly": boolean;
+        "size": FieldSize;
+        "errorAnimation": ErrorAnimation;
+        "label": string;
         "value": string;
         "checked": boolean;
-        "disabled": boolean;
     }
     interface CrTabPanelAttributes {
         "label": string;
@@ -5370,27 +5933,31 @@ declare namespace LocalJSX {
         "selectable": boolean;
     }
     interface CrTagInputAttributes {
-        "label": string;
         "name": string;
-        "placeholder": string;
         "hint": string;
         "error": string;
         "required": boolean;
         "disabled": boolean;
+        "readonly": boolean;
+        "size": FieldSize;
         "errorAnimation": ErrorAnimation;
+        "label": string;
+        "placeholder": string;
     }
     interface CrTextareaAttributes {
-        "label": string;
         "name": string;
+        "hint": string;
+        "error": string;
+        "required": boolean;
+        "disabled": boolean;
+        "readonly": boolean;
+        "size": FieldSize;
+        "errorAnimation": ErrorAnimation;
+        "label": string;
         "value": string;
         "rows": number;
         "maxRows": number;
-        "hint": string;
-        "error": string;
         "placeholder": string;
-        "required": boolean;
-        "disabled": boolean;
-        "errorAnimation": ErrorAnimation;
     }
     interface CrThemeToggleAttributes {
         "theme": Theme;

@@ -31,9 +31,9 @@ Règle pour toutes les tâches : chaque fichier source reste sous 200 lignes ; a
 
 **Purpose**: passer `@cristal-ui/core` en ES2022, la condition du Mixin (research R1).
 
-- [ ] T001 Passer `target` et `lib` de `es2017` à `es2022` dans packages/core/tsconfig.json
-- [ ] T002 Construire tokens, core et react, puis lancer `vitest run --maxWorkers=2` (packages/core) et toute la suite e2e (playground/next, dont tests/ssr.spec.ts) ; corriger toute régression due à la nouvelle cible avant d'aller plus loin
-- [ ] T003 [P] Créer .changeset/apis-formulaire-uniformes.md : `minor` pour `@cristal-ui/core` et `@cristal-ui/react`, résumé des réglages communs et mention de la cible ES2022 (navigateurs à jour, Safari 16 ou plus)
+- [X] T001 Passer `target` et `lib` de `es2017` à `es2022` dans packages/core/tsconfig.json
+- [X] T002 Construire tokens, core et react, puis lancer `vitest run --maxWorkers=2` (packages/core) et toute la suite e2e (playground/next, dont tests/ssr.spec.ts) ; corriger toute régression due à la nouvelle cible avant d'aller plus loin
+- [X] T003 [P] Créer .changeset/apis-formulaire-uniformes.md : `minor` pour `@cristal-ui/core` et `@cristal-ui/react`, résumé des réglages communs et mention de la cible ES2022 (navigateurs à jour, Safari 16 ou plus)
 
 ---
 
@@ -43,33 +43,33 @@ Règle pour toutes les tâches : chaque fichier source reste sous 200 lignes ; a
 
 **⚠️ CRITICAL**: aucune user story ne commence avant la fin de cette phase.
 
-- [ ] T004 Créer le Mixin `fieldProps` dans packages/core/src/utils/field-props.ts. Il déclare, avec leur commentaire de doc en français :
+- [X] T004 Créer le Mixin `fieldProps` dans packages/core/src/utils/field-props.ts. Il déclare, avec leur commentaire de doc en français :
   - `name?: string` (reflété) ;
   - `hint?: string` ;
   - `error?: string`, avec la règle « Non vide : champ invalide (`customError`) ; vide : retour à la validation automatique » ;
   - `required = false`, `disabled = false` et `readonly = false` (reflétés) ;
   - `size?: 's' | 'm' | 'l'` (reflété, sans défaut) ;
   - `errorAnimation: ErrorAnimation = 'none'` (reflété).
-- [ ] T005 Faire étendre `Mixin(fieldProps)` à cr-input, le modèle, et retirer ses `@Prop` en double, dans packages/core/src/components/cr-input/cr-input.tsx
-- [ ] T006 [P] Même migration pour packages/core/src/components/cr-textarea/cr-textarea.tsx
-- [ ] T007 [P] Même migration pour packages/core/src/components/cr-select/cr-select.tsx
-- [ ] T008 [P] Même migration pour packages/core/src/components/cr-checkbox/cr-checkbox.tsx
-- [ ] T009 [P] Même migration pour packages/core/src/components/cr-switch/cr-switch.tsx
-- [ ] T010 [P] Même migration pour packages/core/src/components/cr-radio-group/cr-radio-group.tsx
-- [ ] T011 [P] Même migration pour packages/core/src/components/cr-slider/cr-slider.tsx
-- [ ] T012 [P] Même migration pour packages/core/src/components/cr-rating/cr-rating.tsx (son `readonly` actuel passe au Mixin, même nom et même comportement)
-- [ ] T013 [P] Même migration pour packages/core/src/components/cr-quantity/cr-quantity.tsx
-- [ ] T014 [P] Même migration pour packages/core/src/components/cr-otp/cr-otp.tsx
-- [ ] T015 [P] Même migration pour packages/core/src/components/cr-date-picker/cr-date-picker.tsx
-- [ ] T016 [P] Même migration pour packages/core/src/components/cr-file-upload/cr-file-upload.tsx
-- [ ] T017 [P] Même migration pour packages/core/src/components/cr-tag-input/cr-tag-input.tsx
-- [ ] T018 [P] Même migration pour packages/core/src/components/cr-card-input/cr-card-input.tsx
-- [ ] T019 [P] Même migration pour packages/core/src/components/cr-search/cr-search.tsx
-- [ ] T020 [P] Même migration pour packages/core/src/components/cr-segmented/cr-segmented.tsx
-- [ ] T021 [P] Test unitaire packages/core/test/field-props.test.ts : les interfaces des 16 champs dans packages/core/src/components.d.ts déclarent toutes `name`, `hint`, `error`, `required`, `disabled`, `readonly`, `size` et `errorAnimation` (SC-001)
-- [ ] T022 [P] Créer la démo playground/next/app/fields-common-demo.tsx (les 16 champs dans un `<form data-testid="fields-form">`, chacun avec `label` et `name`, plus un `cr-button` de même taille) et l'ajouter à playground/next/app/page.tsx
-- [ ] T023 [P] Créer l'aide e2e playground/next/tests/fields.ts : la liste des 16 champs, avec pour chacun le sélecteur, l'élément qui reçoit le focus et une action qui change la valeur au clavier ou à la souris
-- [ ] T024 Construire core et react, relancer toute la suite e2e : les tests existants passent sans modification (SC-006)
+- [X] T005 Faire étendre `Mixin(fieldProps)` à cr-input, le modèle, et retirer ses `@Prop` en double, dans packages/core/src/components/cr-input/cr-input.tsx
+- [X] T006 [P] Même migration pour packages/core/src/components/cr-textarea/cr-textarea.tsx
+- [X] T007 [P] Même migration pour packages/core/src/components/cr-select/cr-select.tsx
+- [X] T008 [P] Même migration pour packages/core/src/components/cr-checkbox/cr-checkbox.tsx
+- [X] T009 [P] Même migration pour packages/core/src/components/cr-switch/cr-switch.tsx
+- [X] T010 [P] Même migration pour packages/core/src/components/cr-radio-group/cr-radio-group.tsx
+- [X] T011 [P] Même migration pour packages/core/src/components/cr-slider/cr-slider.tsx
+- [X] T012 [P] Même migration pour packages/core/src/components/cr-rating/cr-rating.tsx (son `readonly` actuel passe au Mixin, même nom et même comportement)
+- [X] T013 [P] Même migration pour packages/core/src/components/cr-quantity/cr-quantity.tsx
+- [X] T014 [P] Même migration pour packages/core/src/components/cr-otp/cr-otp.tsx
+- [X] T015 [P] Même migration pour packages/core/src/components/cr-date-picker/cr-date-picker.tsx
+- [X] T016 [P] Même migration pour packages/core/src/components/cr-file-upload/cr-file-upload.tsx
+- [X] T017 [P] Même migration pour packages/core/src/components/cr-tag-input/cr-tag-input.tsx
+- [X] T018 [P] Même migration pour packages/core/src/components/cr-card-input/cr-card-input.tsx
+- [X] T019 [P] Même migration pour packages/core/src/components/cr-search/cr-search.tsx
+- [X] T020 [P] Même migration pour packages/core/src/components/cr-segmented/cr-segmented.tsx
+- [X] T021 [P] Test unitaire packages/core/test/field-props.test.ts : les interfaces des 16 champs dans packages/core/src/components.d.ts déclarent toutes `name`, `hint`, `error`, `required`, `disabled`, `readonly`, `size` et `errorAnimation` (SC-001)
+- [X] T022 [P] Créer la démo playground/next/app/fields-common-demo.tsx (les 16 champs dans un `<form data-testid="fields-form">`, chacun avec `label` et `name`, plus un `cr-button` de même taille), servie sur une page à part, playground/next/app/champs/page.tsx, avec son propre marqueur d'hydratation. Sur l'accueil, elle entrait en collision avec les tests existants qui ciblent les champs par nom
+- [X] T023 [P] Créer l'aide e2e playground/next/tests/fields.ts : la liste des 16 champs, avec pour chacun le sélecteur, l'élément qui reçoit le focus et une action qui change la valeur au clavier ou à la souris
+- [X] T024 Construire core et react, relancer toute la suite e2e : les tests existants passent sans modification (SC-006)
 
 **Checkpoint**: les 16 champs exposent les réglages communs (sans effet visible pour l'instant sur ceux qui ne les utilisaient pas encore).
 

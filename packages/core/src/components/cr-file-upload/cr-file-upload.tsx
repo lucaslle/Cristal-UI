@@ -1,6 +1,7 @@
-import { AttachInternals, Component, Element, Event, EventEmitter, Prop, State, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, EventEmitter, Mixin, Prop, State, h } from '@stencil/core';
+import { fieldProps } from '../../utils/field-props';
 import { replayError } from '../../utils/field-error';
-import { FieldHeader, describedBy, ErrorAnimation } from '../../utils/field';
+import { FieldHeader, describedBy } from '../../utils/field';
 import { FileList, accepts, sameFile } from '../../utils/file-upload';
 import { t } from '../../utils/i18n';
 
@@ -20,24 +21,16 @@ import { t } from '../../utils/i18n';
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class CrFileUpload {
+export class CrFileUpload extends Mixin(fieldProps) {
   @Element() el!: HTMLCrFileUploadElement;
   @AttachInternals() internals: ElementInternals;
 
   /** Libellé affiché au-dessus de la zone (obligatoire). */
   @Prop() label!: string;
-  /** Texte d'aide (formats, taille), lu par les lecteurs d'écran. */
-  @Prop() hint?: string;
-  /** Nom envoyé avec le formulaire, une fois par fichier. */
-  @Prop({ reflect: true }) name?: string;
   /** Types acceptés, comme l'attribut accept natif (« .pdf,image/* ») ; appliqué aussi aux fichiers déposés. */
   @Prop() accept?: string;
   /** Plusieurs fichiers ; sinon un nouveau fichier remplace le précédent. */
   @Prop() multiple = false;
-  /** Désactive le champ. */
-  @Prop({ reflect: true }) disabled = false;
-  /** Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble. */
-  @Prop({ reflect: true }) errorAnimation: ErrorAnimation = 'none';
 
   /** Émis quand la liste des fichiers change ; detail : les fichiers. */
   @Event() crChange: EventEmitter<File[]>;

@@ -1,4 +1,5 @@
-import { AttachInternals, Component, Element, Event, EventEmitter, Prop, State, Watch, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, EventEmitter, Mixin, Prop, State, Watch, h } from '@stencil/core';
+import { fieldProps } from '../../utils/field-props';
 import { t } from '../../utils/i18n';
 import { ClockIcon, MorphIcon, NoResults, flyTo } from '../../utils/search-views';
 
@@ -22,14 +23,12 @@ const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').match
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class CrSearch {
+export class CrSearch extends Mixin(fieldProps) {
   @Element() el!: HTMLCrSearchElement;
   @AttachInternals() internals: ElementInternals;
 
   /** Nom du champ lu par les lecteurs d'écran (le champ n'a pas de libellé visible). */
   @Prop() label!: string;
-  /** Nom envoyé avec le formulaire. */
-  @Prop({ reflect: true }) name?: string;
   /** Texte recherché. */
   @Prop({ mutable: true }) value = '';
   /** Texte indicatif affiché quand le champ est vide (« Rechercher »). */
@@ -45,8 +44,6 @@ export class CrSearch {
    * ou expand (bouton loupe rond qui s'ouvre en champ quand on y entre).
    */
   @Prop({ reflect: true }) variant: 'outline' | 'filled' | 'underline' | 'expand' = 'outline';
-  /** Désactive le champ. */
-  @Prop({ reflect: true }) disabled = false;
 
   /** Émis à chaque frappe, au choix d'une recherche récente et à l'effacement ; detail : le texte. */
   @Event() crInput: EventEmitter<string>;

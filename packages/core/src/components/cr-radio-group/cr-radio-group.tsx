@@ -1,5 +1,6 @@
-import { AttachInternals, Build, Component, Element, Event, EventEmitter, Listen, Prop, State, h } from '@stencil/core';
-import { FieldText, RequiredMark, ErrorAnimation } from '../../utils/field';
+import { AttachInternals, Build, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, h } from '@stencil/core';
+import { fieldProps } from '../../utils/field-props';
+import { FieldText, RequiredMark } from '../../utils/field';
 import { t } from '../../utils/i18n';
 import { ListOption, readOptions, watchOptions } from '../../utils/listbox';
 import { handleInvalid } from '../../utils/validation';
@@ -17,22 +18,14 @@ import { handleInvalid } from '../../utils/validation';
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class CrRadioGroup {
+export class CrRadioGroup extends Mixin(fieldProps) {
   @Element() el!: HTMLCrRadioGroupElement;
   @AttachInternals() internals: ElementInternals;
 
   /** Titre affiché au-dessus des options, et nom du groupe pour les lecteurs d'écran. */
   @Prop() label!: string;
-  /** Nom envoyé avec le formulaire. */
-  @Prop({ reflect: true }) name?: string;
   /** Valeur de l'option choisie ; aucune par défaut. */
   @Prop({ mutable: true }) value = '';
-  /** Rend le choix obligatoire. */
-  @Prop({ reflect: true }) required = false;
-  /** Désactive le groupe. */
-  @Prop({ reflect: true }) disabled = false;
-  /** Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble. */
-  @Prop({ reflect: true }) errorAnimation: ErrorAnimation = 'none';
 
   /** Émis quand l'option choisie change ; detail : sa valeur. */
   @Event() crChange: EventEmitter<string>;

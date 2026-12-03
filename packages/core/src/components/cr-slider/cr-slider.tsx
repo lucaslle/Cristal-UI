@@ -1,4 +1,5 @@
-import { AttachInternals, Component, Element, Event, EventEmitter, Prop, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, EventEmitter, Mixin, Prop, h } from '@stencil/core';
+import { fieldProps } from '../../utils/field-props';
 import { t } from '../../utils/i18n';
 
 /**
@@ -14,14 +15,12 @@ import { t } from '../../utils/i18n';
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class CrSlider {
+export class CrSlider extends Mixin(fieldProps) {
   @Element() el!: HTMLCrSliderElement;
   @AttachInternals() internals: ElementInternals;
 
   /** Libellé affiché au-dessus du curseur (obligatoire). */
   @Prop() label!: string;
-  /** Nom envoyé avec le formulaire. */
-  @Prop({ reflect: true }) name?: string;
   /** Valeur minimale. */
   @Prop() min = 0;
   /** Valeur maximale. */
@@ -30,8 +29,6 @@ export class CrSlider {
   @Prop() step = 1;
   /** Valeur choisie, ramenée entre min et max. */
   @Prop({ mutable: true }) value = 0;
-  /** Désactive le curseur. */
-  @Prop({ reflect: true }) disabled = false;
 
   /** Émis pendant le glissement, à chaque nouvelle valeur ; detail : la valeur. */
   @Event() crInput: EventEmitter<number>;

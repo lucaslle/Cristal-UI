@@ -1,8 +1,9 @@
-import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Prop, State, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, h } from '@stencil/core';
+import { fieldProps } from '../../utils/field-props';
 import { CardEditor, CardFields, CardInputs } from '../../utils/card-layouts';
 import { CardVisual } from '../../utils/card-visual';
 import { cardError, cardLength, caretAfter, digitsOf, expiryError, formatExpiry, groupCard } from '../../utils/card';
-import { FieldHeader, describedBy, ErrorAnimation } from '../../utils/field';
+import { FieldHeader, describedBy } from '../../utils/field';
 import { handleInvalid } from '../../utils/validation';
 import { t } from '../../utils/i18n';
 
@@ -25,24 +26,12 @@ export interface CardValue {
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class CrCardInput {
+export class CrCardInput extends Mixin(fieldProps) {
   @Element() el!: HTMLElement;
   @AttachInternals() internals: ElementInternals;
 
   /** Libellé affiché au-dessus du numéro. */
   @Prop() label!: string;
-  /** Nom envoyé avec le formulaire (name, name-expiry, name-cvc). */
-  @Prop({ reflect: true }) name?: string;
-  /** Texte d'aide, lu par les lecteurs d'écran. */
-  @Prop() hint?: string;
-  /** Message d'erreur ; remplace le message automatique. */
-  @Prop() error?: string;
-  /** Rend la saisie obligatoire. */
-  @Prop({ reflect: true }) required = false;
-  /** Désactive les champs. */
-  @Prop({ reflect: true }) disabled = false;
-  /** Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble. */
-  @Prop({ reflect: true }) errorAnimation: ErrorAnimation = 'none';
   /** Affiche une carte dessinée qui se remplit pendant la frappe et se retourne pour le cryptogramme. */
   @Prop() preview = false;
   /** Ajoute le champ « Titulaire » (nom inscrit sur la carte), envoyé sous name-holder. */

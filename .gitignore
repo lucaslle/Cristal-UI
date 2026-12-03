@@ -15,3 +15,5 @@ next-env.d.ts
 .source/
 docs/out/
 docs/generated/
+*.log
+.env*
