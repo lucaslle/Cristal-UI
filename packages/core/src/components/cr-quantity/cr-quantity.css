@@ -1,5 +1,5 @@
 :host {
-  --size: var(--cr-control-m);
+  --size: var(--cr-field-height, var(--cr-control-m));
   --pad: var(--cr-spacing-xs);
   /* Remplissage des boutons : la couleur primaire, éclaircie en thème sombre pour rester visible sur la pastille ; le signe passe en noir ou blanc. */
   --fill: var(--cr-color-primary-indicator);

@@ -14,6 +14,8 @@ const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').match
  * Champ de recherche. En entrant dans le champ, la loupe devient une flèche qui efface la recherche.
  * Options : mots qui défilent dans le texte indicatif, recherches récentes en puces, état « aucun résultat ».
  * @slot - Les résultats, affichés sous le champ.
+ * @slot start - Contenu placé dans la bordure, avant la valeur (icône, unité…).
+ * @slot end - Contenu placé dans la bordure, après la valeur (unité, bouton…).
  * @part control - Le champ.
  * @part icon - Le bouton loupe / flèche.
  * @part chip - Une recherche récente.
@@ -23,7 +25,7 @@ const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').match
  */
 @Component({
   tag: 'cr-search',
-  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-error.css', 'cr-search.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', 'cr-search.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
@@ -53,6 +55,8 @@ export class CrSearch extends Mixin(fieldProps) {
   @Event() crInput: EventEmitter<string>;
   /** Émis sur Entrée ; detail : le texte. Le formulaire parent est aussi envoyé. */
   @Event() crSubmit: EventEmitter<string>;
+  /** Émis quand le champ perd le focus après modification ; detail : le texte. */
+  @Event() crChange: EventEmitter<string>;
 
   @State() focused = false;
   @State() word = 0;
@@ -140,11 +144,12 @@ export class CrSearch extends Mixin(fieldProps) {
             tabIndex={open ? 0 : -1}
             aria-hidden={open ? undefined : 'true'}
             aria-label={m.searchClear}
-            disabled={this.disabled}
+            disabled={this.disabled || this.readonly}
             onClick={this.clear}
           >
             <MorphIcon />
           </button>
+          <slot name="start" />
           <span class="entry">
           {rolling && (
             <span class="placeholder" aria-hidden="true">
@@ -165,18 +170,21 @@ export class CrSearch extends Mixin(fieldProps) {
             placeholder={rolling ? undefined : this.placeholder}
             aria-label={this.label}
             required={this.required}
+            readOnly={this.readonly}
             disabled={this.disabled}
             aria-invalid={error ? 'true' : undefined}
             aria-describedby={describedBy({ id: 'control', hint: this.hint, error })}
             autocomplete="off"
             onInput={(event) => this.set((event.target as HTMLInputElement).value)}
+            onChange={() => this.crChange.emit(this.value)}
             onKeyDown={this.onKeyDown}
           />
           </span>
+          <slot name="end" />
           <RequiredMark required={this.required} />
         </div>
         <FieldText id="control" hint={this.hint} error={error} animation={this.errorAnimation} />
-        {!this.value && this.recent?.length ? <RecentSearches recent={this.recent} m={m} disabled={this.disabled} onPick={(query, text) => this.pick(query, text)} /> : null}
+        {!this.value && this.recent?.length ? <RecentSearches recent={this.recent} m={m} disabled={this.disabled || this.readonly} onPick={(query, text) => this.pick(query, text)} /> : null}
         <div role="status">{this.noResults && this.value && <NoResults query={this.value} m={m} />}</div>
         <slot />
       </div>

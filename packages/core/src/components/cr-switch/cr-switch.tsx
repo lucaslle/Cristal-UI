@@ -21,7 +21,7 @@ const marks = {
  */
 @Component({
   tag: 'cr-switch',
-  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-switch.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-switch.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
@@ -38,6 +38,8 @@ export class CrSwitch extends Mixin(fieldProps) {
 
   /** Émis quand l'interrupteur change ; detail : l'état activé. */
   @Event() crChange: EventEmitter<boolean>;
+  /** Émis à chaque changement fait par la personne, juste avant crChange ; detail : l'état activé. */
+  @Event() crInput: EventEmitter<boolean>;
 
   @State() touched = false;
 
@@ -69,6 +71,7 @@ export class CrSwitch extends Mixin(fieldProps) {
     this.initialChecked ??= this.checked;
     this.touched = true;
     this.checked = (event.target as HTMLInputElement).checked;
+    this.crInput.emit(this.checked);
     this.crChange.emit(this.checked);
   };
 
@@ -88,6 +91,8 @@ export class CrSwitch extends Mixin(fieldProps) {
               role="switch"
               checked={this.checked}
               required={this.required}
+              aria-readonly={this.readonly ? 'true' : undefined}
+              onClick={(event: Event) => this.readonly && event.preventDefault()}
               disabled={this.disabled}
               aria-invalid={error ? 'true' : undefined}
               aria-describedby={describedBy({ id, hint: this.hint, error })}

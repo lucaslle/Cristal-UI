@@ -1,18 +1,22 @@
 import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, h } from '@stencil/core';
 import { fieldProps } from '../../utils/field-props';
-import { FieldHeader, describedBy } from '../../utils/field';
+import { Affix, FieldHeader, describedBy } from '../../utils/field';
+import { watchAffixes } from '../../utils/affix';
 import { handleInvalid, setFieldValidity, validationMessage } from '../../utils/validation';
 import { t } from '../../utils/i18n';
 
 /**
  * Zone de texte sur plusieurs lignes qui grandit d'une ligne à la fois, avec un léger rebond.
+ * @slot start - Contenu placé dans la bordure, en haut à gauche, avant le texte (icône…).
  * @slot end - Contenu placé en bas à droite du champ (bouton d'envoi…).
  * @part label - Le libellé.
  * @part control - La zone de texte.
+ * @part hint - Le texte d'aide.
+ * @part error - Le message d'erreur.
  */
 @Component({
   tag: 'cr-textarea',
-  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-textarea.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-textarea.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
@@ -33,6 +37,8 @@ export class CrTextarea extends Mixin(fieldProps) {
 
   /** Émis à chaque frappe ; detail : le texte. */
   @Event() crInput: EventEmitter<string>;
+  /** Émis quand le champ perd le focus après modification ; detail : le texte. */
+  @Event() crChange: EventEmitter<string>;
 
   @State() lines = 1;
   @State() touched = false;
@@ -88,7 +94,8 @@ export class CrTextarea extends Mixin(fieldProps) {
     return (
       <div class="field">
         <FieldHeader id={id} label={this.label} required={this.required} hint={this.hint} error={error} animation={this.errorAnimation} />
-        <div class={{ grow: true, 'error-frame': true, 'has-end': this.hasEnd }} style={{ '--lines': `${Math.max(this.lines, this.rows)}` }}>
+        <div class={{ grow: true, 'error-frame': true, affixed: true, 'has-end': this.hasEnd }} style={{ '--lines': `${Math.max(this.lines, this.rows)}` }} ref={watchAffixes}>
+          <Affix side="start" />
           <div ref={(el) => (this.mirror = el)} class="mirror" aria-hidden="true">
             {`${this.value} `}
           </div>
@@ -101,15 +108,19 @@ export class CrTextarea extends Mixin(fieldProps) {
             value={this.value}
             placeholder={this.placeholder}
             required={this.required}
+            readOnly={this.readonly}
             disabled={this.disabled}
             rows={this.rows}
             aria-invalid={error ? 'true' : undefined}
             aria-describedby={describedBy({ id, hint: this.hint, error })}
             onInput={this.onInput}
             onKeyDown={this.onKeyDown}
-            onChange={() => (this.touched = true)}
+            onChange={() => {
+              this.touched = true;
+              this.crChange.emit(this.value);
+            }}
           />
-          <span class="end">
+          <span class="end" data-affix="end">
             <slot name="end" onSlotchange={(event) => (this.hasEnd = (event.target as HTMLSlotElement).assignedElements().length > 0)} />
           </span>
         </div>

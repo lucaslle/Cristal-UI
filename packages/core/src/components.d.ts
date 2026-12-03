@@ -2368,6 +2368,7 @@ declare global {
     };
     interface HTMLCrCardInputElementEventMap {
         "crInput": CardValue;
+        "crChange": CardValue;
     }
     /**
      * Carte bancaire : numéro groupé par 4 pendant la frappe, puis date d'expiration et cryptogramme qui apparaissent.
@@ -2399,6 +2400,7 @@ declare global {
     };
     interface HTMLCrCheckboxElementEventMap {
         "crChange": boolean;
+        "crInput": boolean;
     }
     /**
      * Case à cocher.
@@ -2476,6 +2478,7 @@ declare global {
     };
     interface HTMLCrDatePickerElementEventMap {
         "crChange": string;
+        "crInput": string;
     }
     /**
      * Champ de date : saisie au clavier dans le format de la langue (JJ/MM/AAAA en français, MM/DD/YYYY en anglais),
@@ -2550,6 +2553,7 @@ declare global {
     };
     interface HTMLCrFileUploadElementEventMap {
         "crChange": File[];
+        "crInput": File[];
     }
     /**
      * Dépôt de fichiers : une zone où glisser des fichiers, qui est aussi un vrai sélecteur de fichiers natif, atteignable au clavier.
@@ -2726,6 +2730,7 @@ declare global {
     interface HTMLCrOtpElementEventMap {
         "crInput": string;
         "crComplete": string;
+        "crChange": string;
     }
     /**
      * Code à usage unique (reçu par SMS ou e-mail), une case par chiffre.
@@ -2830,6 +2835,7 @@ declare global {
     };
     interface HTMLCrRadioGroupElementEventMap {
         "crChange": string;
+        "crInput": string;
     }
     /**
      * Choix d'une seule option dans une liste de boutons radio empilés, sous un titre visible.
@@ -2851,6 +2857,7 @@ declare global {
     };
     interface HTMLCrRatingElementEventMap {
         "crChange": number;
+        "crInput": number;
     }
     /**
      * Notation par étoiles : un groupe de boutons radio, une étoile par note possible, sous un titre visible.
@@ -2874,6 +2881,7 @@ declare global {
     interface HTMLCrSearchElementEventMap {
         "crInput": string;
         "crSubmit": string;
+        "crChange": string;
     }
     /**
      * Champ de recherche. En entrant dans le champ, la loupe devient une flèche qui efface la recherche.
@@ -2895,6 +2903,7 @@ declare global {
     };
     interface HTMLCrSegmentedElementEventMap {
         "crChange": string;
+        "crInput": string;
     }
     /**
      * Choix d'une option parmi quelques-unes, côte à côte (Jour, Semaine, Mois…). Les options sont des éléments option enfants ;
@@ -2918,6 +2927,7 @@ declare global {
     };
     interface HTMLCrSelectElementEventMap {
         "crChange": string | string[];
+        "crInput": string | string[];
         "crSearch": string;
     }
     /**
@@ -3012,6 +3022,7 @@ declare global {
     };
     interface HTMLCrSwitchElementEventMap {
         "crChange": boolean;
+        "crInput": boolean;
     }
     /**
      * Interrupteur : active ou désactive un réglage, avec effet immédiat.
@@ -3067,6 +3078,7 @@ declare global {
     };
     interface HTMLCrTagInputElementEventMap {
         "crChange": string[];
+        "crInput": string[];
     }
     /**
      * Saisie d'étiquettes : chaque mot validé (Entrée ou virgule) devient une pastille, retirable avec ×.
@@ -3087,6 +3099,7 @@ declare global {
     };
     interface HTMLCrTextareaElementEventMap {
         "crInput": string;
+        "crChange": string;
     }
     /**
      * Zone de texte sur plusieurs lignes qui grandit d'une ligne à la fois, avec un léger rebond.
@@ -3569,6 +3582,10 @@ declare namespace LocalJSX {
          */
         "name"?: string;
         /**
+          * Émis quand le focus quitte la carte après modification ; detail : numéro, expiration, cryptogramme et titulaire.
+         */
+        "onCrChange"?: (event: CrCardInputCustomEvent<CardValue>) => void;
+        /**
           * Émis à chaque frappe ; detail : numéro (chiffres), date d'expiration et cryptogramme.
          */
         "onCrInput"?: (event: CrCardInputCustomEvent<CardValue>) => void;
@@ -3679,6 +3696,10 @@ declare namespace LocalJSX {
           * Émis quand la case change ; detail : l'état coché.
          */
         "onCrChange"?: (event: CrCheckboxCustomEvent<boolean>) => void;
+        /**
+          * Émis à chaque changement fait par la personne, juste avant crChange ; detail : l'état coché.
+         */
+        "onCrInput"?: (event: CrCheckboxCustomEvent<boolean>) => void;
         /**
           * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
           * @default false
@@ -3819,6 +3840,10 @@ declare namespace LocalJSX {
           * Émis quand la date change (choix dans le calendrier, ou champ quitté après saisie) ; detail : la date ISO, ou une chaîne vide.
          */
         "onCrChange"?: (event: CrDatePickerCustomEvent<string>) => void;
+        /**
+          * Émis quand la date change en cours de saisie ou au choix dans le calendrier ; detail : la date ISO (AAAA-MM-JJ), vide si elle n'est pas reconnue.
+         */
+        "onCrInput"?: (event: CrDatePickerCustomEvent<string>) => void;
         /**
           * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
           * @default false
@@ -3978,6 +4003,10 @@ declare namespace LocalJSX {
           * Émis quand la liste des fichiers change ; detail : les fichiers.
          */
         "onCrChange"?: (event: CrFileUploadCustomEvent<File[]>) => void;
+        /**
+          * Émis à chaque changement fait par la personne, juste avant crChange ; detail : la liste des fichiers.
+         */
+        "onCrInput"?: (event: CrFileUploadCustomEvent<File[]>) => void;
         /**
           * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
           * @default false
@@ -4422,6 +4451,10 @@ declare namespace LocalJSX {
          */
         "name"?: string;
         /**
+          * Émis quand le code est complet, comme crComplete ; detail : le code.
+         */
+        "onCrChange"?: (event: CrOtpCustomEvent<string>) => void;
+        /**
           * Émis quand toutes les cases sont remplies ; detail : le code.
          */
         "onCrComplete"?: (event: CrOtpCustomEvent<string>) => void;
@@ -4657,6 +4690,10 @@ declare namespace LocalJSX {
          */
         "onCrChange"?: (event: CrRadioGroupCustomEvent<string>) => void;
         /**
+          * Émis à chaque changement fait par la personne, juste avant crChange ; detail : la valeur choisie.
+         */
+        "onCrInput"?: (event: CrRadioGroupCustomEvent<string>) => void;
+        /**
           * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
           * @default false
          */
@@ -4722,6 +4759,10 @@ declare namespace LocalJSX {
          */
         "onCrChange"?: (event: CrRatingCustomEvent<number>) => void;
         /**
+          * Émis à chaque changement fait par la personne, juste avant crChange ; detail : la nouvelle note.
+         */
+        "onCrInput"?: (event: CrRatingCustomEvent<number>) => void;
+        /**
           * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
           * @default false
          */
@@ -4781,6 +4822,10 @@ declare namespace LocalJSX {
           * @default false
          */
         "noResults"?: boolean;
+        /**
+          * Émis quand le champ perd le focus après modification ; detail : le texte.
+         */
+        "onCrChange"?: (event: CrSearchCustomEvent<string>) => void;
         /**
           * Émis à chaque frappe, au choix d'une recherche récente et à l'effacement ; detail : le texte.
          */
@@ -4873,6 +4918,10 @@ declare namespace LocalJSX {
          */
         "onCrChange"?: (event: CrSegmentedCustomEvent<string>) => void;
         /**
+          * Émis à chaque changement fait par la personne, juste avant crChange ; detail : la valeur choisie.
+         */
+        "onCrInput"?: (event: CrSegmentedCustomEvent<string>) => void;
+        /**
           * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
           * @default false
          */
@@ -4950,6 +4999,10 @@ declare namespace LocalJSX {
           * Émis quand la sélection change ; detail : la valeur, ou le tableau des valeurs avec multiple.
          */
         "onCrChange"?: (event: CrSelectCustomEvent<string | string[]>) => void;
+        /**
+          * Émis à chaque changement fait par la personne, juste avant crChange ; detail : la valeur, ou la liste des valeurs avec multiple.
+         */
+        "onCrInput"?: (event: CrSelectCustomEvent<string | string[]>) => void;
         /**
           * Émis 300 ms après la dernière frappe dans la recherche (avec remote) ; detail : le texte recherché.
          */
@@ -5197,6 +5250,10 @@ declare namespace LocalJSX {
          */
         "onCrChange"?: (event: CrSwitchCustomEvent<boolean>) => void;
         /**
+          * Émis à chaque changement fait par la personne, juste avant crChange ; detail : l'état activé.
+         */
+        "onCrInput"?: (event: CrSwitchCustomEvent<boolean>) => void;
+        /**
           * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
           * @default false
          */
@@ -5338,6 +5395,10 @@ declare namespace LocalJSX {
          */
         "onCrChange"?: (event: CrTagInputCustomEvent<string[]>) => void;
         /**
+          * Émis à chaque changement fait par la personne, juste avant crChange ; detail : les étiquettes.
+         */
+        "onCrInput"?: (event: CrTagInputCustomEvent<string[]>) => void;
+        /**
           * Texte indicatif affiché quand le champ est vide.
          */
         "placeholder"?: string;
@@ -5400,6 +5461,10 @@ declare namespace LocalJSX {
           * Nom envoyé avec le formulaire.
          */
         "name"?: string;
+        /**
+          * Émis quand le champ perd le focus après modification ; detail : le texte.
+         */
+        "onCrChange"?: (event: CrTextareaCustomEvent<string>) => void;
         /**
           * Émis à chaque frappe ; detail : le texte.
          */

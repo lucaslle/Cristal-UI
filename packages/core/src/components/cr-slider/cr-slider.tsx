@@ -15,7 +15,7 @@ import { setFieldValidity } from '../../utils/validation';
  */
 @Component({
   tag: 'cr-slider',
-  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-slider.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-slider.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
@@ -80,6 +80,8 @@ export class CrSlider extends Mixin(fieldProps) {
             step={this.step}
             value={String(value)}
             required={this.required}
+            aria-readonly={this.readonly ? 'true' : undefined}
+            onKeyDown={(event: KeyboardEvent) => this.readonly && event.key !== 'Tab' && event.preventDefault()}
             disabled={this.disabled}
             aria-invalid={this.error ? 'true' : undefined}
             aria-describedby={describedBy({ id: 'control', hint: this.hint, error: this.error })}

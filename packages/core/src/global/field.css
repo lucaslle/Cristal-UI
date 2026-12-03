@@ -17,7 +17,7 @@
 
 .control {
   box-sizing: border-box;
-  min-height: var(--cr-control-m);
+  min-height: var(--cr-field-height, var(--cr-control-m));
   padding: 0 var(--cr-spacing-sm);
   font-family: inherit;
   font-size: var(--cr-font-size-m);
@@ -40,4 +40,39 @@
   color: var(--cr-color-on-disabled);
   background: var(--cr-color-disabled);
   cursor: not-allowed;
+}
+
+/* Contenu avant et après la valeur (slots start et end), posé dans la bordure ; watchAffixes réserve sa place. */
+.affixed {
+  position: relative;
+}
+
+.affix {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--cr-spacing-xs);
+  color: var(--cr-color-text-muted);
+  /* Un clic sur une icône ou un texte atteint le champ ; un contenu interactif reste cliquable. */
+  pointer-events: none;
+}
+
+.affix ::slotted(:is(button, a, input, [tabindex], cr-button, cr-icon-button)) {
+  pointer-events: auto;
+}
+
+.affix.start {
+  left: var(--cr-spacing-sm);
+}
+
+.affix.end {
+  right: var(--cr-spacing-sm);
+}
+
+.affixed .control {
+  padding-left: calc(var(--cr-spacing-sm) + var(--cr-field-start, 0px));
+  padding-right: calc(var(--cr-spacing-sm) + var(--cr-field-end, 0px));
 }

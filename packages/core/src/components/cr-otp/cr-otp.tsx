@@ -7,11 +7,14 @@ import { handleInvalid, setFieldValidity } from '../../utils/validation';
 /**
  * Code à usage unique (reçu par SMS ou e-mail), une case par chiffre.
  * @part label - Le libellé.
+ * @part control - Le groupe des cases.
  * @part box - Une case.
+ * @part hint - Le texte d'aide.
+ * @part error - Le message d'erreur.
  */
 @Component({
   tag: 'cr-otp',
-  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-otp.css', 'cr-otp-motion.css', 'cr-otp-morph.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-otp.css', 'cr-otp-motion.css', 'cr-otp-morph.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
@@ -37,6 +40,8 @@ export class CrOtp extends Mixin(fieldProps) {
   @Event() crInput: EventEmitter<string>;
   /** Émis quand toutes les cases sont remplies ; detail : le code. */
   @Event() crComplete: EventEmitter<string>;
+  /** Émis quand le code est complet, comme crComplete ; detail : le code. */
+  @Event() crChange: EventEmitter<string>;
 
   @State() focused = false;
   @State() touched = false;
@@ -83,7 +88,9 @@ export class CrOtp extends Mixin(fieldProps) {
     if (digits === this.value) return;
     this.value = digits;
     this.crInput.emit(digits);
-    if (digits.length === this.length) this.crComplete.emit(digits);
+    if (digits.length < this.length) return;
+    this.crComplete.emit(digits);
+    this.crChange.emit(digits);
   };
 
   render() {
@@ -95,7 +102,7 @@ export class CrOtp extends Mixin(fieldProps) {
     return (
       <div class="field">
         <FieldHeader id={id} label={this.label} required={this.required} hint={this.hint} error={error} animation={this.errorAnimation} />
-        <div class={{ otp: true, 'error-frame': true, complete, invalid: !!error, back: this.value.length < this.from }} style={{ '--n': `${this.length}` }}>
+        <div class={{ otp: true, 'error-frame': true, complete, invalid: !!error, back: this.value.length < this.from }} part="control" style={{ '--n': `${this.length}` }}>
           <input
             ref={(el) => (this.input = el)}
             id={id}
@@ -105,6 +112,7 @@ export class CrOtp extends Mixin(fieldProps) {
             inputMode="numeric"
             autocomplete="one-time-code"
             required={this.required}
+            readOnly={this.readonly}
             disabled={this.disabled}
             aria-invalid={error ? 'true' : undefined}
             aria-describedby={describedBy({ id, hint: this.hint, error })}

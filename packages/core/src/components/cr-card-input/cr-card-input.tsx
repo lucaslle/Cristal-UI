@@ -19,10 +19,12 @@ export interface CardValue {
  * Envoie name (numéro sans espaces), name-expiry, name-cvc (et name-holder avec holder) avec le formulaire.
  * @part label - Le libellé.
  * @part control - Le champ du numéro.
+ * @part hint - Le texte d'aide.
+ * @part error - Le message d'erreur.
  */
 @Component({
   tag: 'cr-card-input',
-  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-card-input.css', 'card-visual.css', 'card-editor.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-card-input.css', 'card-visual.css', 'card-editor.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
@@ -41,6 +43,8 @@ export class CrCardInput extends Mixin(fieldProps) {
 
   /** Émis à chaque frappe ; detail : numéro (chiffres), date d'expiration et cryptogramme. */
   @Event() crInput: EventEmitter<CardValue>;
+  /** Émis quand le focus quitte la carte après modification ; detail : numéro, expiration, cryptogramme et titulaire. */
+  @Event() crChange: EventEmitter<CardValue>;
 
   @State() digits = '';
   @State() expiry = '';
@@ -92,9 +96,19 @@ export class CrCardInput extends Mixin(fieldProps) {
     setFieldValidity(this, message ? { customError: true } : {}, message, this.input);
   }
 
+  private changed = false;
+  private card = (): CardValue => ({ number: this.digits, expiry: this.expiry, cvc: this.cvc, holder: this.holderName });
+
   private emit() {
-    this.crInput.emit({ number: this.digits, expiry: this.expiry, cvc: this.cvc, holder: this.holderName });
+    this.changed = true;
+    this.crInput.emit(this.card());
   }
+
+  private onFocusOut = (event: FocusEvent) => {
+    if (!this.changed || this.el.shadowRoot!.contains(event.relatedTarget as Node)) return;
+    this.changed = false;
+    this.crChange.emit(this.card());
+  };
 
   private onNumber = (event: Event) => {
     const input = event.target as HTMLInputElement;
@@ -111,7 +125,7 @@ export class CrCardInput extends Mixin(fieldProps) {
   /** Attributs des quatre champs, partagés par les deux présentations. */
   private inputs(described: string | undefined, wrong: string): CardInputs {
     const blur = (field: string) => () => !this.left.includes(field) && (this.left = [...this.left, field]);
-    const common = { disabled: this.disabled, 'aria-describedby': described };
+    const common = { disabled: this.disabled, readOnly: this.readonly, 'aria-describedby': described };
     const typed = (set: (value: string) => string) => (event: Event) => {
       const input = event.target as HTMLInputElement;
       input.value = set(input.value);
@@ -146,7 +160,7 @@ export class CrCardInput extends Mixin(fieldProps) {
     const wrong = error ? field : '';
     const inputs = this.inputs(describedBy({ id, hint: this.hint, error }), wrong);
     return (
-      <div class="field">
+      <div class="field" onFocusout={this.onFocusOut}>
         {this.preview && this.variant !== 'card' && <CardVisual digits={this.digits} expiry={this.expiry} cvc={this.cvc} holder={this.holderName} flipped={this.cvcFocused} m={t(this.el)} />}
         <FieldHeader id={id} label={this.label} required={this.required} hint={this.hint} error={error} animation={this.errorAnimation} />
         {this.variant === 'card' ? (

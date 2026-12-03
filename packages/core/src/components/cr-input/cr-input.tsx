@@ -1,6 +1,7 @@
 import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, h } from '@stencil/core';
 import { fieldProps } from '../../utils/field-props';
-import { FieldHeader, describedBy } from '../../utils/field';
+import { Affix, FieldHeader, describedBy } from '../../utils/field';
+import { watchAffixes } from '../../utils/affix';
 import { Ghost, StrengthMeter, completionFor } from '../../utils/input-extras';
 import { handleInvalid, kindOf, setFieldValidity, validationMessage } from '../../utils/validation';
 import { t } from '../../utils/i18n';
@@ -9,6 +10,8 @@ export type InputType = 'text' | 'email' | 'password' | 'number' | 'tel' | 'url'
 
 /**
  * Champ de saisie de texte.
+ * @slot start - Contenu placé dans la bordure, avant la valeur (icône, unité…).
+ * @slot end - Contenu placé dans la bordure, après la valeur (unité, bouton…).
  * @part label - Le libellé.
  * @part control - Le champ natif.
  * @part hint - Le texte d'aide.
@@ -16,7 +19,7 @@ export type InputType = 'text' | 'email' | 'password' | 'number' | 'tel' | 'url'
  */
 @Component({
   tag: 'cr-input',
-  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-input.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-input.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
@@ -111,7 +114,8 @@ export class CrInput extends Mixin(fieldProps) {
     return (
       <div class="field">
         <FieldHeader id={id} label={this.label} required={this.required} hint={this.hint} error={error} animation={this.errorAnimation} />
-        <div class="box error-frame">
+        <div class="box error-frame affixed" ref={watchAffixes}>
+        <Affix side="start" />
         <Ghost value={this.value} completion={completion} onAccept={this.accept} />
         <input
           ref={(el) => (this.input = el)}
@@ -123,6 +127,7 @@ export class CrInput extends Mixin(fieldProps) {
           placeholder={this.placeholder}
           autocomplete={this.autocomplete}
           required={this.required}
+          readOnly={this.readonly}
           disabled={this.disabled}
           aria-invalid={error ? 'true' : undefined}
           class={{ control: true, flash: this.filled }}
@@ -137,6 +142,7 @@ export class CrInput extends Mixin(fieldProps) {
           }}
           onKeyDown={this.onKeyDown}
         />
+        <Affix side="end" />
         </div>
         {completion && <span id={`${id}-completion`} class="sr-only">{t(this.el).suggestion(completion)}</span>}
         {this.filled && <span id={`${id}-filled`} class="filled-hint">{t(this.el).filled}</span>}

@@ -1,9 +1,9 @@
 import { AttachInternals, Build, Component, Element, Event, EventEmitter, Host, Mixin, Prop, State, Watch, h } from '@stencil/core';
 import { fieldProps } from '../../utils/field-props';
-import { FieldText, RequiredMark, describedBy } from '../../utils/field';
+import { FieldText, RequiredMark } from '../../utils/field';
 import { ListOption, watchOptions } from '../../utils/listbox';
 import { countUp, placeThumb, readSegments, tabPanels } from '../../utils/segmented-segments';
-import { SegmentContent, segmentRole, tabPanel } from '../../utils/segmented-tabs';
+import { SegmentContent, fieldAria, segmentRole, tabPanel } from '../../utils/segmented-tabs';
 import { setFieldValidity } from '../../utils/validation';
 
 /**
@@ -12,6 +12,7 @@ import { setFieldValidity } from '../../utils/validation';
  * Avec des enfants cr-tab-panel à la place, le contrôle devient des onglets : chaque panneau donne un onglet,
  * seul le panneau choisi est affiché et il arrive du côté du changement.
  * @slot - Les cr-tab-panel, en mode onglets.
+ * @part control - Le groupe des segments.
  * @part segment - Un segment (un onglet en mode onglets).
  * @part thumb - La pastille (ou le trait) qui glisse sous le segment choisi ; absente avec variant clip.
  * @part panel - La zone du panneau affiché, en mode onglets.
@@ -20,7 +21,7 @@ import { setFieldValidity } from '../../utils/validation';
  */
 @Component({
   tag: 'cr-segmented',
-  styleUrls: ['../../global/field-text.css', '../../global/field-error.css', 'cr-segmented.css'],
+  styleUrls: ['../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', 'cr-segmented.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
@@ -45,6 +46,8 @@ export class CrSegmented extends Mixin(fieldProps) {
 
   /** Émis quand l'option (ou l'onglet) choisie change ; detail : sa valeur. */
   @Event() crChange: EventEmitter<string>;
+  /** Émis à chaque changement fait par la personne, juste avant crChange ; detail : la valeur choisie. */
+  @Event() crInput: EventEmitter<string>;
 
   @State() options: ListOption[] = [];
   /** Nombre affiché pendant que le compteur de l'option choisie compte. */
@@ -114,8 +117,9 @@ export class CrSegmented extends Mixin(fieldProps) {
   private place = () => placeThumb(this.group, this.thumb, this.overlay);
 
   private select(value: string) {
-    if (this.disabled || value === this.selected()) return;
+    if (this.disabled || this.readonly || value === this.selected()) return;
     this.value = value;
+    this.crInput.emit(value);
     this.crChange.emit(value);
     this.stopCount?.();
     this.counting = undefined;
@@ -149,11 +153,10 @@ export class CrSegmented extends Mixin(fieldProps) {
       <Host data-tabs={tabs ? '' : undefined}>
         <div
           class="group error-frame"
+          part="control"
           role={tabs ? 'tablist' : 'radiogroup'}
           aria-label={this.label}
-          aria-required={!tabs && this.required ? 'true' : undefined}
-          aria-invalid={!tabs && this.error ? 'true' : undefined}
-          aria-describedby={tabs ? undefined : describedBy({ id: 'group', hint: this.hint, error: this.error })}
+          {...(tabs ? {} : fieldAria(this))}
           aria-disabled={this.disabled ? 'true' : undefined}
           ref={(el) => (this.group = el)}
           onKeyDown={this.onKeyDown}

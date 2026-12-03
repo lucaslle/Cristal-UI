@@ -1,6 +1,7 @@
 import { AttachInternals, Build, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, h } from '@stencil/core';
 import { fieldProps } from '../../utils/field-props';
-import { FieldHeader, describedBy } from '../../utils/field';
+import { Affix, FieldHeader, describedBy } from '../../utils/field';
+import { watchAffixes } from '../../utils/affix';
 import { ListOption, readOptions, revealInList, watchOptions } from '../../utils/listbox';
 import { firstEnabled, formValue, summary, toggle, visibleIndices } from '../../utils/selection';
 import { selectKeyboard } from '../../utils/select-keyboard';
@@ -13,6 +14,8 @@ import { t } from '../../utils/i18n';
 
 /**
  * Liste déroulante. Les options sont des éléments option enfants.
+ * @slot start - Contenu placé dans la bordure, avant la valeur (icône, unité…).
+ * @slot end - Contenu placé dans la bordure, après la valeur (unité, bouton…).
  * @part label - Le libellé.
  * @part control - Le bouton qui ouvre la liste.
  * @part listbox - La liste des options.
@@ -24,7 +27,7 @@ import { t } from '../../utils/i18n';
  */
 @Component({
   tag: 'cr-select',
-  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/popup.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-select.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/popup.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-select.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
@@ -53,6 +56,8 @@ export class CrSelect extends Mixin(fieldProps) {
 
   /** Émis quand la sélection change ; detail : la valeur, ou le tableau des valeurs avec multiple. */
   @Event() crChange: EventEmitter<string | string[]>;
+  /** Émis à chaque changement fait par la personne, juste avant crChange ; detail : la valeur, ou la liste des valeurs avec multiple. */
+  @Event() crInput: EventEmitter<string | string[]>;
   /** Émis 300 ms après la dernière frappe dans la recherche (avec remote) ; detail : le texte recherché. */
   @Event() crSearch: EventEmitter<string>;
 
@@ -128,13 +133,14 @@ export class CrSelect extends Mixin(fieldProps) {
 
   select(index: number) {
     const option = this.options[index];
-    if (!option || option.disabled) return;
+    if (!option || option.disabled || this.readonly) return;
     this.touched = true;
     const current = this.selection();
     const next = this.multiple ? toggle(current, option.value) : [option.value];
     if (next.join('\n') !== current.join('\n')) {
       this.initial ??= current;
       this.setSelection(next);
+      this.crInput.emit(this.multiple ? next : next[0]);
       this.crChange.emit(this.multiple ? next : next[0]);
     }
     if (!this.multiple) this.close(this.listbox?.querySelector<HTMLElement>(`#option-${index}`) ?? undefined);
@@ -142,7 +148,7 @@ export class CrSelect extends Mixin(fieldProps) {
 
   close = (picked?: HTMLElement) => this.popup.close(picked);
   isOpen = () => this.popup.isOpen();
-  show = (index?: number) => this.popup.show(index);
+  show = (index?: number) => (this.readonly ? undefined : this.popup.show(index));
   setQuery = (query: string) => this.keys.setQuery(query);
 
   render() {
@@ -154,11 +160,14 @@ export class CrSelect extends Mixin(fieldProps) {
     return (
       <div class="field">
         <FieldHeader id={id} labelId="label" label={this.label} required={this.required} hint={this.hint} error={error} animation={this.errorAnimation} />
+        <div class="affixed" ref={watchAffixes}>
+        <Affix side="start" />
         <ComboTrigger
           ref={(el) => (this.trigger = el)}
           open={this.open}
           active={this.searchable ? -1 : this.active}
           required={this.required}
+          readonly={this.readonly}
           disabled={this.disabled}
           error={error}
           describedBy={describedBy({ id, hint: this.hint, error })}
@@ -167,6 +176,8 @@ export class CrSelect extends Mixin(fieldProps) {
           onKeyDown={this.keys.onKeyDown}
           onClick={() => (this.isOpen() ? this.close() : this.show())}
         />
+        <Affix side="end" />
+        </div>
         <PopupPanel panelRef={(el) => (this.listbox = el)} part="listbox" animation={this.animation}>
           <SelectPanel
             {...{ options: this.options, visible, selection, multiple: this.multiple, active: this.active, open: this.open, searchable: this.searchable, query: this.query, loading: this.loading, m: t(this.el) }}

@@ -18,13 +18,14 @@ const Star = ({ index }: { index: number }) => (
  * Les étoiles se remplissent en vague jusqu'à la note choisie, qui rebondit ; le survol prévisualise la note.
  * En lecture seule, les étoiles forment une image nommée par la note (« Note : 4 sur 5 »).
  * @part label - Le titre.
+ * @part control - Le groupe des étoiles.
  * @part star - Une étoile (un bouton radio, sauf en lecture seule).
  * @part hint - Le texte d'aide.
  * @part error - Le message d'erreur.
  */
 @Component({
   tag: 'cr-rating',
-  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-rating.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-rating.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
@@ -41,6 +42,8 @@ export class CrRating extends Mixin(fieldProps) {
 
   /** Émis quand l'utilisateur change la note ; detail : la nouvelle note. */
   @Event() crChange: EventEmitter<number>;
+  /** Émis à chaque changement fait par la personne, juste avant crChange ; detail : la nouvelle note. */
+  @Event() crInput: EventEmitter<number>;
 
   @State() touched = false;
 
@@ -78,6 +81,7 @@ export class CrRating extends Mixin(fieldProps) {
     if (this.disabled || this.readonly || value === this.current()) return;
     this.initialValue ??= this.value;
     this.value = value;
+    this.crInput.emit(value);
     this.crChange.emit(value);
     // L'étoile choisie rebondit quand la vague de remplissage l'atteint.
     const icon = this.group?.querySelectorAll('.icon')[value - 1];
@@ -104,7 +108,7 @@ export class CrRating extends Mixin(fieldProps) {
           <span class="label" part="label" aria-hidden="true">
             {this.label}
           </span>
-          <div class="group" role="img" aria-label={m.ratingImage(this.label, value, this.max)}>
+          <div class="group" part="control" role="img" aria-label={m.ratingImage(this.label, value, this.max)}>
             {stars.map((star) => (
               <span class={{ star: true, on: star <= value }} part="star">
                 <Star index={star - 1} />
@@ -123,6 +127,7 @@ export class CrRating extends Mixin(fieldProps) {
         </span>
         <div
           class="group error-frame"
+          part="control"
           role="radiogroup"
           aria-labelledby="label"
           aria-required={this.required ? 'true' : undefined}

@@ -9,13 +9,14 @@ import { handleInvalid, setFieldValidity } from '../../utils/validation';
  * Choix d'une seule option dans une liste de boutons radio empilés, sous un titre visible.
  * Les options sont des éléments option enfants. Le point du bouton choisi coule jusqu'au nouveau choix.
  * @part label - Le titre du groupe.
+ * @part control - Le groupe des options.
  * @part option - Une option.
  * @part hint - Le texte d'aide.
  * @part error - Le message d'erreur.
  */
 @Component({
   tag: 'cr-radio-group',
-  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-radio-group.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-radio-group.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
@@ -30,6 +31,8 @@ export class CrRadioGroup extends Mixin(fieldProps) {
 
   /** Émis quand l'option choisie change ; detail : sa valeur. */
   @Event() crChange: EventEmitter<string>;
+  /** Émis à chaque changement fait par la personne, juste avant crChange ; detail : la valeur choisie. */
+  @Event() crInput: EventEmitter<string>;
 
   @State() options: ListOption[] = [];
   @State() touched = false;
@@ -106,8 +109,9 @@ export class CrRadioGroup extends Mixin(fieldProps) {
   }
 
   private select(value: string) {
-    if (this.disabled || value === this.value) return;
+    if (this.disabled || this.readonly || value === this.value) return;
     this.value = value;
+    this.crInput.emit(value);
     this.crChange.emit(value);
   }
 
@@ -133,9 +137,11 @@ export class CrRadioGroup extends Mixin(fieldProps) {
         </span>
         <div
           class="group error-frame"
+          part="control"
           role="radiogroup"
           aria-labelledby="label"
           aria-required={this.required ? 'true' : undefined}
+          aria-readonly={this.readonly ? 'true' : undefined}
           aria-invalid={error ? 'true' : undefined}
           aria-describedby={describedBy({ id: 'group', hint: this.hint, error })}
           aria-disabled={this.disabled ? 'true' : undefined}

@@ -18,7 +18,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--cr-spacing-sm);
-  min-height: var(--cr-control-xs);
+  min-height: calc(var(--cr-field-height, var(--cr-control-m)) * 0.75);
   margin: 0;
   padding: 0 var(--cr-spacing-xs);
   font: inherit;
@@ -44,8 +44,8 @@
 .circle {
   flex: none;
   box-sizing: border-box;
-  width: 20px;
-  height: 20px;
+  width: calc(var(--cr-field-height, var(--cr-control-m)) / 2);
+  height: calc(var(--cr-field-height, var(--cr-control-m)) / 2);
   border: 2px solid var(--cr-color-border);
   border-radius: 50%;
   transition: border-color 0.2s;
@@ -63,8 +63,8 @@
 /* Le point qui coule d'une option à l'autre : un seul pour tout le groupe, placé par le composant. */
 .dot {
   position: absolute;
-  width: 10px;
-  border-radius: 5px;
+  width: calc(var(--cr-field-height, var(--cr-control-m)) / 4);
+  border-radius: calc(var(--cr-field-height, var(--cr-control-m)) / 8);
   background: var(--cr-color-primary-indicator);
   opacity: 0;
   transform: scale(0);
@@ -94,7 +94,7 @@
 
 /* Avant l'hydratation (rendu serveur), le point est dessiné dans le cercle choisi. */
 :host(:not([data-ready])) [aria-checked='true'] .circle {
-  background: radial-gradient(var(--cr-color-primary-indicator) 0 4px, transparent 5px);
+  background: radial-gradient(var(--cr-color-primary-indicator) 0 calc(var(--cr-field-height, var(--cr-control-m)) / 10), transparent calc(var(--cr-field-height, var(--cr-control-m)) / 8));
 }
 
 .error {

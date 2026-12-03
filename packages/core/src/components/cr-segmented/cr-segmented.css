@@ -33,7 +33,7 @@
   justify-content: center;
   gap: var(--cr-spacing-xs);
   box-sizing: border-box;
-  min-height: var(--cr-control-s);
+  min-height: calc(var(--cr-field-height, var(--cr-control-m)) * 0.9);
   margin: 0;
   padding: 0 var(--cr-spacing-lg);
   font: inherit;

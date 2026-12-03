@@ -11,10 +11,12 @@ import { NumberView, StepButton } from '../../utils/quantity-views';
  * @part label - Le libellé.
  * @part control - Le nombre (champ role="spinbutton").
  * @part button - Les boutons − et +.
+ * @part hint - Le texte d'aide.
+ * @part error - Le message d'erreur.
  */
 @Component({
   tag: 'cr-quantity',
-  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-quantity.css', 'cr-quantity-motion.css', 'cr-quantity-keyframes.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-quantity.css', 'cr-quantity-motion.css', 'cr-quantity-keyframes.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
@@ -110,6 +112,7 @@ export class CrQuantity extends Mixin(fieldProps) {
 
   /** Un pas (ou une borne) : animé dans le sens du changement, annoncé seulement s'il vient d'un bouton ; sans changement, valide la frappe en cours. */
   private go(next: number, announce: boolean) {
+    if (this.readonly) return;
     const from = this.value;
     this.draft = undefined;
     if (next === from) return this.set(from, true);
@@ -151,7 +154,7 @@ export class CrQuantity extends Mixin(fieldProps) {
     const bounds = this.bounds();
     const error = this.error || (this.touched ? this.validity()[1] : '');
     const { atMin, atMax, chars } = limits(this.value, bounds, this.format);
-    const button = { controls: id, disabled: this.disabled, onStep: (dir: 1 | -1) => this.go(stepBy(this.value ?? clamp(0, bounds), dir, bounds), true) };
+    const button = { controls: id, disabled: this.disabled || this.readonly, onStep: (dir: 1 | -1) => this.go(stepBy(this.value ?? clamp(0, bounds), dir, bounds), true) };
     return (
       <div class="field">
         <FieldHeader id={id} label={this.label} required={this.required} hint={this.hint} error={error} animation={this.errorAnimation} />
@@ -169,6 +172,7 @@ export class CrQuantity extends Mixin(fieldProps) {
               aria-valuetext={this.value === undefined ? undefined : this.shown()}
               aria-valuemin={bounds.min}
               aria-valuemax={bounds.max}
+              readOnly={this.readonly}
               aria-required={this.required ? 'true' : undefined}
               aria-invalid={error ? 'true' : undefined}
               aria-describedby={describedBy({ id, hint: this.hint, error })}

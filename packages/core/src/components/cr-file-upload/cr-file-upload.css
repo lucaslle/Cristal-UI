@@ -4,6 +4,8 @@
   flex-direction: column;
   align-items: center;
   gap: var(--cr-spacing-sm);
+  /* Seulement quand une taille est réglée : sans elle, la zone garde la hauteur de son contenu. */
+  min-height: calc(var(--cr-field-height, 0px) * 3.5);
   padding: var(--cr-spacing-xl) var(--cr-spacing-lg);
   font-size: var(--cr-font-size-m);
   color: var(--cr-color-text-muted);

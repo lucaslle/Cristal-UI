@@ -1,9 +1,12 @@
 :host {
   --cr-switch-ease: cubic-bezier(0.3, 0.7, 0.4, 1);
+  /* Hauteur du rail ; la pastille garde 3 px de marge de chaque côté. */
+  --track: calc(var(--cr-field-height, var(--cr-control-m)) * 0.6);
 }
 
 .row {
   display: flex;
+  min-height: 24px;
   align-items: center;
   gap: var(--cr-spacing-sm);
 }
@@ -27,8 +30,8 @@
 .track {
   position: relative;
   box-sizing: border-box;
-  width: 44px;
-  height: 24px;
+  width: calc(var(--track) * 44 / 24);
+  height: var(--track);
   background: var(--cr-color-border);
   border-radius: 999px;
   transition: background-color 0.25s;
@@ -47,7 +50,7 @@
 .knob {
   position: absolute;
   top: 3px;
-  right: calc(100% - 21px);
+  right: calc(100% - var(--track) + 3px);
   bottom: 3px;
   left: 3px;
   display: grid;
@@ -63,7 +66,7 @@
 
 .input:checked + .track .knob {
   right: 3px;
-  left: calc(100% - 21px);
+  left: calc(100% - var(--track) + 3px);
   color: var(--cr-color-primary-text);
   transition:
     right 0.25s var(--cr-switch-ease),

@@ -1,10 +1,14 @@
 import { h } from '@stencil/core';
+import { watchAffixes } from './affix';
+import { createPopup } from './popup';
+import { Affix } from './field';
 
 interface DateBoxProps {
   inputRef: (el: HTMLInputElement) => void;
   toggleRef: (el: HTMLButtonElement) => void;
   text: string;
   required: boolean;
+  readonly?: boolean;
   disabled: boolean;
   open: boolean;
   error: string;
@@ -20,6 +24,8 @@ interface DateBoxProps {
 /** Champ de saisie de la date et bouton qui ouvre le calendrier. */
 export const DateBox = (props: DateBoxProps) => (
   <div class="box error-frame">
+    <span class="affixed" ref={watchAffixes}>
+    <Affix side="start" />
     <input
       ref={props.inputRef}
       id="control"
@@ -29,6 +35,7 @@ export const DateBox = (props: DateBoxProps) => (
       autocomplete="off"
       value={props.text}
       required={props.required}
+      readOnly={props.readonly}
       disabled={props.disabled}
       aria-invalid={props.error ? 'true' : undefined}
       aria-describedby={props.describedBy}
@@ -36,6 +43,8 @@ export const DateBox = (props: DateBoxProps) => (
       onChange={props.onChange}
       onKeyDown={(event) => event.key === 'Enter' && props.onEnter()}
     />
+    <Affix side="end" />
+    </span>
     <button
       ref={props.toggleRef}
       type="button"
@@ -45,7 +54,7 @@ export const DateBox = (props: DateBoxProps) => (
       aria-haspopup="dialog"
       aria-expanded={props.open ? 'true' : 'false'}
       aria-controls="calendar"
-      disabled={props.disabled}
+      disabled={props.disabled || props.readonly}
       onClick={props.onToggle}
     >
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -55,3 +64,16 @@ export const DateBox = (props: DateBoxProps) => (
     </button>
   </div>
 );
+
+/** Calendrier en fenêtre, ancré sous la boîte de saisie ; s'il avait le focus en se fermant, le focus revient au bouton. */
+export const calendarPopup = (host: HTMLElement, panel: HTMLElement, toggle: HTMLElement | undefined, onClosed: () => void) =>
+  createPopup({
+    popup: panel,
+    anchor: host.shadowRoot!.querySelector<HTMLElement>('.box')!,
+    host,
+    onOpen: () => undefined,
+    onClose: () => {
+      if (panel.contains(host.shadowRoot!.activeElement)) toggle?.focus();
+      onClosed();
+    },
+  });

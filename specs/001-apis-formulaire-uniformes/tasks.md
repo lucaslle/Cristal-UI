@@ -119,7 +119,7 @@ Règle pour toutes les tâches : chaque fichier source reste sous 200 lignes ; a
 
 ### Tests for User Story 2
 
-- [ ] T039 [P] [US2] Test e2e playground/next/tests/fields-size.spec.ts :
+- [X] T039 [P] [US2] Test e2e playground/next/tests/fields-size.spec.ts :
   - sans `size`, la hauteur est de 40 px, comme aujourd'hui ;
   - `s`, `m` et `l` donnent la même hauteur qu'un `cr-button` de même taille, au pixel près (SC-007) ;
   - `--cr-field-height: var(--cr-control-s)` sur le formulaire règle tous les champs sans `size`, et un `size="l"` l'emporte ;
@@ -128,14 +128,16 @@ Règle pour toutes les tâches : chaque fichier source reste sous 200 lignes ; a
 
 ### Implementation for User Story 2
 
-- [ ] T040 [US2] Dans packages/core/src/global/field.css :
+- [X] T040 [US2] Dans packages/core/src/global/field.css :
   - `:host([size='s'|'m'|'l']) { --cr-field-height: var(--cr-control-s|m|l) }` ;
   - remplacer `min-height: var(--cr-control-m)` par `var(--cr-field-height, var(--cr-control-m))` ;
   - commentaire `@prop --cr-field-height`.
-- [ ] T041 [P] [US2] Hauteur tirée de `--cr-field-height` dans les CSS de cr-input, cr-textarea (hauteur d'une ligne), cr-select, cr-date-picker et cr-search (packages/core/src/components/cr-<nom>/cr-<nom>.css)
-- [ ] T042 [P] [US2] Hauteur tirée de `--cr-field-height` dans les CSS de cr-quantity, cr-otp (côté des cases), cr-tag-input, cr-card-input et cr-file-upload (bouton)
-- [ ] T043 [P] [US2] Dimensions de cr-checkbox et cr-radio-group (côté de la case) et de cr-switch (rail et pastille) dérivées de `--cr-field-height`, avec une marge de clic d'au moins 24 px, dans leurs .css
-- [ ] T044 [P] [US2] Dimensions de cr-slider (pouce et rail), cr-rating (étoile) et cr-segmented (hauteur) dérivées de `--cr-field-height`, dans leurs .css
+- [X] T041 [P] [US2] Hauteur tirée de `--cr-field-height` dans les CSS de cr-input, cr-textarea (hauteur d'une ligne), cr-select, cr-date-picker et cr-search (packages/core/src/components/cr-<nom>/cr-<nom>.css)
+- [X] T042 [P] [US2] Hauteur tirée de `--cr-field-height` dans les CSS de cr-quantity, cr-otp (côté des cases), cr-tag-input, cr-card-input et cr-file-upload (bouton)
+- [X] T043 [P] [US2] Dimensions de cr-checkbox et cr-radio-group (côté de la case) et de cr-switch (rail et pastille) dérivées de `--cr-field-height`, avec une marge de clic d'au moins 24 px, dans leurs .css
+- [X] T044 [P] [US2] Dimensions de cr-slider (pouce et rail), cr-rating (étoile) et cr-segmented (hauteur) dérivées de `--cr-field-height`, dans leurs .css
+
+**Réalisé** : les règles `:host([size])` vivent dans packages/core/src/global/field-size.css, inclus par les 16 champs (cr-segmented n'utilise pas field.css). Chaque dimension garde sa valeur actuelle en repli. Seul écart d'aspect par défaut : la ligne de la case à cocher et de l'interrupteur fait au moins 24 px (cible de FR-011).
 
 **Checkpoint**: US2 livrable seule. Un formulaire change de taille avec un seul réglage (SC-002).
 
@@ -149,23 +151,23 @@ Règle pour toutes les tâches : chaque fichier source reste sous 200 lignes ; a
 
 ### Tests for User Story 3
 
-- [ ] T045 [P] [US3] Test e2e playground/next/tests/fields-events.spec.ts, avec un journal des événements sur les 16 champs :
+- [X] T045 [P] [US3] Test e2e playground/next/tests/fields-events.spec.ts, avec un journal des événements sur les 16 champs :
   - une interaction émet `crInput` puis `crChange`, avec le `detail` attendu du contrat ;
   - `crChange` n'est émis qu'une fois par validation ;
   - changer `value` par le code n'émet rien.
 
 ### Implementation for User Story 3
 
-- [ ] T046 [P] [US3] Ajouter `crChange<string>` à la perte du focus après modification dans packages/core/src/components/cr-textarea/cr-textarea.tsx
-- [ ] T047 [P] [US3] Ajouter `crInput<string | string[]>`, émis avant `crChange`, dans packages/core/src/components/cr-select/cr-select.tsx
-- [ ] T048 [P] [US3] Ajouter `crInput<boolean>` dans cr-checkbox et cr-switch (packages/core/src/components/cr-checkbox/cr-checkbox.tsx, cr-switch/cr-switch.tsx)
-- [ ] T049 [P] [US3] Ajouter `crInput` dans cr-radio-group (`string`), cr-rating (`number`) et cr-segmented (`string`)
-- [ ] T050 [P] [US3] Ajouter `crChange<string>`, quand le code est complet, dans packages/core/src/components/cr-otp/cr-otp.tsx (`crComplete` reste)
-- [ ] T051 [P] [US3] Ajouter `crInput<string>` dans packages/core/src/components/cr-date-picker/cr-date-picker.tsx
-- [ ] T052 [P] [US3] Ajouter `crInput` dans cr-file-upload (`File[]`) et cr-tag-input (`string[]`)
-- [ ] T053 [P] [US3] Ajouter `crChange<CardValue>` à la perte du focus du groupe dans packages/core/src/components/cr-card-input/cr-card-input.tsx
-- [ ] T054 [P] [US3] Ajouter `crChange<string>` à la perte du focus après modification dans packages/core/src/components/cr-search/cr-search.tsx (`crSubmit` reste)
-- [ ] T055 [US3] Vérifier qu'aucun des 16 champs n'émet `crInput` ou `crChange` depuis un `@Watch` ou un changement fait par le code (FR-014)
+- [X] T046 [P] [US3] Ajouter `crChange<string>` à la perte du focus après modification dans packages/core/src/components/cr-textarea/cr-textarea.tsx
+- [X] T047 [P] [US3] Ajouter `crInput<string | string[]>`, émis avant `crChange`, dans packages/core/src/components/cr-select/cr-select.tsx
+- [X] T048 [P] [US3] Ajouter `crInput<boolean>` dans cr-checkbox et cr-switch (packages/core/src/components/cr-checkbox/cr-checkbox.tsx, cr-switch/cr-switch.tsx)
+- [X] T049 [P] [US3] Ajouter `crInput` dans cr-radio-group (`string`), cr-rating (`number`) et cr-segmented (`string`)
+- [X] T050 [P] [US3] Ajouter `crChange<string>`, quand le code est complet, dans packages/core/src/components/cr-otp/cr-otp.tsx (`crComplete` reste)
+- [X] T051 [P] [US3] Ajouter `crInput<string>` dans packages/core/src/components/cr-date-picker/cr-date-picker.tsx
+- [X] T052 [P] [US3] Ajouter `crInput` dans cr-file-upload (`File[]`) et cr-tag-input (`string[]`)
+- [X] T053 [P] [US3] Ajouter `crChange<CardValue>` à la perte du focus du groupe dans packages/core/src/components/cr-card-input/cr-card-input.tsx
+- [X] T054 [P] [US3] Ajouter `crChange<string>` à la perte du focus après modification dans packages/core/src/components/cr-search/cr-search.tsx (`crSubmit` reste)
+- [X] T055 [US3] Vérifier qu'aucun des 16 champs n'émet `crInput` ou `crChange` depuis un `@Watch` ou un changement fait par le code (FR-014)
 
 **Checkpoint**: US3 livrable seule.
 
@@ -179,13 +181,13 @@ Règle pour toutes les tâches : chaque fichier source reste sous 200 lignes ; a
 
 ### Tests for User Story 4
 
-- [ ] T056 [P] [US4] Test e2e playground/next/tests/fields-parts.spec.ts : une feuille de 4 règles `::part(label|control|hint|error)` change le style calculé des zones des 16 champs (SC-005) ; les zones propres existantes (`box`, `zone`, `star`, `segment`, `track`…) restent ciblables
+- [X] T056 [P] [US4] Test e2e playground/next/tests/fields-parts.spec.ts : une feuille de 4 règles `::part(label|control|hint|error)` change le style calculé des zones des 16 champs (SC-005) ; les zones propres existantes (`box`, `zone`, `star`, `segment`, `track`…) restent ciblables
 
 ### Implementation for User Story 4
 
-- [ ] T057 [P] [US4] Ajouter les noms communs manquants, avec leurs lignes `@part`, dans cr-textarea, cr-switch, cr-slider, cr-quantity et cr-card-input (packages/core/src/components/cr-<nom>/cr-<nom>.tsx)
-- [ ] T058 [P] [US4] Ajouter `control` sur le conteneur du groupe, avec `@part`, dans cr-radio-group, cr-rating, cr-otp (`part="box control"` ou conteneur) et cr-segmented
-- [ ] T059 [P] [US4] Ajouter `control` (`part="zone control"`) dans cr-file-upload et cr-tag-input, et `label` dans cr-search et cr-segmented
+- [X] T057 [P] [US4] Ajouter les noms communs manquants, avec leurs lignes `@part`, dans cr-textarea, cr-switch, cr-slider, cr-quantity et cr-card-input (packages/core/src/components/cr-<nom>/cr-<nom>.tsx)
+- [X] T058 [P] [US4] Ajouter `control` sur le conteneur du groupe, avec `@part`, dans cr-radio-group, cr-rating, cr-otp (`part="box control"` ou conteneur) et cr-segmented
+- [X] T059 [P] [US4] Ajouter `control` (`part="zone control"`) dans cr-file-upload et cr-tag-input, et `label` dans cr-search et cr-segmented
 
 **Checkpoint**: US4 livrable seule.
 
@@ -199,7 +201,7 @@ Règle pour toutes les tâches : chaque fichier source reste sous 200 lignes ; a
 
 ### Tests for User Story 5
 
-- [ ] T060 [P] [US5] Test e2e playground/next/tests/fields-readonly.spec.ts, pour chacun des 16 champs en `readonly` :
+- [X] T060 [P] [US5] Test e2e playground/next/tests/fields-readonly.spec.ts, pour chacun des 16 champs en `readonly` :
   - le champ reçoit le focus au clavier et annonce son état (`readonly` ou `aria-readonly`) ;
   - le clic, le clavier et le glissement ne changent pas la valeur ;
   - `FormData` contient la valeur ;
@@ -208,12 +210,16 @@ Règle pour toutes les tâches : chaque fichier source reste sous 200 lignes ; a
 
 ### Implementation for User Story 5
 
-- [ ] T061 [P] [US5] Passer `readonly` natif aux contrôles de cr-input, cr-textarea, cr-search, cr-quantity (boutons plus et moins inertes) et cr-otp (packages/core/src/components/cr-<nom>/cr-<nom>.tsx)
-- [ ] T062 [P] [US5] Lecture seule dans cr-select et cr-date-picker : la liste ou le calendrier ne s'ouvre pas, `aria-readonly` sur le combobox
-- [ ] T063 [P] [US5] Lecture seule dans cr-checkbox, cr-switch, cr-radio-group et cr-segmented : interactions ignorées, `aria-readonly`
-- [ ] T064 [P] [US5] Lecture seule dans cr-slider : flèches, glissement et clic ignorés, `aria-readonly` sur le slider
-- [ ] T065 [P] [US5] Lecture seule dans cr-file-upload (zone de dépôt et bouton inactifs, liste visible), cr-tag-input (ni ajout ni retrait) et cr-card-input (champs natifs en `readonly`)
-- [ ] T066 [US5] Les 16 champs appellent `syncValidity` (T027) avec `readonly`, et `setFormValue` continue d'envoyer la valeur en lecture seule
+- [X] T061 [P] [US5] Passer `readonly` natif aux contrôles de cr-input, cr-textarea, cr-search, cr-quantity (boutons plus et moins inertes) et cr-otp (packages/core/src/components/cr-<nom>/cr-<nom>.tsx)
+- [X] T062 [P] [US5] Lecture seule dans cr-select et cr-date-picker : la liste ou le calendrier ne s'ouvre pas, `aria-readonly` sur le combobox
+- [X] T063 [P] [US5] Lecture seule dans cr-checkbox, cr-switch, cr-radio-group et cr-segmented : interactions ignorées, `aria-readonly`
+- [X] T064 [P] [US5] Lecture seule dans cr-slider : flèches, glissement et clic ignorés, `aria-readonly` sur le slider
+- [X] T065 [P] [US5] Lecture seule dans cr-file-upload (zone de dépôt et bouton inactifs, liste visible), cr-tag-input (ni ajout ni retrait) et cr-card-input (champs natifs en `readonly`)
+- [X] T066 [US5] Les 16 champs appellent `syncValidity` (T027) avec `readonly`, et `setFormValue` continue d'envoyer la valeur en lecture seule
+
+**Réalisé, avec deux exceptions assumées** :
+- cr-rating garde son mode lecture seule existant, une image nommée par la note, sans arrêt de tabulation (FR-002 l'emporte) ;
+- cr-file-upload n'a pas d'attribut ARIA pour annoncer la lecture seule d'un bouton de fichier ; la zone et le retrait sont inactifs.
 
 **Checkpoint**: US5 livrable seule.
 
@@ -227,7 +233,7 @@ Règle pour toutes les tâches : chaque fichier source reste sous 200 lignes ; a
 
 ### Tests for User Story 6
 
-- [ ] T067 [P] [US6] Test e2e playground/next/tests/fields-slots.spec.ts :
+- [X] T067 [P] [US6] Test e2e playground/next/tests/fields-slots.spec.ts :
   - le contenu `start` et `end` est dans la bordure ;
   - une valeur longue ne passe pas dessous (le texte du contrôle s'arrête avant la boîte du slot `end`) ;
   - une icône Cristal en slot n'est pas annoncée ;
@@ -235,9 +241,11 @@ Règle pour toutes les tâches : chaque fichier source reste sous 200 lignes ; a
 
 ### Implementation for User Story 6
 
-- [ ] T068 [US6] Mise en page flex de la boîte bordée avec les emplacements `start` et `end`, alignés verticalement, dans packages/core/src/global/field.css
-- [ ] T069 [P] [US6] Slots `start` et `end`, avec leurs lignes `@slot`, dans cr-input et cr-search
-- [ ] T070 [P] [US6] Slot `start` dans cr-textarea (`end` existe déjà), et slots `start` et `end` dans cr-select et cr-date-picker
+- [X] T068 [US6] Mise en page flex de la boîte bordée avec les emplacements `start` et `end`, alignés verticalement, dans packages/core/src/global/field.css
+- [X] T069 [P] [US6] Slots `start` et `end`, avec leurs lignes `@slot`, dans cr-input et cr-search
+- [X] T070 [P] [US6] Slot `start` dans cr-textarea (`end` existe déjà), et slots `start` et `end` dans cr-select et cr-date-picker
+
+**Réalisé** : packages/core/src/utils/affix.ts (`watchAffixes`) mesure le contenu des slots et réserve sa place (`--cr-field-start`, `--cr-field-end`) ; la bordure reste sur `::part(control)`. Le slot end existant de cr-textarea passe aussi par cette mesure, à la place des 40 px fixes. Dans cr-search, les slots sont dans le flux de la barre ; dans cr-select, le contenu end se place après le chevron.
 
 **Checkpoint**: les 6 user stories sont livrées.
 

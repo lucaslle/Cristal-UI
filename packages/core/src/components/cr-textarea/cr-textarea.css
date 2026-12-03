@@ -1,11 +1,12 @@
 .grow {
   --line: 24px;
-  --pad: 8px;
+  /* Une ligne fait la hauteur du champ : 8 px de marge en taille m. */
+  --pad: calc((var(--cr-field-height, var(--cr-control-m)) - var(--line)) / 2);
   position: relative;
 }
 
 /* Pastille de l'erreur animée (pop) avant le bouton du slot end.
-   shortcut: suppose un seul bouton icône dans end ; à mesurer si le slot reçoit plus large. */
+   shortcut: suppose un seul bouton icône dans end pour placer la pastille ; à mesurer si le slot reçoit plus large. */
 .grow.has-end {
   --error-end: calc(var(--cr-control-m) + var(--cr-spacing-sm));
 }
@@ -32,7 +33,8 @@
 
 .has-end .control,
 .has-end .mirror {
-  padding-right: calc(var(--cr-spacing-sm) + 40px);
+  /* Largeur mesurée du slot end (watchAffixes), 40 px avant la première mesure. */
+  padding-right: calc(var(--cr-spacing-sm) + var(--cr-field-end, 40px));
 }
 
 .mirror {
@@ -55,4 +57,15 @@
   .control {
     transition: none;
   }
+}
+
+/* Contenu start : en haut à gauche, sur la première ligne ; la copie qui mesure la hauteur garde la même marge. */
+.affix.start {
+  top: calc(var(--pad) + 1px);
+  bottom: auto;
+  height: var(--line);
+}
+
+.affixed .mirror {
+  padding-left: calc(var(--cr-spacing-sm) + var(--cr-field-start, 0px));
 }

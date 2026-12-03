@@ -13,7 +13,7 @@ import { t } from '../../utils/i18n';
  */
 @Component({
   tag: 'cr-checkbox',
-  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-checkbox.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-checkbox.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
@@ -32,6 +32,8 @@ export class CrCheckbox extends Mixin(fieldProps) {
 
   /** Émis quand la case change ; detail : l'état coché. */
   @Event() crChange: EventEmitter<boolean>;
+  /** Émis à chaque changement fait par la personne, juste avant crChange ; detail : l'état coché. */
+  @Event() crInput: EventEmitter<boolean>;
 
   @State() touched = false;
 
@@ -68,6 +70,7 @@ export class CrCheckbox extends Mixin(fieldProps) {
     this.touched = true;
     this.checked = (event.target as HTMLInputElement).checked;
     this.syncForm();
+    this.crInput.emit(this.checked);
     this.crChange.emit(this.checked);
   };
 
@@ -85,6 +88,8 @@ export class CrCheckbox extends Mixin(fieldProps) {
             type="checkbox"
             checked={this.checked}
             required={this.required}
+            aria-readonly={this.readonly ? 'true' : undefined}
+            onClick={(event: Event) => this.readonly && event.preventDefault()}
             disabled={this.disabled}
             aria-invalid={error ? 'true' : undefined}
             aria-describedby={describedBy({ id, hint: this.hint, error })}

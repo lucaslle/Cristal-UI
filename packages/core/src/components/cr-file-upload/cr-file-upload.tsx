@@ -10,7 +10,7 @@ import { handleInvalid, setFieldValidity } from '../../utils/validation';
  * Dépôt de fichiers : une zone où glisser des fichiers, qui est aussi un vrai sélecteur de fichiers natif, atteignable au clavier.
  * Les fichiers choisis s'affichent en liste, avec leur taille et un bouton Retirer. La zone respire quand on y glisse des fichiers.
  * @part label - Le libellé.
- * @part zone - La zone de dépôt.
+ * @part zone - La zone de dépôt (aussi nommée control).
  * @part files - La liste des fichiers.
  * @part file - Un fichier de la liste.
  * @part hint - Le texte d'aide.
@@ -18,7 +18,7 @@ import { handleInvalid, setFieldValidity } from '../../utils/validation';
  */
 @Component({
   tag: 'cr-file-upload',
-  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-file-upload.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-file-upload.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
@@ -35,6 +35,8 @@ export class CrFileUpload extends Mixin(fieldProps) {
 
   /** Émis quand la liste des fichiers change ; detail : les fichiers. */
   @Event() crChange: EventEmitter<File[]>;
+  /** Émis à chaque changement fait par la personne, juste avant crChange ; detail : la liste des fichiers. */
+  @Event() crInput: EventEmitter<File[]>;
 
   @State() files: File[] = [];
   @State() rejected: string[] = [];
@@ -76,6 +78,7 @@ export class CrFileUpload extends Mixin(fieldProps) {
   }
 
   private add(picked: File[]) {
+    if (this.readonly) return;
     const m = t(this.el);
     const kept = picked.filter((file) => accepts(file, this.accept));
     this.rejected = picked.filter((file) => !kept.includes(file)).map((file) => file.name);
@@ -83,6 +86,7 @@ export class CrFileUpload extends Mixin(fieldProps) {
     const added = this.multiple ? kept.filter((file) => !this.files.some((other) => sameFile(other, file))) : kept.slice(0, 1);
     if (added.length) {
       this.files = this.multiple ? [...this.files, ...added] : added;
+      this.crInput.emit(this.files);
       this.crChange.emit(this.files);
     }
     const addedText = added.length ? m.filesAdded(added.map((file) => file.name), m.fileCount(this.files.length)) : '';
@@ -96,6 +100,7 @@ export class CrFileUpload extends Mixin(fieldProps) {
     this.rejected = [];
     this.status = m.fileRemoved(removed.name, m.fileCount(this.files.length));
     this.focusAfterRemove = index;
+    this.crInput.emit(this.files);
     this.crChange.emit(this.files);
   };
 
@@ -120,7 +125,7 @@ export class CrFileUpload extends Mixin(fieldProps) {
     return (
       <div class="field">
         <FieldHeader id={id} label={this.label} required={this.required} hint={this.hint} error={error} animation={this.errorAnimation} />
-        <div class="zone error-frame" part="zone" data-over={this.over ? '' : undefined}>
+        <div class="zone error-frame" part="zone control" data-over={this.over ? '' : undefined}>
           <svg class="icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
             <path d="M12 16V4m0 0L7 9m5-5l5 5M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
@@ -135,6 +140,7 @@ export class CrFileUpload extends Mixin(fieldProps) {
             accept={this.accept}
             multiple={this.multiple}
             required={this.required}
+            onClick={(event: Event) => this.readonly && event.preventDefault()}
             disabled={this.disabled}
             aria-invalid={error ? 'true' : undefined}
             aria-describedby={describedBy({ id, hint: this.hint, error })}
@@ -144,7 +150,7 @@ export class CrFileUpload extends Mixin(fieldProps) {
             onDrop={this.onDrop}
           />
         </div>
-        <FileList files={this.files} m={m} disabled={this.disabled} onRemove={this.remove} />
+        <FileList files={this.files} m={m} disabled={this.disabled || this.readonly} onRemove={this.remove} />
         <span class="sr-only" role="status">
           {this.status}
         </span>
