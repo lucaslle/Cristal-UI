@@ -17,11 +17,15 @@ export const missingMessage = (kind: FieldKind, m: Messages) =>
 export const kindOf = (type: string): FieldKind =>
   type === 'email' || type === 'url' || type === 'number' ? type : 'text';
 
-export const handleInvalid = (event: Event, host: HTMLElement, focusTarget?: HTMLElement) => {
+/**
+ * Envoi refusé : masque la bulle du navigateur, rejoue l'animation d'erreur et met le focus sur le premier champ invalide.
+ * Un récapitulatif des erreurs dans le formulaire prend le focus à la place. `invalid` est l'élément que le navigateur valide.
+ */
+export const handleInvalid = (event: Event, host: HTMLElement, focusTarget?: HTMLElement, invalid: Element = host) => {
   event.preventDefault();
   replayError(host);
   const form = host.closest('form');
-  if (form?.querySelector(':invalid') === host) focusTarget?.focus();
+  if (!form?.querySelector('cr-error-summary') && form?.querySelector(':invalid') === invalid) focusTarget?.focus();
 };
 
 interface FieldState {

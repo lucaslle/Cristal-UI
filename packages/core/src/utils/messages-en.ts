@@ -90,6 +90,8 @@ export const en = {
   alertPrefix: { info: 'Information: ', success: 'Success: ', warning: 'Warning: ', danger: 'Error: ' },
   notifications: 'Notifications',
   alertAction: (label: string) => `Action available: ${label}`,
+  requiredGroup: '(required)',
+  errorSummary: (count: number) => (count === 1 ? 'There is 1 error in the form' : `There are ${count} errors in the form`),
 
   sparkline: (label: string, min: string, max: string, last: string, trend: -1 | 0 | 1) =>
     `${label}: last value ${last}, minimum ${min}, maximum ${max}, ${{ 1: 'trending up', 0: 'stable', [-1]: 'trending down' }[trend]}`,

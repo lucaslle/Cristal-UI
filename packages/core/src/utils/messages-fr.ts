@@ -92,6 +92,8 @@ export const fr: Messages = {
   alertPrefix: { info: 'Information : ', success: 'Succès : ', warning: 'Attention : ', danger: 'Erreur : ' },
   notifications: 'Notifications',
   alertAction: (label) => `Action disponible : ${label}`,
+  requiredGroup: '(obligatoire)',
+  errorSummary: (count) => `Le formulaire contient ${count} erreur${count > 1 ? 's' : ''}`,
 
   sparkline: (label, min, max, last, trend) =>
     `${label} : dernière valeur ${last}, minimum ${min}, maximum ${max}, ${{ 1: 'en hausse', 0: 'stable', [-1]: 'en baisse' }[trend]}`,

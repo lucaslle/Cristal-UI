@@ -95,7 +95,7 @@ export class CrQuantity extends Mixin(fieldProps) {
   }
 
   componentDidRender() {
-    const [flags, message] = this.validity();
+    const [flags, message] = this.check();
     this.internals.setFormValue(this.value === undefined ? null : String(this.value));
     setFieldValidity(this, flags, message, this.input);
     if (this.input && this.draft === undefined) this.input.value = this.shown();
@@ -109,7 +109,7 @@ export class CrQuantity extends Mixin(fieldProps) {
 
   private shown = () => (this.value === undefined ? '' : this.format(this.value));
 
-  private validity = () => quantityValidity(this.value, this.required, this.bounds(), t(this.el), this.format);
+  private check = () => quantityValidity(this.value, this.required, this.bounds(), t(this.el), this.format);
 
   /** Nouvelle valeur : crInput si elle change ; crChange en plus si elle est validée (pas, Entrée, sortie du champ) et a changé depuis la dernière. */
   private set(next: number | undefined, commit: boolean) {
@@ -159,7 +159,7 @@ export class CrQuantity extends Mixin(fieldProps) {
     const id = 'control';
     const m = t(this.el);
     const bounds = this.bounds();
-    const error = this.error || (this.touched ? this.validity()[1] : '');
+    const error = this.error || (this.touched ? this.check()[1] : '');
     const { atMin, atMax, chars } = limits(this.value, bounds, this.format);
     const button = { controls: id, disabled: this.isDisabled || this.readonly, onStep: (dir: 1 | -1) => this.go(stepBy(this.value ?? clamp(0, bounds), dir, bounds), true) };
     return (
