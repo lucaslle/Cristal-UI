@@ -101,7 +101,8 @@ test('columns menu, density, persistence and reset', async ({ page }) => {
 test('reordering slides the columns, except with reduced motion', async ({ page }) => {
   await header(page, 'Statut').click();
   await page.keyboard.press('Alt+ArrowRight');
-  expect(await table(page).evaluate((el) => el.shadowRoot!.getAnimations().length)).toBeGreaterThan(0);
+  // Le glissement démarre au rendu qui suit la touche : on l'attend au lieu de compter tout de suite.
+  await expect.poll(() => table(page).evaluate((el) => el.shadowRoot!.getAnimations().length)).toBeGreaterThan(0);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.keyboard.press('Alt+ArrowRight');
   await page.waitForTimeout(400);
