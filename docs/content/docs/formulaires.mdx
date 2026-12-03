@@ -1,0 +1,108 @@
+---
+title: Forms
+description: The settings shared by the 16 form fields, written the same way everywhere.
+---
+
+import FieldsSizes from '@/demos/en/fields-sizes';
+import FieldsStates from '@/demos/en/fields-states';
+
+## Shared settings
+
+The 16 fields take the same settings:
+
+- [text field](/docs/composants/champ-texte), [text area](/docs/composants/zone-de-texte), [select](/docs/composants/liste-deroulante), [search](/docs/composants/recherche);
+- [checkbox](/docs/composants/case-a-cocher), [switch](/docs/composants/interrupteur), [radio buttons](/docs/composants/boutons-radio), [segmented control](/docs/composants/controle-segmente);
+- [slider](/docs/composants/curseur), [rating](/docs/composants/notation), [quantity](/docs/composants/quantite), [one-time code](/docs/composants/code);
+- [date picker](/docs/composants/selecteur-de-date), [file upload](/docs/composants/depot-de-fichiers), [tags](/docs/composants/etiquettes), [card](/docs/composants/carte-bancaire).
+
+| Property | Role |
+|---|---|
+| `label` | Name of the field, shown and read by screen readers (required). |
+| `name` | Name sent with the form. |
+| `hint` | Help text under the field, linked to it. |
+| `error` | Error message: the field becomes invalid and the submit is blocked. Empty, automatic validation takes over again. |
+| `required` | Required input: an asterisk is shown, and an empty field blocks the submit with a message in English or French. |
+| `disabled` | No focus, no change, not sent. |
+| `readonly` | Read-only: reachable with the keyboard, sent with the form, but not editable. |
+| `size` | `s`, `m` (default) or `l`, the same sizes as buttons. |
+| `errorAnimation` | Error animation: `zigzag`, `pop`, `drop`, `echo`, `jitter` or `wobble`. |
+
+## Size
+
+`size` gives a field the height of a button of the same size, so a field and a button line up. For a whole form, set the `--cr-field-height` variable on a container: it sizes every field that does not set its own `size`.
+
+```css
+.filters {
+  --cr-field-height: var(--cr-control-s);
+}
+```
+
+<Preview>
+  <FieldsSizes />
+</Preview>
+
+<include>../../demos/en/fields-sizes.tsx</include>
+
+Fields that are not input boxes (checkbox, switch, rating, slider…) grow with the size. Their click target stays at least 24 × 24 pixels.
+
+## Hint, error, required and read-only
+
+<Preview>
+  <FieldsStates />
+</Preview>
+
+<include>../../demos/en/fields-states.tsx</include>
+
+When states combine:
+
+- `disabled` wins over `readonly`: the field is neither reachable nor sent.
+- `readonly` takes the field out of validation: an empty read-only field that is also required does not block the submit.
+- `error` wins over automatic validation. This is the case of an error sent back by the server: it shows at once, even if the field was never touched.
+- With a hint and an error, both stay visible; the error is read first.
+
+## Events
+
+Every field emits two events, with the value in `detail`:
+
+| Event | When |
+|---|---|
+| `crInput` | On every change made by the person: typing, dragging, picking. |
+| `crChange` | When the value is committed: a text field loses focus, a choice is made, the slider is released, the code is complete. |
+
+A choice field (checkbox, select, radio buttons…) emits `crInput` then `crChange`. A value changed by code emits nothing. `detail` has the type of the field's value: text, number, boolean for the checkbox and the switch, array for tags and files.
+
+## Style parts
+
+Four parts have the same name on every field. Four rules are enough to style them all:
+
+```css
+cr-input::part(label),
+cr-select::part(label) {
+  font-weight: 600;
+}
+
+:is(cr-input, cr-select, cr-date-picker)::part(control) {
+  border-width: 2px;
+}
+```
+
+| Part | Element |
+|---|---|
+| `label` | The label. |
+| `control` | The bordered input area, or the group container for radio buttons, rating, one-time code and segmented control. |
+| `hint` | The help text. |
+| `error` | The error message. |
+
+Parts specific to a field (`box`, `zone`, `star`, `segment`, `track`…) keep their name and are described on each field's page.
+
+## Content before and after the value
+
+The text field, text area, select, date picker and search accept content inside their border, before (`slot="start"`) or after (`slot="end"`) the value: an icon, a unit, a button. Its width is measured, so the value never runs under it.
+
+```tsx
+<CrInput label="Weight">
+  <span slot="end" aria-hidden="true">kg</span>
+</CrInput>
+```
+
+Hide decorative content from screen readers (`aria-hidden`); a button in a slot stays reachable with the keyboard, right after the field.

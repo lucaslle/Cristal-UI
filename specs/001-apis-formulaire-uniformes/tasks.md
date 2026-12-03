@@ -253,19 +253,19 @@ Règle pour toutes les tâches : chaque fichier source reste sous 200 lignes ; a
 
 ## Phase 9: Polish & Cross-Cutting Concerns
 
-- [ ] T071 [P] Test e2e playground/next/tests/fields-a11y.spec.ts : axe ne trouve aucune violation sur les 16 champs dans les 6 états (normal, aide, erreur, obligatoire, lecture seule, désactivé), en thème clair et en thème sombre (SC-004)
-- [ ] T072 [P] Page docs/content/docs/formulaires.fr.mdx et formulaires.mdx :
+- [X] T071 [P] Test e2e playground/next/tests/fields-a11y.spec.ts : axe ne trouve aucune violation sur les 16 champs dans les 6 états (normal, aide, erreur, obligatoire, lecture seule, désactivé), en thème clair et en thème sombre (SC-004)
+- [X] T072 [P] Page docs/content/docs/formulaires.fr.mdx et formulaires.mdx :
   - les réglages communs ;
   - la taille par bloc avec `--cr-field-height` ;
   - les événements ;
   - les zones stylables ;
   - les slots ;
   - les priorités d'état du data-model.
-- [ ] T073 [P] Démos docs/demos/fields-common.tsx et docs/demos/en/fields-common.tsx : les 16 champs dans les 3 tailles, et un champ texte, un sélecteur de date et un bouton alignés sur une ligne
-- [ ] T074 Ajouter `formulaires` dans docs/content/docs/meta.json et meta.fr.json, et un lien vers « Formulaires » dans les 32 pages des 16 champs (docs/content/docs/composants/*.mdx)
-- [ ] T075 Vérifier que chaque fichier touché sous packages/core/src fait moins de 200 lignes, et extraire un utilitaire sinon
-- [ ] T076 Construire tout, lancer `vitest run --maxWorkers=2` et la suite e2e complète (`--workers=2`), puis suivre specs/001-apis-formulaire-uniformes/quickstart.md, vérification à l'écran comprise (serveur de doc arrêté ensuite)
-- [ ] T077 Relire le diff : aucun nom d'employeur, aucune mention d'assistant ; commits au nom de Lucas LALICHE
+- [X] T073 [P] Démos docs/demos/fields-common.tsx et docs/demos/en/fields-common.tsx : les 16 champs dans les 3 tailles, et un champ texte, un sélecteur de date et un bouton alignés sur une ligne
+- [X] T074 Ajouter `formulaires` dans docs/content/docs/meta.json et meta.fr.json, et un lien vers « Formulaires » dans les 32 pages des 16 champs (docs/content/docs/composants/*.mdx)
+- [X] T075 Vérifier que chaque fichier touché sous packages/core/src fait moins de 200 lignes, et extraire un utilitaire sinon
+- [X] T076 Construire tout, lancer `vitest run --maxWorkers=2` et la suite e2e complète (`--workers=2`), puis suivre specs/001-apis-formulaire-uniformes/quickstart.md, vérification à l'écran comprise (serveur de doc arrêté ensuite)
+- [X] T077 Relire le diff : aucun nom d'employeur, aucune mention d'assistant ; commits au nom de Lucas LALICHE
 
 ---
 

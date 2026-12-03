@@ -1,0 +1,108 @@
+---
+title: Formulaires
+description: Les réglages communs aux 16 champs de formulaire, qui s'écrivent partout de la même façon.
+---
+
+import FieldsSizes from '@/demos/fields-sizes';
+import FieldsStates from '@/demos/fields-states';
+
+## Les réglages communs
+
+Les 16 champs se règlent de la même façon :
+
+- [champ texte](/docs/composants/champ-texte), [zone de texte](/docs/composants/zone-de-texte), [liste déroulante](/docs/composants/liste-deroulante), [recherche](/docs/composants/recherche) ;
+- [case à cocher](/docs/composants/case-a-cocher), [interrupteur](/docs/composants/interrupteur), [boutons radio](/docs/composants/boutons-radio), [contrôle segmenté](/docs/composants/controle-segmente) ;
+- [curseur](/docs/composants/curseur), [notation](/docs/composants/notation), [quantité](/docs/composants/quantite), [code](/docs/composants/code) ;
+- [sélecteur de date](/docs/composants/selecteur-de-date), [dépôt de fichiers](/docs/composants/depot-de-fichiers), [étiquettes](/docs/composants/etiquettes), [carte bancaire](/docs/composants/carte-bancaire).
+
+| Propriété | Rôle |
+|---|---|
+| `label` | Nom du champ, affiché et lu par les lecteurs d'écran (obligatoire). |
+| `name` | Nom envoyé avec le formulaire. |
+| `hint` | Texte d'aide sous le champ, relié au champ. |
+| `error` | Message d'erreur : le champ devient invalide et l'envoi est bloqué. Vide, la validation automatique reprend. |
+| `required` | Saisie obligatoire : un astérisque est affiché, et un champ vide bloque l'envoi avec un message en français ou en anglais. |
+| `disabled` | Ni focus, ni modification, ni envoi. |
+| `readonly` | Lecture seule : atteignable au clavier, envoyé avec le formulaire, mais non modifiable. |
+| `size` | `s`, `m` (par défaut) ou `l`, les mêmes tailles que les boutons. |
+| `errorAnimation` | Animation de l'erreur : `zigzag`, `pop`, `drop`, `echo`, `jitter` ou `wobble`. |
+
+## Taille
+
+`size` donne à un champ la hauteur d'un bouton de même taille : un champ et un bouton s'alignent sur une ligne. Pour tout un formulaire, posez la variable `--cr-field-height` sur un conteneur : elle règle tous les champs qui ne précisent pas leur propre `size`.
+
+```css
+.filtres {
+  --cr-field-height: var(--cr-control-s);
+}
+```
+
+<Preview>
+  <FieldsSizes />
+</Preview>
+
+<include>../../demos/fields-sizes.tsx</include>
+
+Les champs qui ne sont pas des boîtes de saisie (case à cocher, interrupteur, notation, curseur…) grandissent avec la taille. Leur zone cliquable garde au moins 24 × 24 pixels.
+
+## Aide, erreur, obligatoire et lecture seule
+
+<Preview>
+  <FieldsStates />
+</Preview>
+
+<include>../../demos/fields-states.tsx</include>
+
+Quand plusieurs états se combinent :
+
+- `disabled` l'emporte sur `readonly` : le champ n'est ni atteignable ni envoyé.
+- `readonly` sort le champ de la validation : un champ en lecture seule et obligatoire, mais vide, ne bloque pas l'envoi.
+- `error` l'emporte sur la validation automatique. C'est le cas d'une erreur renvoyée par le serveur : elle s'affiche tout de suite, même si le champ n'a pas été touché.
+- Avec une aide et une erreur, les deux restent affichées ; l'erreur est lue en premier.
+
+## Événements
+
+Chaque champ émet deux événements, avec la valeur dans `detail` :
+
+| Événement | Quand |
+|---|---|
+| `crInput` | À chaque changement fait par la personne : frappe, glissement, choix. |
+| `crChange` | Quand la valeur est validée : perte du focus d'un champ de texte, choix fait, curseur relâché, code complet. |
+
+Un champ à choix (case, liste, boutons radio…) émet `crInput` puis `crChange`. Une valeur modifiée par le code n'émet rien. `detail` a le type de la valeur du champ : texte, nombre, booléen pour la case et l'interrupteur, tableau pour les étiquettes et les fichiers.
+
+## Zones stylables
+
+Quatre zones portent le même nom sur tous les champs. Quatre règles suffisent pour tous les styler :
+
+```css
+cr-input::part(label),
+cr-select::part(label) {
+  font-weight: 600;
+}
+
+:is(cr-input, cr-select, cr-date-picker)::part(control) {
+  border-width: 2px;
+}
+```
+
+| Zone | Élément |
+|---|---|
+| `label` | Le libellé. |
+| `control` | La zone de saisie bordée, ou le conteneur du groupe pour les boutons radio, la notation, le code et le contrôle segmenté. |
+| `hint` | Le texte d'aide. |
+| `error` | Le message d'erreur. |
+
+Les zones propres à un champ (`box`, `zone`, `star`, `segment`, `track`…) gardent leur nom et sont décrites dans la page de chaque champ.
+
+## Contenu avant et après la valeur
+
+Le champ texte, la zone de texte, la liste déroulante, le sélecteur de date et la recherche acceptent un contenu dans leur bordure, avant (`slot="start"`) ou après (`slot="end"`) la valeur : une icône, une unité, un bouton. Sa largeur est mesurée, si bien que la valeur ne passe jamais dessous.
+
+```tsx
+<CrInput label="Poids">
+  <span slot="end" aria-hidden="true">kg</span>
+</CrInput>
+```
+
+Masquez un contenu décoratif aux lecteurs d'écran (`aria-hidden`) ; un bouton placé dans un slot reste atteignable au clavier, juste après le champ.
