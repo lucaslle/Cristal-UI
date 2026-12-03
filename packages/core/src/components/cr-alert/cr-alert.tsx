@@ -2,6 +2,8 @@ import { Build, Component, Element, Event, EventEmitter, Host, Prop, State, Watc
 import { t } from '../../utils/i18n';
 import { AlertIcon, leave, swipe } from '../../utils/alert';
 
+export type AlertCloseReason = 'timeout' | 'dismiss' | 'code';
+
 // Un bandeau déjà là au chargement ne se déplie pas : la page sauterait à l'hydratation.
 const initial = new WeakSet<Element>(typeof document !== 'undefined' ? Array.from(document.querySelectorAll('cr-alert')) : []);
 
@@ -12,6 +14,7 @@ const initial = new WeakSet<Element>(typeof document !== 'undefined' ? Array.fro
  * qui s'arrête sous la souris ou le focus ; on la ferme aussi avec le bouton Fermer, Échap ou en la faisant glisser sur le côté.
  * Dans les deux cas, son icône se trace.
  * @slot - Le message.
+ * @slot action - Un bouton d'action (« Annuler », « Voir le panier ») ; sa présence est annoncée avec le message.
  * @part alert - La boîte du message.
  * @part heading - Le titre.
  * @part close - Le bouton Fermer.
@@ -19,7 +22,7 @@ const initial = new WeakSet<Element>(typeof document !== 'undefined' ? Array.fro
  */
 @Component({
   tag: 'cr-alert',
-  styleUrl: 'cr-alert.css',
+  styleUrls: ['cr-alert.css', 'cr-alert-action.css'],
   shadow: true,
 })
 export class CrAlert {
@@ -36,8 +39,8 @@ export class CrAlert {
   /** Dans un cr-toaster : durée d'affichage en millisecondes avant la fermeture automatique ; 0 : le message reste jusqu'à ce qu'on le ferme. Sans effet dans la page. */
   @Prop() duration = 5000;
 
-  /** Émis à chaque fermeture : bouton Fermer, Échap, glissement, fin du temps ou open à false. */
-  @Event() crClose: EventEmitter<void>;
+  /** Émis à chaque fermeture ; detail : la raison, timeout (fin du temps), dismiss (bouton Fermer, Échap, glissement) ou code (open à false). */
+  @Event() crClose: EventEmitter<AlertCloseReason>;
 
   @State() toast = false;
   @State() visible = false;
@@ -47,6 +50,7 @@ export class CrAlert {
   private exit?: Animation;
   private enter = false;
   private direction = 1;
+  private reason?: AlertCloseReason;
 
   connectedCallback() {
     this.toast = !!this.el.closest('cr-toaster');
@@ -59,7 +63,7 @@ export class CrAlert {
 
   componentDidLoad() {
     // La zone annoncée doit exister vide avant le message, sinon les lecteurs d'écran ne lisent pas la notification.
-    if (this.toast) this.timer = window.setTimeout(() => this.openChanged(), 100);
+    if (this.toast) this.timer = window.setTimeout(() => this.open && this.openChanged(), 100);
   }
 
   disconnectedCallback() {
@@ -69,23 +73,32 @@ export class CrAlert {
   @Watch('open')
   async openChanged() {
     if (this.open) {
+      this.reason = undefined;
       this.exit?.cancel();
       this.box?.style.removeProperty('transform');
       this.box?.style.removeProperty('opacity');
       this.visible = true;
       return;
     }
-    if (!this.visible || !this.box) return;
+    // Une notification fermée avant d'avoir paru : rien à animer, mais la fermeture est signalée.
+    if (!this.visible || !this.box) return this.toast && this.emitClose();
     this.exit = leave(this.el, this.box, this.toast, this.direction);
     await this.exit.finished.catch(() => undefined);
     this.direction = 1;
     if (this.open) return;
     this.visible = false;
-    this.crClose.emit();
+    this.emitClose();
   }
 
-  private close = (direction = 1) => {
+  private emitClose() {
+    const reason = this.reason ?? 'code';
+    this.reason = undefined;
+    this.crClose.emit(reason);
+  }
+
+  private close = (direction = 1, reason: AlertCloseReason = 'dismiss') => {
     this.direction = direction;
+    this.reason = reason;
     this.open = false;
   };
 
@@ -98,6 +111,7 @@ export class CrAlert {
   render() {
     const m = t(this.el);
     const { toast, visible } = this;
+    const action = this.el.querySelector(':scope > [slot="action"]')?.textContent?.trim();
     return (
       <Host hidden={!toast && !visible} data-toast={toast ? '' : undefined} data-enter={this.enter ? '' : undefined}>
         <div class="clip">
@@ -118,7 +132,13 @@ export class CrAlert {
                 </strong>
               )}
               {visible && <slot />}
+              {visible && action && <span class="sr-only">{m.alertAction(action)}</span>}
             </div>
+            {visible && action && (
+              <span class="action">
+                <slot name="action" />
+              </span>
+            )}
             {visible && (toast || this.dismissible) && (
               <button type="button" class="close" part="close" aria-label={m.close} onClick={() => this.close()}>
                 <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
@@ -127,7 +147,7 @@ export class CrAlert {
               </button>
             )}
             {visible && toast && this.duration > 0 && (
-              <span class="bar" part="bar" style={{ animationDuration: `${this.duration}ms` }} onAnimationEnd={() => this.close()} />
+              <span class="bar" part="bar" style={{ animationDuration: `${this.duration}ms` }} onAnimationEnd={() => this.close(1, 'timeout')} />
             )}
           </div>
         </div>

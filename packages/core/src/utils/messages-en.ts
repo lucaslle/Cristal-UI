@@ -88,6 +88,8 @@ export const en = {
   avatarMore: (count: number) => `${count} more ${count === 1 ? 'person' : 'people'}`,
 
   alertPrefix: { info: 'Information: ', success: 'Success: ', warning: 'Warning: ', danger: 'Error: ' },
+  notifications: 'Notifications',
+  alertAction: (label: string) => `Action available: ${label}`,
 
   sparkline: (label: string, min: string, max: string, last: string, trend: -1 | 0 | 1) =>
     `${label}: last value ${last}, minimum ${min}, maximum ${max}, ${{ 1: 'trending up', 0: 'stable', [-1]: 'trending down' }[trend]}`,

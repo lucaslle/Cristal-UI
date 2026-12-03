@@ -10,6 +10,7 @@ import { OverlayContent, backdropClick, releaseScroll, syncDialog } from '../../
  * @part title - Le titre.
  * @part close - Le bouton Fermer.
  * @part body - La zone de contenu.
+ * @part description - L'explication, avec description.
  * @part footer - La zone des actions.
  */
 @Component({
@@ -26,6 +27,11 @@ export class CrDialog {
   @Prop() label!: string;
   /** Libellé du bouton de fermeture (« Close », ou « Fermer » en français, par défaut). */
   @Prop() closeLabel?: string;
+
+  /** Demande de confirmation ou avertissement : la fenêtre est annoncée comme telle (role alertdialog). */
+  @Prop() alert = false;
+  /** Explication affichée sous le titre et annoncée comme description de la fenêtre. */
+  @Prop() description?: string;
 
   /** Un clic sur le fond assombri, à côté, ferme la fenêtre ; false pour l'empêcher (formulaire long, confirmation). */
   @Prop() closeOnBackdrop = true;
@@ -57,9 +63,19 @@ export class CrDialog {
 
   render() {
     return (
-      <dialog ref={(el) => (this.dialog = el)} class="dialog" part="dialog" aria-labelledby="title" onClose={this.onClose} {...this.backdrop}>
+      <dialog
+        ref={(el) => (this.dialog = el)}
+        class="dialog"
+        part="dialog"
+        role={this.alert ? 'alertdialog' : undefined}
+        aria-labelledby="title"
+        aria-describedby={this.description ? 'description' : undefined}
+        onClose={this.onClose}
+        {...this.backdrop}
+      >
         <OverlayContent
           label={this.label}
+          description={this.description}
           closeLabel={this.closeLabel ?? t(this.el).close}
           hasFooter={!!this.el.querySelector('[slot="footer"]')}
           onCloseClick={() => (this.open = false)}

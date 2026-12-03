@@ -65,6 +65,11 @@ dialog::backdrop {
   padding: 0 var(--cr-spacing-xl) var(--cr-spacing-lg);
 }
 
+.description {
+  margin: 0 0 var(--cr-spacing-lg);
+  color: var(--cr-color-text-muted);
+}
+
 .footer {
   display: flex;
   justify-content: flex-end;
