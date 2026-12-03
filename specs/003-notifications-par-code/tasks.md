@@ -31,11 +31,11 @@ Règles pour toutes les tâches :
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-- [ ] T001 [P] Créer .changeset/notifications-par-code.md : `minor` pour `@cristal-ui/core` et `@cristal-ui/react`, texte en français puis en anglais. Il présente `toast()` et `ask()`, et liste les ajouts facultatifs :
+- [X] T001 [P] Créer .changeset/notifications-par-code.md : `minor` pour `@cristal-ui/core` et `@cristal-ui/react`, texte en français puis en anglais. Il présente `toast()` et `ask()`, et liste les ajouts facultatifs :
   - `cr-alert` : emplacement `action`, `detail` de `crClose` ;
   - `cr-dialog` : `alert` et `description` ;
   - `cr-toaster` : repère « Notifications » et popover.
-- [ ] T002 [P] Ajouter les messages dans packages/core/src/utils/messages-fr.ts et messages-en.ts :
+- [X] T002 [P] Ajouter les messages dans packages/core/src/utils/messages-fr.ts et messages-en.ts :
   - `notifications` : « Notifications » / « Notifications » ;
   - `alertAction(label)` : « Action disponible : {label} » / « Action available: {label} ».
 
@@ -49,7 +49,7 @@ Règles pour toutes les tâches :
 
 **⚠️ CRITICAL**: aucune user story ne commence avant la fin de cette phase.
 
-- [ ] T003 Créer playground/next/app/notifications-demo.tsx (`'use client'`), une page **sans `cr-toaster` posé**. Un bouton par scénario, chacun avec un `data-testid` :
+- [X] T003 Créer playground/next/app/notifications-demo.tsx (`'use client'`), une page **sans `cr-toaster` posé**. Un bouton par scénario, chacun avec un `data-testid` :
   - une notification de chaque type ;
   - 5 notifications d'un coup ;
   - un message piège `<img src=x onerror="window.pwned=1">` ;
@@ -59,8 +59,8 @@ Règles pour toutes les tâches :
   - l'ouverture d'un `CrDialog` suivie d'une notification.
 
   Les poignées et les réponses sont rangées dans `window.toasts` et `window.answers`, pour que les tests les lisent.
-- [ ] T004 Créer playground/next/app/notifications/page.tsx (démo et `<Hydrated />`), et une seconde page playground/next/app/notifications/zone/page.tsx où un `CrToaster` contient déjà un `CrAlert` posé par la page.
-- [ ] T005 [P] Exporter les deux appels et leurs types depuis packages/core/src/index.ts, d'abord en signatures vides dans packages/core/src/utils/toast.ts et ask.ts, puis les réexporter depuis packages/react/src/index.ts (`export { toast, ask } from '@cristal-ui/core/dist/components'` et les types). Construire core et react, puis vérifier que `dist/components/index.d.ts` expose bien `toast` et `ask`.
+- [X] T004 Créer playground/next/app/notifications/page.tsx (démo et `<Hydrated />`), et une seconde page playground/next/app/notifications/zone/page.tsx où un `CrToaster` contient déjà un `CrAlert` posé par la page.
+- [X] T005 [P] Exporter les deux appels et leurs types depuis packages/core/src/index.ts, d'abord en signatures vides dans packages/core/src/utils/toast.ts et ask.ts, puis les réexporter depuis packages/react/src/index.ts (`export { toast, ask } from '@cristal-ui/core/dist/components'` et les types). Construire core et react, puis vérifier que `dist/components/index.d.ts` expose bien `toast` et `ask`.
 
 **Checkpoint** : la page `/notifications` se construit, et tous les tests actuels passent.
 
@@ -74,12 +74,12 @@ Règles pour toutes les tâches :
 
 ### Tests for User Story 1
 
-- [ ] T006 [P] [US1] Créer packages/core/test/toast-queue.test.ts pour les fonctions pures de T009 :
+- [X] T006 [P] [US1] Créer packages/core/test/toast-queue.test.ts pour les fonctions pures de T009 :
   - durée par défaut : 5000, 0 pour `danger`, 0 avec action, et `duration` explicite respectée ;
   - avec 5 entrées et 3 places, les 3 premières entrent et 2 attendent ;
   - après une fermeture, la plus ancienne en attente entre ;
   - retirer une entrée en attente ne change pas les visibles.
-- [ ] T007 [US1] Créer playground/next/tests/toast.spec.ts. Scénarios :
+- [X] T007 [US1] Créer playground/next/tests/toast.spec.ts. Scénarios :
   1. **Une réussite** : une zone `cr-toaster` est créée, puis le bandeau y entre, avec l'icône et le préfixe lu. L'élément focalisé avant l'appel l'est toujours.
   2. **Fermeture automatique** : une info se ferme après 5 s avec `page.clock` ; une erreur est toujours là après 10 s.
   3. **5 appels** : 3 bandeaux visibles, la plus récente en bas. Fermer le premier fait entrer le quatrième.
@@ -92,22 +92,22 @@ Règles pour toutes les tâches :
 
 ### Implementation for User Story 1
 
-- [ ] T008 [US1] cr-alert, dans packages/core/src/components/cr-alert/cr-alert.tsx :
+- [X] T008 [US1] cr-alert, dans packages/core/src/components/cr-alert/cr-alert.tsx :
   - `crClose` passe de `EventEmitter<void>` à `EventEmitter<'timeout' | 'dismiss' | 'code'>` ;
   - `close(direction, reason = 'dismiss')`, et la fin de la barre appelle `close(1, 'timeout')` ;
   - `open` mis à `false` de l'extérieur donne `'code'` ;
   - la raison est remise à zéro après l'émission ;
   - documenter `detail` dans le commentaire de l'événement.
-- [ ] T009 [P] [US1] Créer packages/core/src/utils/toast-queue.ts (fonctions pures, sans DOM) :
+- [X] T009 [P] [US1] Créer packages/core/src/utils/toast-queue.ts (fonctions pures, sans DOM) :
   - `defaultDuration({ variant, duration, action })` ;
   - `admit(visible, waiting, max = 3)` → `{ enter, wait }`.
-- [ ] T010 [US1] cr-toaster, dans packages/core/src/components/cr-toaster/cr-toaster.tsx et .css :
+- [X] T010 [US1] cr-toaster, dans packages/core/src/components/cr-toaster/cr-toaster.tsx et .css :
   - `Host` avec `role="region"`, `aria-label={t(el).notifications}` et `popover="manual"` ;
   - `componentDidLoad` appelle `showPopover()` si le navigateur le permet ;
   - une méthode `@Method() raise()` fait `hidePopover()` puis `showPopover()`.
 
   Dans le CSS, neutraliser les styles du navigateur pour `[popover]` (`inset`, `margin`, `border`, `padding`, `background`, `overflow`, `color`) pour garder la position actuelle en bas à droite.
-- [ ] T011 [US1] Créer `toast(options)` dans packages/core/src/utils/toast.ts :
+- [X] T011 [US1] Créer `toast(options)` dans packages/core/src/utils/toast.ts :
   - **Sans `document`** : renvoyer une poignée inerte, dont `closed` est déjà résolu avec `'code'`.
   - **La zone** : trouver le premier `cr-toaster`, ou en créer un à la fin de `body`.
   - **Le bandeau** :
@@ -116,10 +116,10 @@ Règles pour toutes les tâches :
   - **L'entrée** : passer par la file `admit`, puis appeler `raise()` sur la zone.
   - **La fermeture** : écouter `crClose` pour retirer le bandeau, résoudre `closed` une fois avec la raison, puis faire entrer la suivante.
   - **La poignée** renvoyée est `{ close, closed }`.
-- [ ] T012 [US1] Dans packages/core/src/utils/overlay.ts, `syncDialog` tient une pile des modales ouvertes. À l'ouverture, il pose dans la balise `dialog` une zone annoncée vide et masquée (`role="status"`, plus une seconde en `role="alert"`, dans une classe `sr-only` existante ou ajoutée à `global/overlay.css`). À la fermeture, il retire la modale de la pile.
+- [X] T012 [US1] Dans packages/core/src/utils/overlay.ts, `syncDialog` tient une pile des modales ouvertes. À l'ouverture, il pose dans la balise `dialog` une zone annoncée vide et masquée (`role="status"`, plus une seconde en `role="alert"`, dans une classe `sr-only` existante ou ajoutée à `global/overlay.css`). À la fermeture, il retire la modale de la pile.
 
   Exporter `announceInModal(text, urgent)`, qui écrit dans la zone de la modale du dessus et ne fait rien si aucune modale n'est ouverte. `toast()` l'appelle avec « préfixe + titre + message ».
-- [ ] T013 [US1] Construire tokens, core et react, puis lancer tests/toast.spec.ts, le test unitaire et toute la suite e2e. Vérifier en particulier tests/alert.spec.ts et tests/overlays.spec.ts, qui ne doivent pas changer (FR-016).
+- [X] T013 [US1] Construire tokens, core et react, puis lancer tests/toast.spec.ts, le test unitaire et toute la suite e2e. Vérifier en particulier tests/alert.spec.ts et tests/overlays.spec.ts, qui ne doivent pas changer (FR-016).
 
 **Checkpoint** : US1 livrable seule (SC-001 et SC-003 atteints, SC-004 pour les notifications).
 
@@ -133,7 +133,7 @@ Règles pour toutes les tâches :
 
 ### Tests for User Story 2
 
-- [ ] T014 [US2] Créer playground/next/tests/ask.spec.ts. Scénarios :
+- [X] T014 [US2] Créer playground/next/tests/ask.spec.ts. Scénarios :
   1. **À l'ouverture** :
      - la modale a `role="alertdialog"`, son nom est la question et sa description l'explication ;
      - le focus est sur Annuler ;
@@ -151,12 +151,12 @@ Règles pour toutes les tâches :
 
 ### Implementation for User Story 2
 
-- [ ] T015 [US2] cr-dialog, dans packages/core/src/components/cr-dialog/cr-dialog.tsx et utils/overlay.ts :
+- [X] T015 [US2] cr-dialog, dans packages/core/src/components/cr-dialog/cr-dialog.tsx et utils/overlay.ts :
   - `@Prop() alert = false` met `role="alertdialog"` sur la balise `dialog` ;
   - `@Prop() description?: string` est rendu dans le contenu (`id="description"`), avec `aria-describedby="description"` sur la balise `dialog` ;
   - documenter les deux propriétés en français ;
   - sans elles, le rendu ne change pas.
-- [ ] T016 [US2] Créer `ask(options)` dans packages/core/src/utils/ask.ts :
+- [X] T016 [US2] Créer `ask(options)` dans packages/core/src/utils/ask.ts :
   - **Sans `document`** : répondre `false`.
   - **File** : enchaîner sur une promesse du module, pour qu'une seule confirmation soit ouverte à la fois.
   - **Focus de départ** : retenir l'élément focalisé en descendant dans les `shadowRoot`.
@@ -168,7 +168,7 @@ Règles pour toutes les tâches :
   - **Après la réponse** :
     - retirer la modale ;
     - rendre le focus à l'élément retenu s'il est encore dans la page, sinon à `main` (`tabindex="-1"` le temps du focus), sinon à `body`.
-- [ ] T017 [US2] Construire, puis lancer tests/ask.spec.ts et toute la suite e2e. Vérifier qu'aucun test de `cr-dialog` ni de `cr-confirm` n'a changé.
+- [X] T017 [US2] Construire, puis lancer tests/ask.spec.ts et toute la suite e2e. Vérifier qu'aucun test de `cr-dialog` ni de `cr-confirm` n'a changé.
 
 **Checkpoint** : SC-002 et SC-005 atteints, SC-004 pour la confirmation.
 
@@ -182,7 +182,7 @@ Règles pour toutes les tâches :
 
 ### Tests for User Story 3
 
-- [ ] T018 [US3] Créer playground/next/tests/toast-action.spec.ts. Scénarios :
+- [X] T018 [US3] Créer playground/next/tests/toast-action.spec.ts. Scénarios :
   1. **Atteinte au clavier** : l'action est atteinte au clavier (Tab, ou repère « Notifications ») et activée avec Entrée. `onAction` est appelée une fois, et `closed` vaut `'action'`.
   2. **Pas de fermeture automatique** : sans durée, la notification avec action est toujours là après 10 s (`page.clock`).
   3. **Annonce** : la zone annoncée du bandeau contient « Action disponible : Annuler ».
@@ -192,16 +192,16 @@ Règles pour toutes les tâches :
 
 ### Implementation for User Story 3
 
-- [ ] T019 [US3] cr-alert, dans packages/core/src/components/cr-alert/cr-alert.tsx :
+- [X] T019 [US3] cr-alert, dans packages/core/src/components/cr-alert/cr-alert.tsx :
   - ajouter `<slot name="action" />` après le contenu, hors de la zone annoncée ;
   - quand `:scope > [slot="action"]` existe au rendu, ajouter dans la zone annoncée `<span class="sr-only">{m.alertAction(libellé)}</span>` ;
   - documenter `@slot action`.
 
   Les styles de placement vont dans packages/core/src/components/cr-alert/cr-alert-action.css, à ajouter aux `styleUrls`.
-- [ ] T020 [US3] Dans packages/core/src/utils/toast.ts, quand `options.action` est donné :
+- [X] T020 [US3] Dans packages/core/src/utils/toast.ts, quand `options.action` est donné :
   - ajouter un `cr-button` (`slot="action"`, `size="s"`, `variant="secondary"`, `textContent` = libellé) ;
   - au clic, noter la raison `'action'`, appeler `onAction()` (une exception est relancée après la fermeture), puis fermer.
-- [ ] T021 [US3] Construire, puis lancer tests/toast-action.spec.ts et tests/alert.spec.ts.
+- [X] T021 [US3] Construire, puis lancer tests/toast-action.spec.ts et tests/alert.spec.ts.
 
 ---
 
@@ -213,7 +213,7 @@ Règles pour toutes les tâches :
 
 ### Tests for User Story 4
 
-- [ ] T022 [US4] Créer playground/next/tests/toast-close.spec.ts. Scénarios :
+- [X] T022 [US4] Créer playground/next/tests/toast-close.spec.ts. Scénarios :
   1. **Notification affichée** : `close()` la fait partir, avec la même animation qu'une fermeture par la personne. `closed` vaut `'code'`.
   2. **Plusieurs fermetures** : `close()` appelé deux fois, puis une fermeture par la personne, ne résolvent `closed` qu'une fois.
   3. **Notification en attente** : sur la 5e de 5 appels, `close()` résout `closed` avec `'code'`, et cette notification n'entre jamais dans la zone, même quand les places se libèrent.
@@ -223,21 +223,21 @@ Règles pour toutes les tâches :
 
 ### Implementation for User Story 4
 
-- [ ] T023 [US4] Dans packages/core/src/utils/toast.ts, compléter la poignée :
+- [X] T023 [US4] Dans packages/core/src/utils/toast.ts, compléter la poignée :
   - `close()` sur une entrée en attente la retire de la file et résout `'code'` ;
   - `close()` sur une entrée affichée note `'code'` et met `open` à `false` ;
   - un drapeau garantit une seule résolution.
-- [ ] T024 [US4] Construire, puis lancer tests/toast-close.spec.ts et les autres fichiers de la 003.
+- [X] T024 [US4] Construire, puis lancer tests/toast-close.spec.ts et les autres fichiers de la 003.
 
 ---
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T025 [P] Démos de doc, en français dans docs/demos/ et en anglais dans docs/demos/en/ :
+- [X] T025 [P] Démos de doc, en français dans docs/demos/ et en anglais dans docs/demos/en/ :
   - `toast-basic.tsx` : les 4 types en un appel ;
   - `toast-action.tsx` : une action « Annuler » ;
   - `ask-basic.tsx` : « Vider le panier ? » avec la réponse affichée.
-- [ ] T026 [P] Section « Depuis le code » dans docs/content/docs/composants/alerte.fr.mdx et alerte.mdx :
+- [X] T026 [P] Section « Depuis le code » dans docs/content/docs/composants/alerte.fr.mdx et alerte.mdx :
   - `toast()`, ses options et sa poignée ;
   - les durées par défaut et la raison WCAG 2.2.1 ;
   - les 3 visibles ;
@@ -245,16 +245,25 @@ Règles pour toutes les tâches :
   - la limite pendant une modale ouverte.
 
   Ajouter aussi la ligne `detail` de `crClose` et l'emplacement `action`, s'ils ne sont pas repris par la référence d'API générée.
-- [ ] T027 [P] Section « Depuis le code » dans docs/content/docs/composants/confirmation.fr.mdx et confirmation.mdx :
+- [X] T027 [P] Section « Depuis le code » dans docs/content/docs/composants/confirmation.fr.mdx et confirmation.mdx :
   - `ask()` et ses options ;
   - un tableau « Quand choisir quoi » : confirmation en une ligne quand un bouton est là, `ask()` sans bouton à entourer, modale complète pour un formulaire (FR-018).
 
   Lien vers la page « Modale » pour les propriétés `alert` et `description`.
-- [ ] T028 [P] Vérifier que les fichiers touchés font moins de 200 lignes (`wc -l`), et relire le diff : aucun nom d'employeur ni mention d'outil dans le code, la doc ou les commits.
+- [X] T028 [P] Vérifier que les fichiers touchés font moins de 200 lignes (`wc -l`), et relire le diff : aucun nom d'employeur ni mention d'outil dans le code, la doc ou les commits.
 - [ ] T029 Dérouler quickstart.md de bout en bout : build, Vitest, les 4 e2e de la 003, toute la suite e2e, puis la doc lancée à la main sur les pages « Alerte » et « Confirmation » en français et en anglais. Arrêter le serveur.
 - [ ] T030 [P] Passer la ligne 003 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
 
 ---
+
+## Écarts constatés pendant l'implémentation
+
+- **Zone annoncée dans la modale créée à la demande.** Posée vide dans chaque modale dès son ouverture (research R5), elle changeait ce que voient les lecteurs d'écran, et cassait un test de la palette de commandes qui cherche la zone `status` de sa fenêtre. Elle est maintenant créée à la première notification arrivée pendant la modale, et le texte y est écrit 100 ms plus tard, comme le fait le bandeau.
+- **Notification fermée avant d'avoir paru.** `cr-alert` n'émettait pas `crClose` quand il était fermé pendant les 100 ms qui précèdent son apparition. Dans un `cr-toaster`, il l'émet désormais avec la raison, sinon la file de `toast()` restait bloquée.
+- **Test « au-dessus de la modale ».** Le navigateur exclut les éléments inertes de sa détection au point (`elementFromPoint`). Le test compare donc deux captures du titre, avec et sans la modale. Il échoue bien quand la zone n'est pas remontée.
+- **Durée par défaut.** Elle est vérifiée par la durée de la barre (`5000ms`, et pas de barre pour une erreur), plutôt qu'en attendant 5 s : une animation CSS n'obéit pas à l'horloge simulée de Playwright.
+- **Ordre des tests.** Les tests e2e des 4 stories ont été écrits après le code, et non avant.
+- **T029 en partie faite.** Les tests et le build sont passés. La relecture des pages « Alerte » et « Confirmation » dans le navigateur reste à faire.
 
 ## Dependencies & Execution Order
 

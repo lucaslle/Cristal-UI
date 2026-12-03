@@ -5,6 +5,8 @@ description: Message d'information, de réussite, d'avertissement ou d'erreur, p
 
 import AlertBasic from '@/demos/alert-basic';
 import AlertToaster from '@/demos/alert-toaster';
+import ToastAction from '@/demos/toast-action';
+import ToastBasic from '@/demos/toast-basic';
 
 `cr-alert` affiche un message avec une icône et un titre facultatif `heading`. Son emplacement décide de son comportement : dans la page, c'est un bandeau ; dans un `cr-toaster`, c'est une notification qui se ferme seule.
 
@@ -41,6 +43,54 @@ Avec `duration={0}`, la notification reste jusqu'à ce qu'on la ferme : à préf
 
 <Callout>
   Si l'utilisateur a demandé à son système de réduire les animations, le bandeau apparaît et disparaît d'un coup, la notification apparaît sans glisser et part en fondu, et l'icône est déjà tracée. La barre du temps restant continue de se vider, lentement et sans à-coup : elle indique combien de temps il reste pour lire.
+</Callout>
+
+## Depuis le code
+
+`toast()` affiche une notification en un appel, depuis n'importe quel code : la réponse d'un serveur, un service, un raccourci clavier. Pas de zone à poser ni de liste à tenir : la zone est créée au premier appel, ou celle de la page est réutilisée.
+
+```tsx
+import { toast } from '@cristal-ui/react';
+
+toast({ heading: 'Article ajouté au panier', variant: 'success' });
+```
+
+<Preview>
+  <ToastBasic />
+</Preview>
+
+<include>../../../demos/toast-basic.tsx</include>
+
+| Option | Rôle |
+|---|---|
+| `heading` | Titre, en gras. Le titre ou le message est obligatoire. |
+| `message` | Message, toujours affiché comme du texte. |
+| `variant` | `info` (par défaut), `success`, `warning` ou `danger`. |
+| `duration` | Durée en millisecondes ; `0` : reste jusqu'à sa fermeture. Par défaut 5000, et 0 pour une erreur ou une notification avec action, qui doivent laisser le temps de lire et d'agir (WCAG 2.2.1). |
+| `action` | Un bouton : `{ label, onAction }`. Il exécute `onAction` puis ferme la notification. |
+
+Trois notifications au plus sont visibles, la plus récente en bas ; les suivantes attendent leur tour.
+
+`toast()` renvoie `{ close(), closed }` : `close()` ferme la notification, même si elle attend encore son tour, et `closed` se résout avec la raison de la fermeture (`timeout`, `dismiss`, `action` ou `code`).
+
+```tsx
+const sending = toast({ message: 'Envoi en cours…', duration: 0 });
+await save();
+sending.close();
+```
+
+### Avec une action
+
+Le bouton d'action est atteignable au clavier, et les lecteurs d'écran annoncent « Action disponible : Annuler » avec le message. La zone de notifications est un repère « Notifications » : on y va directement avec les raccourcis de navigation par repères.
+
+<Preview>
+  <ToastAction />
+</Preview>
+
+<include>../../../demos/toast-action.tsx</include>
+
+<Callout>
+  Pendant qu'une modale est ouverte, le navigateur rend le reste de la page inerte. Une notification arrivée à ce moment s'affiche au-dessus de la modale, et son texte est annoncé depuis la modale si c'est une modale de Cristal ; mais on ne peut ni la fermer ni activer son action avant la fermeture de la modale.
 </Callout>
 
 ## Accessibilité

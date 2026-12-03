@@ -8,6 +8,17 @@
   width: min(360px, calc(100vw - 2 * var(--cr-spacing-lg)));
 }
 
+/* En popover, la zone garde sa place en bas à droite : on retire l'aspect que le navigateur donne aux popovers. */
+:host([popover]) {
+  inset: auto var(--cr-spacing-lg) var(--cr-spacing-lg) auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
+}
+
 ::slotted([open]) {
   margin-top: var(--cr-spacing-sm);
 }

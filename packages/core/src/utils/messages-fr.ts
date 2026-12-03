@@ -90,6 +90,8 @@ export const fr: Messages = {
   avatarMore: (count) => `${count} ${count > 1 ? 'autres personnes' : 'autre personne'}`,
 
   alertPrefix: { info: 'Information : ', success: 'Succès : ', warning: 'Attention : ', danger: 'Erreur : ' },
+  notifications: 'Notifications',
+  alertAction: (label) => `Action disponible : ${label}`,
 
   sparkline: (label, min, max, last, trend) =>
     `${label} : dernière valeur ${last}, minimum ${min}, maximum ${max}, ${{ 1: 'en hausse', 0: 'stable', [-1]: 'en baisse' }[trend]}`,

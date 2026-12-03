@@ -2,17 +2,50 @@ import { h } from '@stencil/core';
 
 let openOverlays = 0;
 let previousOverflow = '';
+/** Modales ouvertes, la plus récente à la fin : seule celle du dessus n'est pas inerte. */
+let modals: HTMLDialogElement[] = [];
+const regions = new WeakMap<HTMLDialogElement, HTMLElement[]>();
+const HIDDEN = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap';
+
+/** Zones annoncées (polie, puis immédiate) posées dans la modale à la première notification : rien n'est ajouté aux autres. */
+const liveRegions = (dialog: HTMLDialogElement) => {
+  let pair = regions.get(dialog);
+  if (!pair) {
+    pair = ['status', 'alert'].map((role) => {
+      const region = document.createElement('div');
+      region.setAttribute('role', role);
+      region.style.cssText = HIDDEN;
+      return dialog.appendChild(region);
+    });
+    regions.set(dialog, pair);
+  }
+  return pair;
+};
+
+/**
+ * Une modale ouverte rend le reste de la page inerte : une notification arrivée pendant ce temps est visible mais pas lue.
+ * Son texte est donc aussi annoncé depuis la modale du dessus. Sans modale de Cristal ouverte, rien à faire.
+ */
+export const announceInModal = (text: string, urgent: boolean) => {
+  const top = modals[modals.length - 1];
+  if (!top?.open) return;
+  const region = liveRegions(top)[urgent ? 1 : 0];
+  // Une zone créée à l'instant doit exister vide avant le message, sinon les lecteurs d'écran ne le lisent pas.
+  setTimeout(() => (region.textContent = text), 100);
+};
 
 export const syncDialog = (dialog: HTMLDialogElement | undefined, open: boolean) => {
   if (!dialog) return;
   if (open && !dialog.open) {
     dialog.showModal();
+    modals.push(dialog);
     if (openOverlays++ === 0) {
       previousOverflow = document.documentElement.style.overflow;
       document.documentElement.style.overflow = 'hidden';
     }
   }
   if (!open && dialog.open) dialog.close();
+  if (!open) modals = modals.filter((other) => other !== dialog);
 };
 
 // Le fond (::backdrop) appartient au dialog : la cible est le dialog lui-même. Un menu ou un calendrier ouvert
@@ -44,6 +77,8 @@ export const releaseScroll = () => {
 
 interface OverlayContentProps {
   label: string;
+  /** Explication sous le titre, reliée à la fenêtre par aria-describedby="description". */
+  description?: string;
   /** Élément placé avant le titre, comme la poignée d'un panneau déplaçable. */
   handle?: unknown;
   onHeaderPointerDown?: (event: PointerEvent) => void;
@@ -52,7 +87,7 @@ interface OverlayContentProps {
   onCloseClick: () => void;
 }
 
-export const OverlayContent = ({ label, handle, onHeaderPointerDown, closeLabel, hasFooter, onCloseClick }: OverlayContentProps) => [
+export const OverlayContent = ({ label, description, handle, onHeaderPointerDown, closeLabel, hasFooter, onCloseClick }: OverlayContentProps) => [
   <div class="header" part="header" onPointerDown={onHeaderPointerDown}>
     {handle}
     <h2 class="title" id="title" part="title">
@@ -65,6 +100,11 @@ export const OverlayContent = ({ label, handle, onHeaderPointerDown, closeLabel,
     </button>
   </div>,
   <div class="body" part="body">
+    {description && (
+      <p class="description" id="description" part="description">
+        {description}
+      </p>
+    )}
     <slot />
   </div>,
   hasFooter && (

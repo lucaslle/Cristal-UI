@@ -1,0 +1,6 @@
+/* Bouton d'action d'une notification (« Annuler », « Voir le panier ») : à droite du texte, centré sur la première ligne. */
+.action {
+  display: flex;
+  flex: none;
+  align-self: center;
+}

@@ -6,6 +6,7 @@
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { AccordionAnimation, AccordionVariant } from "./utils/accordion";
+import { AlertCloseReason } from "./components/cr-alert/cr-alert";
 import { AvatarStatus } from "./components/cr-avatar/cr-avatar";
 import { BackgroundVariant } from "./components/cr-background/cr-background";
 import { BadgeVariant } from "./components/cr-badge/cr-badge";
@@ -31,6 +32,7 @@ import { ThemeToggleIcon } from "./utils/theme-toggle-views";
 import { TooltipPlacement as TooltipPlacement1 } from "./components/cr-icon-button/cr-icon-button";
 import { WeatherCondition } from "./utils/weather-engine";
 export { AccordionAnimation, AccordionVariant } from "./utils/accordion";
+export { AlertCloseReason } from "./components/cr-alert/cr-alert";
 export { AvatarStatus } from "./components/cr-avatar/cr-avatar";
 export { BackgroundVariant } from "./components/cr-background/cr-background";
 export { BadgeVariant } from "./components/cr-badge/cr-badge";
@@ -626,6 +628,11 @@ export namespace Components {
      */
     interface CrDialog {
         /**
+          * Demande de confirmation ou avertissement : la fenêtre est annoncée comme telle (role alertdialog).
+          * @default false
+         */
+        "alert": boolean;
+        /**
           * Libellé du bouton de fermeture (« Close », ou « Fermer » en français, par défaut).
          */
         "closeLabel"?: string;
@@ -634,6 +641,10 @@ export namespace Components {
           * @default true
          */
         "closeOnBackdrop": boolean;
+        /**
+          * Explication affichée sous le titre et annoncée comme description de la fenêtre.
+         */
+        "description"?: string;
         /**
           * Titre affiché, et nom de la fenêtre pour les lecteurs d'écran.
          */
@@ -2065,8 +2076,15 @@ export namespace Components {
     }
     /**
      * Zone fixe en bas à droite de l'écran qui empile les cr-alert en notifications, la plus récente en bas.
+     * C'est un repère « Notifications » : on l'atteint au clavier ou au lecteur d'écran pour activer une action.
+     * Elle s'affiche dans la couche supérieure du navigateur, au-dessus d'une modale ouverte avant elle.
+     * La fonction toast() la crée au besoin.
      */
     interface CrToaster {
+        /**
+          * Repasse au-dessus d'une modale ouverte depuis l'affichage de la zone (appelée par toast() à chaque notification).
+         */
+        "raise": () => Promise<void>;
     }
     /**
      * Infobulle : court texte d'aide affiché au survol et au focus clavier de l'élément qu'elle entoure.
@@ -2262,7 +2280,7 @@ declare global {
         new (): HTMLCrAccordionItemElement;
     };
     interface HTMLCrAlertElementEventMap {
-        "crClose": void;
+        "crClose": AlertCloseReason;
     }
     /**
      * Message d'information, de réussite, d'avertissement ou d'erreur, avec un titre facultatif ; son emplacement décide de son comportement.
@@ -3143,6 +3161,9 @@ declare global {
     };
     /**
      * Zone fixe en bas à droite de l'écran qui empile les cr-alert en notifications, la plus récente en bas.
+     * C'est un repère « Notifications » : on l'atteint au clavier ou au lecteur d'écran pour activer une action.
+     * Elle s'affiche dans la couche supérieure du navigateur, au-dessus d'une modale ouverte avant elle.
+     * La fonction toast() la crée au besoin.
      */
     interface HTMLCrToasterElement extends Components.CrToaster, HTMLStencilElement {
     }
@@ -3316,9 +3337,9 @@ declare namespace LocalJSX {
          */
         "heading"?: string;
         /**
-          * Émis à chaque fermeture : bouton Fermer, Échap, glissement, fin du temps ou open à false.
+          * Émis à chaque fermeture ; detail : la raison, timeout (fin du temps), dismiss (bouton Fermer, Échap, glissement) ou code (open à false).
          */
-        "onCrClose"?: (event: CrAlertCustomEvent<void>) => void;
+        "onCrClose"?: (event: CrAlertCustomEvent<AlertCloseReason>) => void;
         /**
           * Affiche le message ; à false, il se ferme (replié dans la page, glissé hors du coin dans un cr-toaster). Chaque fermeture le remet à false.
           * @default true
@@ -3869,6 +3890,11 @@ declare namespace LocalJSX {
      */
     interface CrDialog {
         /**
+          * Demande de confirmation ou avertissement : la fenêtre est annoncée comme telle (role alertdialog).
+          * @default false
+         */
+        "alert"?: boolean;
+        /**
           * Libellé du bouton de fermeture (« Close », ou « Fermer » en français, par défaut).
          */
         "closeLabel"?: string;
@@ -3877,6 +3903,10 @@ declare namespace LocalJSX {
           * @default true
          */
         "closeOnBackdrop"?: boolean;
+        /**
+          * Explication affichée sous le titre et annoncée comme description de la fenêtre.
+         */
+        "description"?: string;
         /**
           * Titre affiché, et nom de la fenêtre pour les lecteurs d'écran.
          */
@@ -5532,6 +5562,9 @@ declare namespace LocalJSX {
     }
     /**
      * Zone fixe en bas à droite de l'écran qui empile les cr-alert en notifications, la plus récente en bas.
+     * C'est un repère « Notifications » : on l'atteint au clavier ou au lecteur d'écran pour activer une action.
+     * Elle s'affiche dans la couche supérieure du navigateur, au-dessus d'une modale ouverte avant elle.
+     * La fonction toast() la crée au besoin.
      */
     interface CrToaster {
     }
@@ -5708,6 +5741,8 @@ declare namespace LocalJSX {
         "open": boolean;
         "label": string;
         "closeLabel": string;
+        "alert": boolean;
+        "description": string;
         "closeOnBackdrop": boolean;
     }
     interface CrDrawerAttributes {
@@ -6379,6 +6414,9 @@ declare module "@stencil/core" {
             "cr-theme-toggle": LocalJSX.IntrinsicElements["cr-theme-toggle"] & JSXBase.HTMLAttributes<HTMLCrThemeToggleElement>;
             /**
              * Zone fixe en bas à droite de l'écran qui empile les cr-alert en notifications, la plus récente en bas.
+             * C'est un repère « Notifications » : on l'atteint au clavier ou au lecteur d'écran pour activer une action.
+             * Elle s'affiche dans la couche supérieure du navigateur, au-dessus d'une modale ouverte avant elle.
+             * La fonction toast() la crée au besoin.
              */
             "cr-toaster": LocalJSX.IntrinsicElements["cr-toaster"] & JSXBase.HTMLAttributes<HTMLCrToasterElement>;
             /**

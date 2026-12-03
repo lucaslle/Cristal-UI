@@ -3,6 +3,7 @@ title: Confirmation en une ligne
 description: Le bouton d'une action à risque se change sur place en question. Balise cr-confirm, composant React CrConfirm.
 ---
 
+import AskBasic from '@/demos/ask-basic';
 import ConfirmBasic from '@/demos/confirm-basic';
 
 ## Exemple
@@ -14,6 +15,30 @@ import ConfirmBasic from '@/demos/confirm-basic';
 </Preview>
 
 <include>../../../demos/confirm-basic.tsx</include>
+
+## Depuis le code
+
+Quand il n'y a pas de bouton à entourer (un raccourci clavier, l'action d'un menu, la fin d'un glisser-déposer), `ask()` pose la question dans une modale et répond `true` si la personne confirme, `false` dans tous les autres cas : Annuler, Échap ou un clic à côté.
+
+```tsx
+import { ask } from '@cristal-ui/react';
+
+if (await ask({ question: 'Vider le panier ?', description: 'Les 3 articles seront retirés.', confirmLabel: 'Vider' })) emptyCart();
+```
+
+<Preview>
+  <AskBasic />
+</Preview>
+
+<include>../../../demos/ask-basic.tsx</include>
+
+La modale est annoncée comme une demande de confirmation, nommée par la question et décrite par l'explication. Le focus va sur Annuler, puis revient à l'élément qui l'avait avant l'appel ; s'il a disparu entre-temps, au début du contenu principal. Une seule confirmation s'ouvre à la fois : les suivantes attendent la réponse.
+
+| Besoin | Choix |
+|---|---|
+| Une action à risque sur un bouton déjà là (supprimer une ligne) | `cr-confirm`, la confirmation en une ligne |
+| Une question sans bouton à entourer, qui répond oui ou non | `ask()` |
+| Une saisie, un choix ou un long contenu avant de confirmer | une [modale](/docs/composants/modale) complète |
 
 ## Quand l'utiliser
 

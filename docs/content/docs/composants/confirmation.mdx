@@ -3,6 +3,7 @@ title: Inline confirmation
 description: The button of a risky action turns into a question in place. Tag cr-confirm, React component CrConfirm.
 ---
 
+import AskBasic from '@/demos/en/ask-basic';
 import ConfirmBasic from '@/demos/en/confirm-basic';
 
 ## Example
@@ -14,6 +15,30 @@ import ConfirmBasic from '@/demos/en/confirm-basic';
 </Preview>
 
 <include>../../../demos/en/confirm-basic.tsx</include>
+
+## From code
+
+When there is no button to wrap (a keyboard shortcut, a menu action, the end of a drag and drop), `ask()` asks the question in a modal and answers `true` if the person confirms, `false` in every other case: Cancel, Escape or a click beside it.
+
+```tsx
+import { ask } from '@cristal-ui/react';
+
+if (await ask({ question: 'Empty the cart?', description: 'The 3 items will be removed.', confirmLabel: 'Empty' })) emptyCart();
+```
+
+<Preview>
+  <AskBasic />
+</Preview>
+
+<include>../../../demos/en/ask-basic.tsx</include>
+
+The modal is announced as a confirmation request, named by the question and described by the explanation. Focus goes to Cancel, then back to the element that had it before the call; if that element is gone, to the start of the main content. Only one confirmation opens at a time: the next ones wait for the answer.
+
+| Need | Choice |
+|---|---|
+| A risky action on a button already there (delete a row) | `cr-confirm`, the inline confirmation |
+| A question with no button to wrap, answered yes or no | `ask()` |
+| Input, a choice or long content before confirming | a full [modal](/docs/composants/modale) |
 
 ## When to use it
 
