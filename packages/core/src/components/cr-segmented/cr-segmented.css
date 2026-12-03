@@ -267,3 +267,10 @@
     background: Highlight;
   }
 }
+
+/* Aide et erreur sous les segments, la marque obligatoire juste après. */
+.hint,
+.error {
+  display: block;
+  margin-top: var(--cr-spacing-xs);
+}

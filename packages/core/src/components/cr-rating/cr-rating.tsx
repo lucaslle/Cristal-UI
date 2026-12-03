@@ -1,6 +1,8 @@
-import { AttachInternals, Component, Element, Event, EventEmitter, Mixin, Prop, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, h } from '@stencil/core';
 import { fieldProps } from '../../utils/field-props';
+import { FieldText, RequiredMark, describedBy } from '../../utils/field';
 import { t } from '../../utils/i18n';
+import { handleInvalid, setFieldValidity } from '../../utils/validation';
 
 const STAR = 'M12 3.2l2.7 5.5 6 .9-4.4 4.3 1 6-5.3-2.8-5.4 2.8 1-6-4.3-4.3 6-.9z';
 const WAVE_MS = 60;
@@ -17,10 +19,12 @@ const Star = ({ index }: { index: number }) => (
  * En lecture seule, les étoiles forment une image nommée par la note (« Note : 4 sur 5 »).
  * @part label - Le titre.
  * @part star - Une étoile (un bouton radio, sauf en lecture seule).
+ * @part hint - Le texte d'aide.
+ * @part error - Le message d'erreur.
  */
 @Component({
   tag: 'cr-rating',
-  styleUrls: ['../../global/field.css', 'cr-rating.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-rating.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
@@ -38,18 +42,29 @@ export class CrRating extends Mixin(fieldProps) {
   /** Émis quand l'utilisateur change la note ; detail : la nouvelle note. */
   @Event() crChange: EventEmitter<number>;
 
+  @State() touched = false;
+
   private group?: HTMLElement;
   private initialValue?: number;
   private focusChecked = false;
 
+  @Listen('invalid')
+  onInvalid(event: Event) {
+    this.touched = true;
+    handleInvalid(event, this.el, this.group?.querySelector<HTMLElement>('[tabindex="0"]') ?? undefined);
+  }
+
   componentDidRender() {
     this.internals.setFormValue(this.current() ? String(this.current()) : null);
+    const missing = this.required && !this.current();
+    setFieldValidity(this, { valueMissing: missing }, missing ? t(this.el).rating : '', this.group?.querySelector<HTMLElement>('[tabindex="0"]') ?? undefined);
     if (this.focusChecked) this.group?.querySelector<HTMLElement>('[aria-checked="true"]')?.focus();
     this.focusChecked = false;
   }
 
   formResetCallback() {
     if (this.initialValue !== undefined) this.value = this.initialValue;
+    this.touched = false;
   }
 
   formDisabledCallback(disabled: boolean) {
@@ -99,12 +114,24 @@ export class CrRating extends Mixin(fieldProps) {
         </div>
       );
     }
+    const error = this.error || (this.touched && this.required && !value ? m.rating : '');
     return (
       <div class="field">
         <span class="label" id="label" part="label">
           {this.label}
+          <RequiredMark required={this.required} />
         </span>
-        <div class="group" role="radiogroup" aria-labelledby="label" aria-disabled={this.disabled ? 'true' : undefined} ref={(el) => (this.group = el)} onKeyDown={this.onKeyDown}>
+        <div
+          class="group error-frame"
+          role="radiogroup"
+          aria-labelledby="label"
+          aria-required={this.required ? 'true' : undefined}
+          aria-invalid={error ? 'true' : undefined}
+          aria-describedby={describedBy({ id: 'group', hint: this.hint, error })}
+          aria-disabled={this.disabled ? 'true' : undefined}
+          ref={(el) => (this.group = el)}
+          onKeyDown={this.onKeyDown}
+        >
           {stars.map((star) => (
             <button
               type="button"
@@ -121,6 +148,7 @@ export class CrRating extends Mixin(fieldProps) {
             </button>
           ))}
         </div>
+        <FieldText id="group" hint={this.hint} error={error} animation={this.errorAnimation} />
       </div>
     );
   }

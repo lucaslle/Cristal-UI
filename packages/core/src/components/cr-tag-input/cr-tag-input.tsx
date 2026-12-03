@@ -3,7 +3,7 @@ import { fieldProps } from '../../utils/field-props';
 import { t } from '../../utils/i18n';
 import { FieldHeader, describedBy } from '../../utils/field';
 import { reducedMotion } from '../../utils/popup';
-import { handleInvalid } from '../../utils/validation';
+import { handleInvalid, setFieldValidity } from '../../utils/validation';
 
 /**
  * Saisie d'étiquettes : chaque mot validé (Entrée ou virgule) devient une pastille, retirable avec ×.
@@ -12,7 +12,7 @@ import { handleInvalid } from '../../utils/validation';
  */
 @Component({
   tag: 'cr-tag-input',
-  styleUrls: ['../../global/field.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-tag-input.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-tag-input.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
@@ -59,7 +59,7 @@ export class CrTagInput extends Mixin(fieldProps) {
     if (this.name) this.values.forEach((value) => data.append(this.name!, value));
     this.internals.setFormValue(this.values.length ? data : null);
     const missing = this.required && !this.values.length;
-    this.internals.setValidity(missing ? { valueMissing: true } : {}, missing ? t(this.el).tagsMissing : '', this.input);
+    setFieldValidity(this, missing ? { valueMissing: true } : {}, missing ? t(this.el).tagsMissing : '', this.input);
   }
 
   private update(next: string[], message: string) {
@@ -128,6 +128,7 @@ export class CrTagInput extends Mixin(fieldProps) {
             class="entry"
             placeholder={this.values.length ? '' : this.placeholder}
             disabled={this.disabled}
+            aria-required={this.required ? 'true' : undefined}
             aria-invalid={error ? 'true' : undefined}
             aria-describedby={[describedBy({ id, hint: this.hint, error }), `${id}-help`].filter(Boolean).join(' ')}
             onKeyDown={this.onKeyDown}

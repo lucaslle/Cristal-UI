@@ -1,4 +1,5 @@
 import { h } from '@stencil/core';
+import type { ListOption } from './listbox';
 
 /** Rôle et état d'un segment : onglet en mode onglets, bouton radio sinon. */
 export const segmentRole = (tabs: boolean, index: number, checked: boolean) =>
@@ -13,4 +14,12 @@ export const tabPanel = (current: number, direction?: 'next' | 'prev') => [
   <div key={current} class="panel" part="panel" role="tabpanel" id="panel" aria-labelledby={`tab-${current}`} tabIndex={0} data-direction={direction}>
     <slot />
   </div>,
+];
+
+/** Libellé d'un segment, et son compteur qui défile (`counting`) quand le segment vient d'être choisi. */
+export const SegmentContent = ({ option, counting }: { option: ListOption; counting?: number }) => [
+  <span class="label" data-label={option.label}>
+    {option.label}
+  </span>,
+  option.count !== undefined && <span class="count">{counting !== undefined ? Math.round(counting) : option.count}</span>,
 ];

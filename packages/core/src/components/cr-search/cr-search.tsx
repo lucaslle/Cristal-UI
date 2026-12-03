@@ -1,7 +1,9 @@
-import { AttachInternals, Component, Element, Event, EventEmitter, Mixin, Prop, State, Watch, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, Watch, h } from '@stencil/core';
 import { fieldProps } from '../../utils/field-props';
+import { FieldText, RequiredMark, describedBy } from '../../utils/field';
 import { t } from '../../utils/i18n';
-import { ClockIcon, MorphIcon, NoResults, flyTo } from '../../utils/search-views';
+import { handleInvalid, setFieldValidity } from '../../utils/validation';
+import { MorphIcon, NoResults, RecentSearches, flyTo } from '../../utils/search-views';
 
 const ROLL_MS = 1000;
 /** Au plus 4 changements de mot (moins de 5 s) : un défilement sans fin gênerait la lecture (RGAA 13.8). */
@@ -16,10 +18,12 @@ const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').match
  * @part icon - Le bouton loupe / flèche.
  * @part chip - Une recherche récente.
  * @part empty - L'état « aucun résultat ».
+ * @part hint - Le texte d'aide.
+ * @part error - Le message d'erreur.
  */
 @Component({
   tag: 'cr-search',
-  styleUrl: 'cr-search.css',
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-error.css', 'cr-search.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
@@ -52,6 +56,7 @@ export class CrSearch extends Mixin(fieldProps) {
 
   @State() focused = false;
   @State() word = 0;
+  @State() touched = false;
 
   private root?: HTMLElement;
   private input?: HTMLInputElement;
@@ -65,8 +70,16 @@ export class CrSearch extends Mixin(fieldProps) {
     clearInterval(this.timer);
   }
 
+  @Listen('invalid')
+  onInvalid(event: Event) {
+    this.touched = true;
+    handleInvalid(event, this.el, this.input);
+  }
+
   componentDidRender() {
     this.internals.setFormValue(this.value);
+    const missing = this.required && !this.value;
+    setFieldValidity(this, { valueMissing: missing }, missing ? t(this.el).required : '', this.input);
   }
 
   @Watch('placeholderWords')
@@ -116,6 +129,7 @@ export class CrSearch extends Mixin(fieldProps) {
     const open = this.focused || !!this.value;
     const words = this.placeholderWords ?? [];
     const rolling = !this.value && words.length > 0;
+    const error = this.error || (this.touched && this.required && !this.value ? m.required : '');
     return (
       <div class="root" ref={(el) => (this.root = el)} data-open={open ? '' : undefined} onFocusin={() => (this.focused = true)} onFocusout={this.onFocusOut}>
         <div class="bar">
@@ -131,7 +145,7 @@ export class CrSearch extends Mixin(fieldProps) {
           >
             <MorphIcon />
           </button>
-          <span class="field">
+          <span class="entry">
           {rolling && (
             <span class="placeholder" aria-hidden="true">
               {this.placeholder}{' '}
@@ -150,30 +164,19 @@ export class CrSearch extends Mixin(fieldProps) {
             value={this.value}
             placeholder={rolling ? undefined : this.placeholder}
             aria-label={this.label}
+            required={this.required}
             disabled={this.disabled}
+            aria-invalid={error ? 'true' : undefined}
+            aria-describedby={describedBy({ id: 'control', hint: this.hint, error })}
             autocomplete="off"
             onInput={(event) => this.set((event.target as HTMLInputElement).value)}
             onKeyDown={this.onKeyDown}
           />
           </span>
+          <RequiredMark required={this.required} />
         </div>
-        {!this.value && this.recent?.length ? (
-          <div class="recent">
-            <span class="recent-title" id="recent-title">
-              {m.recentSearches}
-            </span>
-            <ul aria-labelledby="recent-title">
-              {this.recent.map((query) => (
-                <li>
-                  <button type="button" class="chip" part="chip" disabled={this.disabled} onClick={(event) => this.pick(query, (event.currentTarget as HTMLElement).querySelector('.chip-text')!)}>
-                    <ClockIcon />
-                    <span class="chip-text">{query}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
+        <FieldText id="control" hint={this.hint} error={error} animation={this.errorAnimation} />
+        {!this.value && this.recent?.length ? <RecentSearches recent={this.recent} m={m} disabled={this.disabled} onPick={(query, text) => this.pick(query, text)} /> : null}
         <div role="status">{this.noResults && this.value && <NoResults query={this.value} m={m} />}</div>
         <slot />
       </div>

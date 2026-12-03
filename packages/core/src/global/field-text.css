@@ -1,0 +1,14 @@
+/* Marque obligatoire, aide et erreur : même aspect sur tous les champs, y compris ceux qui n'utilisent pas field.css. */
+.required {
+  color: var(--cr-color-danger);
+}
+
+.hint {
+  font-size: var(--cr-font-size-s);
+  color: var(--cr-color-text-muted);
+}
+
+.error {
+  font-size: var(--cr-font-size-s);
+  color: var(--cr-color-danger);
+}

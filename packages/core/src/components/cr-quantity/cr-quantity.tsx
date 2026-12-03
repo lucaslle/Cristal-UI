@@ -2,7 +2,7 @@ import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin
 import { fieldProps } from '../../utils/field-props';
 import { t } from '../../utils/i18n';
 import { FieldHeader, describedBy } from '../../utils/field';
-import { handleInvalid } from '../../utils/validation';
+import { handleInvalid, setFieldValidity } from '../../utils/validation';
 import { QuantityAnimation, clamp, formatter, parse, precision, keyTarget, limits, quantityValidity, replayStep, stepBy } from '../../utils/quantity';
 import { NumberView, StepButton } from '../../utils/quantity-views';
 
@@ -14,7 +14,7 @@ import { NumberView, StepButton } from '../../utils/quantity-views';
  */
 @Component({
   tag: 'cr-quantity',
-  styleUrls: ['../../global/field.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-quantity.css', 'cr-quantity-motion.css', 'cr-quantity-keyframes.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-quantity.css', 'cr-quantity-motion.css', 'cr-quantity-keyframes.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
@@ -88,7 +88,7 @@ export class CrQuantity extends Mixin(fieldProps) {
   componentDidRender() {
     const [flags, message] = this.validity();
     this.internals.setFormValue(this.value === undefined ? null : String(this.value));
-    this.internals.setValidity(flags, message, this.input);
+    setFieldValidity(this, flags, message, this.input);
     if (this.input && this.draft === undefined) this.input.value = this.shown();
     if (this.replay) replayStep(this.el);
     this.replay = false;

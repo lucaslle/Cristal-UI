@@ -1,7 +1,7 @@
 import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, h } from '@stencil/core';
 import { fieldProps } from '../../utils/field-props';
 import { FieldHeader, describedBy } from '../../utils/field';
-import { handleInvalid, validationMessage } from '../../utils/validation';
+import { handleInvalid, setFieldValidity, validationMessage } from '../../utils/validation';
 import { t } from '../../utils/i18n';
 
 /**
@@ -12,7 +12,7 @@ import { t } from '../../utils/i18n';
  */
 @Component({
   tag: 'cr-textarea',
-  styleUrls: ['../../global/field.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-textarea.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-textarea.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
@@ -59,7 +59,7 @@ export class CrTextarea extends Mixin(fieldProps) {
 
   componentDidRender() {
     this.internals.setFormValue(this.value);
-    if (this.textarea) this.internals.setValidity(this.textarea.validity, validationMessage(this.textarea.validity, 'text', t(this.el)), this.textarea);
+    if (this.textarea) setFieldValidity(this, this.textarea.validity, validationMessage(this.textarea.validity, 'text', t(this.el)), this.textarea);
     this.measure();
   }
 

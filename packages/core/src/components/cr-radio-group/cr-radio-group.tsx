@@ -1,20 +1,21 @@
 import { AttachInternals, Build, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, h } from '@stencil/core';
 import { fieldProps } from '../../utils/field-props';
-import { FieldText, RequiredMark } from '../../utils/field';
+import { FieldText, RequiredMark, describedBy } from '../../utils/field';
 import { t } from '../../utils/i18n';
 import { ListOption, readOptions, watchOptions } from '../../utils/listbox';
-import { handleInvalid } from '../../utils/validation';
+import { handleInvalid, setFieldValidity } from '../../utils/validation';
 
 /**
  * Choix d'une seule option dans une liste de boutons radio empilés, sous un titre visible.
  * Les options sont des éléments option enfants. Le point du bouton choisi coule jusqu'au nouveau choix.
  * @part label - Le titre du groupe.
  * @part option - Une option.
+ * @part hint - Le texte d'aide.
  * @part error - Le message d'erreur.
  */
 @Component({
   tag: 'cr-radio-group',
-  styleUrls: ['../../global/field.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-radio-group.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-radio-group.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
@@ -64,7 +65,7 @@ export class CrRadioGroup extends Mixin(fieldProps) {
   componentDidRender() {
     const missing = this.required && !this.value;
     this.internals.setFormValue(this.value || null);
-    this.internals.setValidity({ valueMissing: missing }, missing ? t(this.el).radio : '', this.group?.querySelector<HTMLElement>('[tabindex="0"]') ?? undefined);
+    setFieldValidity(this, { valueMissing: missing }, missing ? t(this.el).radio : '', this.group?.querySelector<HTMLElement>('[tabindex="0"]') ?? undefined);
     if (!Build.isBrowser || !this.group) return;
     this.place();
     if (!this.resize) {
@@ -123,7 +124,7 @@ export class CrRadioGroup extends Mixin(fieldProps) {
   render() {
     const enabled = this.options.filter((option) => !option.disabled);
     const focusable = enabled.some((option) => option.value === this.value) ? this.value : enabled[0]?.value;
-    const error = this.touched && this.required && !this.value ? t(this.el).radio : '';
+    const error = this.error || (this.touched && this.required && !this.value ? t(this.el).radio : '');
     return (
       <div class="field">
         <span class="label" id="label" part="label">
@@ -136,7 +137,7 @@ export class CrRadioGroup extends Mixin(fieldProps) {
           aria-labelledby="label"
           aria-required={this.required ? 'true' : undefined}
           aria-invalid={error ? 'true' : undefined}
-          aria-describedby={error ? 'group-error' : undefined}
+          aria-describedby={describedBy({ id: 'group', hint: this.hint, error })}
           aria-disabled={this.disabled ? 'true' : undefined}
           ref={(el) => (this.group = el)}
           onKeyDown={this.onKeyDown}
@@ -158,7 +159,7 @@ export class CrRadioGroup extends Mixin(fieldProps) {
             </button>
           ))}
         </div>
-        <FieldText id="group" error={error} animation={this.errorAnimation} />
+        <FieldText id="group" hint={this.hint} error={error} animation={this.errorAnimation} />
       </div>
     );
   }

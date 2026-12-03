@@ -1,8 +1,10 @@
 import { AttachInternals, Build, Component, Element, Event, EventEmitter, Host, Mixin, Prop, State, Watch, h } from '@stencil/core';
 import { fieldProps } from '../../utils/field-props';
+import { FieldText, RequiredMark, describedBy } from '../../utils/field';
 import { ListOption, watchOptions } from '../../utils/listbox';
-import { countUp, readSegments, tabPanels } from '../../utils/segmented-segments';
-import { segmentRole, tabPanel } from '../../utils/segmented-tabs';
+import { countUp, placeThumb, readSegments, tabPanels } from '../../utils/segmented-segments';
+import { SegmentContent, segmentRole, tabPanel } from '../../utils/segmented-tabs';
+import { setFieldValidity } from '../../utils/validation';
 
 /**
  * Choix d'une option parmi quelques-unes, côte à côte (Jour, Semaine, Mois…). Les options sont des éléments option enfants ;
@@ -13,10 +15,12 @@ import { segmentRole, tabPanel } from '../../utils/segmented-tabs';
  * @part segment - Un segment (un onglet en mode onglets).
  * @part thumb - La pastille (ou le trait) qui glisse sous le segment choisi ; absente avec variant clip.
  * @part panel - La zone du panneau affiché, en mode onglets.
+ * @part hint - Le texte d'aide.
+ * @part error - Le message d'erreur.
  */
 @Component({
   tag: 'cr-segmented',
-  styleUrl: 'cr-segmented.css',
+  styleUrls: ['../../global/field-text.css', '../../global/field-error.css', 'cr-segmented.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
@@ -80,6 +84,9 @@ export class CrSegmented extends Mixin(fieldProps) {
 
   componentDidRender() {
     this.internals.setFormValue(this.tabs() ? null : this.selected());
+    // Un choix est toujours fait : seul un message error rend le contrôle invalide (jamais en mode onglets).
+    if (this.tabs()) this.internals.setValidity({});
+    else setFieldValidity(this, {}, '', this.group?.querySelector<HTMLElement>('button.checked') ?? undefined);
     if (!Build.isBrowser || !this.group) return;
     this.place();
     if (!this.resize) {
@@ -104,14 +111,7 @@ export class CrSegmented extends Mixin(fieldProps) {
 
   private selected = () => this.value || (this.options.find((option) => !option.disabled)?.value ?? '');
 
-  private place() {
-    const button = this.group?.querySelector<HTMLElement>('button.checked');
-    if (!button || !this.group) return;
-    const left = button.offsetLeft;
-    const right = this.group.clientWidth - left - button.offsetWidth;
-    if (this.thumb) Object.assign(this.thumb.style, { transform: `translateX(${left}px)`, width: `${button.offsetWidth}px` });
-    if (this.overlay) this.overlay.style.clipPath = `inset(0 ${right}px 0 ${left}px round 999px)`;
-  }
+  private place = () => placeThumb(this.group, this.thumb, this.overlay);
 
   private select(value: string) {
     if (this.disabled || value === this.selected()) return;
@@ -137,15 +137,7 @@ export class CrSegmented extends Mixin(fieldProps) {
     this.select(enabled[(target + enabled.length) % enabled.length].value);
   };
 
-  private content(option: ListOption, checked: boolean) {
-    const count = checked && this.counting !== undefined ? Math.round(this.counting) : option.count;
-    return [
-      <span class="label" data-label={option.label}>
-        {option.label}
-      </span>,
-      option.count !== undefined && <span class="count">{count}</span>,
-    ];
-  }
+  private content = (option: ListOption, checked: boolean) => <SegmentContent option={option} counting={checked ? this.counting : undefined} />;
 
   render() {
     const tabs = this.tabs();
@@ -155,7 +147,17 @@ export class CrSegmented extends Mixin(fieldProps) {
     const isChecked = (option: ListOption, index: number) => (tabs ? index === current : option.value === selected);
     return (
       <Host data-tabs={tabs ? '' : undefined}>
-        <div class="group" role={tabs ? 'tablist' : 'radiogroup'} aria-label={this.label} aria-disabled={this.disabled ? 'true' : undefined} ref={(el) => (this.group = el)} onKeyDown={this.onKeyDown}>
+        <div
+          class="group error-frame"
+          role={tabs ? 'tablist' : 'radiogroup'}
+          aria-label={this.label}
+          aria-required={!tabs && this.required ? 'true' : undefined}
+          aria-invalid={!tabs && this.error ? 'true' : undefined}
+          aria-describedby={tabs ? undefined : describedBy({ id: 'group', hint: this.hint, error: this.error })}
+          aria-disabled={this.disabled ? 'true' : undefined}
+          ref={(el) => (this.group = el)}
+          onKeyDown={this.onKeyDown}
+        >
           {this.variant !== 'clip' && <span class="thumb" part="thumb" ref={(el) => (this.thumb = el)} />}
           {this.options.map((option, index) => {
             const checked = isChecked(option, index);
@@ -184,6 +186,8 @@ export class CrSegmented extends Mixin(fieldProps) {
             </div>
           )}
         </div>
+        {!tabs && <RequiredMark required={this.required} />}
+        {!tabs && <FieldText id="group" hint={this.hint} error={this.error} animation={this.errorAnimation} />}
         {tabs && tabPanel(current, this.direction)}
       </Host>
     );

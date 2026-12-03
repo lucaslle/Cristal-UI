@@ -100,7 +100,7 @@
 }
 
 /* Le champ reste dans la tabulation (y entrer ouvre la recherche) ; les puces attendent l'ouverture. */
-:host([variant='expand']) .root:not([data-open]) .field {
+:host([variant='expand']) .root:not([data-open]) .entry {
   opacity: 0;
 }
 
@@ -146,7 +146,7 @@
   stroke-dashoffset: 0;
 }
 
-.field {
+.entry {
   position: relative;
   display: flex;
   flex: 1;

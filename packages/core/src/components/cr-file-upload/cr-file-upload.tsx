@@ -1,9 +1,10 @@
-import { AttachInternals, Component, Element, Event, EventEmitter, Mixin, Prop, State, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, h } from '@stencil/core';
 import { fieldProps } from '../../utils/field-props';
 import { replayError } from '../../utils/field-error';
 import { FieldHeader, describedBy } from '../../utils/field';
 import { FileList, accepts, sameFile } from '../../utils/file-upload';
 import { t } from '../../utils/i18n';
+import { handleInvalid, setFieldValidity } from '../../utils/validation';
 
 /**
  * Dépôt de fichiers : une zone où glisser des fichiers, qui est aussi un vrai sélecteur de fichiers natif, atteignable au clavier.
@@ -13,11 +14,11 @@ import { t } from '../../utils/i18n';
  * @part files - La liste des fichiers.
  * @part file - Un fichier de la liste.
  * @part hint - Le texte d'aide.
- * @part error - Le message des fichiers refusés.
+ * @part error - Le message d'erreur, ou celui des fichiers refusés.
  */
 @Component({
   tag: 'cr-file-upload',
-  styleUrls: ['../../global/field.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-file-upload.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-file-upload.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
@@ -38,15 +39,24 @@ export class CrFileUpload extends Mixin(fieldProps) {
   @State() files: File[] = [];
   @State() rejected: string[] = [];
   @State() over = false;
+  @State() touched = false;
   @State() status = '';
 
   private input?: HTMLInputElement;
   private focusAfterRemove?: number;
 
+  @Listen('invalid')
+  onInvalid(event: Event) {
+    this.touched = true;
+    handleInvalid(event, this.el, this.input);
+  }
+
   componentDidRender() {
     const data = new FormData();
     this.files.forEach((file) => data.append(this.name!, file));
     this.internals.setFormValue(this.name && this.files.length ? data : null);
+    const missing = this.required && !this.files.length;
+    setFieldValidity(this, { valueMissing: missing }, missing ? t(this.el).files : '', this.input);
     if (this.focusAfterRemove === undefined) return;
     // Le bouton retiré disparaît : le focus passe au fichier suivant, au précédent, ou au sélecteur quand la liste est vide.
     const buttons = this.el.shadowRoot!.querySelectorAll<HTMLElement>('.remove');
@@ -58,6 +68,7 @@ export class CrFileUpload extends Mixin(fieldProps) {
     this.files = [];
     this.rejected = [];
     this.status = '';
+    this.touched = false;
   }
 
   formDisabledCallback(disabled: boolean) {
@@ -104,10 +115,11 @@ export class CrFileUpload extends Mixin(fieldProps) {
   render() {
     const m = t(this.el);
     const id = 'control';
-    const error = this.rejected.length ? m.filesRejected(this.rejected) : '';
+    const missing = this.touched && this.required && !this.files.length;
+    const error = this.error || (this.rejected.length ? m.filesRejected(this.rejected) : missing ? m.files : '');
     return (
       <div class="field">
-        <FieldHeader id={id} label={this.label} required={false} hint={this.hint} error={error} animation={this.errorAnimation} />
+        <FieldHeader id={id} label={this.label} required={this.required} hint={this.hint} error={error} animation={this.errorAnimation} />
         <div class="zone error-frame" part="zone" data-over={this.over ? '' : undefined}>
           <svg class="icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
             <path d="M12 16V4m0 0L7 9m5-5l5 5M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
@@ -122,7 +134,9 @@ export class CrFileUpload extends Mixin(fieldProps) {
             type="file"
             accept={this.accept}
             multiple={this.multiple}
+            required={this.required}
             disabled={this.disabled}
+            aria-invalid={error ? 'true' : undefined}
             aria-describedby={describedBy({ id, hint: this.hint, error })}
             onChange={this.onChange}
             onDragOver={(event: DragEvent) => (event.preventDefault(), (this.over = true))}

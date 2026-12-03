@@ -4,7 +4,7 @@ import { CardEditor, CardFields, CardInputs } from '../../utils/card-layouts';
 import { CardVisual } from '../../utils/card-visual';
 import { cardError, cardLength, caretAfter, digitsOf, expiryError, formatExpiry, groupCard } from '../../utils/card';
 import { FieldHeader, describedBy } from '../../utils/field';
-import { handleInvalid } from '../../utils/validation';
+import { handleInvalid, setFieldValidity } from '../../utils/validation';
 import { t } from '../../utils/i18n';
 
 export interface CardValue {
@@ -22,7 +22,7 @@ export interface CardValue {
  */
 @Component({
   tag: 'cr-card-input',
-  styleUrls: ['../../global/field.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-card-input.css', 'card-visual.css', 'card-editor.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-card-input.css', 'card-visual.css', 'card-editor.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
@@ -89,7 +89,7 @@ export class CrCardInput extends Mixin(fieldProps) {
     const fields = [['', this.digits], ['-expiry', this.expiry], ['-cvc', this.cvc], ...(this.holder ? [['-holder', this.holderName.trim()]] : [])];
     if (this.name && this.digits) fields.forEach(([suffix, value]) => data.append(`${this.name}${suffix}`, value));
     this.internals.setFormValue(this.digits ? data : null);
-    this.internals.setValidity(message ? { customError: true } : {}, message, this.input);
+    setFieldValidity(this, message ? { customError: true } : {}, message, this.input);
   }
 
   private emit() {

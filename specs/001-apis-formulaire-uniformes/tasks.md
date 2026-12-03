@@ -83,29 +83,29 @@ Règle pour toutes les tâches : chaque fichier source reste sous 200 lignes ; a
 
 ### Tests for User Story 1
 
-- [ ] T025 [P] [US1] Test e2e playground/next/tests/fields-help.spec.ts, en boucle sur les 16 champs de tests/fields.ts :
+- [X] T025 [P] [US1] Test e2e playground/next/tests/fields-help.spec.ts, en boucle sur les 16 champs de tests/fields.ts :
   - l'aide est reliée par `aria-describedby` ;
   - poser `error` donne `aria-invalid="true"`, le message et `form.checkValidity() === false` ; le retirer rend le champ valide ;
   - un champ `required` vide bloque `requestSubmit()` avec un message en français, puis en anglais avec `lang="en"` ;
   - la marque obligatoire est visible et l'élément focalisé porte `required` ou `aria-required` ;
   - avec aide et erreur ensemble, l'erreur vient en premier dans `aria-describedby` ;
   - axe ne trouve aucune violation dans les états aide, erreur et obligatoire.
-- [ ] T026 [P] [US1] Test unitaire packages/core/test/validation.test.ts : l'ordre de priorité du data-model, « error (message) > required et vide > validité native > valide », et un champ `readonly` ou `disabled` est toujours valide
+- [X] T026 [P] [US1] Test unitaire packages/core/test/validation.test.ts : l'ordre de priorité du data-model, « error (message) > required et vide > validité native > valide », et un champ `readonly` ou `disabled` est toujours valide
 
 ### Implementation for User Story 1
 
-- [ ] T027 [US1] Ajouter `syncValidity` dans packages/core/src/utils/validation.ts. À partir de `error`, `required`, `readonly`, `disabled`, champ vide, validité native, ancre et langue, elle appelle `internals.setValidity` selon cette priorité.
-- [ ] T028 [US1] Dans packages/core/src/utils/field.tsx, mettre l'erreur avant l'aide dans `describedBy`, et ajouter une aide pour poser `aria-required` sur un élément non natif
-- [ ] T029 [P] [US1] Aide, erreur et obligatoire sur cr-switch, avec `FieldText`, `syncValidity` et les styles `field-error*.css`, dans packages/core/src/components/cr-switch/cr-switch.tsx et .css
-- [ ] T030 [P] [US1] Aide et erreur sur cr-radio-group, ancre de validation sur le bouton radio focalisable, dans packages/core/src/components/cr-radio-group/cr-radio-group.tsx et .css
-- [ ] T031 [P] [US1] Aide, erreur et obligatoire sur cr-slider dans packages/core/src/components/cr-slider/cr-slider.tsx et .css
-- [ ] T032 [P] [US1] Aide, erreur et obligatoire sur cr-rating dans packages/core/src/components/cr-rating/cr-rating.tsx et .css
-- [ ] T033 [P] [US1] Aide et erreur sur cr-date-picker dans packages/core/src/components/cr-date-picker/cr-date-picker.tsx et .css
-- [ ] T034 [P] [US1] Erreur et obligatoire sur cr-file-upload dans packages/core/src/components/cr-file-upload/cr-file-upload.tsx et .css
-- [ ] T035 [P] [US1] Aide, erreur et obligatoire sur cr-search dans packages/core/src/components/cr-search/cr-search.tsx et .css
-- [ ] T036 [P] [US1] Aide, erreur et obligatoire sur cr-segmented dans packages/core/src/components/cr-segmented/cr-segmented.tsx et .css
-- [ ] T037 [US1] Corriger les 8 champs qui avaient déjà aide et erreur (input, textarea, select, checkbox, quantity, otp, tag-input, card-input) s'ils échouent à tests/fields-help.spec.ts (ordre, `aria-required`, message bilingue), dans leurs fichiers packages/core/src/components/cr-<nom>/
-- [ ] T038 [US1] Vérifier que les 16 champs incluent ../../global/field.css et ../../global/field-error*.css dans `styleUrls`, pour que l'aide et l'erreur aient le même aspect et la même place (FR-007)
+- [X] T027 [US1] Ajouter dans packages/core/src/utils/validation.ts `fieldValidity`, une fonction pure, et `setFieldValidity`, qui remplace `internals.setValidity` dans les champs : lecture seule et désactivé valides, puis `error`, puis la validité propre du champ (obligatoire, format…), qui reste calculée par chaque champ
+- [X] T028 [US1] Dans packages/core/src/utils/field.tsx, mettre l'erreur avant l'aide dans `describedBy`, et ajouter une aide pour poser `aria-required` sur un élément non natif
+- [X] T029 [P] [US1] Aide, erreur et obligatoire sur cr-switch, avec `FieldText`, `syncValidity` et les styles `field-error*.css`, dans packages/core/src/components/cr-switch/cr-switch.tsx et .css
+- [X] T030 [P] [US1] Aide et erreur sur cr-radio-group, ancre de validation sur le bouton radio focalisable, dans packages/core/src/components/cr-radio-group/cr-radio-group.tsx et .css
+- [X] T031 [P] [US1] Aide, erreur et obligatoire sur cr-slider dans packages/core/src/components/cr-slider/cr-slider.tsx et .css
+- [X] T032 [P] [US1] Aide, erreur et obligatoire sur cr-rating dans packages/core/src/components/cr-rating/cr-rating.tsx et .css
+- [X] T033 [P] [US1] Aide et erreur sur cr-date-picker dans packages/core/src/components/cr-date-picker/cr-date-picker.tsx et .css
+- [X] T034 [P] [US1] Erreur et obligatoire sur cr-file-upload dans packages/core/src/components/cr-file-upload/cr-file-upload.tsx et .css
+- [X] T035 [P] [US1] Aide, erreur et obligatoire sur cr-search dans packages/core/src/components/cr-search/cr-search.tsx et .css
+- [X] T036 [P] [US1] Aide, erreur et obligatoire sur cr-segmented dans packages/core/src/components/cr-segmented/cr-segmented.tsx et .css
+- [X] T037 [US1] Corriger les 8 champs qui avaient déjà aide et erreur (input, textarea, select, checkbox, quantity, otp, tag-input, card-input) s'ils échouent à tests/fields-help.spec.ts (ordre, `aria-required`, message bilingue), dans leurs fichiers packages/core/src/components/cr-<nom>/
+- [X] T038 [US1] Sortir les styles de la marque obligatoire, de l'aide et de l'erreur dans packages/core/src/global/field-text.css, inclus par les 16 champs (cr-segmented et cr-search n'utilisent pas tout field.css), pour un aspect et une place identiques (FR-007)
 
 **Checkpoint**: US1 livrable seule. Une erreur serveur s'affiche de la même façon sur n'importe quel champ.
 

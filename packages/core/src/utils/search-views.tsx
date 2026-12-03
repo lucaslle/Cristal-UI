@@ -51,3 +51,29 @@ export const flyTo = (text: HTMLElement, input: HTMLInputElement) => {
     .animate([{ transform: 'none' }, { transform: `translate(${dx}px, ${dy}px) scale(${scale})` }], { duration: 380, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' })
     .finished.then(land, land);
 };
+
+interface RecentProps {
+  recent: string[];
+  m: Messages;
+  disabled: boolean;
+  onPick: (query: string, text: HTMLElement) => void;
+}
+
+/** Les recherches récentes, en pastilles ; un clic relance la recherche. */
+export const RecentSearches = ({ recent, m, disabled, onPick }: RecentProps) => (
+  <div class="recent">
+    <span class="recent-title" id="recent-title">
+      {m.recentSearches}
+    </span>
+    <ul aria-labelledby="recent-title">
+      {recent.map((query) => (
+        <li>
+          <button type="button" class="chip" part="chip" disabled={disabled} onClick={(event) => onPick(query, (event.currentTarget as HTMLElement).querySelector('.chip-text')!)}>
+            <ClockIcon />
+            <span class="chip-text">{query}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+);

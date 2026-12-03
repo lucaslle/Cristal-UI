@@ -41,7 +41,7 @@ export const a11yState = (page: Page, tag: FieldTag) =>
     const described = [...root.querySelectorAll('[aria-describedby]')];
     const ids = described.flatMap((node) => node.getAttribute('aria-describedby')!.split(/\s+/));
     return {
-      describedBy: ids.map((id) => root.getElementById(id)?.textContent?.trim() ?? ''),
+      describedBy: ids.map((id) => root.getElementById(id)?.textContent?.trim() ?? '').join(' | '),
       invalid: !!root.querySelector('[aria-invalid="true"]'),
       requiredAnnounced: !!root.querySelector('[required], [aria-required="true"]'),
       requiredMark: !!root.querySelector('.required'),

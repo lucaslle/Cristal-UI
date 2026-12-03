@@ -6,7 +6,7 @@ import { DateBox } from '../../utils/date-field';
 import { FieldHeader, describedBy } from '../../utils/field';
 import { t } from '../../utils/i18n';
 import { Popup, createPopup } from '../../utils/popup';
-import { handleInvalid } from '../../utils/validation';
+import { handleInvalid, setFieldValidity } from '../../utils/validation';
 
 /**
  * Champ de date : saisie au clavier dans le format de la langue (JJ/MM/AAAA en français, MM/DD/YYYY en anglais),
@@ -21,7 +21,7 @@ import { handleInvalid } from '../../utils/validation';
  */
 @Component({
   tag: 'cr-date-picker',
-  styleUrls: ['../../global/field.css', '../../global/popup.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-date-picker.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/popup.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-date-picker.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
@@ -82,7 +82,7 @@ export class CrDatePicker extends Mixin(fieldProps) {
   componentDidRender() {
     const [flag, message] = this.problem();
     this.internals.setFormValue(this.value || null);
-    this.internals.setValidity(flag ? { [flag]: true } : {}, message, this.input);
+    setFieldValidity(this, flag ? { [flag]: true } : {}, message, this.input);
     if (this.open && !this.popup?.isOpen()) {
       delete this.panel!.dataset.picked;
       this.popup?.open();
@@ -161,8 +161,9 @@ export class CrDatePicker extends Mixin(fieldProps) {
     const m = t(this.el);
     const locale = this.locale();
     const [min, max] = this.bounds();
-    const hint = m.dateHint(datePattern(locale, m.dateLetters));
-    const error = this.touched ? this.problem()[1] : '';
+    // L'aide de l'utilisateur passe avant le format attendu, qui reste toujours indiqué.
+    const hint = [this.hint, m.dateHint(datePattern(locale, m.dateLetters))].filter(Boolean).join(' ');
+    const error = this.error || (this.touched ? this.problem()[1] : '');
     const selected = fromIso(this.value);
     return (
       <div class="field">

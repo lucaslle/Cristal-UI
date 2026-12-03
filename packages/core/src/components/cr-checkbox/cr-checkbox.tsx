@@ -1,7 +1,7 @@
 import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, h } from '@stencil/core';
 import { fieldProps } from '../../utils/field-props';
 import { FieldText, RequiredMark, describedBy } from '../../utils/field';
-import { handleInvalid, validationMessage } from '../../utils/validation';
+import { handleInvalid, setFieldValidity, validationMessage } from '../../utils/validation';
 import { t } from '../../utils/i18n';
 
 /**
@@ -13,7 +13,7 @@ import { t } from '../../utils/i18n';
  */
 @Component({
   tag: 'cr-checkbox',
-  styleUrls: ['../../global/field.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-checkbox.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-checkbox.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
@@ -60,7 +60,7 @@ export class CrCheckbox extends Mixin(fieldProps) {
 
   private syncForm() {
     this.internals.setFormValue(this.checked ? this.value : null);
-    if (this.input) this.internals.setValidity(this.input.validity, validationMessage(this.input.validity, 'checkbox', t(this.el)), this.input);
+    if (this.input) setFieldValidity(this, this.input.validity, validationMessage(this.input.validity, 'checkbox', t(this.el)), this.input);
   }
 
   private onChange = (event: Event) => {

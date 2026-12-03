@@ -2,7 +2,7 @@ import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin
 import { fieldProps } from '../../utils/field-props';
 import { FieldHeader, describedBy } from '../../utils/field';
 import { Ghost, StrengthMeter, completionFor } from '../../utils/input-extras';
-import { handleInvalid, kindOf, validationMessage } from '../../utils/validation';
+import { handleInvalid, kindOf, setFieldValidity, validationMessage } from '../../utils/validation';
 import { t } from '../../utils/i18n';
 
 export type InputType = 'text' | 'email' | 'password' | 'number' | 'tel' | 'url' | 'search';
@@ -16,7 +16,7 @@ export type InputType = 'text' | 'email' | 'password' | 'number' | 'tel' | 'url'
  */
 @Component({
   tag: 'cr-input',
-  styleUrls: ['../../global/field.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-input.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-input.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
@@ -72,7 +72,7 @@ export class CrInput extends Mixin(fieldProps) {
 
   private syncForm() {
     this.internals.setFormValue(this.value);
-    if (this.input) this.internals.setValidity(this.input.validity, validationMessage(this.input.validity, kindOf(this.type), t(this.el)), this.input);
+    if (this.input) setFieldValidity(this, this.input.validity, validationMessage(this.input.validity, kindOf(this.type), t(this.el)), this.input);
   }
 
   private onInput = (event: Event) => {

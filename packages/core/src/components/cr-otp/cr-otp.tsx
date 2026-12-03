@@ -2,7 +2,7 @@ import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin
 import { fieldProps } from '../../utils/field-props';
 import { t } from '../../utils/i18n';
 import { FieldHeader, describedBy } from '../../utils/field';
-import { handleInvalid } from '../../utils/validation';
+import { handleInvalid, setFieldValidity } from '../../utils/validation';
 
 /**
  * Code à usage unique (reçu par SMS ou e-mail), une case par chiffre.
@@ -11,7 +11,7 @@ import { handleInvalid } from '../../utils/validation';
  */
 @Component({
   tag: 'cr-otp',
-  styleUrls: ['../../global/field.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-otp.css', 'cr-otp-motion.css', 'cr-otp-morph.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-otp.css', 'cr-otp-motion.css', 'cr-otp-morph.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
@@ -74,7 +74,7 @@ export class CrOtp extends Mixin(fieldProps) {
   componentDidRender() {
     const message = this.message();
     this.internals.setFormValue(this.value || null);
-    this.internals.setValidity(message ? { patternMismatch: true } : {}, message, this.input);
+    setFieldValidity(this, message ? { patternMismatch: true } : {}, message, this.input);
   }
 
   private onInput = (event: Event) => {

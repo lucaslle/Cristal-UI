@@ -8,7 +8,7 @@ import { selectPopup } from '../../utils/select-popup';
 import { PopupAnimation } from '../../utils/popup';
 import { PopupPanel } from '../../utils/popup-view';
 import { ComboTrigger, SelectPanel } from '../../utils/listbox-view';
-import { handleInvalid, missingMessage } from '../../utils/validation';
+import { handleInvalid, missingMessage, setFieldValidity } from '../../utils/validation';
 import { t } from '../../utils/i18n';
 
 /**
@@ -24,7 +24,7 @@ import { t } from '../../utils/i18n';
  */
 @Component({
   tag: 'cr-select',
-  styleUrls: ['../../global/field.css', '../../global/popup.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-select.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/popup.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-select.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
@@ -95,7 +95,7 @@ export class CrSelect extends Mixin(fieldProps) {
     this.options.forEach((option) => chosen.includes(option.value) && this.labels.set(option.value, option.label));
     const missing = this.required && !this.selection().length;
     this.internals.setFormValue(formValue(this.name, this.selection(), this.multiple));
-    this.internals.setValidity({ valueMissing: missing }, missing ? missingMessage(this.kind(), t(this.el)) : '', this.trigger);
+    setFieldValidity(this, { valueMissing: missing }, missing ? missingMessage(this.kind(), t(this.el)) : '', this.trigger);
     if (this.open) revealInList(this.listbox?.querySelector<HTMLElement>('[data-active]'));
   }
 

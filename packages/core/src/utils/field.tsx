@@ -10,7 +10,7 @@ export interface FieldTextProps {
 }
 
 export const describedBy = ({ id, hint, error }: FieldTextProps) =>
-  [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined;
+  [error && `${id}-error`, hint && `${id}-hint`].filter(Boolean).join(' ') || undefined;
 
 export const FieldText = ({ id, hint, error, animation }: FieldTextProps) => [
   hint && (
