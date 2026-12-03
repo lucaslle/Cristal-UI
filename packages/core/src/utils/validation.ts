@@ -23,3 +23,19 @@ export const handleInvalid = (event: Event, host: HTMLElement, focusTarget?: HTM
   const form = host.closest('form');
   if (form?.querySelector(':invalid') === host) focusTarget?.focus();
 };
+
+interface FieldState {
+  error?: string;
+  readonly: boolean;
+  disabled: boolean;
+}
+
+/** Règles communes aux champs : lecture seule et désactivé restent valides, puis un message `error` l'emporte sur la validité propre du champ. */
+export const fieldValidity = ({ error, readonly, disabled }: FieldState, flags: ValidityStateFlags, message: string) =>
+  readonly || disabled ? { flags: {}, message: '' } : error ? { flags: { customError: true }, message: error } : { flags, message };
+
+/** Remplace `internals.setValidity` dans les champs : mêmes arguments, règles communes appliquées. */
+export const setFieldValidity = (field: FieldState & { internals: ElementInternals }, flags: ValidityStateFlags, message: string, anchor?: HTMLElement) => {
+  const result = fieldValidity(field, flags, message);
+  field.internals.setValidity(result.flags, result.message, anchor);
+};

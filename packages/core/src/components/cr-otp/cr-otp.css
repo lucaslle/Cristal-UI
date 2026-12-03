@@ -35,8 +35,8 @@
   display: grid;
   place-items: center;
   box-sizing: border-box;
-  width: 44px;
-  height: 52px;
+  width: calc(var(--cr-field-height, var(--cr-control-m)) * 1.1);
+  height: calc(var(--cr-field-height, var(--cr-control-m)) * 1.3);
   font-size: var(--cr-font-size-l);
   font-weight: var(--cr-font-weight-bold);
   font-variant-numeric: tabular-nums;

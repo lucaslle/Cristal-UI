@@ -1,4 +1,8 @@
-import { AttachInternals, Component, Element, Event, EventEmitter, Prop, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, h } from '@stencil/core';
+import { fieldProps } from '../../utils/field-props';
+import { FieldText, RequiredMark, describedBy } from '../../utils/field';
+import { handleInvalid, setFieldValidity } from '../../utils/validation';
+import { t } from '../../utils/i18n';
 
 /** Croix quand le contrôle est désactivé (off), coche quand il est activé : mêmes commandes, pour que les traits glissent de l'un à l'autre. */
 const marks = {
@@ -12,39 +16,51 @@ const marks = {
  * @part label - Le libellé.
  * @part control - La case native (rôle switch), invisible, posée sur le rail.
  * @part track - Le rail.
+ * @part hint - Le texte d'aide.
+ * @part error - Le message d'erreur.
  */
 @Component({
   tag: 'cr-switch',
-  styleUrls: ['../../global/field.css', 'cr-switch.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-switch.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class CrSwitch {
+export class CrSwitch extends Mixin(fieldProps) {
   @Element() el!: HTMLCrSwitchElement;
   @AttachInternals() internals: ElementInternals;
 
   /** Libellé affiché à côté de l'interrupteur. */
   @Prop() label!: string;
-  /** Nom envoyé avec le formulaire. */
-  @Prop({ reflect: true }) name?: string;
   /** Valeur envoyée quand l'interrupteur est activé. */
   @Prop() value = 'on';
   /** État activé. */
   @Prop({ mutable: true, reflect: true }) checked = false;
-  /** Désactive l'interrupteur. */
-  @Prop({ reflect: true }) disabled = false;
 
   /** Émis quand l'interrupteur change ; detail : l'état activé. */
   @Event() crChange: EventEmitter<boolean>;
+  /** Émis à chaque changement fait par la personne, juste avant crChange ; detail : l'état activé. */
+  @Event() crInput: EventEmitter<boolean>;
 
+  @State() touched = false;
+
+  private input?: HTMLInputElement;
   private initialChecked?: boolean;
+
+  @Listen('invalid')
+  onInvalid(event: Event) {
+    this.touched = true;
+    handleInvalid(event, this.el, this.input);
+  }
 
   componentDidRender() {
     this.internals.setFormValue(this.checked ? this.value : null);
+    const missing = this.required && !this.checked;
+    setFieldValidity(this, { valueMissing: missing }, missing ? t(this.el).switchOn : '', this.input);
   }
 
   formResetCallback() {
     if (this.initialChecked !== undefined) this.checked = this.initialChecked;
+    this.touched = false;
   }
 
   formDisabledCallback(disabled: boolean) {
@@ -53,29 +69,51 @@ export class CrSwitch {
 
   private onChange = (event: Event) => {
     this.initialChecked ??= this.checked;
+    this.touched = true;
     this.checked = (event.target as HTMLInputElement).checked;
+    this.crInput.emit(this.checked);
     this.crChange.emit(this.checked);
   };
 
   render() {
     const id = 'control';
+    const error = this.error || (this.touched && this.required && !this.checked ? t(this.el).switchOn : '');
     return (
-      <div class="row">
-        <span class="switch">
-          <input id={id} class="input" part="control" type="checkbox" role="switch" checked={this.checked} disabled={this.disabled} onChange={this.onChange} />
-          <span class="track" part="track" aria-hidden="true">
-            <span class="knob">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-                {marks[this.checked ? 'on' : 'off'].map((d) => (
-                  <path d={d} />
-                ))}
-              </svg>
+      <div class="field">
+        <div class="row error-frame">
+          <span class="switch">
+            <input
+              ref={(el) => (this.input = el)}
+              id={id}
+              class="input"
+              part="control"
+              type="checkbox"
+              role="switch"
+              checked={this.checked}
+              required={this.required}
+              aria-readonly={this.readonly ? 'true' : undefined}
+              onClick={(event: Event) => this.readonly && event.preventDefault()}
+              disabled={this.disabled}
+              aria-invalid={error ? 'true' : undefined}
+              aria-describedby={describedBy({ id, hint: this.hint, error })}
+              onChange={this.onChange}
+            />
+            <span class="track" part="track" aria-hidden="true">
+              <span class="knob">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                  {marks[this.checked ? 'on' : 'off'].map((d) => (
+                    <path d={d} />
+                  ))}
+                </svg>
+              </span>
             </span>
           </span>
-        </span>
-        <label class="label" htmlFor={id} part="label">
-          {this.label}
-        </label>
+          <label class="label" htmlFor={id} part="label">
+            {this.label}
+            <RequiredMark required={this.required} />
+          </label>
+        </div>
+        <FieldText id={id} hint={this.hint} error={error} animation={this.errorAnimation} />
       </div>
     );
   }

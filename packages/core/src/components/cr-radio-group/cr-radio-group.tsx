@@ -1,41 +1,38 @@
-import { AttachInternals, Build, Component, Element, Event, EventEmitter, Listen, Prop, State, h } from '@stencil/core';
-import { FieldText, RequiredMark, ErrorAnimation } from '../../utils/field';
+import { AttachInternals, Build, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, h } from '@stencil/core';
+import { fieldProps } from '../../utils/field-props';
+import { FieldText, RequiredMark, describedBy } from '../../utils/field';
 import { t } from '../../utils/i18n';
 import { ListOption, readOptions, watchOptions } from '../../utils/listbox';
-import { handleInvalid } from '../../utils/validation';
+import { handleInvalid, setFieldValidity } from '../../utils/validation';
 
 /**
  * Choix d'une seule option dans une liste de boutons radio empilés, sous un titre visible.
  * Les options sont des éléments option enfants. Le point du bouton choisi coule jusqu'au nouveau choix.
  * @part label - Le titre du groupe.
+ * @part control - Le groupe des options.
  * @part option - Une option.
+ * @part hint - Le texte d'aide.
  * @part error - Le message d'erreur.
  */
 @Component({
   tag: 'cr-radio-group',
-  styleUrls: ['../../global/field.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-radio-group.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-radio-group.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class CrRadioGroup {
+export class CrRadioGroup extends Mixin(fieldProps) {
   @Element() el!: HTMLCrRadioGroupElement;
   @AttachInternals() internals: ElementInternals;
 
   /** Titre affiché au-dessus des options, et nom du groupe pour les lecteurs d'écran. */
   @Prop() label!: string;
-  /** Nom envoyé avec le formulaire. */
-  @Prop({ reflect: true }) name?: string;
   /** Valeur de l'option choisie ; aucune par défaut. */
   @Prop({ mutable: true }) value = '';
-  /** Rend le choix obligatoire. */
-  @Prop({ reflect: true }) required = false;
-  /** Désactive le groupe. */
-  @Prop({ reflect: true }) disabled = false;
-  /** Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble. */
-  @Prop({ reflect: true }) errorAnimation: ErrorAnimation = 'none';
 
   /** Émis quand l'option choisie change ; detail : sa valeur. */
   @Event() crChange: EventEmitter<string>;
+  /** Émis à chaque changement fait par la personne, juste avant crChange ; detail : la valeur choisie. */
+  @Event() crInput: EventEmitter<string>;
 
   @State() options: ListOption[] = [];
   @State() touched = false;
@@ -71,7 +68,7 @@ export class CrRadioGroup {
   componentDidRender() {
     const missing = this.required && !this.value;
     this.internals.setFormValue(this.value || null);
-    this.internals.setValidity({ valueMissing: missing }, missing ? t(this.el).radio : '', this.group?.querySelector<HTMLElement>('[tabindex="0"]') ?? undefined);
+    setFieldValidity(this, { valueMissing: missing }, missing ? t(this.el).radio : '', this.group?.querySelector<HTMLElement>('[tabindex="0"]') ?? undefined);
     if (!Build.isBrowser || !this.group) return;
     this.place();
     if (!this.resize) {
@@ -112,8 +109,9 @@ export class CrRadioGroup {
   }
 
   private select(value: string) {
-    if (this.disabled || value === this.value) return;
+    if (this.disabled || this.readonly || value === this.value) return;
     this.value = value;
+    this.crInput.emit(value);
     this.crChange.emit(value);
   }
 
@@ -130,7 +128,7 @@ export class CrRadioGroup {
   render() {
     const enabled = this.options.filter((option) => !option.disabled);
     const focusable = enabled.some((option) => option.value === this.value) ? this.value : enabled[0]?.value;
-    const error = this.touched && this.required && !this.value ? t(this.el).radio : '';
+    const error = this.error || (this.touched && this.required && !this.value ? t(this.el).radio : '');
     return (
       <div class="field">
         <span class="label" id="label" part="label">
@@ -139,11 +137,13 @@ export class CrRadioGroup {
         </span>
         <div
           class="group error-frame"
+          part="control"
           role="radiogroup"
           aria-labelledby="label"
           aria-required={this.required ? 'true' : undefined}
+          aria-readonly={this.readonly ? 'true' : undefined}
           aria-invalid={error ? 'true' : undefined}
-          aria-describedby={error ? 'group-error' : undefined}
+          aria-describedby={describedBy({ id: 'group', hint: this.hint, error })}
           aria-disabled={this.disabled ? 'true' : undefined}
           ref={(el) => (this.group = el)}
           onKeyDown={this.onKeyDown}
@@ -165,7 +165,7 @@ export class CrRadioGroup {
             </button>
           ))}
         </div>
-        <FieldText id="group" error={error} animation={this.errorAnimation} />
+        <FieldText id="group" hint={this.hint} error={error} animation={this.errorAnimation} />
       </div>
     );
   }

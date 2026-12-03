@@ -1,6 +1,7 @@
-import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Prop, State, h } from '@stencil/core';
-import { FieldText, RequiredMark, describedBy, ErrorAnimation } from '../../utils/field';
-import { handleInvalid, validationMessage } from '../../utils/validation';
+import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, h } from '@stencil/core';
+import { fieldProps } from '../../utils/field-props';
+import { FieldText, RequiredMark, describedBy } from '../../utils/field';
+import { handleInvalid, setFieldValidity, validationMessage } from '../../utils/validation';
 import { t } from '../../utils/i18n';
 
 /**
@@ -12,37 +13,27 @@ import { t } from '../../utils/i18n';
  */
 @Component({
   tag: 'cr-checkbox',
-  styleUrls: ['../../global/field.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-checkbox.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-checkbox.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class CrCheckbox {
+export class CrCheckbox extends Mixin(fieldProps) {
   @Element() el!: HTMLElement;
   @AttachInternals() internals: ElementInternals;
 
   /** Libellé affiché à côté de la case. */
   @Prop() label!: string;
-  /** Nom envoyé avec le formulaire. */
-  @Prop({ reflect: true }) name?: string;
   /** Valeur envoyée quand la case est cochée. */
   @Prop() value = 'on';
   /** État coché. */
   @Prop({ mutable: true, reflect: true }) checked = false;
   /** État partiellement coché, par exemple pour « tout sélectionner ». */
   @Prop() indeterminate = false;
-  /** Texte d'aide, lu par les lecteurs d'écran. */
-  @Prop() hint?: string;
-  /** Message d'erreur ; remplace le message automatique de validation. */
-  @Prop() error?: string;
-  /** Rend la case obligatoire. */
-  @Prop({ reflect: true }) required = false;
-  /** Désactive la case. */
-  @Prop({ reflect: true }) disabled = false;
-  /** Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble. */
-  @Prop({ reflect: true }) errorAnimation: ErrorAnimation = 'none';
 
   /** Émis quand la case change ; detail : l'état coché. */
   @Event() crChange: EventEmitter<boolean>;
+  /** Émis à chaque changement fait par la personne, juste avant crChange ; detail : l'état coché. */
+  @Event() crInput: EventEmitter<boolean>;
 
   @State() touched = false;
 
@@ -71,7 +62,7 @@ export class CrCheckbox {
 
   private syncForm() {
     this.internals.setFormValue(this.checked ? this.value : null);
-    if (this.input) this.internals.setValidity(this.input.validity, validationMessage(this.input.validity, 'checkbox', t(this.el)), this.input);
+    if (this.input) setFieldValidity(this, this.input.validity, validationMessage(this.input.validity, 'checkbox', t(this.el)), this.input);
   }
 
   private onChange = (event: Event) => {
@@ -79,6 +70,7 @@ export class CrCheckbox {
     this.touched = true;
     this.checked = (event.target as HTMLInputElement).checked;
     this.syncForm();
+    this.crInput.emit(this.checked);
     this.crChange.emit(this.checked);
   };
 
@@ -96,6 +88,8 @@ export class CrCheckbox {
             type="checkbox"
             checked={this.checked}
             required={this.required}
+            aria-readonly={this.readonly ? 'true' : undefined}
+            onClick={(event: Event) => this.readonly && event.preventDefault()}
             disabled={this.disabled}
             aria-invalid={error ? 'true' : undefined}
             aria-describedby={describedBy({ id, hint: this.hint, error })}

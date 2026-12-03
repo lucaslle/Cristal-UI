@@ -10,7 +10,7 @@ export interface FieldTextProps {
 }
 
 export const describedBy = ({ id, hint, error }: FieldTextProps) =>
-  [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined;
+  [error && `${id}-error`, hint && `${id}-hint`].filter(Boolean).join(' ') || undefined;
 
 export const FieldText = ({ id, hint, error, animation }: FieldTextProps) => [
   hint && (
@@ -57,3 +57,10 @@ export const FieldHeader = ({ id, label, required, labelId, hint, error, animati
   </label>,
   <FieldText id={id} hint={hint} error={error} animation={animation} />,
 ];
+
+/** Emplacement start ou end dans la bordure d'un champ ; la boîte qui le contient porte la classe affixed et watchAffixes. */
+export const Affix = ({ side }: { side: 'start' | 'end' }) => (
+  <span class={`affix ${side}`} data-affix={side}>
+    <slot name={side} />
+  </span>
+);

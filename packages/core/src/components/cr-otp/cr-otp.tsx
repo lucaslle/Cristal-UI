@@ -1,41 +1,33 @@
-import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Prop, State, Watch, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, Watch, h } from '@stencil/core';
+import { fieldProps } from '../../utils/field-props';
 import { t } from '../../utils/i18n';
-import { FieldHeader, describedBy, ErrorAnimation } from '../../utils/field';
-import { handleInvalid } from '../../utils/validation';
+import { FieldHeader, describedBy } from '../../utils/field';
+import { handleInvalid, setFieldValidity } from '../../utils/validation';
 
 /**
  * Code à usage unique (reçu par SMS ou e-mail), une case par chiffre.
  * @part label - Le libellé.
+ * @part control - Le groupe des cases.
  * @part box - Une case.
+ * @part hint - Le texte d'aide.
+ * @part error - Le message d'erreur.
  */
 @Component({
   tag: 'cr-otp',
-  styleUrls: ['../../global/field.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-otp.css', 'cr-otp-motion.css', 'cr-otp-morph.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-otp.css', 'cr-otp-motion.css', 'cr-otp-morph.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class CrOtp {
+export class CrOtp extends Mixin(fieldProps) {
   @Element() el!: HTMLElement;
   @AttachInternals() internals: ElementInternals;
 
   /** Libellé affiché au-dessus des cases. */
   @Prop() label!: string;
-  /** Nom envoyé avec le formulaire. */
-  @Prop({ reflect: true }) name?: string;
   /** Code saisi (chiffres). */
   @Prop({ mutable: true }) value = '';
   /** Nombre de chiffres. */
   @Prop() length = 6;
-  /** Texte d'aide, lu par les lecteurs d'écran. */
-  @Prop() hint?: string;
-  /** Message d'erreur ; remplace le message automatique. */
-  @Prop() error?: string;
-  /** Rend la saisie obligatoire. */
-  @Prop({ reflect: true }) required = false;
-  /** Désactive le champ. */
-  @Prop({ reflect: true }) disabled = false;
-  /** Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble. */
-  @Prop({ reflect: true }) errorAnimation: ErrorAnimation = 'none';
   /**
    * Animation de la saisie : pop (le chiffre apparaît, vague verte à la fin, par défaut), bounce (le chiffre tombe, la case s'écrase et rebondit),
    * stretch (un seul anneau de focus s'étire de case en case, puis entoure tout le code), spin (les chiffres défilent comme une machine à sous),
@@ -48,6 +40,8 @@ export class CrOtp {
   @Event() crInput: EventEmitter<string>;
   /** Émis quand toutes les cases sont remplies ; detail : le code. */
   @Event() crComplete: EventEmitter<string>;
+  /** Émis quand le code est complet, comme crComplete ; detail : le code. */
+  @Event() crChange: EventEmitter<string>;
 
   @State() focused = false;
   @State() touched = false;
@@ -85,7 +79,7 @@ export class CrOtp {
   componentDidRender() {
     const message = this.message();
     this.internals.setFormValue(this.value || null);
-    this.internals.setValidity(message ? { patternMismatch: true } : {}, message, this.input);
+    setFieldValidity(this, message ? { patternMismatch: true } : {}, message, this.input);
   }
 
   private onInput = (event: Event) => {
@@ -94,7 +88,9 @@ export class CrOtp {
     if (digits === this.value) return;
     this.value = digits;
     this.crInput.emit(digits);
-    if (digits.length === this.length) this.crComplete.emit(digits);
+    if (digits.length < this.length) return;
+    this.crComplete.emit(digits);
+    this.crChange.emit(digits);
   };
 
   render() {
@@ -106,7 +102,7 @@ export class CrOtp {
     return (
       <div class="field">
         <FieldHeader id={id} label={this.label} required={this.required} hint={this.hint} error={error} animation={this.errorAnimation} />
-        <div class={{ otp: true, 'error-frame': true, complete, invalid: !!error, back: this.value.length < this.from }} style={{ '--n': `${this.length}` }}>
+        <div class={{ otp: true, 'error-frame': true, complete, invalid: !!error, back: this.value.length < this.from }} part="control" style={{ '--n': `${this.length}` }}>
           <input
             ref={(el) => (this.input = el)}
             id={id}
@@ -116,6 +112,7 @@ export class CrOtp {
             inputMode="numeric"
             autocomplete="one-time-code"
             required={this.required}
+            readOnly={this.readonly}
             disabled={this.disabled}
             aria-invalid={error ? 'true' : undefined}
             aria-describedby={describedBy({ id, hint: this.hint, error })}

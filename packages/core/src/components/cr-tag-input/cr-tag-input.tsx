@@ -1,45 +1,39 @@
-import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Prop, State, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, h } from '@stencil/core';
+import { fieldProps } from '../../utils/field-props';
 import { t } from '../../utils/i18n';
-import { FieldHeader, describedBy, ErrorAnimation } from '../../utils/field';
+import { FieldHeader, describedBy } from '../../utils/field';
 import { reducedMotion } from '../../utils/popup';
-import { handleInvalid } from '../../utils/validation';
+import { handleInvalid, setFieldValidity } from '../../utils/validation';
 
 /**
  * Saisie d'étiquettes : chaque mot validé (Entrée ou virgule) devient une pastille, retirable avec ×.
  * @part label - Le libellé.
+ * @part control - La zone bordée qui regroupe les étiquettes et la saisie.
  * @part tag - Une étiquette.
+ * @part hint - Le texte d'aide.
+ * @part error - Le message d'erreur.
  */
 @Component({
   tag: 'cr-tag-input',
-  styleUrls: ['../../global/field.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-tag-input.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-tag-input.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class CrTagInput {
+export class CrTagInput extends Mixin(fieldProps) {
   @Element() el!: HTMLElement;
   @AttachInternals() internals: ElementInternals;
 
   /** Libellé affiché au-dessus du champ. */
   @Prop() label!: string;
-  /** Nom envoyé avec le formulaire, une fois par étiquette. */
-  @Prop({ reflect: true }) name?: string;
   /** Étiquettes saisies. */
   @Prop({ mutable: true }) values: string[] = [];
   /** Texte indicatif affiché quand le champ est vide. */
   @Prop() placeholder?: string;
-  /** Texte d'aide, lu par les lecteurs d'écran. */
-  @Prop() hint?: string;
-  /** Message d'erreur ; remplace le message automatique. */
-  @Prop() error?: string;
-  /** Demande au moins une étiquette. */
-  @Prop({ reflect: true }) required = false;
-  /** Désactive le champ. */
-  @Prop({ reflect: true }) disabled = false;
-  /** Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble. */
-  @Prop({ reflect: true }) errorAnimation: ErrorAnimation = 'none';
 
   /** Émis quand la liste change ; detail : les étiquettes. */
   @Event() crChange: EventEmitter<string[]>;
+  /** Émis à chaque changement fait par la personne, juste avant crChange ; detail : les étiquettes. */
+  @Event() crInput: EventEmitter<string[]>;
 
   @State() message = '';
   @State() touched = false;
@@ -70,17 +64,19 @@ export class CrTagInput {
     if (this.name) this.values.forEach((value) => data.append(this.name!, value));
     this.internals.setFormValue(this.values.length ? data : null);
     const missing = this.required && !this.values.length;
-    this.internals.setValidity(missing ? { valueMissing: true } : {}, missing ? t(this.el).tagsMissing : '', this.input);
+    setFieldValidity(this, missing ? { valueMissing: true } : {}, missing ? t(this.el).tagsMissing : '', this.input);
   }
 
   private update(next: string[], message: string) {
     this.initial ??= this.values;
     this.values = next;
     this.message = message;
+    this.crInput.emit(next);
     this.crChange.emit(next);
   }
 
   private add(text: string) {
+    if (this.readonly) return;
     const words = text.split(',').map((word) => word.trim()).filter(Boolean);
     const fresh = words.filter((word, i) => !this.values.some((v) => v.toLowerCase() === word.toLowerCase()) && words.indexOf(word) === i);
     if (fresh.length) this.fresh = [...this.fresh, ...fresh];
@@ -120,12 +116,12 @@ export class CrTagInput {
     return (
       <div class="field">
         <FieldHeader id={id} label={this.label} required={this.required} hint={this.hint} error={error} animation={this.errorAnimation} />
-        <div class={{ tags: true, 'error-frame': true, invalid: !!error, disabled: this.disabled }} onClick={() => this.input?.focus()}>
+        <div class={{ tags: true, 'error-frame': true, invalid: !!error, disabled: this.disabled }} part="control" onClick={() => this.input?.focus()}>
           <ul ref={(el) => (this.list = el)} class="list" aria-label={m.tagsList(this.label, this.values.length)}>
             {this.values.map((value) => (
               <li key={value} class={{ tag: true, pop: this.fresh.includes(value) }} part="tag" data-value={value}>
                 {value}
-                <button type="button" class="remove" aria-label={m.tagRemove(value)} disabled={this.disabled} onClick={(event) => (event.stopPropagation(), this.remove(value, true))}>
+                <button type="button" class="remove" aria-label={m.tagRemove(value)} disabled={this.disabled || this.readonly} onClick={(event) => (event.stopPropagation(), this.remove(value, true))}>
                   <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
                     <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
                   </svg>
@@ -139,6 +135,8 @@ export class CrTagInput {
             class="entry"
             placeholder={this.values.length ? '' : this.placeholder}
             disabled={this.disabled}
+            readOnly={this.readonly}
+            aria-required={this.required ? 'true' : undefined}
             aria-invalid={error ? 'true' : undefined}
             aria-describedby={[describedBy({ id, hint: this.hint, error }), `${id}-help`].filter(Boolean).join(' ')}
             onKeyDown={this.onKeyDown}

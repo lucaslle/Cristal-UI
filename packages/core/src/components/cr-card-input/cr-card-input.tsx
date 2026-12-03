@@ -1,9 +1,10 @@
-import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Prop, State, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, h } from '@stencil/core';
+import { fieldProps } from '../../utils/field-props';
 import { CardEditor, CardFields, CardInputs } from '../../utils/card-layouts';
 import { CardVisual } from '../../utils/card-visual';
 import { cardError, cardLength, caretAfter, digitsOf, expiryError, formatExpiry, groupCard } from '../../utils/card';
-import { FieldHeader, describedBy, ErrorAnimation } from '../../utils/field';
-import { handleInvalid } from '../../utils/validation';
+import { FieldHeader, describedBy } from '../../utils/field';
+import { handleInvalid, setFieldValidity } from '../../utils/validation';
 import { t } from '../../utils/i18n';
 
 export interface CardValue {
@@ -18,31 +19,21 @@ export interface CardValue {
  * Envoie name (numéro sans espaces), name-expiry, name-cvc (et name-holder avec holder) avec le formulaire.
  * @part label - Le libellé.
  * @part control - Le champ du numéro.
+ * @part hint - Le texte d'aide.
+ * @part error - Le message d'erreur.
  */
 @Component({
   tag: 'cr-card-input',
-  styleUrls: ['../../global/field.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-card-input.css', 'card-visual.css', 'card-editor.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-card-input.css', 'card-visual.css', 'card-editor.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class CrCardInput {
+export class CrCardInput extends Mixin(fieldProps) {
   @Element() el!: HTMLElement;
   @AttachInternals() internals: ElementInternals;
 
   /** Libellé affiché au-dessus du numéro. */
   @Prop() label!: string;
-  /** Nom envoyé avec le formulaire (name, name-expiry, name-cvc). */
-  @Prop({ reflect: true }) name?: string;
-  /** Texte d'aide, lu par les lecteurs d'écran. */
-  @Prop() hint?: string;
-  /** Message d'erreur ; remplace le message automatique. */
-  @Prop() error?: string;
-  /** Rend la saisie obligatoire. */
-  @Prop({ reflect: true }) required = false;
-  /** Désactive les champs. */
-  @Prop({ reflect: true }) disabled = false;
-  /** Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble. */
-  @Prop({ reflect: true }) errorAnimation: ErrorAnimation = 'none';
   /** Affiche une carte dessinée qui se remplit pendant la frappe et se retourne pour le cryptogramme. */
   @Prop() preview = false;
   /** Ajoute le champ « Titulaire » (nom inscrit sur la carte), envoyé sous name-holder. */
@@ -52,6 +43,8 @@ export class CrCardInput {
 
   /** Émis à chaque frappe ; detail : numéro (chiffres), date d'expiration et cryptogramme. */
   @Event() crInput: EventEmitter<CardValue>;
+  /** Émis quand le focus quitte la carte après modification ; detail : numéro, expiration, cryptogramme et titulaire. */
+  @Event() crChange: EventEmitter<CardValue>;
 
   @State() digits = '';
   @State() expiry = '';
@@ -100,12 +93,22 @@ export class CrCardInput {
     const fields = [['', this.digits], ['-expiry', this.expiry], ['-cvc', this.cvc], ...(this.holder ? [['-holder', this.holderName.trim()]] : [])];
     if (this.name && this.digits) fields.forEach(([suffix, value]) => data.append(`${this.name}${suffix}`, value));
     this.internals.setFormValue(this.digits ? data : null);
-    this.internals.setValidity(message ? { customError: true } : {}, message, this.input);
+    setFieldValidity(this, message ? { customError: true } : {}, message, this.input);
   }
 
+  private changed = false;
+  private card = (): CardValue => ({ number: this.digits, expiry: this.expiry, cvc: this.cvc, holder: this.holderName });
+
   private emit() {
-    this.crInput.emit({ number: this.digits, expiry: this.expiry, cvc: this.cvc, holder: this.holderName });
+    this.changed = true;
+    this.crInput.emit(this.card());
   }
+
+  private onFocusOut = (event: FocusEvent) => {
+    if (!this.changed || this.el.shadowRoot!.contains(event.relatedTarget as Node)) return;
+    this.changed = false;
+    this.crChange.emit(this.card());
+  };
 
   private onNumber = (event: Event) => {
     const input = event.target as HTMLInputElement;
@@ -122,7 +125,7 @@ export class CrCardInput {
   /** Attributs des quatre champs, partagés par les deux présentations. */
   private inputs(described: string | undefined, wrong: string): CardInputs {
     const blur = (field: string) => () => !this.left.includes(field) && (this.left = [...this.left, field]);
-    const common = { disabled: this.disabled, 'aria-describedby': described };
+    const common = { disabled: this.disabled, readOnly: this.readonly, 'aria-describedby': described };
     const typed = (set: (value: string) => string) => (event: Event) => {
       const input = event.target as HTMLInputElement;
       input.value = set(input.value);
@@ -157,7 +160,7 @@ export class CrCardInput {
     const wrong = error ? field : '';
     const inputs = this.inputs(describedBy({ id, hint: this.hint, error }), wrong);
     return (
-      <div class="field">
+      <div class="field" onFocusout={this.onFocusOut}>
         {this.preview && this.variant !== 'card' && <CardVisual digits={this.digits} expiry={this.expiry} cvc={this.cvc} holder={this.holderName} flipped={this.cvcFocused} m={t(this.el)} />}
         <FieldHeader id={id} label={this.label} required={this.required} hint={this.hint} error={error} animation={this.errorAnimation} />
         {this.variant === 'card' ? (

@@ -1,13 +1,17 @@
-import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Prop, State, h } from '@stencil/core';
-import { FieldHeader, describedBy, ErrorAnimation } from '../../utils/field';
+import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, h } from '@stencil/core';
+import { fieldProps } from '../../utils/field-props';
+import { Affix, FieldHeader, describedBy } from '../../utils/field';
+import { watchAffixes } from '../../utils/affix';
 import { Ghost, StrengthMeter, completionFor } from '../../utils/input-extras';
-import { handleInvalid, kindOf, validationMessage } from '../../utils/validation';
+import { handleInvalid, kindOf, setFieldValidity, validationMessage } from '../../utils/validation';
 import { t } from '../../utils/i18n';
 
 export type InputType = 'text' | 'email' | 'password' | 'number' | 'tel' | 'url' | 'search';
 
 /**
  * Champ de saisie de texte.
+ * @slot start - Contenu placé dans la bordure, avant la valeur (icône, unité…).
+ * @slot end - Contenu placé dans la bordure, après la valeur (unité, bouton…).
  * @part label - Le libellé.
  * @part control - Le champ natif.
  * @part hint - Le texte d'aide.
@@ -15,36 +19,24 @@ export type InputType = 'text' | 'email' | 'password' | 'number' | 'tel' | 'url'
  */
 @Component({
   tag: 'cr-input',
-  styleUrls: ['../../global/field.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-input.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-input.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class CrInput {
+export class CrInput extends Mixin(fieldProps) {
   @Element() el!: HTMLElement;
   @AttachInternals() internals: ElementInternals;
 
   /** Libellé affiché au-dessus du champ. */
   @Prop() label!: string;
-  /** Nom envoyé avec le formulaire. */
-  @Prop({ reflect: true }) name?: string;
   /** Valeur du champ. */
   @Prop({ mutable: true }) value = '';
   /** Type de saisie. */
   @Prop() type: InputType = 'text';
-  /** Texte d'aide, lu par les lecteurs d'écran. */
-  @Prop() hint?: string;
-  /** Message d'erreur ; remplace le message automatique de validation. */
-  @Prop() error?: string;
   /** Texte indicatif affiché quand le champ est vide. */
   @Prop() placeholder?: string;
   /** Indication de remplissage automatique du navigateur. */
   @Prop() autocomplete?: string;
-  /** Rend la saisie obligatoire. */
-  @Prop({ reflect: true }) required = false;
-  /** Désactive le champ. */
-  @Prop({ reflect: true }) disabled = false;
-  /** Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble. */
-  @Prop({ reflect: true }) errorAnimation: ErrorAnimation = 'none';
   /** Affiche une jauge de sécurité sous le champ (pour type="password"). */
   @Prop() strength = false;
   /** Suggestions : la suite de la première qui prolonge la saisie s'affiche en gris ; flèche droite ou clic pour l'accepter. */
@@ -83,7 +75,7 @@ export class CrInput {
 
   private syncForm() {
     this.internals.setFormValue(this.value);
-    if (this.input) this.internals.setValidity(this.input.validity, validationMessage(this.input.validity, kindOf(this.type), t(this.el)), this.input);
+    if (this.input) setFieldValidity(this, this.input.validity, validationMessage(this.input.validity, kindOf(this.type), t(this.el)), this.input);
   }
 
   private onInput = (event: Event) => {
@@ -122,7 +114,8 @@ export class CrInput {
     return (
       <div class="field">
         <FieldHeader id={id} label={this.label} required={this.required} hint={this.hint} error={error} animation={this.errorAnimation} />
-        <div class="box error-frame">
+        <div class="box error-frame affixed" ref={watchAffixes}>
+        <Affix side="start" />
         <Ghost value={this.value} completion={completion} onAccept={this.accept} />
         <input
           ref={(el) => (this.input = el)}
@@ -134,6 +127,7 @@ export class CrInput {
           placeholder={this.placeholder}
           autocomplete={this.autocomplete}
           required={this.required}
+          readOnly={this.readonly}
           disabled={this.disabled}
           aria-invalid={error ? 'true' : undefined}
           class={{ control: true, flash: this.filled }}
@@ -148,6 +142,7 @@ export class CrInput {
           }}
           onKeyDown={this.onKeyDown}
         />
+        <Affix side="end" />
         </div>
         {completion && <span id={`${id}-completion`} class="sr-only">{t(this.el).suggestion(completion)}</span>}
         {this.filled && <span id={`${id}-filled`} class="filled-hint">{t(this.el).filled}</span>}

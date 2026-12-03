@@ -1,5 +1,5 @@
 :host {
-  --cr-slider-thumb: 20px;
+  --cr-slider-thumb: calc(var(--cr-field-height, var(--cr-control-m)) / 2);
 }
 
 /* La hauteur réservée au-dessus du rail accueille la bulle. */
@@ -140,4 +140,14 @@
   .slider:has(.input:disabled) {
     --fill: GrayText;
   }
+}
+
+/* Lecture seule : la pastille ne se déplace plus au pointeur (le clavier est bloqué par le composant). */
+:host([readonly]) .input {
+  pointer-events: none;
+}
+
+/* Lecture seule : la pastille ne se déplace plus au pointeur (le clavier est bloqué par le composant). */
+:host([readonly]) .input {
+  pointer-events: none;
 }

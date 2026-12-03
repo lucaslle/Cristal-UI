@@ -25,8 +25,8 @@
   flex: none;
   place-items: center;
   box-sizing: border-box;
-  width: var(--cr-control-m);
-  height: var(--cr-control-m);
+  width: var(--cr-field-height, var(--cr-control-m));
+  height: var(--cr-field-height, var(--cr-control-m));
   margin: 0;
   padding: 0;
   color: var(--cr-color-text);
@@ -217,4 +217,11 @@ td {
   .nav[aria-disabled='true'] {
     color: GrayText;
   }
+}
+
+/* Le champ de texte et ses contenus start / end occupent la place à gauche du bouton calendrier. */
+.box .affixed {
+  display: flex;
+  flex: 1;
+  min-width: 0;
 }

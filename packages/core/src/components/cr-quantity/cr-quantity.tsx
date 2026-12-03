@@ -1,7 +1,8 @@
-import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Prop, State, Watch, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, Watch, h } from '@stencil/core';
+import { fieldProps } from '../../utils/field-props';
 import { t } from '../../utils/i18n';
-import { FieldHeader, describedBy, ErrorAnimation } from '../../utils/field';
-import { handleInvalid } from '../../utils/validation';
+import { FieldHeader, describedBy } from '../../utils/field';
+import { handleInvalid, setFieldValidity } from '../../utils/validation';
 import { QuantityAnimation, clamp, formatter, parse, precision, keyTarget, limits, quantityValidity, replayStep, stepBy } from '../../utils/quantity';
 import { NumberView, StepButton } from '../../utils/quantity-views';
 
@@ -10,21 +11,21 @@ import { NumberView, StepButton } from '../../utils/quantity-views';
  * @part label - Le libellé.
  * @part control - Le nombre (champ role="spinbutton").
  * @part button - Les boutons − et +.
+ * @part hint - Le texte d'aide.
+ * @part error - Le message d'erreur.
  */
 @Component({
   tag: 'cr-quantity',
-  styleUrls: ['../../global/field.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-quantity.css', 'cr-quantity-motion.css', 'cr-quantity-keyframes.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-quantity.css', 'cr-quantity-motion.css', 'cr-quantity-keyframes.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class CrQuantity {
+export class CrQuantity extends Mixin(fieldProps) {
   @Element() el!: HTMLElement;
   @AttachInternals() internals: ElementInternals;
 
   /** Libellé affiché au-dessus du sélecteur ; il nomme aussi les boutons (« Augmenter Quantité »). */
   @Prop() label!: string;
-  /** Nom envoyé avec le formulaire. */
-  @Prop({ reflect: true }) name?: string;
   /** Quantité choisie ; undefined quand l'utilisateur a vidé le champ. Par défaut : 0 ramené entre min et max. */
   @Prop({ mutable: true }) value?: number;
   /** Valeur minimale ; les pas partent d'elle. */
@@ -33,16 +34,6 @@ export class CrQuantity {
   @Prop() max?: number;
   /** Écart entre deux valeurs permises ; ses décimales donnent celles du nombre affiché. */
   @Prop() step = 1;
-  /** Texte d'aide, lu par les lecteurs d'écran. */
-  @Prop() hint?: string;
-  /** Message d'erreur ; remplace le message automatique de validation. */
-  @Prop() error?: string;
-  /** Rend la saisie obligatoire (le champ ne peut pas rester vide). */
-  @Prop({ reflect: true }) required = false;
-  /** Désactive le sélecteur. */
-  @Prop({ reflect: true }) disabled = false;
-  /** Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble. */
-  @Prop({ reflect: true }) errorAnimation: ErrorAnimation = 'none';
   /**
    * Animation d'un pas (bouton ou flèches) : press (le bouton s'écrase, le nombre surgit en grandissant, par défaut), slide (le nombre arrive du côté du bouton),
    * ripple (une onde part du bouton et dévoile le nombre), stretch (la pastille s'étire, le nombre tangue), spin (le signe tourne, le nombre bascule) ou halo (un anneau jaillit, le nombre descend).
@@ -99,7 +90,7 @@ export class CrQuantity {
   componentDidRender() {
     const [flags, message] = this.validity();
     this.internals.setFormValue(this.value === undefined ? null : String(this.value));
-    this.internals.setValidity(flags, message, this.input);
+    setFieldValidity(this, flags, message, this.input);
     if (this.input && this.draft === undefined) this.input.value = this.shown();
     if (this.replay) replayStep(this.el);
     this.replay = false;
@@ -121,6 +112,7 @@ export class CrQuantity {
 
   /** Un pas (ou une borne) : animé dans le sens du changement, annoncé seulement s'il vient d'un bouton ; sans changement, valide la frappe en cours. */
   private go(next: number, announce: boolean) {
+    if (this.readonly) return;
     const from = this.value;
     this.draft = undefined;
     if (next === from) return this.set(from, true);
@@ -162,7 +154,7 @@ export class CrQuantity {
     const bounds = this.bounds();
     const error = this.error || (this.touched ? this.validity()[1] : '');
     const { atMin, atMax, chars } = limits(this.value, bounds, this.format);
-    const button = { controls: id, disabled: this.disabled, onStep: (dir: 1 | -1) => this.go(stepBy(this.value ?? clamp(0, bounds), dir, bounds), true) };
+    const button = { controls: id, disabled: this.disabled || this.readonly, onStep: (dir: 1 | -1) => this.go(stepBy(this.value ?? clamp(0, bounds), dir, bounds), true) };
     return (
       <div class="field">
         <FieldHeader id={id} label={this.label} required={this.required} hint={this.hint} error={error} animation={this.errorAnimation} />
@@ -180,6 +172,7 @@ export class CrQuantity {
               aria-valuetext={this.value === undefined ? undefined : this.shown()}
               aria-valuemin={bounds.min}
               aria-valuemax={bounds.max}
+              readOnly={this.readonly}
               aria-required={this.required ? 'true' : undefined}
               aria-invalid={error ? 'true' : undefined}
               aria-describedby={describedBy({ id, hint: this.hint, error })}

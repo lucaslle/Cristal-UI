@@ -29,3 +29,13 @@ export const countUp = (count: number, onFrame: (value?: number) => void, from =
   frame = requestAnimationFrame(tick);
   return () => cancelAnimationFrame(frame);
 };
+
+/** Pose la pastille (ou le trait) sous le segment choisi, et découpe le calque du variant clip à sa largeur. */
+export const placeThumb = (group?: HTMLElement, thumb?: HTMLElement, overlay?: HTMLElement) => {
+  const button = group?.querySelector<HTMLElement>('button.checked');
+  if (!button || !group) return;
+  const left = button.offsetLeft;
+  const right = group.clientWidth - left - button.offsetWidth;
+  if (thumb) Object.assign(thumb.style, { transform: `translateX(${left}px)`, width: `${button.offsetWidth}px` });
+  if (overlay) overlay.style.clipPath = `inset(0 ${right}px 0 ${left}px round 999px)`;
+};

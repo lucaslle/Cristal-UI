@@ -1,7 +1,10 @@
-import { AttachInternals, Build, Component, Element, Event, EventEmitter, Host, Prop, State, Watch, h } from '@stencil/core';
+import { AttachInternals, Build, Component, Element, Event, EventEmitter, Host, Mixin, Prop, State, Watch, h } from '@stencil/core';
+import { fieldProps } from '../../utils/field-props';
+import { FieldText, RequiredMark } from '../../utils/field';
 import { ListOption, watchOptions } from '../../utils/listbox';
-import { countUp, readSegments, tabPanels } from '../../utils/segmented-segments';
-import { segmentRole, tabPanel } from '../../utils/segmented-tabs';
+import { countUp, placeThumb, readSegments, tabPanels } from '../../utils/segmented-segments';
+import { SegmentContent, fieldAria, segmentRole, tabPanel } from '../../utils/segmented-tabs';
+import { setFieldValidity } from '../../utils/validation';
 
 /**
  * Choix d'une option parmi quelques-unes, côte à côte (Jour, Semaine, Mois…). Les options sont des éléments option enfants ;
@@ -9,24 +12,25 @@ import { segmentRole, tabPanel } from '../../utils/segmented-tabs';
  * Avec des enfants cr-tab-panel à la place, le contrôle devient des onglets : chaque panneau donne un onglet,
  * seul le panneau choisi est affiché et il arrive du côté du changement.
  * @slot - Les cr-tab-panel, en mode onglets.
+ * @part control - Le groupe des segments.
  * @part segment - Un segment (un onglet en mode onglets).
  * @part thumb - La pastille (ou le trait) qui glisse sous le segment choisi ; absente avec variant clip.
  * @part panel - La zone du panneau affiché, en mode onglets.
+ * @part hint - Le texte d'aide.
+ * @part error - Le message d'erreur.
  */
 @Component({
   tag: 'cr-segmented',
-  styleUrl: 'cr-segmented.css',
+  styleUrls: ['../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', 'cr-segmented.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class CrSegmented {
+export class CrSegmented extends Mixin(fieldProps) {
   @Element() el!: HTMLCrSegmentedElement;
   @AttachInternals() internals: ElementInternals;
 
   /** Nom lu par les lecteurs d'écran (le contrôle, ou la barre d'onglets, n'a pas de libellé visible). */
   @Prop() label!: string;
-  /** Nom envoyé avec le formulaire ; sans effet en mode onglets. */
-  @Prop({ reflect: true }) name?: string;
   /**
    * Valeur de l'option choisie ; la première option disponible par défaut.
    * En mode onglets : value du cr-tab-panel choisi, ou à défaut sa position en texte ("0", "1"…).
@@ -39,11 +43,11 @@ export class CrSegmented {
   @Prop({ reflect: true }) variant: 'thumb' | 'clip' | 'underline' | 'outline' = 'thumb';
   /** Segments à la largeur de leur libellé, la pastille change de largeur en glissant ; sinon largeurs égales. */
   @Prop({ reflect: true }) fit = false;
-  /** Désactive le contrôle. */
-  @Prop({ reflect: true }) disabled = false;
 
   /** Émis quand l'option (ou l'onglet) choisie change ; detail : sa valeur. */
   @Event() crChange: EventEmitter<string>;
+  /** Émis à chaque changement fait par la personne, juste avant crChange ; detail : la valeur choisie. */
+  @Event() crInput: EventEmitter<string>;
 
   @State() options: ListOption[] = [];
   /** Nombre affiché pendant que le compteur de l'option choisie compte. */
@@ -83,6 +87,9 @@ export class CrSegmented {
 
   componentDidRender() {
     this.internals.setFormValue(this.tabs() ? null : this.selected());
+    // Un choix est toujours fait : seul un message error rend le contrôle invalide (jamais en mode onglets).
+    if (this.tabs()) this.internals.setValidity({});
+    else setFieldValidity(this, {}, '', this.group?.querySelector<HTMLElement>('button.checked') ?? undefined);
     if (!Build.isBrowser || !this.group) return;
     this.place();
     if (!this.resize) {
@@ -107,18 +114,12 @@ export class CrSegmented {
 
   private selected = () => this.value || (this.options.find((option) => !option.disabled)?.value ?? '');
 
-  private place() {
-    const button = this.group?.querySelector<HTMLElement>('button.checked');
-    if (!button || !this.group) return;
-    const left = button.offsetLeft;
-    const right = this.group.clientWidth - left - button.offsetWidth;
-    if (this.thumb) Object.assign(this.thumb.style, { transform: `translateX(${left}px)`, width: `${button.offsetWidth}px` });
-    if (this.overlay) this.overlay.style.clipPath = `inset(0 ${right}px 0 ${left}px round 999px)`;
-  }
+  private place = () => placeThumb(this.group, this.thumb, this.overlay);
 
   private select(value: string) {
-    if (this.disabled || value === this.selected()) return;
+    if (this.disabled || this.readonly || value === this.selected()) return;
     this.value = value;
+    this.crInput.emit(value);
     this.crChange.emit(value);
     this.stopCount?.();
     this.counting = undefined;
@@ -140,15 +141,7 @@ export class CrSegmented {
     this.select(enabled[(target + enabled.length) % enabled.length].value);
   };
 
-  private content(option: ListOption, checked: boolean) {
-    const count = checked && this.counting !== undefined ? Math.round(this.counting) : option.count;
-    return [
-      <span class="label" data-label={option.label}>
-        {option.label}
-      </span>,
-      option.count !== undefined && <span class="count">{count}</span>,
-    ];
-  }
+  private content = (option: ListOption, checked: boolean) => <SegmentContent option={option} counting={checked ? this.counting : undefined} />;
 
   render() {
     const tabs = this.tabs();
@@ -158,7 +151,16 @@ export class CrSegmented {
     const isChecked = (option: ListOption, index: number) => (tabs ? index === current : option.value === selected);
     return (
       <Host data-tabs={tabs ? '' : undefined}>
-        <div class="group" role={tabs ? 'tablist' : 'radiogroup'} aria-label={this.label} aria-disabled={this.disabled ? 'true' : undefined} ref={(el) => (this.group = el)} onKeyDown={this.onKeyDown}>
+        <div
+          class="group error-frame"
+          part="control"
+          role={tabs ? 'tablist' : 'radiogroup'}
+          aria-label={this.label}
+          {...(tabs ? {} : fieldAria(this))}
+          aria-disabled={this.disabled ? 'true' : undefined}
+          ref={(el) => (this.group = el)}
+          onKeyDown={this.onKeyDown}
+        >
           {this.variant !== 'clip' && <span class="thumb" part="thumb" ref={(el) => (this.thumb = el)} />}
           {this.options.map((option, index) => {
             const checked = isChecked(option, index);
@@ -187,6 +189,8 @@ export class CrSegmented {
             </div>
           )}
         </div>
+        {!tabs && <RequiredMark required={this.required} />}
+        {!tabs && <FieldText id="group" hint={this.hint} error={this.error} animation={this.errorAnimation} />}
         {tabs && tabPanel(current, this.direction)}
       </Host>
     );

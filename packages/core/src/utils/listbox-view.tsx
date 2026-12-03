@@ -101,6 +101,7 @@ interface ComboTriggerProps {
   open: boolean;
   active: number;
   required: boolean;
+  readonly?: boolean;
   disabled: boolean;
   error: string;
   describedBy?: string;
@@ -124,6 +125,7 @@ export const ComboTrigger = (props: ComboTriggerProps) => (
     aria-labelledby="label"
     aria-activedescendant={props.open && props.active >= 0 ? `option-${props.active}` : undefined}
     aria-required={props.required ? 'true' : undefined}
+    aria-readonly={props.readonly ? 'true' : undefined}
     aria-invalid={props.error ? 'true' : undefined}
     aria-describedby={props.describedBy}
     disabled={props.disabled}

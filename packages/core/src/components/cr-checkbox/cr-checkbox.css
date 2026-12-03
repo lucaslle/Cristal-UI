@@ -8,13 +8,14 @@
 .row {
   display: flex;
   width: fit-content;
+  min-height: 24px;
   align-items: center;
   gap: var(--cr-spacing-sm);
 }
 
 .box {
-  width: 20px;
-  height: 20px;
+  width: calc(var(--cr-field-height, var(--cr-control-m)) / 2);
+  height: calc(var(--cr-field-height, var(--cr-control-m)) / 2);
   margin: 0;
   accent-color: var(--cr-color-primary-indicator);
   cursor: pointer;

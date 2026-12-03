@@ -1,0 +1,16 @@
+/**
+ * Taille des champs : size pose --cr-field-height, d'où chaque champ tire ses dimensions.
+ * Sans size, la variable héritée d'un conteneur s'applique (réglage d'un bloc), sinon la hauteur par défaut du champ.
+ * @prop --cr-field-height: Hauteur de référence du champ ; posée sur un conteneur, elle règle tous les champs qui ne précisent pas size.
+ */
+:host([size='s']) {
+  --cr-field-height: var(--cr-control-s);
+}
+
+:host([size='m']) {
+  --cr-field-height: var(--cr-control-m);
+}
+
+:host([size='l']) {
+  --cr-field-height: var(--cr-control-l);
+}
