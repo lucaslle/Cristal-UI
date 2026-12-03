@@ -67,7 +67,7 @@ export class CrOtp extends Mixin(fieldProps) {
   }
 
   formDisabledCallback(disabled: boolean) {
-    this.disabled = disabled;
+    this.groupDisabled = disabled;
   }
 
   private message() {
@@ -113,7 +113,7 @@ export class CrOtp extends Mixin(fieldProps) {
             autocomplete="one-time-code"
             required={this.required}
             readOnly={this.readonly}
-            disabled={this.disabled}
+            disabled={this.isDisabled}
             aria-invalid={error ? 'true' : undefined}
             aria-describedby={describedBy({ id, hint: this.hint, error })}
             onInput={this.onInput}

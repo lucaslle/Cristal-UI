@@ -86,7 +86,7 @@ export class CrRadioGroup extends Mixin(fieldProps) {
   }
 
   formDisabledCallback(disabled: boolean) {
-    this.disabled = disabled;
+    this.groupDisabled = disabled;
   }
 
   /** Le point s'étend par le bord qui va vers la nouvelle option, puis l'autre bord le rejoint (délais dans le CSS). */
@@ -109,7 +109,7 @@ export class CrRadioGroup extends Mixin(fieldProps) {
   }
 
   private select(value: string) {
-    if (this.disabled || this.readonly || value === this.value) return;
+    if (this.isDisabled || this.readonly || value === this.value) return;
     this.value = value;
     this.crInput.emit(value);
     this.crChange.emit(value);
@@ -118,7 +118,7 @@ export class CrRadioGroup extends Mixin(fieldProps) {
   private onKeyDown = (event: KeyboardEvent) => {
     const step = ({ ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 } as Record<string, number>)[event.key];
     const enabled = this.options.filter((option) => !option.disabled);
-    if (!step || !enabled.length || this.disabled) return;
+    if (!step || !enabled.length || this.isDisabled) return;
     event.preventDefault();
     const index = Math.max(0, enabled.findIndex((option) => option.value === this.value));
     this.focusChecked = true;
@@ -144,7 +144,7 @@ export class CrRadioGroup extends Mixin(fieldProps) {
           aria-readonly={this.readonly ? 'true' : undefined}
           aria-invalid={error ? 'true' : undefined}
           aria-describedby={describedBy({ id: 'group', hint: this.hint, error })}
-          aria-disabled={this.disabled ? 'true' : undefined}
+          aria-disabled={this.isDisabled ? 'true' : undefined}
           ref={(el) => (this.group = el)}
           onKeyDown={this.onKeyDown}
         >
@@ -157,7 +157,7 @@ export class CrRadioGroup extends Mixin(fieldProps) {
               part="option"
               aria-checked={option.value === this.value ? 'true' : 'false'}
               tabIndex={option.value === focusable ? 0 : -1}
-              disabled={this.disabled || option.disabled}
+              disabled={this.isDisabled || option.disabled}
               onClick={() => this.select(option.value)}
             >
               <span class="circle" />

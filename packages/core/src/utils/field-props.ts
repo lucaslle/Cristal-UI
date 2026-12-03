@@ -1,4 +1,4 @@
-import { MixedInCtor, Prop } from '@stencil/core';
+import { MixedInCtor, Prop, State } from '@stencil/core';
 import type { ErrorAnimation } from './field';
 
 export type FieldSize = 's' | 'm' | 'l';
@@ -22,6 +22,13 @@ export const fieldProps = <B extends MixedInCtor>(Base: B) => {
     @Prop({ reflect: true }) size?: FieldSize;
     /** Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble. */
     @Prop({ reflect: true }) errorAnimation: ErrorAnimation = 'none';
+    /** Désactivé par un groupe de champs (fieldset) : tenu à part de `disabled`, dont l'attribut empêcherait le groupe de le réactiver. */
+    @State() groupDisabled = false;
+
+    /** Désactivé par sa propriété ou par son groupe. */
+    get isDisabled() {
+      return this.disabled || this.groupDisabled;
+    }
   }
   return FieldProps;
 };

@@ -70,7 +70,7 @@ export class CrInput extends Mixin(fieldProps) {
   }
 
   formDisabledCallback(disabled: boolean) {
-    this.disabled = disabled;
+    this.groupDisabled = disabled;
   }
 
   private syncForm() {
@@ -128,7 +128,7 @@ export class CrInput extends Mixin(fieldProps) {
           autocomplete={this.autocomplete}
           required={this.required}
           readOnly={this.readonly}
-          disabled={this.disabled}
+          disabled={this.isDisabled}
           aria-invalid={error ? 'true' : undefined}
           class={{ control: true, flash: this.filled }}
           aria-autocomplete={this.completions ? 'inline' : undefined}

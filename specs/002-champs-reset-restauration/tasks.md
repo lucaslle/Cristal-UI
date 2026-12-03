@@ -30,7 +30,7 @@ Règles pour toutes les tâches :
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-- [ ] T001 [P] Créer .changeset/champs-reset-restauration.md : `patch` pour `@cristal-ui/core` et `@cristal-ui/react`, texte en français puis en anglais. Il dit que la recherche se réinitialise et se désactive avec son groupe, que la valeur de départ suit une règle unique, et que 13 champs sont restaurés au retour par l'historique, jamais la carte, le code, le mot de passe ni les fichiers.
+- [X] T001 [P] Créer .changeset/champs-reset-restauration.md : `patch` pour `@cristal-ui/core` et `@cristal-ui/react`, texte en français puis en anglais. Il dit que la recherche se réinitialise et se désactive avec son groupe, que la valeur de départ suit une règle unique, et que 13 champs sont restaurés au retour par l'historique, jamais la carte, le code, le mot de passe ni les fichiers.
 
 ---
 
@@ -40,9 +40,9 @@ Règles pour toutes les tâches :
 
 **⚠️ CRITICAL**: aucune user story ne commence avant la fin de cette phase.
 
-- [ ] T002 Créer packages/core/src/utils/field-memory.ts. Exporter `byField(field, apply)`, qui lève `field.byField = true`, exécute `apply()`, puis remet le drapeau à `false` dans un `finally`. Ajouter le commentaire d'usage : envelopper toute affectation de la valeur qui ne vient pas de la page (saisie, restauration), pour que le `@Watch` de la valeur de départ l'ignore.
-- [ ] T003 [P] Créer packages/core/test/field-memory.test.ts. Vérifier que le drapeau est levé pendant `apply()`, qu'il est baissé après, et qu'il l'est aussi quand `apply()` lève une exception.
-- [ ] T004 [P] Ajouter à playground/next/tests/fields.ts, en réutilisant ce qui existe déjà dans les fichiers `fields-*.spec.ts` :
+- [X] T002 Créer packages/core/src/utils/field-memory.ts. Exporter `byField(field, apply)`, qui lève `field.byField = true`, exécute `apply()`, puis remet le drapeau à `false` dans un `finally`. Ajouter le commentaire d'usage : envelopper toute affectation de la valeur qui ne vient pas de la page (saisie, restauration), pour que le `@Watch` de la valeur de départ l'ignore.
+- [X] T003 [P] Créer packages/core/test/field-memory.test.ts. Vérifier que le drapeau est levé pendant `apply()`, qu'il est baissé après, et qu'il l'est aussi quand `apply()` lève une exception.
+- [X] T004 [P] Ajouter à playground/next/tests/fields.ts, en réutilisant ce qui existe déjà dans les fichiers `fields-*.spec.ts` :
   - `setProp(page, tag, prop, value)`, qui pose une propriété comme le ferait la page puis attend un rendu (`requestAnimationFrame`) ;
   - `formEntries(page, testId = 'fields-form')`, qui renvoie les `FormData` du formulaire en objet `{ nom: valeurs[] }` ;
   - `recordEvents(page)`, qui compte les `crInput` et `crChange` reçus par chaque champ.
@@ -59,7 +59,7 @@ Règles pour toutes les tâches :
 
 ### Tests for User Story 1
 
-- [ ] T005 [US1] Créer playground/next/tests/fields-reset.spec.ts avec un `describe('cr-search')` sur la page `/champs`, couvrant les 4 scénarios d'acceptation de l'US1 :
+- [X] T005 [US1] Créer playground/next/tests/fields-reset.spec.ts avec un `describe('cr-search')` sur la page `/champs`, couvrant les 4 scénarios d'acceptation de l'US1 :
   1. Recherche vide, saisie de « chaussures » (`interactions['cr-search']` ou saisie directe), puis `form.reset()` : le champ est vide, `formEntries` le donne vide et le texte indicatif est visible.
   2. `setProp(…, 'value', 'sacs')`, saisie, puis réinitialisation : le champ affiche « sacs ».
   3. `required`, envoi refusé qui affiche l'erreur, puis réinitialisation : l'erreur a disparu.
@@ -69,15 +69,20 @@ Règles pour toutes les tâches :
 
 ### Implementation for User Story 1
 
-- [ ] T006 [US1] Dans packages/core/src/components/cr-search/cr-search.tsx, poser la valeur de départ selon la règle de la spec :
+- [X] T006 [US1] Dans packages/core/src/components/cr-search/cr-search.tsx, poser la valeur de départ selon la règle de la spec :
   - `private initial = ''` et `byField = false` ;
   - `initial` est fixé dans `componentWillLoad` ;
   - `@Watch('value')` met `initial` à jour sauf si `this.byField` est vrai ;
   - chaque affectation de `value` faite par la personne passe par `byField(this, …)` : la frappe, le choix d'une recherche récente et l'effacement.
-- [ ] T007 [US1] Dans le même fichier, ajouter `formResetCallback()` (`value = initial` via `byField`, `touched = false`, aucun signal) et `formDisabledCallback(disabled) { this.disabled = disabled; }`. Si le fichier dépasse 200 lignes, extraire d'abord le défilement des mots du texte indicatif (`roll`, `MAX_ROLLS`, `ROLL_MS`) vers packages/core/src/utils/search-views.tsx ou un nouvel utilitaire.
-- [ ] T008 [US1] Construire tokens, core et react, puis lancer tests/fields-reset.spec.ts et toute la suite e2e : tout est au vert, et les tests de la spec 001 n'ont pas changé.
+- [X] T007 [US1] Dans le même fichier, ajouter `formResetCallback()` (`value = initial` via `byField`, `touched = false`, aucun signal) et `formDisabledCallback(disabled) { this.disabled = disabled; }`. Si le fichier dépasse 200 lignes, extraire d'abord le défilement des mots du texte indicatif (`roll`, `MAX_ROLLS`, `ROLL_MS`) vers packages/core/src/utils/search-views.tsx ou un nouvel utilitaire.
+- [X] T008 [US1] Construire tokens, core et react, puis lancer tests/fields-reset.spec.ts et toute la suite e2e : tout est au vert, et les tests de la spec 001 n'ont pas changé.
 
 **Checkpoint** : US1 livrable seule (SC-001 et SC-002 atteints).
+
+**Écarts constatés pendant l'implémentation** :
+- **Groupe désactivé sur les 16 champs.** Le test a montré qu'aucun des 16 champs ne se réactivait avec son groupe. `formDisabledCallback` écrivait `disabled`, dont l'attribut reflété garde le champ désactivé. Le correctif est commun : un état `groupDisabled` et un accesseur `isDisabled` dans `utils/field-props.ts`, et `this.isDisabled` remplace `this.disabled` dans le rendu des 16 champs. Les règles CSS `:host([disabled])` reçoivent aussi `:host(:disabled)`. Un test couvre les 16 champs.
+- **Réécriture du champ natif.** Une réinitialisation qui suit de près une frappe trouvait le rendu pas encore à jour, et Stencil ne réécrivait pas le champ natif. `formResetCallback` le réécrit donc directement. Le même problème concerne les autres champs de texte (US3).
+- **Extraction.** Le texte indicatif défilant est passé dans `utils/search-views.tsx` (`RollingPlaceholder`), pour garder `cr-search.tsx` sous 200 lignes.
 
 ---
 

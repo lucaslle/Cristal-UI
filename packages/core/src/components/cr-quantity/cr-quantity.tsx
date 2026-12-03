@@ -84,7 +84,7 @@ export class CrQuantity extends Mixin(fieldProps) {
   }
 
   formDisabledCallback(disabled: boolean) {
-    this.disabled = disabled;
+    this.groupDisabled = disabled;
   }
 
   componentDidRender() {
@@ -154,11 +154,11 @@ export class CrQuantity extends Mixin(fieldProps) {
     const bounds = this.bounds();
     const error = this.error || (this.touched ? this.validity()[1] : '');
     const { atMin, atMax, chars } = limits(this.value, bounds, this.format);
-    const button = { controls: id, disabled: this.disabled || this.readonly, onStep: (dir: 1 | -1) => this.go(stepBy(this.value ?? clamp(0, bounds), dir, bounds), true) };
+    const button = { controls: id, disabled: this.isDisabled || this.readonly, onStep: (dir: 1 | -1) => this.go(stepBy(this.value ?? clamp(0, bounds), dir, bounds), true) };
     return (
       <div class="field">
         <FieldHeader id={id} label={this.label} required={this.required} hint={this.hint} error={error} animation={this.errorAnimation} />
-        <div class={{ frame: true, 'error-frame': true, invalid: !!error, disabled: this.disabled }}>
+        <div class={{ frame: true, 'error-frame': true, invalid: !!error, disabled: this.isDisabled }}>
           <div class={{ pill: true, run: this.dir !== 0, up: this.dir > 0, down: this.dir < 0 }} style={{ '--chars': `${chars}` }}>
             <StepButton {...button} dir={-1} label={m.quantityDecrease(this.label)} atBound={atMin} hit={this.dir < 0} />
             <NumberView
@@ -167,7 +167,7 @@ export class CrQuantity extends Mixin(fieldProps) {
               id={id}
               inputMode={precision(bounds) ? 'decimal' : 'numeric'}
               value={this.draft ?? this.shown()}
-              disabled={this.disabled}
+              disabled={this.isDisabled}
               aria-valuenow={this.value}
               aria-valuetext={this.value === undefined ? undefined : this.shown()}
               aria-valuemin={bounds.min}

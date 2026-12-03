@@ -74,7 +74,7 @@ export class CrFileUpload extends Mixin(fieldProps) {
   }
 
   formDisabledCallback(disabled: boolean) {
-    this.disabled = disabled;
+    this.groupDisabled = disabled;
   }
 
   private add(picked: File[]) {
@@ -141,7 +141,7 @@ export class CrFileUpload extends Mixin(fieldProps) {
             multiple={this.multiple}
             required={this.required}
             onClick={(event: Event) => this.readonly && event.preventDefault()}
-            disabled={this.disabled}
+            disabled={this.isDisabled}
             aria-invalid={error ? 'true' : undefined}
             aria-describedby={describedBy({ id, hint: this.hint, error })}
             onChange={this.onChange}
@@ -150,7 +150,7 @@ export class CrFileUpload extends Mixin(fieldProps) {
             onDrop={this.onDrop}
           />
         </div>
-        <FileList files={this.files} m={m} disabled={this.disabled || this.readonly} onRemove={this.remove} />
+        <FileList files={this.files} m={m} disabled={this.isDisabled || this.readonly} onRemove={this.remove} />
         <span class="sr-only" role="status">
           {this.status}
         </span>

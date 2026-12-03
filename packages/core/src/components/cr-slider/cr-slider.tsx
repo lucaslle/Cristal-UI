@@ -53,7 +53,7 @@ export class CrSlider extends Mixin(fieldProps) {
   }
 
   formDisabledCallback(disabled: boolean) {
-    this.disabled = disabled;
+    this.groupDisabled = disabled;
   }
 
   private onInput = (event: Event) => {
@@ -82,7 +82,7 @@ export class CrSlider extends Mixin(fieldProps) {
             required={this.required}
             aria-readonly={this.readonly ? 'true' : undefined}
             onKeyDown={(event: KeyboardEvent) => this.readonly && event.key !== 'Tab' && event.preventDefault()}
-            disabled={this.disabled}
+            disabled={this.isDisabled}
             aria-invalid={this.error ? 'true' : undefined}
             aria-describedby={describedBy({ id: 'control', hint: this.hint, error: this.error })}
             onInput={this.onInput}

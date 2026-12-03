@@ -103,7 +103,7 @@ export class CrDatePicker extends Mixin(fieldProps) {
   }
 
   formDisabledCallback(disabled: boolean) {
-    this.disabled = disabled;
+    this.groupDisabled = disabled;
   }
 
   private locale = () => t(this.el).locale;
@@ -173,7 +173,7 @@ export class CrDatePicker extends Mixin(fieldProps) {
       <div class="field">
         <FieldHeader id="control" label={this.label} required={this.required} hint={hint} error={error} animation={this.errorAnimation} />
         <DateBox
-          {...{ text: this.text, required: this.required, readonly: this.readonly, disabled: this.disabled, open: this.open, error }}
+          {...{ text: this.text, required: this.required, readonly: this.readonly, disabled: this.isDisabled, open: this.open, error }}
           inputRef={(el) => (this.input = el)}
           toggleRef={(el) => (this.toggle = el)}
           describedBy={describedBy({ id: 'control', hint, error })}

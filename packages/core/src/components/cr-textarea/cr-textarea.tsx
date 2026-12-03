@@ -60,7 +60,7 @@ export class CrTextarea extends Mixin(fieldProps) {
   }
 
   formDisabledCallback(disabled: boolean) {
-    this.disabled = disabled;
+    this.groupDisabled = disabled;
   }
 
   componentDidRender() {
@@ -109,7 +109,7 @@ export class CrTextarea extends Mixin(fieldProps) {
             placeholder={this.placeholder}
             required={this.required}
             readOnly={this.readonly}
-            disabled={this.disabled}
+            disabled={this.isDisabled}
             rows={this.rows}
             aria-invalid={error ? 'true' : undefined}
             aria-describedby={describedBy({ id, hint: this.hint, error })}

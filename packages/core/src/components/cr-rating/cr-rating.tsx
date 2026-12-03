@@ -71,14 +71,14 @@ export class CrRating extends Mixin(fieldProps) {
   }
 
   formDisabledCallback(disabled: boolean) {
-    this.disabled = disabled;
+    this.groupDisabled = disabled;
   }
 
   // shortcut: pas de demi-étoile, une moyenne (4,3) s'affiche arrondie ; ajouter un remplissage partiel si on en a besoin.
   private current = () => Math.round(Math.min(this.max, Math.max(0, this.value)));
 
   private select(value: number) {
-    if (this.disabled || this.readonly || value === this.current()) return;
+    if (this.isDisabled || this.readonly || value === this.current()) return;
     this.initialValue ??= this.value;
     this.value = value;
     this.crInput.emit(value);
@@ -92,7 +92,7 @@ export class CrRating extends Mixin(fieldProps) {
   private onKeyDown = (event: KeyboardEvent) => {
     const value = this.current();
     const target = ({ ArrowRight: value + 1, ArrowUp: value + 1, ArrowLeft: value - 1, ArrowDown: value - 1, Home: 1, End: this.max } as Record<string, number>)[event.key];
-    if (target === undefined || this.disabled) return;
+    if (target === undefined || this.isDisabled) return;
     event.preventDefault();
     this.focusChecked = true;
     this.select(target < 1 ? this.max : target > this.max ? 1 : target);
@@ -133,7 +133,7 @@ export class CrRating extends Mixin(fieldProps) {
           aria-required={this.required ? 'true' : undefined}
           aria-invalid={error ? 'true' : undefined}
           aria-describedby={describedBy({ id: 'group', hint: this.hint, error })}
-          aria-disabled={this.disabled ? 'true' : undefined}
+          aria-disabled={this.isDisabled ? 'true' : undefined}
           ref={(el) => (this.group = el)}
           onKeyDown={this.onKeyDown}
         >
@@ -146,7 +146,7 @@ export class CrRating extends Mixin(fieldProps) {
               aria-checked={star === value ? 'true' : 'false'}
               aria-label={m.ratingStar(star, this.max)}
               tabIndex={star === (value || 1) ? 0 : -1}
-              disabled={this.disabled}
+              disabled={this.isDisabled}
               onClick={() => this.select(star)}
             >
               <Star index={star - 1} />

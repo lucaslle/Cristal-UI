@@ -110,7 +110,7 @@ export class CrSelect extends Mixin(fieldProps) {
   }
 
   formDisabledCallback(disabled: boolean) {
-    this.disabled = disabled;
+    this.groupDisabled = disabled;
   }
 
   @Listen('invalid')
@@ -168,7 +168,7 @@ export class CrSelect extends Mixin(fieldProps) {
           active={this.searchable ? -1 : this.active}
           required={this.required}
           readonly={this.readonly}
-          disabled={this.disabled}
+          disabled={this.isDisabled}
           error={error}
           describedBy={describedBy({ id, hint: this.hint, error })}
           text={text || this.placeholder}

@@ -57,7 +57,7 @@ export class CrCheckbox extends Mixin(fieldProps) {
   }
 
   formDisabledCallback(disabled: boolean) {
-    this.disabled = disabled;
+    this.groupDisabled = disabled;
   }
 
   private syncForm() {
@@ -90,7 +90,7 @@ export class CrCheckbox extends Mixin(fieldProps) {
             required={this.required}
             aria-readonly={this.readonly ? 'true' : undefined}
             onClick={(event: Event) => this.readonly && event.preventDefault()}
-            disabled={this.disabled}
+            disabled={this.isDisabled}
             aria-invalid={error ? 'true' : undefined}
             aria-describedby={describedBy({ id, hint: this.hint, error })}
             onChange={this.onChange}

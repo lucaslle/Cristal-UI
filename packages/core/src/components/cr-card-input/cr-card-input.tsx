@@ -70,7 +70,7 @@ export class CrCardInput extends Mixin(fieldProps) {
   }
 
   formDisabledCallback(disabled: boolean) {
-    this.disabled = disabled;
+    this.groupDisabled = disabled;
   }
 
   /** Champ dont parle le message d'erreur courant. */
@@ -125,7 +125,7 @@ export class CrCardInput extends Mixin(fieldProps) {
   /** Attributs des quatre champs, partagés par les deux présentations. */
   private inputs(described: string | undefined, wrong: string): CardInputs {
     const blur = (field: string) => () => !this.left.includes(field) && (this.left = [...this.left, field]);
-    const common = { disabled: this.disabled, readOnly: this.readonly, 'aria-describedby': described };
+    const common = { disabled: this.isDisabled, readOnly: this.readonly, 'aria-describedby': described };
     const typed = (set: (value: string) => string) => (event: Event) => {
       const input = event.target as HTMLInputElement;
       input.value = set(input.value);

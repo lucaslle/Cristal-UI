@@ -56,7 +56,7 @@ export class CrTagInput extends Mixin(fieldProps) {
   }
 
   formDisabledCallback(disabled: boolean) {
-    this.disabled = disabled;
+    this.groupDisabled = disabled;
   }
 
   componentDidRender() {
@@ -116,12 +116,12 @@ export class CrTagInput extends Mixin(fieldProps) {
     return (
       <div class="field">
         <FieldHeader id={id} label={this.label} required={this.required} hint={this.hint} error={error} animation={this.errorAnimation} />
-        <div class={{ tags: true, 'error-frame': true, invalid: !!error, disabled: this.disabled }} part="control" onClick={() => this.input?.focus()}>
+        <div class={{ tags: true, 'error-frame': true, invalid: !!error, disabled: this.isDisabled }} part="control" onClick={() => this.input?.focus()}>
           <ul ref={(el) => (this.list = el)} class="list" aria-label={m.tagsList(this.label, this.values.length)}>
             {this.values.map((value) => (
               <li key={value} class={{ tag: true, pop: this.fresh.includes(value) }} part="tag" data-value={value}>
                 {value}
-                <button type="button" class="remove" aria-label={m.tagRemove(value)} disabled={this.disabled || this.readonly} onClick={(event) => (event.stopPropagation(), this.remove(value, true))}>
+                <button type="button" class="remove" aria-label={m.tagRemove(value)} disabled={this.isDisabled || this.readonly} onClick={(event) => (event.stopPropagation(), this.remove(value, true))}>
                   <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
                     <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
                   </svg>
@@ -134,7 +134,7 @@ export class CrTagInput extends Mixin(fieldProps) {
             id={id}
             class="entry"
             placeholder={this.values.length ? '' : this.placeholder}
-            disabled={this.disabled}
+            disabled={this.isDisabled}
             readOnly={this.readonly}
             aria-required={this.required ? 'true' : undefined}
             aria-invalid={error ? 'true' : undefined}
