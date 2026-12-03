@@ -221,7 +221,7 @@ Envelopper aussi dans `byField` l'affectation faite dans `formStateRestoreCallba
   - le cache de pages et la navigation interne d'une application d'une seule page ne sont pas concernés.
 - [X] T040 [P] Vérifier que les fichiers touchés font moins de 200 lignes (`wc -l`), et relire le diff : aucun nom d'employeur ni mention d'outil dans le code, la doc ou les commits.
 - [X] T041 Dérouler quickstart.md de bout en bout : build, Vitest, les deux e2e de la 002, puis toute la suite e2e, une suite lourde à la fois.
-- [ ] T042 [P] Passer la ligne 002 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
+- [X] T042 [P] Passer la ligne 002 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
 
 ---
 

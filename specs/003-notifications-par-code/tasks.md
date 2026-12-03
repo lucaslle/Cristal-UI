@@ -251,8 +251,8 @@ Règles pour toutes les tâches :
 
   Lien vers la page « Modale » pour les propriétés `alert` et `description`.
 - [X] T028 [P] Vérifier que les fichiers touchés font moins de 200 lignes (`wc -l`), et relire le diff : aucun nom d'employeur ni mention d'outil dans le code, la doc ou les commits.
-- [ ] T029 Dérouler quickstart.md de bout en bout : build, Vitest, les 4 e2e de la 003, toute la suite e2e, puis la doc lancée à la main sur les pages « Alerte » et « Confirmation » en français et en anglais. Arrêter le serveur.
-- [ ] T030 [P] Passer la ligne 003 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
+- [X] T029 Dérouler quickstart.md de bout en bout : build, Vitest, les 4 e2e de la 003, toute la suite e2e, puis la doc lancée à la main sur les pages « Alerte » et « Confirmation » en français et en anglais. Arrêter le serveur.
+- [X] T030 [P] Passer la ligne 003 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
 
 ---
 
@@ -263,7 +263,7 @@ Règles pour toutes les tâches :
 - **Test « au-dessus de la modale ».** Le navigateur exclut les éléments inertes de sa détection au point (`elementFromPoint`). Le test compare donc deux captures du titre, avec et sans la modale. Il échoue bien quand la zone n'est pas remontée.
 - **Durée par défaut.** Elle est vérifiée par la durée de la barre (`5000ms`, et pas de barre pour une erreur), plutôt qu'en attendant 5 s : une animation CSS n'obéit pas à l'horloge simulée de Playwright.
 - **Ordre des tests.** Les tests e2e des 4 stories ont été écrits après le code, et non avant.
-- **T029 en partie faite.** Les tests et le build sont passés. La relecture des pages « Alerte » et « Confirmation » dans le navigateur reste à faire.
+- **T029.** Les pages « Formulaires », « Alerte » et « Confirmation » ont été relues dans le navigateur, en français et en anglais, après la fusion : aucune erreur dans la console, démos fonctionnelles.
 
 ## Dependencies & Execution Order
 
