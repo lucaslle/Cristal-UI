@@ -1161,6 +1161,7 @@ export namespace Components {
     }
     /**
      * Menu d'actions. Les actions sont des éléments option enfants.
+     * Le slot trigger remplace le libellé visible du bouton, par exemple par un avatar et un nom (zone utilisateur de cr-topbar).
      */
     interface CrMenu {
         /**
@@ -2911,6 +2912,7 @@ declare global {
     }
     /**
      * Menu d'actions. Les actions sont des éléments option enfants.
+     * Le slot trigger remplace le libellé visible du bouton, par exemple par un avatar et un nom (zone utilisateur de cr-topbar).
      */
     interface HTMLCrMenuElement extends Components.CrMenu, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCrMenuElementEventMap>(type: K, listener: (this: HTMLCrMenuElement, ev: CrMenuCustomEvent<HTMLCrMenuElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -4723,6 +4725,7 @@ declare namespace LocalJSX {
     }
     /**
      * Menu d'actions. Les actions sont des éléments option enfants.
+     * Le slot trigger remplace le libellé visible du bouton, par exemple par un avatar et un nom (zone utilisateur de cr-topbar).
      */
     interface CrMenu {
         /**
@@ -6757,6 +6760,7 @@ declare module "@stencil/core" {
             "cr-loader": LocalJSX.IntrinsicElements["cr-loader"] & JSXBase.HTMLAttributes<HTMLCrLoaderElement>;
             /**
              * Menu d'actions. Les actions sont des éléments option enfants.
+             * Le slot trigger remplace le libellé visible du bouton, par exemple par un avatar et un nom (zone utilisateur de cr-topbar).
              */
             "cr-menu": LocalJSX.IntrinsicElements["cr-menu"] & JSXBase.HTMLAttributes<HTMLCrMenuElement>;
             /**

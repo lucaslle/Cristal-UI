@@ -112,13 +112,13 @@ Règles pour toutes les tâches :
 
 ### Tests for User Story 4
 
-- [ ] T017 [US4] Créer playground/next/tests/topbar.spec.ts : une bannière ; titre au début, actions puis compte à la fin, centres alignés à 1 px près ; la barre reste en haut quand la page défile ; le bouton du compte est annoncé « Compte de Mia Laurent », ouvre un menu (même clavier que `menu.spec.ts` : flèches, Entrée, Échap) et « Se déconnecter » émet `crSelect` avec `deconnexion` ; à 375 px, nom masqué, avatar visible, titre tronqué sans chevaucher les actions. Le voir échouer.
+- [X] T017 [US4] Créer playground/next/tests/topbar.spec.ts : une bannière ; titre au début, actions puis compte à la fin, centres alignés à 1 px près ; la barre reste en haut quand la page défile ; le bouton du compte est annoncé « Compte de Mia Laurent », ouvre un menu (même clavier que `menu.spec.ts` : flèches, Entrée, Échap) et « Se déconnecter » émet `crSelect` avec `deconnexion` ; à 375 px, nom masqué, avatar visible, titre tronqué sans chevaucher les actions. Le voir échouer.
 
 ### Implementation for User Story 4
 
-- [ ] T018 [P] [US4] cr-menu : slot `trigger` dans le bouton, qui remplace le libellé visible (le chevron reste) ; `cr-avatar` dans le bouton masqué aux lecteurs d'écran (le bouton a déjà son nom) ; `@container cr-topbar (width < 480px)` : seuls les `cr-avatar` du slot restent visibles. Vérifier que `menu.spec.ts` passe sans modification.
-- [ ] T019 [US4] cr-topbar complète : slots `actions` et `user` ; en-tête interne `part="bar"` en flex, `container: cr-topbar / inline-size` ; `position: sticky; top: 0` et couche au-dessus du contenu ; titre `part="title"` tronqué ; variables `--cr-topbar-height` et `--cr-topbar-background` (`@prop`).
-- [ ] T020 [US4] Build, topbar.spec.ts, menu.spec.ts ; capture de `cr-topbar` (relue, `-g`) ; seuil dans size-limits.json ; si la requête de conteneur ne traverse pas les shadow roots, appliquer le repli de plan.md (Risques).
+- [X] T018 [P] [US4] cr-menu : slot `trigger` dans le bouton, qui remplace le libellé visible (le chevron reste) ; `cr-avatar` dans le bouton masqué aux lecteurs d'écran (le bouton a déjà son nom) ; `@container cr-topbar (width < 480px)` : seuls les `cr-avatar` du slot restent visibles. Vérifier que `menu.spec.ts` passe sans modification.
+- [X] T019 [US4] cr-topbar complète : slots `actions` et `user` ; en-tête interne `part="bar"` en flex, `container: cr-topbar / inline-size` ; `position: sticky; top: 0` et couche au-dessus du contenu ; titre `part="title"` tronqué ; variables `--cr-topbar-height` et `--cr-topbar-background` (`@prop`).
+- [X] T020 [US4] Build, topbar.spec.ts, menu.spec.ts ; capture de `cr-topbar` (relue, `-g`) ; seuil dans size-limits.json ; si la requête de conteneur ne traverse pas les shadow roots, appliquer le repli de plan.md (Risques).
 
 **Checkpoint** : US4 livrable.
 
