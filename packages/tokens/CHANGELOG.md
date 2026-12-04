@@ -1,5 +1,35 @@
 # @cristal-ui/tokens
 
+## 0.2.0
+
+### Minor Changes
+
+- 2ebd563: Mode densité.
+
+  - Trois classes, `cr-density-compact`, `cr-density-normal` et `cr-density-comfortable`, livrées avec les tokens : posée sur un conteneur, une classe resserre ou aère d'un cran les champs, boutons, options, lignes de tableau et marges des cartes, modales, tiroirs, alertes, accordéons et fenêtres contextuelles qu'il contient. La plus proche l'emporte ; une taille précisée sur un composant l'emporte sur la densité.
+  - Nouvelles variables : `--cr-option-height`, `--cr-palette-option-height`, `--cr-pagination-height`, `--cr-accordion-padding`.
+  - Le tableau sans `density` prend la densité de son conteneur ; une densité n'est plus mémorisée qu'après un choix dans la barre d'outils.
+
+  Density mode.
+
+  - Three classes, `cr-density-compact`, `cr-density-normal` and `cr-density-comfortable`, shipped with the tokens: set on a container, a class tightens or loosens by one step the fields, buttons, options, table rows and the padding of cards, dialogs, drawers, alerts, accordions and popovers it contains. The nearest one wins; a size set on a component wins over the density.
+  - New variables: `--cr-option-height`, `--cr-palette-option-height`, `--cr-pagination-height`, `--cr-accordion-padding`.
+  - A table without `density` takes its container's density; a density is only remembered after a choice in the toolbar.
+
+- d616235: Tokens complets et variables CSS documentées, sans changement de rendu par défaut.
+
+  - Nouveaux tokens : rayons `--cr-radius-s` et `--cr-radius-pill`, ombres `--cr-shadow-s` et `--cr-shadow-l`, empilement `--cr-z-tooltip` et `--cr-z-toast`, durées `--cr-duration-*` et courbes `--cr-ease-*`, tailles `--cr-font-size-xs` et `--cr-font-size-xl`, hauteurs de ligne `--cr-line-height-*`, couleur `--cr-color-warning`.
+  - Les formes pilule, les ombres portées, les transitions standard et les tailles de texte des composants suivent ces tokens.
+  - Les champs, le bouton, le bouton-icône, la carte, la modale, le tiroir, les menus et fenêtres contextuelles, l'infobulle, l'alerte, la pastille et le tableau exposent des variables de fond, bordure, rayon et marge intérieure, réglables aussi depuis un conteneur.
+  - La référence d'API de chaque composant a une section « Variables CSS ».
+
+  Complete tokens and documented CSS variables, with no change to the default rendering.
+
+  - New tokens: radii `--cr-radius-s` and `--cr-radius-pill`, shadows `--cr-shadow-s` and `--cr-shadow-l`, stacking `--cr-z-tooltip` and `--cr-z-toast`, durations `--cr-duration-*` and easings `--cr-ease-*`, font sizes `--cr-font-size-xs` and `--cr-font-size-xl`, line heights `--cr-line-height-*`, colour `--cr-color-warning`.
+  - The components' pill shapes, drop shadows, standard transitions and text sizes follow these tokens.
+  - Fields, button, icon button, card, dialog, drawer, menu and popover panels, tooltip, alert, badge and table expose background, border, radius and padding variables, which can also be set on a container.
+  - Each component's API reference has a "CSS variables" section.
+
 ## 0.1.1
 
 No changes in this release.

@@ -1,5 +1,109 @@
 # @cristal-ui/react
 
+## 0.2.0
+
+### Minor Changes
+
+- eccb60a: Champs de formulaire : les 16 champs se règlent de la même façon (voir la page « Formulaires » de la doc).
+
+  - Mêmes réglages partout : `hint`, `error`, `required`, `disabled`, `readonly`, `name`, `size` et `errorAnimation`. L'aide, l'erreur et la marque obligatoire sont reliées au champ et annoncées ; un message `error` posé par le code rend maintenant le formulaire invalide.
+  - `size` (`s`, `m`, `l`) aligne un champ sur un bouton de même taille ; la variable `--cr-field-height` posée sur un conteneur règle tout un formulaire. Sans taille, l'aspect ne change pas, sauf la ligne de la case à cocher et de l'interrupteur, qui fait au moins 24 px de haut.
+  - `crInput` (modification en cours) et `crChange` (valeur validée) sur tous les champs, avec le `detail` déjà émis par chacun.
+  - Zones stylables communes `label`, `control`, `hint` et `error`.
+  - Lecture seule sur tous les champs : atteignable au clavier, valeur envoyée, hors validation.
+  - Slots `start` et `end` dans la bordure du champ texte, de la zone de texte, de la liste déroulante, du sélecteur de date et de la recherche.
+
+  `@cristal-ui/core` est désormais compilé en ES2022 : navigateurs à jour (Chrome, Edge, Firefox, Safari 16 ou plus).
+
+- 32f4509: Champ générique, groupe de champs et récapitulatif des erreurs.
+
+  - `cr-field` habille un contrôle natif ou d'une autre bibliothèque avec le libellé, l'aide, l'erreur et la marque obligatoire des 16 champs, reliés au contrôle pour les lecteurs d'écran ; un contrôle natif suit la validation de Cristal.
+  - `cr-fieldset` regroupe des champs sous un titre annoncé, avec une aide, une erreur commune et la marque obligatoire ; désactivé, il désactive tous les champs qu'il contient.
+  - `cr-error-summary`, placé dans un formulaire, liste les erreurs à l'envoi refusé avec un lien vers chaque champ et prend le focus ; `show()` présente les erreurs renvoyées par le serveur.
+  - Les 16 champs exposent `validity` et `validationMessage` en lecture, comme les champs natifs.
+
+  Generic field, field group and error summary.
+
+  - `cr-field` wraps a native or third-party control with the label, hint, error and required mark of the 16 fields, linked to the control for screen readers; a native control follows Cristal's validation.
+  - `cr-fieldset` groups fields under an announced title, with a hint, a shared error and the required mark; when disabled, it disables every field it contains.
+  - `cr-error-summary`, placed in a form, lists the errors when a submission is refused, with a link to each field, and takes focus; `show()` presents errors returned by the server.
+  - The 16 fields expose `validity` and `validationMessage` as read-only, like native fields.
+
+- 45e87be: Icônes : 39 icônes SVG au trait, une par composant React (`CrIconSearch`, `CrIconClose`…) et en éléments HTML (`cr-icon-search`… via `defineIcons()`). `size` en pixels ou en longueur CSS (sinon `--cr-icon-size`, 24 px par défaut), `color` (sinon la couleur du texte), `label` pour une icône porteuse de sens. Les icônes sont aussi exportées par `@cristal-ui/react/ssr`.
+- f84e887: Notifications et confirmation appelables depuis le code.
+
+  - `toast({ heading, message, variant, duration, action })` affiche une notification en un appel, sans zone à poser ni état à tenir, et renvoie `{ close(), closed }`. Trois au plus sont visibles ; les erreurs et les notifications avec action restent jusqu'à leur fermeture.
+  - `ask({ question, description, confirmLabel, cancelLabel })` ouvre une modale de confirmation et répond `true` ou `false` ; le focus revient où il était.
+  - `cr-alert` : emplacement `action`, annoncé aux lecteurs d'écran, et raison de la fermeture dans le `detail` de `crClose` (`timeout`, `dismiss`, `code`).
+  - `cr-dialog` : propriétés `alert` (annoncée comme une demande de confirmation) et `description`.
+  - `cr-toaster` : repère « Notifications », et passe au-dessus d'une modale ouverte.
+
+  Notifications and confirmation callable from code.
+
+  - `toast({ heading, message, variant, duration, action })` shows a notification in one call, with no region to place and no state to keep, and returns `{ close(), closed }`. At most three are visible; errors and notifications with an action stay until they are closed.
+  - `ask({ question, description, confirmLabel, cancelLabel })` opens a confirmation dialog and answers `true` or `false`; focus goes back where it was.
+  - `cr-alert`: `action` slot, announced to screen readers, and the reason for closing in the `detail` of `crClose` (`timeout`, `dismiss`, `code`).
+  - `cr-dialog`: `alert` (announced as a confirmation request) and `description` properties.
+  - `cr-toaster`: "Notifications" landmark, and shows above an open modal.
+
+### Patch Changes
+
+- e81a948: Champs de formulaire : réinitialisation et restauration fiables.
+
+  - La recherche revient à sa valeur de départ quand le formulaire est réinitialisé, et se désactive avec son groupe de champs (`fieldset disabled`).
+  - Les 16 champs se réactivent quand leur groupe de champs est réactivé (ils restaient désactivés).
+  - La valeur de départ suit la même règle sur les 16 champs : la dernière valeur posée par la page, jamais une saisie. La réinitialisation y revient, efface les erreurs automatiques et les indications de saisie, et n'émet aucun événement ; le code à usage unique revient à sa valeur de départ au lieu de se vider.
+  - Au retour par l'historique, 13 champs retrouvent la valeur saisie, comme des champs natifs. La carte bancaire, le code à usage unique, le mot de passe et les fichiers ne sont jamais confiés au navigateur. En React, un champ qui reçoit `value` ou `checked` suit la page.
+
+  Form fields: reliable reset and restore.
+
+  - The search field goes back to its default value when the form is reset, and is disabled with its field group (`fieldset disabled`).
+  - The 16 fields are enabled again when their field group is enabled again (they used to stay disabled).
+  - The default value follows the same rule on the 16 fields: the last value set by the page, never something typed. A reset goes back to it, clears automatic errors and typing hints, and emits no event; the one-time code goes back to its default value instead of emptying.
+  - When coming back through history, 13 fields get back what was typed, like native fields. The card, the one-time code, the password and the files are never handed to the browser. In React, a field that receives `value` or `checked` follows the page.
+
+- 7f454eb: Icônes des composants tirées du jeu d'icônes.
+
+  - Les chevrons, croix et coches des composants viennent du jeu d'icônes : même dessin, dessiné à un seul endroit, sans poids de plus.
+  - Nouvelle icône `grip` (`CrIconGrip`, `cr-icon-grip`) : la poignée de déplacement du tiroir et des tuiles de grille.
+  - Changements visibles, pour un seul dessin par idée :
+    - recherches récentes : l'horloge du jeu, cercle tracé en deux arcs (quelques pixels d'anticrénelage) ;
+    - palette de commandes : la loupe du jeu, décalée d'un demi-pixel ;
+    - sélecteur de date : le calendrier du jeu, cadre d'un pixel plus haut, anneaux plus écartés ;
+    - bloc de code : l'icône « copier » du jeu, feuilles un peu plus petites ;
+    - dépôt de fichiers : la flèche du jeu au-dessus d'un trait, au lieu d'un plateau ;
+    - notation : l'étoile du jeu, un peu plus petite ;
+    - alerte : les pictogrammes du jeu, cercle un peu plus petit, signes redessinés ; ils se tracent toujours, contour puis signe ;
+    - fil d'Ariane : le séparateur est le chevron du jeu, à la place d'un angle de bordures ;
+    - tiroir et tuile de grille : la poignée du jeu, points un peu plus gros, identique dans les deux.
+
+  Component icons taken from the icon set.
+
+  - The chevrons, crosses and checkmarks of the components come from the icon set: same drawing, drawn in one place, no extra weight.
+  - New `grip` icon (`CrIconGrip`, `cr-icon-grip`): the drag handle of the drawer and grid tiles.
+  - Visible changes, for one drawing per idea:
+    - recent searches: the set's clock, its circle drawn as two arcs (a few anti-aliasing pixels);
+    - command palette: the set's magnifier, shifted by half a pixel;
+    - date picker: the set's calendar, frame one pixel taller, rings further apart;
+    - code block: the set's copy icon, slightly smaller sheets;
+    - file upload: the set's arrow above a line, instead of a tray;
+    - rating: the set's star, slightly smaller;
+    - alert: the set's pictograms, slightly smaller circle, redrawn signs; they still draw themselves, outline then sign;
+    - breadcrumb: the separator is the set's chevron, instead of a bordered corner;
+    - drawer and grid tile: the set's handle, slightly bigger dots, identical in both.
+
+- Updated dependencies [eccb60a]
+- Updated dependencies [32f4509]
+- Updated dependencies [e81a948]
+- Updated dependencies [7f454eb]
+- Updated dependencies [45e87be]
+- Updated dependencies [2ebd563]
+- Updated dependencies [f84e887]
+- Updated dependencies [1e23d07]
+- Updated dependencies [d616235]
+- Updated dependencies [c25b8ff]
+  - @cristal-ui/core@0.2.0
+
 ## 0.1.1
 
 ### Patch Changes
