@@ -25,8 +25,8 @@ export class CrButton {
 
   /** Niveau de hiérarchie visuelle. */
   @Prop({ reflect: true }) variant: ButtonVariant = 'primary';
-  /** Hauteur : xs 30px, s 36px, m 40px, l 48px. */
-  @Prop({ reflect: true }) size: ButtonSize = 'm';
+  /** Hauteur : xs 30px, s 36px, m 40px, l 48px. Sans elle, m, ou celle de la densité du conteneur (classe cr-density-*). */
+  @Prop({ reflect: true }) size?: ButtonSize;
   /** Comportement dans un formulaire (sans effet avec href). */
   @Prop() type: ButtonType = 'button';
   /** Adresse : le bouton devient un vrai lien (Ctrl+clic, clic molette et « Ouvrir dans un nouvel onglet » natifs). */

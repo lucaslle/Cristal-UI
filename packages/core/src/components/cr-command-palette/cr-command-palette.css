@@ -1,3 +1,6 @@
+/**
+ * @prop --cr-palette-option-height: Hauteur minimale d'une commande (défaut : var(--cr-control-m)).
+ */
 :host {
   --cr-palette-spring: 0.45s cubic-bezier(0.3, 1.35, 0.5, 1);
   font-size: var(--cr-font-size-m);
@@ -98,7 +101,7 @@ input::placeholder {
   position: relative;
   display: flex;
   align-items: center;
-  min-height: var(--cr-control-m);
+  min-height: var(--cr-palette-option-height, var(--cr-control-m));
   padding: 0 var(--cr-spacing-sm);
   border-radius: var(--cr-radius-m);
   cursor: pointer;

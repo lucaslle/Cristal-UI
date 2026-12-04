@@ -8,6 +8,10 @@ const components: { tag: string; styles: { name: string; docs: string }[] }[] = 
 
 /** Réglages des composants : chacun est documenté (@prop) avec sa valeur par défaut. */
 const settable = [
+  '--cr-accordion-padding',
+  '--cr-pagination-height',
+  '--cr-palette-option-height',
+  '--cr-option-height',
   '--cr-alert-accent',
   '--cr-alert-background',
   '--cr-alert-border',

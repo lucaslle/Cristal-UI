@@ -1,0 +1,54 @@
+---
+title: Density
+description: "Tighten or loosen a whole screen with one setting: compact, normal or comfortable."
+---
+
+import DensitySwitch from '@/demos/en/density-switch';
+
+## One class on a container
+
+Set `cr-density-compact` or `cr-density-comfortable` on any container, up to `<html>`: the fields, buttons, options, table rows and paddings of the components inside tighten or loosen by one step. The classes ship with the tokens: nothing else to import.
+
+<Preview>
+  <DensitySwitch />
+</Preview>
+
+<include>../../demos/en/density-switch.tsx</include>
+
+```tsx
+<main className="cr-density-compact">
+  {/* the whole screen in compact */}
+  <section className="cr-density-normal">{/* except this part */}</section>
+</main>
+```
+
+The nearest class wins; `cr-density-normal` brings the default density back in a part of the screen. Without a class, nothing changes.
+
+## What changes by one step
+
+| Setting | Compact | Normal | Comfortable |
+|---|---|---|---|
+| Height of fields and buttons | 36 px | 40 px | 48 px |
+| Menu and list options | 30 px | 36 px | 40 px |
+| Command palette options | 36 px | 40 px | 48 px |
+| Pagination buttons | 30 px | 36 px | 40 px |
+| Padding of cards, alerts, popovers, accordions | 8 px | 16 px | 24 px |
+| Padding of dialogs and drawers | 16 px | 24 px | 32 px |
+| Table row padding | 4 px | 10 px | 16 px |
+
+The values come from the tokens (`--cr-control-*`, `--cr-spacing-*`): if your theme changes them, the steps follow. Text size, colours and animations do not change; the chart, sparkline, weather, animated background and animated number do not change. Even in compact, every clickable element keeps at least 24 × 24 pixels.
+
+## What wins over the density
+
+From strongest to weakest:
+
+1. **The size set on a component**: `size` of a field or a button, `density` of the table.
+2. **The height of a block of fields** (`--cr-field-height` set on a container, see [Forms](/en/docs/formulaires#size)).
+3. **The nearest density class.**
+4. **The component's default value.**
+
+A table without `density` takes its container's density; as soon as the person chooses a density in its toolbar, their choice wins and is remembered (`storageKey`). Search, taller than the other fields by default, takes their height in compact and comfortable.
+
+Each setting is also a CSS variable you can set on its own: `--cr-field-height`, `--cr-button-height`, `--cr-option-height`, `--cr-palette-option-height`, `--cr-pagination-height`, `--cr-accordion-padding`, `--cr-card-padding`, `--cr-dialog-padding`, `--cr-drawer-padding`, `--cr-popup-padding`, `--cr-alert-padding` and `--cr-table-row-padding`.
+
+The density does not adapt on its own to the screen size or to a preference of the person: set the class according to your own criteria.

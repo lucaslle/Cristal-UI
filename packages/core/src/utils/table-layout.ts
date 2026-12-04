@@ -35,6 +35,8 @@ export type TableDensity = 'comfortable' | 'normal' | 'compact';
 export interface TableLayout {
   columns: ColumnState[];
   density: TableDensity;
+  /** Enregistré : la densité a été choisie (barre d'outils ou propriété), pas seulement héritée. */
+  densityChosen?: boolean;
 }
 
 export const MIN_WIDTH = 64;

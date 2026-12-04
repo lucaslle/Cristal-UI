@@ -21,17 +21,22 @@
   vertical-align: middle;
 }
 
+/* Une taille précisée pose la variable publique : elle l'emporte sur la densité du conteneur (spec 009). */
 :host([size='xs']) {
-  --_button-height: var(--cr-control-xs);
+  --cr-button-height: var(--cr-control-xs);
   --_button-icon-size: 20px;
 }
 
+:host([size='m']) {
+  --cr-button-height: var(--cr-control-m);
+}
+
 :host([size='s']) {
-  --_button-height: var(--cr-control-s);
+  --cr-button-height: var(--cr-control-s);
 }
 
 :host([size='l']) {
-  --_button-height: var(--cr-control-l);
+  --cr-button-height: var(--cr-control-l);
 }
 
 :host([variant='secondary']) {

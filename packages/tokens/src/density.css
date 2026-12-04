@@ -1,0 +1,52 @@
+/*
+ * Densité : une classe sur un conteneur règle d'un cran les variables publiques des composants qu'il contient.
+ * Les valeurs viennent des tokens (une marque qui change l'échelle voit les crans suivre). La plus proche l'emporte ;
+ * cr-density-normal remet chaque variable à initial, et chaque composant reprend sa valeur par défaut.
+ */
+.cr-density-compact {
+  --cr-density: compact;
+  --cr-field-height: var(--cr-control-s);
+  --cr-button-height: var(--cr-control-s);
+  --cr-option-height: var(--cr-control-xs);
+  --cr-palette-option-height: var(--cr-control-s);
+  --cr-pagination-height: var(--cr-control-xs);
+  --cr-accordion-padding: var(--cr-spacing-sm);
+  --cr-card-padding: var(--cr-spacing-sm);
+  --cr-dialog-padding: var(--cr-spacing-lg);
+  --cr-drawer-padding: var(--cr-spacing-lg);
+  --cr-popup-padding: var(--cr-spacing-sm);
+  --cr-alert-padding: var(--cr-spacing-sm);
+  --cr-table-row-padding: 4px;
+}
+
+.cr-density-normal {
+  --cr-density: normal;
+  --cr-field-height: initial;
+  --cr-button-height: initial;
+  --cr-option-height: initial;
+  --cr-palette-option-height: initial;
+  --cr-pagination-height: initial;
+  --cr-accordion-padding: initial;
+  --cr-card-padding: initial;
+  --cr-dialog-padding: initial;
+  --cr-drawer-padding: initial;
+  --cr-popup-padding: initial;
+  --cr-alert-padding: initial;
+  --cr-table-row-padding: initial;
+}
+
+.cr-density-comfortable {
+  --cr-density: comfortable;
+  --cr-field-height: var(--cr-control-l);
+  --cr-button-height: var(--cr-control-l);
+  --cr-option-height: var(--cr-control-m);
+  --cr-palette-option-height: var(--cr-control-l);
+  --cr-pagination-height: var(--cr-control-m);
+  --cr-accordion-padding: var(--cr-spacing-xl);
+  --cr-card-padding: var(--cr-spacing-xl);
+  --cr-dialog-padding: var(--cr-spacing-2xl);
+  --cr-drawer-padding: var(--cr-spacing-2xl);
+  --cr-popup-padding: var(--cr-spacing-xl);
+  --cr-alert-padding: var(--cr-spacing-xl);
+  --cr-table-row-padding: 16px;
+}
