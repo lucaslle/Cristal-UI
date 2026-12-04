@@ -27,13 +27,13 @@
 .input::-webkit-slider-runnable-track {
   height: 6px;
   background: linear-gradient(to right, var(--fill) calc(var(--ratio) * 100%), var(--cr-color-border) 0);
-  border-radius: 999px;
+  border-radius: var(--cr-radius-pill);
 }
 
 .input::-moz-range-track {
   height: 6px;
   background: linear-gradient(to right, var(--fill) calc(var(--ratio) * 100%), var(--cr-color-border) 0);
-  border-radius: 999px;
+  border-radius: var(--cr-radius-pill);
 }
 
 .input::-webkit-slider-thumb {

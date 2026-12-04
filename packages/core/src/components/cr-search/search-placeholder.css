@@ -64,7 +64,7 @@ ul {
   color: var(--cr-color-text);
   background: var(--cr-color-disabled);
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--cr-radius-pill);
   cursor: pointer;
 }
 

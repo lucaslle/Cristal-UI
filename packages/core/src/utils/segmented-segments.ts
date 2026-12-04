@@ -37,7 +37,7 @@ export const placeThumb = (group?: HTMLElement, thumb?: HTMLElement, overlay?: H
   const left = button.offsetLeft;
   const right = group.clientWidth - left - button.offsetWidth;
   if (thumb) Object.assign(thumb.style, { transform: `translateX(${left}px)`, width: `${button.offsetWidth}px` });
-  if (overlay) overlay.style.clipPath = `inset(0 ${right}px 0 ${left}px round 999px)`;
+  if (overlay) overlay.style.clipPath = `inset(0 ${right}px 0 ${left}px round var(--cr-radius-pill))`;
 };
 
 /** Replace la pastille quand le groupe change de taille ; une image plus tard, marque le contrôle prêt (la première position est posée sans glissement). */

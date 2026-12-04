@@ -20,7 +20,7 @@
   color: var(--tone-text);
   white-space: nowrap;
   background: var(--tone-bg);
-  border-radius: 999px;
+  border-radius: var(--cr-radius-pill);
 }
 
 :host([variant='primary']) .badge {

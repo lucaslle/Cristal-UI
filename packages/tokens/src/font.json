@@ -3,13 +3,20 @@
     "family": { "$value": "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif", "$type": "fontFamily" },
     "mono": { "$value": "ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace", "$type": "fontFamily" },
     "size": {
+      "xs": { "$value": "11px", "$type": "dimension" },
       "s": { "$value": "12px", "$type": "dimension" },
       "m": { "$value": "14px", "$type": "dimension" },
-      "l": { "$value": "16px", "$type": "dimension" }
+      "l": { "$value": "16px", "$type": "dimension" },
+      "xl": { "$value": "20px", "$type": "dimension" }
     },
     "weight": {
       "medium": { "$value": "500", "$type": "fontWeight" },
       "bold": { "$value": "600", "$type": "fontWeight" }
     }
+  },
+  "line-height": {
+    "tight": { "$value": "1.3" },
+    "normal": { "$value": "1.5" },
+    "relaxed": { "$value": "1.6" }
   }
 }

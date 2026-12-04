@@ -73,7 +73,7 @@
   height: calc(100% - 2 * var(--cr-drawer-gap));
   margin-block: var(--cr-drawer-gap);
   border-radius: var(--cr-radius-l);
-  box-shadow: 0 16px 48px rgba(17, 24, 39, 0.24);
+  box-shadow: var(--cr-shadow-l);
   overflow: hidden;
   --cr-drawer-from: calc(100% + var(--cr-drawer-gap));
 }

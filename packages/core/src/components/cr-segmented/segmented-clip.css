@@ -6,7 +6,7 @@
   color: var(--cr-color-on-primary);
   pointer-events: none;
   background: var(--cr-color-primary);
-  clip-path: inset(0 100% 0 0 round 999px);
+  clip-path: inset(0 100% 0 0 round var(--cr-radius-pill));
 }
 
 :host([data-ready]) .overlay {

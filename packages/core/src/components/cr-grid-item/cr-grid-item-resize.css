@@ -89,7 +89,7 @@
 .resize-y::after {
   position: static;
   background: var(--cr-color-text-muted);
-  border-radius: 999px;
+  border-radius: var(--cr-radius-pill);
   opacity: 0;
 }
 

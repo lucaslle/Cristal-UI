@@ -16,7 +16,7 @@
   overflow: hidden;
   background: var(--cr-theme-toggle-day);
   border: 1px solid var(--cr-color-border);
-  border-radius: 999px;
+  border-radius: var(--cr-radius-pill);
   cursor: pointer;
   transition: background-color 0.3s;
 }

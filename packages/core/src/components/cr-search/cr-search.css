@@ -22,7 +22,7 @@
   padding: 0 var(--cr-spacing-sm);
   background: var(--cr-color-surface);
   border: 1px solid var(--cr-color-border);
-  border-radius: 999px;
+  border-radius: var(--cr-radius-pill);
   transition:
     border-color 0.2s,
     box-shadow 0.2s;

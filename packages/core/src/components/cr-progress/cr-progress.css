@@ -24,7 +24,7 @@
   height: 4px;
   overflow: hidden;
   background: var(--cr-color-disabled);
-  border-radius: 999px;
+  border-radius: var(--cr-radius-pill);
 }
 
 /* Dégradé vers une teinte voisine de la couleur principale : même luminosité, donc même contraste avec le rail. */

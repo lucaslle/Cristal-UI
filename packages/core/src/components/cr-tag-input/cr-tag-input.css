@@ -46,7 +46,7 @@
   color: var(--cr-color-primary-text);
   background: var(--cr-color-primary-subtle);
   border: 1px solid color-mix(in oklab, var(--cr-color-primary) 30%, transparent);
-  border-radius: 999px;
+  border-radius: var(--cr-radius-pill);
 }
 
 .tag.pop {

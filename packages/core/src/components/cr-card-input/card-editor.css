@@ -32,7 +32,7 @@
 .on-card:focus-visible,
 .cvc-input:focus-visible {
   border-bottom-color: transparent;
-  border-radius: 4px;
+  border-radius: var(--cr-radius-s);
   outline: 2px solid #fff;
   outline-offset: 2px;
 }

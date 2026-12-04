@@ -10,7 +10,7 @@
   background: var(--cr-color-surface);
   border: 1px solid var(--cr-color-disabled);
   border-radius: var(--cr-radius-l);
-  box-shadow: 0 1px 2px color-mix(in oklab, var(--cr-color-text) 6%, transparent), 0 12px 32px -18px color-mix(in oklab, var(--cr-color-primary) 35%, transparent);
+  box-shadow: var(--cr-shadow-s), 0 12px 32px -18px color-mix(in oklab, var(--cr-color-primary) 35%, transparent);
 }
 
 :host([data-density='comfortable']) {
@@ -93,7 +93,7 @@ tbody tr:hover td {
   color: oklch(from var(--tone) clamp(var(--cr-text-lightness-min), l, var(--cr-text-lightness-max)) c h);
   background: color-mix(in oklab, var(--tone) 12%, var(--cr-color-surface));
   border: 1px solid color-mix(in oklab, var(--tone) 25%, transparent);
-  border-radius: 999px;
+  border-radius: var(--cr-radius-pill);
 }
 
 .chip::before {
