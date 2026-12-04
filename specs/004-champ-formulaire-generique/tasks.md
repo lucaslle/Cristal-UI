@@ -227,7 +227,7 @@ Règles pour toutes les tâches :
   Ajouter aussi les liens vers ces sections dans la liste des réglages communs.
 - [X] T024 [P] Vérifier que les fichiers touchés font moins de 200 lignes (`wc -l`), et relire le diff : aucun nom d'employeur ni mention d'outil dans le code, la doc ou les commits.
 - [X] T025 Dérouler quickstart.md de bout en bout : build, Vitest, les 3 e2e de la 004, toute la suite e2e, une suite lourde à la fois (vérifier `pgrep` avant chacune). Puis relire la page « Formulaires » dans le navigateur, en français et en anglais, et arrêter le serveur.
-- [ ] T026 [P] Passer la ligne 004 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
+- [X] T026 [P] Passer la ligne 004 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
 
 ---
 
