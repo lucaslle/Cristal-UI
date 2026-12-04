@@ -1,5 +1,9 @@
+/**
+ * Variables réglables.
+ * @prop --cr-slider-thumb: Diamètre de la poignée (défaut : la moitié de la hauteur du champ).
+ */
 :host {
-  --cr-slider-thumb: calc(var(--cr-field-height, var(--cr-control-m)) / 2);
+  --_slider-thumb: calc(var(--cr-field-height, var(--cr-control-m)) / 2);
 }
 
 /* La hauteur réservée au-dessus du rail accueille la bulle. */
@@ -12,7 +16,7 @@
 .input {
   display: block;
   width: 100%;
-  height: var(--cr-slider-thumb);
+  height: var(--cr-slider-thumb, var(--_slider-thumb));
   margin: 0;
   background: none;
   cursor: pointer;
@@ -27,20 +31,20 @@
 .input::-webkit-slider-runnable-track {
   height: 6px;
   background: linear-gradient(to right, var(--fill) calc(var(--ratio) * 100%), var(--cr-color-border) 0);
-  border-radius: 999px;
+  border-radius: var(--cr-radius-pill);
 }
 
 .input::-moz-range-track {
   height: 6px;
   background: linear-gradient(to right, var(--fill) calc(var(--ratio) * 100%), var(--cr-color-border) 0);
-  border-radius: 999px;
+  border-radius: var(--cr-radius-pill);
 }
 
 .input::-webkit-slider-thumb {
   box-sizing: border-box;
-  width: var(--cr-slider-thumb);
-  height: var(--cr-slider-thumb);
-  margin-top: calc((6px - var(--cr-slider-thumb)) / 2);
+  width: var(--cr-slider-thumb, var(--_slider-thumb));
+  height: var(--cr-slider-thumb, var(--_slider-thumb));
+  margin-top: calc((6px - var(--cr-slider-thumb, var(--_slider-thumb))) / 2);
   background: var(--cr-color-surface);
   border: 4px solid var(--fill);
   border-radius: 50%;
@@ -49,8 +53,8 @@
 
 .input::-moz-range-thumb {
   box-sizing: border-box;
-  width: var(--cr-slider-thumb);
-  height: var(--cr-slider-thumb);
+  width: var(--cr-slider-thumb, var(--_slider-thumb));
+  height: var(--cr-slider-thumb, var(--_slider-thumb));
   background: var(--cr-color-surface);
   border: 4px solid var(--fill);
   border-radius: 50%;
@@ -69,14 +73,14 @@
 /* La bulle suit le centre de la pastille, qui va de son demi-diamètre au bord à 100 % moins ce demi-diamètre. */
 .bubble {
   position: absolute;
-  bottom: calc(var(--cr-slider-thumb) + var(--cr-spacing-xs));
-  left: calc(var(--cr-slider-thumb) / 2 + var(--ratio) * (100% - var(--cr-slider-thumb)));
+  bottom: calc(var(--cr-slider-thumb, var(--_slider-thumb)) + var(--cr-spacing-xs));
+  left: calc(var(--cr-slider-thumb, var(--_slider-thumb)) / 2 + var(--ratio) * (100% - var(--cr-slider-thumb, var(--_slider-thumb))));
   min-width: 2ch;
   padding: 2px var(--cr-spacing-sm);
   font-size: var(--cr-font-size-m);
   font-weight: var(--cr-font-weight-bold);
   font-variant-numeric: tabular-nums;
-  line-height: 1.3;
+  line-height: var(--cr-line-height-tight);
   text-align: center;
   color: oklch(from var(--fill) clamp(0, (0.62 - l) * 1000, 1) 0 0);
   white-space: nowrap;
@@ -86,7 +90,7 @@
   translate: -50% 0;
   transform-origin: 50% 100%;
   scale: 0.85;
-  transition: scale 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+  transition: scale var(--cr-duration-slow) var(--cr-ease-bounce);
 }
 
 /* Elle grossit pendant le glissement et au focus clavier. */

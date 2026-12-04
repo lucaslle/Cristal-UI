@@ -15,7 +15,7 @@ import { handleInvalid, setFieldValidity } from '../../utils/validation';
  */
 @Component({
   tag: 'cr-otp',
-  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-otp.css', 'cr-otp-motion.css', 'cr-otp-morph.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-box.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-otp.css', 'cr-otp-motion.css', 'cr-otp-morph.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })

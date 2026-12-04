@@ -1,0 +1,8 @@
+/**
+ * Boîte des champs de saisie (texte, zone de texte, liste, date, carte bancaire, recherche, étiquettes, code, dépôt de fichiers).
+ * Ces variables se posent sur le champ, sur un conteneur ou sur la page ; ce fichier ne porte que leur documentation.
+ * @prop --cr-field-background: Fond de la boîte du champ (défaut : var(--cr-color-surface)).
+ * @prop --cr-field-border: Couleur de la bordure (défaut : var(--cr-color-border) ; rouge quand le champ est en erreur).
+ * @prop --cr-field-radius: Rayon des coins (défaut : var(--cr-radius-m) ; pilule pour la recherche, var(--cr-radius-l) pour le dépôt de fichiers).
+ * @prop --cr-field-padding: Marge intérieure à gauche et à droite (défaut : var(--cr-spacing-sm) ; sans effet sur les cases du code et la zone de dépôt).
+ */

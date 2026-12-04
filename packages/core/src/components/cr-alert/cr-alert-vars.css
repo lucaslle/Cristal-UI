@@ -1,0 +1,8 @@
+/**
+ * Variables réglables.
+ * @prop --cr-alert-background: Fond (défaut : la couleur d'accent à 7 % dans la surface).
+ * @prop --cr-alert-border: Couleur de la bordure (défaut : la couleur d'accent).
+ * @prop --cr-alert-radius: Rayon des coins (défaut : var(--cr-radius-l)).
+ * @prop --cr-alert-padding: Marge intérieure (défaut : var(--cr-spacing-lg)).
+ * @prop --cr-alert-accent: Couleur d'accent : barre, icône et titre (défaut : celle de la variante, couleur principale, succès, avertissement ou danger).
+ */

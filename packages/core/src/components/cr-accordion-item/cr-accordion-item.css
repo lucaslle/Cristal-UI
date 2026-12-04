@@ -60,12 +60,12 @@
   font-variant-numeric: tabular-nums;
   color: var(--cr-color-text-muted);
   border-radius: var(--cr-radius-m);
-  transition: color 0.3s, background 0.3s;
+  transition: color var(--cr-duration-slow), background var(--cr-duration-slow);
 }
 
 .chevron {
   flex-shrink: 0;
-  transition: transform 0.3s;
+  transition: transform var(--cr-duration-slow);
 }
 
 :host([open]) .chevron {
@@ -86,7 +86,7 @@
   background: linear-gradient(var(--cr-color-primary), color-mix(in oklab, var(--cr-color-primary) 30%, white));
   transform: scaleY(0);
   transform-origin: top;
-  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.45s var(--cr-ease-standard);
 }
 
 :host([data-animation='accent-bar'][open]) .item::before {

@@ -84,7 +84,7 @@ button:focus-visible {
 
 /* Les niveaux dépliés glissent hors du « … », l'un après l'autre, sans fondu. */
 .revealed {
-  animation: cr-breadcrumb-in 0.35s calc(var(--i) * 50ms) cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation: cr-breadcrumb-in 0.35s calc(var(--i) * 50ms) var(--cr-ease-standard) backwards;
 }
 
 @keyframes cr-breadcrumb-in {

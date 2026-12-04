@@ -16,7 +16,7 @@ import { handleInvalid, setFieldValidity } from '../../utils/validation';
  */
 @Component({
   tag: 'cr-tag-input',
-  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-tag-input.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-box.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-tag-input.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })

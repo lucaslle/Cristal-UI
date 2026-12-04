@@ -63,7 +63,7 @@ pre:focus-visible {
 }
 
 .copy[data-copied='done'] svg {
-  animation: cr-code-copied 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+  animation: cr-code-copied var(--cr-duration-slow) var(--cr-ease-bounce);
 }
 
 @keyframes cr-code-copied {
@@ -78,7 +78,7 @@ pre {
   overflow-x: auto;
   font-family: var(--cr-font-mono);
   font-size: var(--cr-font-size-m);
-  line-height: 1.6;
+  line-height: var(--cr-line-height-relaxed);
   tab-size: 2;
 }
 

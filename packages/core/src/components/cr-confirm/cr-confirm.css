@@ -20,7 +20,7 @@
   font-size: var(--cr-font-size-m);
   color: var(--cr-color-text);
   /* La question glisse depuis l'emplacement du bouton. */
-  transition: opacity 0.18s ease-out, translate 0.18s ease-out;
+  transition: opacity 0.18s var(--cr-ease-out), translate 0.18s var(--cr-ease-out);
 }
 
 @starting-style {

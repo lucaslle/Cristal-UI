@@ -19,7 +19,7 @@ import { OverlayContent, backdropClick, releaseScroll, syncDialog } from '../../
  */
 @Component({
   tag: 'cr-drawer',
-  styleUrls: ['../../global/overlay.css', 'cr-drawer.css'],
+  styleUrls: ['../../global/overlay.css', 'cr-drawer-vars.css', 'cr-drawer.css'],
   shadow: true,
 })
 export class CrDrawer {

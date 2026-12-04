@@ -1,3 +1,10 @@
+/**
+ * Variables réglables.
+ * @prop --cr-card-background: Fond de la carte (défaut : var(--cr-color-surface)).
+ * @prop --cr-card-border: Couleur de la bordure (défaut : var(--cr-color-disabled)).
+ * @prop --cr-card-radius: Rayon des coins (défaut : var(--cr-radius-l)).
+ * @prop --cr-card-padding: Marge intérieure (défaut : var(--cr-spacing-lg)).
+ */
 :host {
   display: block;
   font-family: var(--cr-font-family);
@@ -10,10 +17,10 @@
   gap: var(--cr-spacing-lg);
   height: 100%;
   box-sizing: border-box;
-  padding: var(--cr-spacing-lg);
-  background: var(--cr-color-surface);
-  border: 1px solid var(--cr-color-disabled);
-  border-radius: var(--cr-radius-l);
+  padding: var(--cr-card-padding, var(--cr-spacing-lg));
+  background: var(--cr-card-background, var(--cr-color-surface));
+  border: 1px solid var(--cr-card-border, var(--cr-color-disabled));
+  border-radius: var(--cr-card-radius, var(--cr-radius-l));
 }
 
 .body {

@@ -269,8 +269,8 @@ Après chaque tâche : build de core, puis `visual` **sans** `--update-snapshots
   - toute la suite e2e (`--project e2e`).
 
   Puis relire dans le navigateur, en français et en anglais, les pages « Installation », « Formulaires » et une page de composant (ligne « Poids »), et arrêter le serveur.
-- [ ] T041 Sur la PR : vérifier que le rapport des poids est en commentaire et dans le résumé du job, que le job `visual` passe, et que la durée totale de la CI n'a pas augmenté de plus de 5 minutes par rapport à la PR #59 (SC-007).
-- [ ] T042 [P] Passer la ligne 011 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
+- [X] T041 Sur la PR : vérifier que le rapport des poids est en commentaire et dans le résumé du job, que le job `visual` passe, et que la durée totale de la CI n'a pas augmenté de plus de 5 minutes par rapport à la PR #59 (SC-007).
+- [X] T042 [P] Passer la ligne 011 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
 
 ---
 

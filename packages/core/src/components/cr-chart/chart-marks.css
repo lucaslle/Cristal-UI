@@ -48,8 +48,8 @@ svg {
   fill: var(--c);
   transform-box: fill-box;
   transform-origin: bottom;
-  transition: opacity 0.2s;
-  animation: cr-chart-grow 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  transition: opacity var(--cr-duration-medium);
+  animation: cr-chart-grow 0.6s var(--cr-ease-standard) backwards;
 }
 
 .column.dim,
@@ -107,7 +107,7 @@ svg {
   background: var(--c);
   border-radius: 0 4px 4px 0;
   transform-origin: left;
-  animation: cr-chart-grow-x 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation: cr-chart-grow-x 0.6s var(--cr-ease-standard) backwards;
 }
 
 @keyframes cr-chart-grow-x {
@@ -120,7 +120,7 @@ svg {
   fill: var(--c);
   stroke: var(--cr-color-surface);
   stroke-width: 2;
-  transition: opacity 0.2s;
+  transition: opacity var(--cr-duration-medium);
 }
 
 .swatch {

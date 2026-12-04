@@ -77,7 +77,7 @@
   padding: 1.2cqw 2.4cqw;
   font-size: 3.6cqw;
   background: linear-gradient(90deg, rgb(235 0 27 / 0.85), rgb(247 158 27 / 0.85));
-  border-radius: 999px;
+  border-radius: var(--cr-radius-pill);
 }
 
 .brand.amex {

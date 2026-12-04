@@ -39,6 +39,10 @@
       "$value": "#4ade80",
       "$type": "color"
     },
+    "warning": {
+      "$value": "#d97706",
+      "$type": "color"
+    },
     "border": {
       "$value": "#8b93a1",
       "$type": "color"
@@ -85,8 +89,14 @@
     }
   },
   "shadow": {
+    "s": {
+      "$value": "0 1px 2px color-mix(in oklab, var(--cr-color-text) 6%, transparent)"
+    },
     "m": {
       "$value": "0 8px 24px rgba(0, 0, 0, 0.5)"
+    },
+    "l": {
+      "$value": "0 16px 48px rgba(17, 24, 39, 0.24)"
     }
   },
   "text-lightness": {

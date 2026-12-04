@@ -18,7 +18,7 @@
   z-index: 1;
   width: 100%;
   padding: 0;
-  font-size: 16px;
+  font-size: var(--cr-font-size-l);
   color: transparent;
   caret-color: transparent;
   background: transparent;
@@ -40,9 +40,9 @@
   font-size: var(--cr-font-size-l);
   font-weight: var(--cr-font-weight-bold);
   font-variant-numeric: tabular-nums;
-  background: var(--cr-color-surface);
-  border: 1px solid var(--cr-color-border);
-  border-radius: var(--cr-radius-m);
+  background: var(--cr-field-background, var(--cr-color-surface));
+  border: 1px solid var(--cr-field-border, var(--cr-color-border));
+  border-radius: var(--cr-field-radius, var(--cr-radius-m));
   transition: border-color 0.2s, background 0.25s, box-shadow 0.2s, color 0.25s;
 }
 

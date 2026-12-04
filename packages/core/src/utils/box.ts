@@ -10,7 +10,7 @@ const BACKGROUNDS: Record<string, string> = {
 /** « lg » → var(--cr-spacing-lg) ; « sm xl » → deux valeurs ; tout autre texte CSS passe tel quel (« 12px », « 2rem »). */
 export const spacing = (value?: string) => value?.split(/\s+/).map((part) => (SPACING.includes(part) ? `var(--cr-spacing-${part})` : part)).join(' ');
 
-export const radius = (value?: string) => (value === 'full' ? '999px' : value && RADIUS.includes(value) ? `var(--cr-radius-${value})` : value);
+export const radius = (value?: string) => (value === 'full' ? 'var(--cr-radius-pill)' : value && RADIUS.includes(value) ? `var(--cr-radius-${value})` : value);
 
 export const background = (value?: string) => (value ? BACKGROUNDS[value] ?? value : undefined);
 

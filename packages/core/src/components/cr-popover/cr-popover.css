@@ -1,5 +1,5 @@
 .panel {
-  padding: var(--cr-spacing-lg);
+  padding: var(--cr-popup-padding, var(--cr-spacing-lg));
 }
 
 .panel:focus-visible {
@@ -13,7 +13,7 @@
 }
 
 .panel[data-state='closing'] {
-  animation: cr-popover-out 0.15s ease-in forwards;
+  animation: cr-popover-out var(--cr-duration-fast) var(--cr-ease-in) forwards;
 }
 
 @keyframes cr-popover-in {

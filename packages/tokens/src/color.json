@@ -49,6 +49,10 @@
       "$value": "#15803d",
       "$type": "color"
     },
+    "warning": {
+      "$value": "#d97706",
+      "$type": "color"
+    },
     "border": {
       "$value": "#6b7280",
       "$type": "color"

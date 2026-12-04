@@ -9,12 +9,12 @@
 .card {
   max-width: min(320px, calc(100vw - 2 * var(--cr-spacing-sm)));
   padding: var(--cr-spacing-lg);
-  line-height: 1.5;
+  line-height: var(--cr-line-height-normal);
 }
 
 /* La carte se déplie depuis le lien, avec un léger fondu. */
 .card[data-state='open'] {
-  animation: cr-hover-card-in 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: cr-hover-card-in var(--cr-duration-medium) var(--cr-ease-standard);
 }
 
 @keyframes cr-hover-card-in {

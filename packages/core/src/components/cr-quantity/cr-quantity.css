@@ -11,7 +11,7 @@
 
 .frame {
   align-self: flex-start;
-  border-radius: 999px;
+  border-radius: var(--cr-radius-pill);
 }
 
 /* La pastille est dessinée par ::before : stretch l'étire sans déformer les boutons ni le nombre. */
@@ -22,7 +22,7 @@
   align-items: center;
   gap: var(--pad);
   padding: var(--pad);
-  border-radius: 999px;
+  border-radius: var(--cr-radius-pill);
   touch-action: manipulation;
   user-select: none;
 }

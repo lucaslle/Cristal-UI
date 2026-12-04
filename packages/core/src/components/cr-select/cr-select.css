@@ -34,7 +34,7 @@
 .chevron {
   flex-shrink: 0;
   color: var(--cr-color-text-muted);
-  transition: transform 0.15s;
+  transition: transform var(--cr-duration-fast);
 }
 
 @media (prefers-reduced-motion: reduce) {

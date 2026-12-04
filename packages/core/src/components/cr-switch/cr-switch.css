@@ -33,7 +33,7 @@
   width: calc(var(--track) * 44 / 24);
   height: var(--track);
   background: var(--cr-color-border);
-  border-radius: 999px;
+  border-radius: var(--cr-radius-pill);
   transition: background-color 0.25s;
 }
 
@@ -57,7 +57,7 @@
   place-items: center;
   color: var(--cr-color-text-muted);
   background: var(--cr-color-surface);
-  border-radius: 999px;
+  border-radius: var(--cr-radius-pill);
   transition:
     left 0.25s var(--cr-switch-ease),
     right 0.25s var(--cr-switch-ease) 0.08s,
@@ -76,7 +76,7 @@
 
 /* Croix ↔ coche : les deux traits glissent vers leur nouvelle place. */
 .knob path {
-  transition: d 0.3s var(--cr-switch-ease);
+  transition: d var(--cr-duration-slow) var(--cr-switch-ease);
 }
 
 .label {

@@ -9,7 +9,7 @@
 }
 
 .grid[data-direction] {
-  animation: cr-date-slide 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: cr-date-slide var(--cr-duration-slow) var(--cr-ease-standard);
 }
 
 .grid[data-direction='prev'] {

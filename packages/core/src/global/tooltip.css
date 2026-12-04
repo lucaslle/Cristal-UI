@@ -1,26 +1,32 @@
+/**
+ * Variables réglables. L'infobulle n'a pas de bordure.
+ * @prop --cr-tooltip-background: Fond (défaut : var(--cr-color-text), le texte devient la couleur de la surface).
+ * @prop --cr-tooltip-radius: Rayon des coins (défaut : var(--cr-radius-m)).
+ * @prop --cr-tooltip-padding: Marge intérieure à gauche et à droite (défaut : var(--cr-spacing-sm)).
+ */
 /* Infobulle partagée par cr-icon-button et cr-tooltip ; chaque composant dit quand elle est affichée. */
 /* shortcut: placement fixe, sans retournement au bord de l'écran ; passer à un positionnement JS si des barres d'outils collent au bord. */
 .tooltip {
   --gap: 8px;
   position: absolute;
-  z-index: 10;
+  z-index: var(--cr-z-tooltip);
   display: none;
   box-sizing: border-box;
   width: max-content;
   max-width: 240px;
-  padding: var(--cr-spacing-xs) var(--cr-spacing-sm);
+  padding: var(--cr-spacing-xs) var(--cr-tooltip-padding, var(--cr-spacing-sm));
   font-family: var(--cr-font-family);
   font-size: var(--cr-font-size-s);
   font-weight: var(--cr-font-weight-medium);
-  line-height: 1.3;
+  line-height: var(--cr-line-height-tight);
   color: var(--cr-color-surface);
-  background: var(--cr-color-text);
-  border-radius: var(--cr-radius-m);
+  background: var(--cr-tooltip-background, var(--cr-color-text));
+  border-radius: var(--cr-tooltip-radius, var(--cr-radius-m));
   /* Sort du côté du déclencheur en grandissant, sans fondu : le texte garde tout son contraste pendant l'animation. */
   scale: 0.4;
   transition-property: scale, display;
   transition-duration: 0.12s;
-  transition-timing-function: ease-in;
+  transition-timing-function: var(--cr-ease-in);
   transition-behavior: allow-discrete;
 }
 

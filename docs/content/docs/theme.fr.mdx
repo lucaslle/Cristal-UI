@@ -71,6 +71,30 @@ Pour une seule zone, la classe `cr-theme-dark` applique le thème sombre à un c
 
 Pour laisser l'utilisateur choisir, la [bascule de thème](/docs/composants/bascule-theme) pose l'attribut, avec une transition animée.
 
+## Formes, profondeur et mouvement
+
+Comme la couleur, les coins, les ombres, l'empilement et les animations se règlent à la racine (ou sur un conteneur `cr-theme`), et tous les composants suivent.
+
+```css
+:root {
+  --cr-radius-s: 2px;
+  --cr-radius-m: 2px;
+  --cr-radius-l: 4px;
+  --cr-radius-pill: 4px; /* pastilles, étiquettes, interrupteurs… */
+  --cr-shadow-m: 0 2px 8px rgba(17, 24, 39, 0.12);
+  --cr-duration-medium: 0.3s;
+}
+```
+
+- **Rayons** : `s`, `m` et `l` pour les coins, `pill` pour les formes allongées (pastilles, étiquettes, contrôle segmenté, interrupteur). Les formes rondes par nature (avatar, point de statut, poignée de curseur) restent rondes, même avec des rayons à 0.
+- **Ombres** : `s` pour les cartes posées sur la page, `m` pour les fenêtres et listes qui s'ouvrent, `l` pour le tiroir flottant. Chacune a sa valeur en thème sombre.
+- **Empilement** : les modales, menus, listes, calendrier, fenêtre contextuelle et carte au survol passent au premier plan du navigateur, sans `z-index`. Restent deux niveaux : les notifications (`--cr-z-toast`, 1000) puis l'infobulle (`--cr-z-tooltip`, 10). Si un en-tête collant de votre application passe devant, relevez ces tokens au-dessus de son `z-index`.
+- **Animations** : trois durées (`fast`, `medium`, `slow`) et quatre courbes (`standard`, `in`, `out`, `bounce`) règlent les transitions de survol, d'ouverture et de fermeture. Les animations signature (nombre animé, météo, fond animé, bascule de thème) gardent leur rythme propre. Avec la préférence « réduire les animations », rien ne bouge, quelle que soit la valeur des durées.
+- **Typographie** : cinq tailles (`xs` à `xl`) et trois hauteurs de ligne (`tight`, `normal`, `relaxed`).
+- **Avertissement** : `--cr-color-warning` colore les alertes, les niveaux de mot de passe et les statuts de tableau « en attente ».
+
+Chaque composant a aussi ses propres variables (fond, bordure, rayon, marge intérieure…), listées dans la section « Variables CSS » de sa page.
+
 ## Aller plus loin : toutes les variables
 
 Chaque valeur est une variable CSS préfixée par `--cr-`, que vous pouvez redéfinir. Les couleurs dérivées affichent la formule qui les calcule.
@@ -96,6 +120,20 @@ Chaque valeur est une variable CSS préfixée par `--cr-`, que vous pouvez redé
 <TokenTable prefix="--cr-radius" />
 
 <TokenTable prefix="--cr-shadow" />
+
+### Empilement
+
+<TokenTable prefix="--cr-z" lang="fr" />
+
+### Animations
+
+<TokenTable prefix="--cr-duration" lang="fr" />
+
+<TokenTable prefix="--cr-ease" lang="fr" />
+
+### Hauteurs de ligne
+
+<TokenTable prefix="--cr-line-height" lang="fr" />
 
 ### Parts CSS
 

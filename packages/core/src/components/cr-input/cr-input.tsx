@@ -20,7 +20,7 @@ export type InputType = 'text' | 'email' | 'password' | 'number' | 'tel' | 'url'
  */
 @Component({
   tag: 'cr-input',
-  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-input.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-box.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-input.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })

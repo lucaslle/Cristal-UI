@@ -37,7 +37,7 @@
 }
 
 .question {
-  font-size: 16px;
+  font-size: var(--cr-font-size-l);
   font-weight: var(--cr-font-weight-bold);
 }
 
@@ -50,7 +50,7 @@
 .description {
   max-width: 48ch;
   color: var(--cr-color-text-muted);
-  line-height: 1.5;
+  line-height: var(--cr-line-height-normal);
 }
 
 .actions {

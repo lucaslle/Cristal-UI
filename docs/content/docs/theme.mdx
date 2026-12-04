@@ -71,6 +71,30 @@ For a single area, the `cr-theme-dark` class applies the dark theme to a contain
 
 To let users choose, the [theme toggle](/docs/composants/bascule-theme) sets the attribute, with an animated transition.
 
+## Shape, depth and motion
+
+Like colour, corners, shadows, stacking and animations are set at the root (or on a `cr-theme` container), and every component follows.
+
+```css
+:root {
+  --cr-radius-s: 2px;
+  --cr-radius-m: 2px;
+  --cr-radius-l: 4px;
+  --cr-radius-pill: 4px; /* badges, tags, switches… */
+  --cr-shadow-m: 0 2px 8px rgba(17, 24, 39, 0.12);
+  --cr-duration-medium: 0.3s;
+}
+```
+
+- **Radii**: `s`, `m` and `l` for corners, `pill` for elongated shapes (badges, tags, segmented control, switch). Shapes that are round by nature (avatar, status dot, slider thumb) stay round, even with radii set to 0.
+- **Shadows**: `s` for cards resting on the page, `m` for windows and lists that open, `l` for the floating drawer. Each has its own dark theme value.
+- **Stacking**: dialogs, menus, lists, calendar, popover and hover card go to the browser's top layer, with no `z-index`. Two levels remain: notifications (`--cr-z-toast`, 1000) then the tooltip (`--cr-z-tooltip`, 10). If a sticky header of your application covers them, raise these tokens above its `z-index`.
+- **Animations**: three durations (`fast`, `medium`, `slow`) and four easings (`standard`, `in`, `out`, `bounce`) set the hover, open and close transitions. Signature animations (animated number, weather, animated background, theme toggle) keep their own rhythm. With the "reduce motion" preference, nothing moves, whatever the durations.
+- **Typography**: five sizes (`xs` to `xl`) and three line heights (`tight`, `normal`, `relaxed`).
+- **Warning**: `--cr-color-warning` colours alerts, password levels and "pending" table statuses.
+
+Each component also has its own variables (background, border, radius, padding…), listed in the "CSS variables" section of its page.
+
 ## Going further: all variables
 
 Every value is a CSS variable prefixed with `--cr-` that you can redefine. Derived colors show the formula that computes them.
@@ -96,6 +120,20 @@ Every value is a CSS variable prefixed with `--cr-` that you can redefine. Deriv
 <TokenTable prefix="--cr-radius" />
 
 <TokenTable prefix="--cr-shadow" />
+
+### Stacking
+
+<TokenTable prefix="--cr-z" />
+
+### Animations
+
+<TokenTable prefix="--cr-duration" />
+
+<TokenTable prefix="--cr-ease" />
+
+### Line heights
+
+<TokenTable prefix="--cr-line-height" />
 
 ### CSS parts
 

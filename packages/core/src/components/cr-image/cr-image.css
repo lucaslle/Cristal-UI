@@ -12,8 +12,8 @@ img {
   filter: blur(18px);
   transform: scale(1.06);
   transition:
-    filter 2s ease-out,
-    transform 2s ease-out;
+    filter 2s var(--cr-ease-out),
+    transform 2s var(--cr-ease-out);
 }
 
 :host([data-loaded]) img {
@@ -26,7 +26,7 @@ img {
     filter: none;
     transform: none;
     opacity: 0;
-    transition: opacity 0.3s;
+    transition: opacity var(--cr-duration-slow);
   }
   :host([data-loaded]) img {
     opacity: 1;

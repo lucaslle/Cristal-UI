@@ -17,7 +17,7 @@ import { t } from '../../utils/i18n';
  */
 @Component({
   tag: 'cr-textarea',
-  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-textarea.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-box.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-textarea.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })

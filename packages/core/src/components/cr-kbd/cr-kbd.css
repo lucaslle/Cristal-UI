@@ -21,7 +21,7 @@
   font-family: var(--cr-font-mono);
   font-size: 0.85em;
   font-weight: var(--cr-font-weight-medium);
-  line-height: 1.6;
+  line-height: var(--cr-line-height-relaxed);
   color: var(--cr-color-text);
   white-space: nowrap;
   background: var(--cr-color-surface);

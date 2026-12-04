@@ -30,14 +30,15 @@ interface ComponentDoc {
   events: EventDoc[];
   slots: Doc[];
   parts: Doc[];
+  styles: Doc[];
 }
 
 const components = data.components as unknown as ComponentDoc[];
 const reactEvent = (event: string) => `on${event[0].toUpperCase()}${event.slice(1)}`;
 
 const labels = {
-  en: { size: (bytes: number, version: string) => `Gzipped size, imported alone: ${kb(bytes, 'en')} kB (version ${version}).`, props: 'Properties', prop: 'Property', default: 'Default', events: 'Events', fallback: 'default', parts: 'CSS parts', partsLead: 'To style it from outside:', name: 'name' },
-  fr: { size: (bytes: number, version: string) => `Poids compressé, importé seul : ${kb(bytes, 'fr-FR')} ko (version ${version}).`, props: 'Propriétés', prop: 'Propriété', default: 'Défaut', events: 'Événements', fallback: 'par défaut', parts: 'Parts CSS', partsLead: "Pour personnaliser le style depuis l'extérieur :", name: 'nom' },
+  en: { size: (bytes: number, version: string) => `Gzipped size, imported alone: ${kb(bytes, 'en')} kB (version ${version}).`, props: 'Properties', prop: 'Property', default: 'Default', events: 'Events', fallback: 'default', parts: 'CSS parts', partsLead: 'To style it from outside:', name: 'name', vars: 'CSS variables', varsLead: 'Set on the element, on a container or on the page:' },
+  fr: { size: (bytes: number, version: string) => `Poids compressé, importé seul : ${kb(bytes, 'fr-FR')} ko (version ${version}).`, props: 'Propriétés', prop: 'Propriété', default: 'Défaut', events: 'Événements', fallback: 'par défaut', parts: 'Parts CSS', partsLead: "Pour personnaliser le style depuis l'extérieur :", name: 'nom', vars: 'Variables CSS', varsLead: 'À poser sur le composant, sur un conteneur ou sur la page :' },
 };
 
 // shortcut: les descriptions viennent des commentaires du code (en français) ; seuls les intitulés sont traduits.
@@ -152,6 +153,33 @@ export function ApiReference({ tag, lang = 'en' }: { tag: string; lang?: string 
           ))}
         </tbody>
       </table>
+
+      {component.styles.length > 0 && (
+        <>
+          <h3>{l.vars}</h3>
+          <p>
+            {l.varsLead} <code>{`${tag} { ${component.styles[0].name}: … }`}</code>
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Variable</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              {component.styles.map((style) => (
+                <tr key={style.name}>
+                  <td>
+                    <code>{style.name}</code>
+                  </td>
+                  <td>{style.docs}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
+      )}
     </>
   );
 }

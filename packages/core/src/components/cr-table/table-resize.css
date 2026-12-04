@@ -18,7 +18,7 @@
   width: 2px;
   background: var(--cr-color-disabled);
   border-radius: 1px;
-  transition: background 0.15s;
+  transition: background var(--cr-duration-fast);
 }
 
 .handle:hover::after {

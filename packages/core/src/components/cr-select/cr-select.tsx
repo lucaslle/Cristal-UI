@@ -28,7 +28,7 @@ import { t } from '../../utils/i18n';
  */
 @Component({
   tag: 'cr-select',
-  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/popup.css', '../../global/popup-animations.css', '../../global/popup-keyframes.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-select.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-box.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/popup.css', '../../global/popup-animations.css', '../../global/popup-keyframes.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-select.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })

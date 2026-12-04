@@ -3,22 +3,22 @@
 }
 
 :host([variant='ghost']) {
-  --cr-button-background: transparent;
-  --cr-button-background-hover: var(--cr-color-primary-subtle);
-  --cr-button-color: var(--cr-color-primary-text);
+  --_button-background: transparent;
+  --_button-background-hover: var(--cr-color-primary-subtle);
+  --_button-color: var(--cr-color-primary-text);
 }
 
 /* Bascule enfoncée : remplie, quelle que soit la variante, pour se distinguer autrement que par la teinte. */
 :host([pressed]) {
-  --cr-button-background: var(--cr-color-primary);
-  --cr-button-background-hover: var(--cr-color-primary-hover);
-  --cr-button-color: var(--cr-color-on-primary);
-  --cr-button-border: transparent;
+  --_button-background: var(--cr-color-primary);
+  --_button-background-hover: var(--cr-color-primary-hover);
+  --_button-color: var(--cr-color-on-primary);
+  --_button-border: transparent;
 }
 
 .control {
   flex: none;
-  width: var(--cr-button-height);
+  width: var(--cr-button-height, var(--_button-height));
   padding: 0;
 }
 
@@ -40,12 +40,12 @@
 }
 
 ::slotted(*) {
-  width: var(--cr-button-icon-size);
-  height: var(--cr-button-icon-size);
+  width: var(--cr-button-icon-size, var(--_button-icon-size));
+  height: var(--cr-button-icon-size, var(--_button-icon-size));
 }
 
 .spinner {
-  font-size: var(--cr-button-icon-size);
+  font-size: var(--cr-button-icon-size, var(--_button-icon-size));
   width: 0.75em;
   height: 0.75em;
 }
@@ -59,7 +59,7 @@
   padding: 0 5px;
   box-sizing: border-box;
   font-family: var(--cr-font-family);
-  font-size: 11px;
+  font-size: var(--cr-font-size-xs);
   font-weight: var(--cr-font-weight-bold);
   line-height: 18px;
   text-align: center;
@@ -75,7 +75,7 @@
   display: block;
   scale: 1;
   transition-duration: 0.35s;
-  transition-timing-function: cubic-bezier(0.3, 1.5, 0.5, 1);
+  transition-timing-function: var(--cr-ease-bounce);
 }
 
 @media (hover: hover) {
@@ -83,7 +83,7 @@
     display: block;
     scale: 1;
     transition-duration: 0.35s;
-    transition-timing-function: cubic-bezier(0.3, 1.5, 0.5, 1);
+    transition-timing-function: var(--cr-ease-bounce);
     transition-delay: 0.3s;
   }
 }

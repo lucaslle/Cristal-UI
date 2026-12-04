@@ -1,3 +1,7 @@
+/**
+ * Variables réglables.
+ * @prop --cr-chart-height: Hauteur du dessin (défaut : 240px ; dans un conteneur plus haut, il prend la place libre).
+ */
 :host {
   display: flex;
   flex-direction: column;

@@ -1,0 +1,8 @@
+/**
+ * Variables réglables.
+ * @prop --cr-drawer-width: Largeur du tiroir (défaut : 400px, jamais plus que la fenêtre).
+ * @prop --cr-drawer-gap: Écart avec les bords de la fenêtre, en variante flottante (défaut : var(--cr-spacing-lg)).
+ * @prop --cr-drawer-background: Fond du tiroir (défaut : var(--cr-color-surface)). Le tiroir n'a pas de bordure.
+ * @prop --cr-drawer-radius: Rayon des coins en variante flottante (défaut : var(--cr-radius-l)).
+ * @prop --cr-drawer-padding: Marge intérieure à gauche et à droite du contenu et des boutons (défaut : var(--cr-spacing-xl)).
+ */

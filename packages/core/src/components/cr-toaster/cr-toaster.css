@@ -2,7 +2,7 @@
   position: fixed;
   right: var(--cr-spacing-lg);
   bottom: var(--cr-spacing-lg);
-  z-index: 1000;
+  z-index: var(--cr-z-toast);
   display: flex;
   flex-direction: column;
   width: min(360px, calc(100vw - 2 * var(--cr-spacing-lg)));
