@@ -1,5 +1,6 @@
 import { Config } from '@stencil/core';
 import { reactOutputTarget } from '@stencil/react-output-target';
+import { writeEditorData } from './scripts/editor-data';
 
 export const config: Config = {
   namespace: 'cristal',
@@ -8,6 +9,9 @@ export const config: Config = {
     { type: 'dist-custom-elements', externalRuntime: false, customElementsExportBehavior: 'single-export-module' },
     { type: 'dist-hydrate-script', dir: 'hydrate' },
     { type: 'docs-json', file: '../../docs/generated/components.json' },
+    // Description standard des éléments, et autocomplétion des balises cr-* dans VS Code : publiées avec le paquet.
+    { type: 'docs-custom-elements-manifest', file: 'custom-elements.json' },
+    { type: 'docs-custom', generator: (docs) => writeEditorData(docs, __dirname) },
     reactOutputTarget({
       outDir: '../react/src/generated/',
       hydrateModule: '@cristal-ui/core/hydrate',

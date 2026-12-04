@@ -2,7 +2,7 @@
   "name": "docs",
   "private": true,
   "scripts": {
-    "build": "next build",
+    "build": "node scripts/sizes.mjs && next build",
     "dev": "next dev"
   },
   "dependencies": {
