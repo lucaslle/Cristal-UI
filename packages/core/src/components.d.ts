@@ -324,10 +324,9 @@ export namespace Components {
          */
         "loading": boolean;
         /**
-          * Hauteur : xs 30px, s 36px, m 40px, l 48px.
-          * @default 'm'
+          * Hauteur : xs 30px, s 36px, m 40px, l 48px. Sans elle, m, ou celle de la densité du conteneur (classe cr-density-*).
          */
-        "size": ButtonSize;
+        "size"?: ButtonSize;
         /**
           * Où ouvrir le lien (avec href), par exemple _blank ; rel="noopener noreferrer" est ajouté pour _blank.
          */
@@ -1017,10 +1016,9 @@ export namespace Components {
          */
         "shape": 'square' | 'round';
         /**
-          * Côté : xs 30px, s 36px, m 40px, l 48px.
-          * @default 'm'
+          * Côté : xs 30px, s 36px, m 40px, l 48px. Sans elle, m, ou celle de la densité du conteneur (classe cr-density-*).
          */
-        "size": ButtonSize1;
+        "size"?: ButtonSize1;
         /**
           * Où ouvrir le lien (avec href), par exemple _blank ; rel="noopener noreferrer" est ajouté pour _blank.
          */
@@ -1974,10 +1972,9 @@ export namespace Components {
          */
         "columns": TableColumn[];
         /**
-          * Hauteur des lignes.
-          * @default 'normal'
+          * Hauteur des lignes. Sans elle, celle du conteneur (classe cr-density-*), sinon normal ; un choix dans la barre d'outils la fixe.
          */
-        "density": TableDensity;
+        "density"?: TableDensity;
         /**
           * Titre du tableau.
          */
@@ -3663,8 +3660,7 @@ declare namespace LocalJSX {
          */
         "name"?: string;
         /**
-          * Hauteur : xs 30px, s 36px, m 40px, l 48px.
-          * @default 'm'
+          * Hauteur : xs 30px, s 36px, m 40px, l 48px. Sans elle, m, ou celle de la densité du conteneur (classe cr-density-*).
          */
         "size"?: ButtonSize;
         /**
@@ -4440,8 +4436,7 @@ declare namespace LocalJSX {
          */
         "shape"?: 'square' | 'round';
         /**
-          * Côté : xs 30px, s 36px, m 40px, l 48px.
-          * @default 'm'
+          * Côté : xs 30px, s 36px, m 40px, l 48px. Sans elle, m, ou celle de la densité du conteneur (classe cr-density-*).
          */
         "size"?: ButtonSize1;
         /**
@@ -5537,8 +5532,7 @@ declare namespace LocalJSX {
          */
         "columns"?: TableColumn[];
         /**
-          * Hauteur des lignes.
-          * @default 'normal'
+          * Hauteur des lignes. Sans elle, celle du conteneur (classe cr-density-*), sinon normal ; un choix dans la barre d'outils la fixe.
          */
         "density"?: TableDensity;
         /**

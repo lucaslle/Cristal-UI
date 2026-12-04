@@ -72,3 +72,37 @@ test('compact shows at least 20 % more table rows and fields in the window', asy
   await choose(page, 'compact');
   await expect.poll(visible).toBeGreaterThanOrEqual(Math.ceil(normal * 1.2));
 });
+
+test('a size set on a component, then a block of fields, win over the density', async ({ page }) => {
+  await choose(page, 'compact');
+  const [m, l] = await Promise.all(['--cr-control-m', '--cr-control-l'].map((name) => token(page, name)));
+  await expect.poll(() => measure(page, 'big-button', 'button.control', 'height')).toBe(l);
+  expect(await measure(page, 'sized-field', '[part~="control"]', 'height')).toBe(m);
+  expect(await measure(page, 'block-field', '[part~="control"]', 'height')).toBe(l);
+});
+
+test('the table follows its container until the person chooses a density, which stays remembered', async ({ page }) => {
+  const table = page.getByTestId('table');
+  await page.evaluate(() => localStorage.removeItem('densite-commandes'));
+  await page.reload();
+  await choose(page, 'compact');
+  await table.hover();
+  await expect(table).toHaveAttribute('data-density', 'compact');
+  await expect(table.getByRole('radio', { name: 'Compacte' })).toBeChecked();
+  await expect.poll(() => measure(page, 'table', 'tbody td', 'paddingTop')).toBe('4px');
+
+  // Masquer une colonne enregistre la disposition, sans densité : rien n'a été choisi.
+  await table.getByRole('button', { name: /Colonnes/ }).click();
+  await table.getByRole('checkbox', { name: 'Client' }).uncheck();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('densite-commandes') ?? '{}').density)).toBeUndefined();
+
+  await page.keyboard.press('Escape');
+  // Le bouton radio est masqué dans son libellé : on clique le libellé, comme la personne.
+  await table.getByText('Confortable', { exact: true }).click();
+  await expect(table).toHaveAttribute('data-density', 'comfortable');
+  await expect.poll(() => measure(page, 'table', 'tbody td', 'paddingTop')).toBe('16px');
+  await page.reload();
+  await choose(page, 'compact');
+  await expect(table).toHaveAttribute('data-density', 'comfortable');
+  await expect.poll(() => measure(page, 'table', 'tbody td', 'paddingTop')).toBe('16px');
+});

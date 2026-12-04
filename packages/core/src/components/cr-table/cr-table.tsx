@@ -1,4 +1,4 @@
-import { Build, Component, Element, Event, EventEmitter, Host, Prop, State, Watch, h } from '@stencil/core';
+import { Build, Component, Element, Event, EventEmitter, Host, Listen, Prop, State, Watch, h } from '@stencil/core';
 import { Popup, createPopup } from '../../utils/popup';
 import { SELECT_WIDTH, SelectCell, cellProps, textOf } from '../../utils/table-cells';
 import { TableColumns } from '../../utils/table-columns';
@@ -9,6 +9,7 @@ import { CHUNK, More, Rows, watchMore } from '../../utils/table-rows';
 import { t } from '../../utils/i18n';
 import { ColumnState, TableColumn, TableDensity, TableLayout, TableVariant, loadLayout, mergeState, pinOffsets, setHidden } from '../../utils/table-layout';
 import { Footer, Toolbar } from '../../utils/table-view';
+import { containerDensity, effectiveDensity, savedChoice } from '../../utils/table-density';
 
 /**
  * Tableau dont chaque utilisateur règle les colonnes : largeur, ordre, colonnes fixées et masquées, densité des lignes.
@@ -41,8 +42,8 @@ export class CrTable {
   @Prop() rows: Record<string, unknown>[] = [];
   /** Style : default, striped (lignes alternées), cards (lignes en cartes), minimal ou grid (façon tableur). */
   @Prop() variant: TableVariant = 'default';
-  /** Hauteur des lignes. */
-  @Prop({ mutable: true }) density: TableDensity = 'normal';
+  /** Hauteur des lignes. Sans elle, celle du conteneur (classe cr-density-*), sinon normal ; un choix dans la barre d'outils la fixe. */
+  @Prop({ mutable: true }) density?: TableDensity;
   /** Clé localStorage : les réglages de l'utilisateur sont retenus d'une visite à l'autre. */
   @Prop() storageKey?: string;
   /** Champ des lignes qui les identifie : sélection et cellules slot. */
@@ -69,6 +70,7 @@ export class CrTable {
   @State() scrolled = false;
   @State() active?: string;
   @State() limit = CHUNK; // lignes affichées, augmente pendant le défilement
+  @State() container = '';
 
   private cols = new TableColumns(this);
   private sortRows = sortCache();
@@ -82,6 +84,7 @@ export class CrTable {
 
   componentWillLoad() {
     this.cols.initialDensity = this.density;
+    if (Build.isBrowser) this.container = containerDensity(this.el);
     this.restore();
   }
 
@@ -91,11 +94,16 @@ export class CrTable {
     // React peut donner columns avant storageKey : on relit les réglages dès que les deux sont là.
     const saved = !this.restored && this.columns.length && Build.isBrowser ? loadLayout(this.storageKey) : undefined;
     if (saved) this.restored = true;
-    if (saved?.density) this.density = saved.density;
+    this.density = savedChoice(saved) ?? this.density;
     this.state = mergeState(this.columns, saved?.columns ?? this.state);
   }
 
   @Watch('rows') rowsChanged() { this.limit = CHUNK; }
+
+  // La classe de densité du conteneur peut changer : relue quand on approche du tableau (barre d'outils à jour).
+  @Listen('pointerover') @Listen('focusin') readContainer() { this.container = containerDensity(this.el); }
+
+  effectiveDensity = () => effectiveDensity(this.density, this.container);
 
   disconnectedCallback() {
     this.popup?.destroy();
@@ -133,10 +141,11 @@ export class CrTable {
     const m = t(this.el);
     const picked = selectionOf(this.rows, this.selected, this.rowKey);
     const naming = meta.get(visible.find((c) => meta.get(c.key)?.primary)?.key ?? visible[0]?.key);
+    const density = this.effectiveDensity();
     return (
-      <Host data-density={this.density} data-variant={this.variant}>
+      <Host data-density={density} data-density-own={this.density ? '' : undefined} data-variant={this.variant}>
         <Toolbar
-          {...{ m, label: this.label, state: this.state, labelOf: cols.labelOf, density: this.density, menuOpen: this.menuOpen }}
+          {...{ m, label: this.label, state: this.state, labelOf: cols.labelOf, density, menuOpen: this.menuOpen }}
           buttonRef={(el) => (this.menuButton = el)}
           panelRef={(el) => (this.panel = el)}
           onMenu={() => (this.popup?.isOpen() ? this.popup.close() : this.popup?.open())}
@@ -180,7 +189,7 @@ export class CrTable {
           <span ref={(el) => (cols.indicator = el)} class="drop" hidden aria-hidden="true" />
           <More shown={Math.min(this.limit, this.rows.length)} total={this.rows.length} moreRef={(el) => (this.more = el)} m={m} />
         </div>
-        <Footer state={this.state} density={this.density} sortable={this.columns.some((c) => c.sortable)} m={m} />
+        <Footer state={this.state} density={density} sortable={this.columns.some((c) => c.sortable)} m={m} />
         <p class="sr-only" role="status">
           {this.message}
         </p>

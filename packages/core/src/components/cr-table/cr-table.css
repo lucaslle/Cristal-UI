@@ -31,6 +31,11 @@
   --_table-row-padding: 4px;
 }
 
+/* Densité propre au tableau (propriété ou choix) : elle l'emporte sur celle du conteneur. */
+:host([data-density-own]) {
+  --cr-table-row-padding: var(--_table-row-padding);
+}
+
 .scroll {
   position: relative;
   max-height: var(--cr-table-max-height, none);

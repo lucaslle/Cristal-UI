@@ -31,8 +31,8 @@ export class CrIconButton {
   @Prop() label!: string;
   /** Niveau de hiérarchie visuelle ; ghost : sans fond, pour les barres d'outils. */
   @Prop({ reflect: true }) variant: IconButtonVariant = 'ghost';
-  /** Côté : xs 30px, s 36px, m 40px, l 48px. */
-  @Prop({ reflect: true }) size: ButtonSize = 'm';
+  /** Côté : xs 30px, s 36px, m 40px, l 48px. Sans elle, m, ou celle de la densité du conteneur (classe cr-density-*). */
+  @Prop({ reflect: true }) size?: ButtonSize;
   /** Coins arrondis (square) ou bouton rond (round). */
   @Prop({ reflect: true }) shape: 'square' | 'round' = 'square';
   /** Comportement dans un formulaire (sans effet avec href). */

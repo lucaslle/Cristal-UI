@@ -11,7 +11,8 @@ export interface ColumnsHost {
   columns: TableColumn[];
   storageKey?: string;
   state: ColumnState[];
-  density: TableDensity;
+  density?: TableDensity;
+  effectiveDensity(): TableDensity;
   message: string;
   crLayoutChange: EventEmitter<TableLayout>;
 }
@@ -20,7 +21,7 @@ export interface ColumnsHost {
 export class TableColumns {
   table?: HTMLTableElement;
   indicator?: HTMLElement;
-  initialDensity: TableDensity = 'normal';
+  initialDensity?: TableDensity;
   private lefts?: Map<string, number>;
   private focusKey?: string;
 
@@ -44,9 +45,10 @@ export class TableColumns {
   }
 
   changed() {
-    const layout = { columns: this.host.state, density: this.host.density };
-    saveLayout(this.host.storageKey, layout);
-    this.host.crLayoutChange.emit(layout);
+    const { density } = this.host;
+    // La densité n'est mémorisée que choisie : sans choix, le tableau suit celle de son conteneur.
+    saveLayout(this.host.storageKey, { columns: this.host.state, ...(density && { density, densityChosen: true }) } as TableLayout);
+    this.host.crLayoutChange.emit({ columns: this.host.state, density: this.host.effectiveDensity() });
   }
 
   /** Raccourcis d'en-tête ; renvoie true si la touche a été traitée. `sort` gère la touche S. */
