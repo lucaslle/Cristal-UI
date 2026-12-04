@@ -14,7 +14,7 @@ le plan et les tâches (`speckit-plan`, `speckit-tasks`) se font au moment de d�
 | 6 | [008](008-zones-etats-stylables/spec.md) | Zones et états stylables | 001 | Livrée |
 | 7 | [009](009-mode-densite/spec.md) | Mode densité | 001, 007 | Livrée |
 | 8 | [013](013-icones-internes/spec.md) | Icônes internes tirées du jeu d'icônes | PR #52, 011 | Livrée |
-| 9 | [005](005-navigation-application/spec.md) | Barre latérale, barre du haut, lien d'évitement | | Plan |
+| 9 | [005](005-navigation-application/spec.md) | Barre latérale, barre du haut, lien d'évitement | | Tâches |
 | 10 | [006](006-plage-dates-heure/spec.md) | Plage de dates et sélecteur d'heure | 001, 002 | Spec |
 | 11 | [012](012-page-nouveautes/spec.md) | Page « Nouveautés » dans la doc | | Spec |
 | 12 | [014](014-composants-texte-structure/spec.md) | Lien, séparateur, texte, bloc repliable | 007 (souple) | Spec |
