@@ -62,7 +62,7 @@
   animation: cr-alert-draw 0.5s 0.15s var(--cr-ease-out) backwards;
 }
 
-.icon :last-child {
+.icon :not(:first-child) {
   animation-delay: 0.45s;
 }
 

@@ -18,6 +18,7 @@ export const iconMinus = ['M5 12h14'];
 export const iconSearch = [circle(11, 11, 6.5), 'M20 20l-4.4-4.4'];
 export const iconMenu = ['M4 7h16', 'M4 12h16', 'M4 17h16'];
 export const iconMore = [dot(5, 12), dot(12, 12), dot(19, 12)];
+export const iconGrip = [dot(9, 6), dot(15, 6), dot(9, 12), dot(15, 12), dot(9, 18), dot(15, 18)];
 export const iconFilter = ['M4 5h16l-6 7.5V19l-4-2v-4.5z'];
 export const iconSettings = ['M4 7h4', 'M12 7h8', circle(10, 7, 2), 'M4 12h10', 'M18 12h2', circle(16, 12, 2), 'M4 17h2', 'M10 17h10', circle(8, 17, 2)];
 export const iconEdit = ['M4 20h4L19 9l-4-4L4 16z', 'M13 7l4 4'];

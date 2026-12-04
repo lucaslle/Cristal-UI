@@ -112,7 +112,7 @@ Règles pour toutes les tâches :
 - [X] T021 [P] Créer la page de doc docs/content/docs/densite.fr.mdx et densite.mdx (et l'entrée de navigation, meta.json et meta.fr.json) : principe, démonstration `density-switch.tsx` (et en/) qui bascule entre les trois niveaux sur un petit écran (filtres, tableau, boutons), règle de priorité, crans (tableau de data-model), composants concernés et non concernés, limites ; ajouter les quatre variables nouvelles aux références d'API par leurs `@prop`.
 - [X] T022 [P] Vérifier `pnpm check:lines` et `pnpm --filter @cristal-ui/core sizes`, et relire le diff : aucun nom d'employeur ni mention d'outil.
 - [X] T023 Dérouler quickstart.md de bout en bout, une suite lourde à la fois ; vérifier la page « Densité » dans le HTML produit en français et en anglais, et à l'écran si possible.
-- [ ] T024 [P] Passer la ligne 009 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
+- [X] T024 [P] Passer la ligne 009 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
 
 ---
 

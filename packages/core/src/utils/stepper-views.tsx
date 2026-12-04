@@ -1,6 +1,7 @@
 import { h } from '@stencil/core';
 import type { Messages } from './i18n';
 import { ballPosition, stepState } from './stepper';
+import { iconCheck } from '../icons/paths';
 
 interface ViewProps {
   labels: string[];
@@ -10,7 +11,7 @@ interface ViewProps {
 
 const Tick = ({ size }: { size: number }) => (
   <svg class="tick" viewBox="0 0 24 24" width={size} height={size}>
-    <path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+    <path d={iconCheck.join('')} fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
   </svg>
 );
 

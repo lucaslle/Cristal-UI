@@ -1,5 +1,6 @@
 import { Component, Element, Prop, h } from '@stencil/core';
 import { t } from '../../utils/i18n';
+import { iconCheck } from '../../icons/paths';
 
 /**
  * Étapes d'un traitement qui s'enchaînent (« Recherche », « Lecture », « Rédaction… ») :
@@ -36,7 +37,7 @@ export class CrProgressSteps {
               <span class="icon" aria-hidden="true">
                 {state === 'done' ? (
                   <svg class="tick" part="check" viewBox="0 0 24 24" width="16" height="16">
-                    <path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                    <path d={iconCheck.join('')} fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
                   </svg>
                 ) : (
                   <span class="spinner" part="spinner" />

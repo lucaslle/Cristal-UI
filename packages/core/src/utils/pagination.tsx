@@ -1,4 +1,5 @@
 import { h } from '@stencil/core';
+import { iconChevronLeft, iconChevronRight } from '../icons/paths';
 
 export type PageItem = number | 'gap';
 
@@ -19,6 +20,6 @@ export const pageHref = (template: string, page: number) => template.split('{pag
 
 export const Chevron = ({ previous }: { previous?: boolean }) => (
   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d={previous ? 'M15 6l-6 6 6 6' : 'M9 6l6 6-6 6'} />
+    <path d={previous ? iconChevronLeft.join('') : iconChevronRight.join('')} />
   </svg>
 );

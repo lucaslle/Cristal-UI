@@ -26,14 +26,18 @@ li[hidden] {
   display: none;
 }
 
-/* Séparateur dessiné en CSS, sans texte : rien à lire pour les lecteurs d'écran. */
-li + li::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-top: 1.5px solid var(--cr-color-text-muted);
-  border-right: 1.5px solid var(--cr-color-text-muted);
-  transform: rotate(45deg);
+/* Le chevron tient dans 4 px de large : la marge négative garde la place de l'ancien séparateur (6 px). */
+.separator {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-inline: -5px;
+  fill: none;
+  color: var(--cr-color-text-muted);
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 ::slotted(a) {
@@ -101,9 +105,6 @@ button:focus-visible {
 }
 
 @media (forced-colors: active) {
-  li + li::before {
-    border-color: CanvasText;
-  }
   button {
     border: 1px solid ButtonText;
   }

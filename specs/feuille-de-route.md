@@ -12,8 +12,8 @@ le plan et les tâches (`speckit-plan`, `speckit-tasks`) se font au moment de d�
 | 4 | [011](011-outillage-qualite/spec.md) | Captures d'écran, poids, autocomplétion, fichiers sous 200 lignes | 001 | Livrée |
 | 5 | [007](007-tokens-complets/spec.md) | Tokens complets et variables CSS documentées | 001, 011 | Livrée |
 | 6 | [008](008-zones-etats-stylables/spec.md) | Zones et états stylables | 001 | Livrée |
-| 7 | [009](009-mode-densite/spec.md) | Mode densité | 001, 007 | En cours |
-| 8 | [013](013-icones-internes/spec.md) | Icônes internes tirées du jeu d'icônes | PR #52, 011 | Spec |
+| 7 | [009](009-mode-densite/spec.md) | Mode densité | 001, 007 | Livrée |
+| 8 | [013](013-icones-internes/spec.md) | Icônes internes tirées du jeu d'icônes | PR #52, 011 | Tâches |
 | 9 | [005](005-navigation-application/spec.md) | Barre latérale, barre du haut, lien d'évitement | | Spec |
 | 10 | [006](006-plage-dates-heure/spec.md) | Plage de dates et sélecteur d'heure | 001, 002 | Spec |
 | 11 | [012](012-page-nouveautes/spec.md) | Page « Nouveautés » dans la doc | | Spec |

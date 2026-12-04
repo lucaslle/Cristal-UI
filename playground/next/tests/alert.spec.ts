@@ -25,10 +25,11 @@ test('inserted after load it unfolds, present at load it does not; its icon draw
   await expect(alert).toMatchAriaSnapshot('- status: "Succès : Export terminé."');
   expect(await alert.evaluate((el) => getComputedStyle(el).animationName)).toBe('cr-alert-unfold');
   expect(await page.getByTestId('alert-warning').evaluate((el) => getComputedStyle(el.shadowRoot!.querySelector('.icon path')!).animationName)).toBe('cr-alert-draw');
-  const icon = await alert.evaluate((el) => Array.from(el.shadowRoot!.querySelectorAll('.icon *'), (shape) => [shape.tagName, getComputedStyle(shape).animationName]));
+  // Le contour se trace d'abord, puis le signe (icône success du jeu : cercle, puis coche).
+  const icon = await alert.evaluate((el) => Array.from(el.shadowRoot!.querySelectorAll('.icon *'), (shape) => [getComputedStyle(shape).animationName, getComputedStyle(shape).animationDelay]));
   expect(icon).toEqual([
-    ['circle', 'cr-alert-draw'],
-    ['path', 'cr-alert-draw'],
+    ['cr-alert-draw', '0.15s'],
+    ['cr-alert-draw', '0.45s'],
   ]);
   expect(await alert.evaluate((el) => getComputedStyle(el.shadowRoot!.querySelector('.content')!).opacity)).toBe('1');
 });

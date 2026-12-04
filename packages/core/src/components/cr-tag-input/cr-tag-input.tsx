@@ -5,6 +5,7 @@ import { t } from '../../utils/i18n';
 import { FieldHeader, describedBy } from '../../utils/field';
 import { reducedMotion } from '../../utils/popup';
 import { handleInvalid, setFieldValidity } from '../../utils/validation';
+import { iconClose } from '../../icons/paths';
 
 /**
  * Saisie d'étiquettes : chaque mot validé (Entrée ou virgule) devient une pastille, retirable avec ×.
@@ -135,7 +136,7 @@ export class CrTagInput extends Mixin(fieldProps) {
                 {value}
                 <button type="button" class="remove" aria-label={m.tagRemove(value)} disabled={this.isDisabled || this.readonly} onClick={(event) => (event.stopPropagation(), this.remove(value, true))}>
                   <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-                    <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+                    <path d={iconClose.join('')} stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
                   </svg>
                 </button>
               </li>

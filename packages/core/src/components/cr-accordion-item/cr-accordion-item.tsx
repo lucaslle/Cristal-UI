@@ -2,6 +2,7 @@ import { AttachInternals, Component, Element, Event, EventEmitter, Host, Prop, S
 import { AccordionAnimation, AccordionVariant, EASE, reveal } from '../../utils/accordion';
 import { reducedMotion } from '../../utils/popup';
 import { setStates } from '../../utils/states';
+import { iconChevronDown } from '../../icons/paths';
 
 /**
  * Section d'un accordéon, à placer dans cr-accordion.
@@ -118,7 +119,7 @@ export class CrAccordionItem {
               </span>
               {variant !== 'panels' && (
                 <svg class="chevron" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-                  <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  <path d={iconChevronDown.join('')} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
                 </svg>
               )}
             </button>

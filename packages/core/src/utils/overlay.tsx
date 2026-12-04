@@ -1,4 +1,5 @@
 import { h } from '@stencil/core';
+import { iconClose } from '../icons/paths';
 
 let openOverlays = 0;
 let previousOverflow = '';
@@ -95,7 +96,7 @@ export const OverlayContent = ({ label, description, handle, onHeaderPointerDown
     </h2>
     <button class="close" part="close" type="button" aria-label={closeLabel} onClick={onCloseClick}>
       <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-        <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        <path d={iconClose.join('')} stroke="currentColor" stroke-width="2" stroke-linecap="round" />
       </svg>
     </button>
   </div>,

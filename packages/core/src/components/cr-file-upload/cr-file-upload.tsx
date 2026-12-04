@@ -6,6 +6,7 @@ import { FileList, accepts, sameFile } from '../../utils/file-upload';
 import { t } from '../../utils/i18n';
 import { handleInvalid, setFieldValidity } from '../../utils/validation';
 import { setStates } from '../../utils/states';
+import { iconUpload } from '../../icons/paths';
 
 /**
  * Dépôt de fichiers : une zone où glisser des fichiers, qui est aussi un vrai sélecteur de fichiers natif, atteignable au clavier.
@@ -125,7 +126,7 @@ export class CrFileUpload extends Mixin(fieldProps) {
         <FieldHeader id={id} label={this.label} required={this.required} hint={this.hint} error={error} animation={this.errorAnimation} />
         <div class="zone error-frame" part="zone control" data-over={this.over ? '' : undefined}>
           <svg class="icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
-            <path d="M12 16V4m0 0L7 9m5-5l5 5M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d={iconUpload.join('')} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
           <span class="prompt" aria-hidden="true">
             {m.fileDrop} <span class="browse">{m.fileBrowse}</span>

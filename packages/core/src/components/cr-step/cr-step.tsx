@@ -1,6 +1,7 @@
 import { Component, Element, Host, Prop, Watch, forceUpdate, h } from '@stencil/core';
 import { t } from '../../utils/i18n';
 import { StepperVariant, stepState } from '../../utils/stepper';
+import { iconCheck } from '../../icons/paths';
 
 /**
  * Étape d'un cr-stepper. Son contenu n'est affiché que pendant l'étape.
@@ -47,7 +48,7 @@ export class CrStep {
           <span class="marker" aria-hidden="true">
             {state === 'done' ? (
               <svg class="tick" viewBox="0 0 24 24" width="16" height="16">
-                <path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                <path d={iconCheck.join('')} fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
               </svg>
             ) : (
               index + 1

@@ -1,5 +1,6 @@
 import { h } from '@stencil/core';
 import type { JSXBase } from '@stencil/core/internal';
+import { iconMinus, iconPlus } from '../icons/paths';
 
 interface StepButtonProps {
   dir: 1 | -1;
@@ -24,7 +25,7 @@ export const StepButton = ({ dir, label, controls, atBound, hit, disabled, onSte
     onClick={() => !atBound && onStep(dir)}
   >
     <svg class="glyph" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-      <path d={dir > 0 ? 'M5 12h14M12 5v14' : 'M5 12h14'} fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+      <path d={dir > 0 ? iconPlus.join('') : iconMinus.join('')} fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
     </svg>
   </button>
 );

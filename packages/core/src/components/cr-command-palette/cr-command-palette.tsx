@@ -5,6 +5,7 @@ import { ListOption, readOptions, watchOptions } from '../../utils/listbox';
 import { releaseScroll, syncDialog } from '../../utils/overlay';
 import { firstEnabled, moveWithin, visibleIndices } from '../../utils/selection';
 import { setStates } from '../../utils/states';
+import { iconSearch } from '../../icons/paths';
 
 /** Élément qui a le focus, en descendant dans les shadow roots. */
 const focused = () => {
@@ -151,9 +152,8 @@ export class CrCommandPalette {
         onClick={(event) => event.target === this.dialog && (this.open = false)}
       >
         <div class="search">
-          <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <circle cx="10.5" cy="10.5" r="6.5" />
-            <path d="M15.5 15.5L20 20" />
+          <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d={iconSearch.join('')} />
           </svg>
           <input
             ref={(el) => (this.input = el)}

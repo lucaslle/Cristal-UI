@@ -1,6 +1,7 @@
 import { AttachInternals, Component, Element, Event, EventEmitter, Host, Prop, Watch, h } from '@stencil/core';
 import { Popup, createPopup } from '../../utils/popup';
 import { setStates } from '../../utils/states';
+import { iconChevronDown } from '../../icons/paths';
 
 /**
  * Fenêtre contextuelle : petit panneau non modal ouvert par un bouton, pour du contenu interactif (formulaire court, réglages…).
@@ -113,7 +114,7 @@ export class CrPopover {
         >
           <span>{this.label}</span>
           <svg class="chevron" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-            <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <path d={iconChevronDown.join('')} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
           </svg>
         </button>
         <div ref={(el) => (this.panel = el)} id="panel" class="popup panel" part="panel" popover="manual" role="dialog" aria-labelledby="trigger" tabindex="-1">
