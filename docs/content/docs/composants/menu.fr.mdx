@@ -40,6 +40,21 @@ La propriété `animation` choisit l'effet d'ouverture et de fermeture. Elle exi
   Si l'utilisateur a demandé à son système de réduire les animations, toutes deviennent un simple fondu. Les animations durent moins d'une demi-seconde et n'empêchent jamais d'utiliser le clavier.
 </Callout>
 
+## Déclencheur personnalisé
+
+Le slot `trigger` remplace le libellé visible du bouton, par exemple par un avatar et un nom pour la zone utilisateur d'une [barre du haut](/docs/composants/barre-du-haut). Le bouton reste nommé par `label`, ou par `accessibleLabel` (« Compte de Mia Laurent ») ; un avatar placé dans le slot est masqué aux lecteurs d'écran.
+
+```tsx
+<CrMenu label="Mia Laurent" accessibleLabel="Compte de Mia Laurent">
+  <CrAvatar slot="trigger" name="Mia Laurent" size="s" />
+  <span slot="trigger">Mia Laurent</span>
+  <option value="profil">Profil</option>
+  <option value="deconnexion">Se déconnecter</option>
+</CrMenu>
+```
+
+Dans une barre du haut de moins de 480 pixels de large, seul l'avatar reste visible dans le bouton.
+
 ## Clavier
 
 | Touche | Bouton | Menu ouvert |

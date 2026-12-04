@@ -1,9 +1,28 @@
 ---
 title: Lien d'évitement
-description: À compléter.
+description: "« Aller au contenu », visible au premier Tab, pour sauter la navigation. Balise cr-skip-link, composant React CrSkipLink."
 ---
+
+import SkipLinkBasic from '@/demos/skip-link-basic';
+
+## Exemple
+
+Placez `cr-skip-link` en premier dans la page. Il reste masqué jusqu'au premier Tab, puis apparaît en haut de l'écran ; Entrée porte le focus sur le contenu principal, d'où repart la tabulation suivante. Le contenu principal est le premier élément `main` de la page, ou celui que désigne `target` (son identifiant).
+
+<Preview>
+  <SkipLinkBasic />
+</Preview>
+
+<include>../../../demos/skip-link-basic.tsx</include>
+
+Le texte suit la langue de la page (« Aller au contenu », « Skip to content ») ; `label` le remplace, par exemple pour un second lien « Aller à la recherche ». Si la cible n'existe pas, le lien ne fait rien et un avertissement est écrit en console.
+
+## Accessibilité
+
+- Exigé par le RGAA (critère 12.7) dès qu'un bloc de navigation se répète d'une page à l'autre.
+- Le contenu atteint en deux appuis depuis le haut de la page : Tab, puis Entrée.
+- Une cible qui ne prend pas le focus reçoit `tabindex="-1"`, pour que le lecteur d'écran y lise la suite.
 
 ## API
 
 <ApiReference tag="cr-skip-link" />
-

@@ -1,9 +1,34 @@
 ---
 title: Top bar
-description: To be written.
+description: "The banner of an app: title, actions and user area, with the sidebar's Menu button. Tag cr-topbar, React component CrTopbar."
 ---
+
+import TopbarBasic from '@/demos/en/topbar-basic';
+
+## Example
+
+Write the title as it is inside `cr-topbar`, the actions in the `actions` slot (buttons, [icon buttons](/docs/composants/bouton-icone), [theme toggle](/docs/composants/bascule-theme), menus), the user area in the `user` slot. The bar stays at the top when the page scrolls.
+
+The user area is a [menu](/docs/composants/menu) whose `trigger` slot shows the avatar and the name: same keyboard, same `onCrSelect` event. Name it with `accessible-label` ("Account of Mia Laurent").
+
+<Preview>
+  <TopbarBasic />
+</Preview>
+
+<include>../../../demos/en/topbar-basic.tsx</include>
+
+## Narrow screen
+
+The title is truncated with an ellipsis without overlapping the actions; under 480 pixels wide, the user area keeps only the avatar.
+
+With `sidebar="sidebar-id"`, the top bar shows a "Menu" button at the start, under the breakpoint of that [sidebar](/docs/composants/barre-laterale): it opens its panel and announces whether it is open. It also publishes its height (`--cr-topbar-offset`): the sidebar sits below it and scrolls on its own.
+
+## Accessibility
+
+- The bar is the banner of the page (`role="banner"`): one per page.
+- The "Menu" button is named (`menu-label` renames it) and carries `aria-expanded`.
+- In the account button, the avatar is hidden from screen readers: the button is already named.
 
 ## API
 
 <ApiReference tag="cr-topbar" />
-

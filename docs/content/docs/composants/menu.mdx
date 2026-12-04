@@ -40,6 +40,21 @@ The `animation` property picks the opening and closing effect. It is also availa
   If the user has asked their system to reduce motion, every animation becomes a simple fade. Animations last less than half a second and never block keyboard use.
 </Callout>
 
+## Custom trigger
+
+The `trigger` slot replaces the visible label of the button, for instance with an avatar and a name for the user area of a [top bar](/docs/composants/barre-du-haut). The button stays named by `label`, or by `accessibleLabel` ("Account of Mia Laurent"); an avatar put in the slot is hidden from screen readers.
+
+```tsx
+<CrMenu label="Mia Laurent" accessibleLabel="Account of Mia Laurent">
+  <CrAvatar slot="trigger" name="Mia Laurent" size="s" />
+  <span slot="trigger">Mia Laurent</span>
+  <option value="profile">Profile</option>
+  <option value="sign-out">Sign out</option>
+</CrMenu>
+```
+
+In a top bar narrower than 480 pixels, only the avatar stays visible in the button.
+
 ## Keyboard
 
 | Key | Button | Open menu |

@@ -146,13 +146,31 @@ Règles pour toutes les tâches :
 
 ## Phase 8: Polish & Cross-Cutting Concerns
 
-- [ ] T025 [P] Créer playground/next/tests/frame-a11y.spec.ts : axe sur `/cadre` sans violation, déplié, replié, panneau ouvert à 375 px et menu de compte ouvert, dans les deux thèmes (SC-003, FR-023).
-- [ ] T026 [P] Doc : pages docs/content/docs/composants/barre-laterale, barre-du-haut et lien-d-evitement (.fr.mdx et .mdx, rubrique « Navigation et progression » de meta.json et meta.fr.json), avec démos (docs/demos/ et en/) et `ApiReference` ; page docs/content/docs/cadre-application(.fr).mdx avec l'exemple complet de contracts/cadre-application.md, la grille, la mémorisation du repli (cookie lu au rendu serveur) et la page courante avec `Link` de Next.js ; section « Déclencheur personnalisé » sur la page du menu.
-- [ ] T027 [P] Vérifier `pnpm check:lines`, `pnpm --filter @cristal-ui/core sizes`, et relire le diff : aucun nom d'employeur ni mention d'outil.
-- [ ] T028 Dérouler quickstart.md de bout en bout, une suite lourde à la fois : Vitest, captures (194 images d'avant inchangées), toute la suite e2e ; build de la doc, pages vérifiées en français et en anglais.
+- [X] T025 [P] Créer playground/next/tests/frame-a11y.spec.ts : axe sur `/cadre` sans violation, déplié, replié, panneau ouvert à 375 px et menu de compte ouvert, dans les deux thèmes (SC-003, FR-023).
+- [X] T026 [P] Doc : pages docs/content/docs/composants/barre-laterale, barre-du-haut et lien-d-evitement (.fr.mdx et .mdx, rubrique « Navigation et progression » de meta.json et meta.fr.json), avec démos (docs/demos/ et en/) et `ApiReference` ; page docs/content/docs/cadre-application(.fr).mdx avec l'exemple complet de contracts/cadre-application.md, la grille, la mémorisation du repli (cookie lu au rendu serveur) et la page courante avec `Link` de Next.js ; section « Déclencheur personnalisé » sur la page du menu.
+- [X] T027 [P] Vérifier `pnpm check:lines`, `pnpm --filter @cristal-ui/core sizes`, et relire le diff : aucun nom d'employeur ni mention d'outil.
+- [X] T028 Dérouler quickstart.md de bout en bout, une suite lourde à la fois : Vitest, captures (194 images d'avant inchangées), toute la suite e2e ; build de la doc, pages vérifiées en français et en anglais.
 - [ ] T029 [P] Passer la ligne 005 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
 
 ---
+
+## Écarts constatés pendant l'implémentation
+
+- **Rendu serveur** : les enveloppes React n'écrivent côté serveur que les balises et leurs attributs, sans shadow DOM ; les composants se dessinent au chargement. « Dès le rendu serveur » (plan, SC-005) devient « dès le premier rendu du composant » : groupe courant ouvert et barre sans largeur à 375 px sont vérifiés au moment où le composant reçoit la classe `hydrated` (`tests/first-render.ts`), sans changement ensuite. Le saut de mise en page au chargement d'un composant existe sur toutes les pages (0,45 sur `/densite`), il n'est pas propre à cette spec.
+- **Ordre** : la page `/cadre` utilisant le lien d'évitement et la barre du haut, l'US2, le panneau de l'US3 et une première barre du haut ont été écrits avant le premier build ; chaque story garde son fichier de test. US1 à US3 sont dans un même commit (cr-sidebar porte les deux).
+- **Règles écrites dans le rendu** : une feuille de composant (adoptée) passe après un élément `<style>` du shadow DOM dans la cascade ; les règles du seuil et du repli sont donc plus spécifiques (`:host(cr-sidebar)`, `.bar .menu`). Elles sont dans `cr-sidebar/sidebar-rules.ts`.
+- **Dialog** : l'événement `close` arrive après coup ; celui du passage du mode « barre » au mode modal est ignoré quand le dialog est déjà rouvert. Le dialog n'est annoncé comme fenêtre qu'en panneau (`role="presentation"` sinon). Un bouton Fermer est ajouté dans le panneau, pour qui ne peut ni appuyer sur Échap ni toucher à côté.
+- **Focus dans le panneau** : Chromium ne fait pas boucler la tabulation dans un dialog modal natif ; après le dernier élément, elle sort vers le navigateur, comme pour `cr-drawer`. Le test vérifie qu'elle n'atteint jamais la page derrière.
+- **Infobulle et panneau flottant** : l'API Popover native (couche supérieure, jamais rognée par la barre qui défile), placés à côté de la rubrique ; `createPopup` place sous l'ancre. Échap masque l'infobulle sur toute la page (WCAG 1.4.13), même quand le focus est ailleurs. L'initiale d'une rubrique sans icône passe bien par `::slotted(a)::before` dans Chromium.
+- **Barre du haut** : elle publie sa hauteur dans `--cr-topbar-offset` sur la racine (ResizeObserver), lue par la barre latérale pour se placer dessous ; `--cr-topbar-height` reste sa hauteur minimale réglable.
+- **Groupes repliés** : replier la barre ferme les groupes ; la déplier rouvre celui de la page courante.
+- **Zone utilisateur (WCAG 2.5.3)** : axe signalait `label-content-name-mismatch` sur le bouton du compte, à cause des initiales de l'avatar comptées comme texte visible. `cr-avatar` dessine désormais ses initiales en contenu généré (`::before`) : même rendu (captures identiques), même nom (`role="img"`, `aria-label`). `avatar.spec.ts` lit les initiales dessinées au lieu du texte. `cr-menu` masque aussi l'avatar du slot `trigger` aux lecteurs d'écran.
+- **Suite complète** : 706 tests e2e sur 708 au premier passage. Les deux échecs (`tokens-shapes.spec.ts`, clair et sombre) venaient du libellé de secours de `cr-menu`, présent dans le shadow DOM mais non affiché quand le slot `trigger` est rempli (style calculé vide). `cr-menu` rend désormais soit le slot, soit le libellé ; ce fichier, le menu, la barre du haut et l'audit repassent (35 sur 35).
+- **`extraCurrents`** au lieu de `firstCurrent` (T003) : la fonction rend directement les liens à nettoyer.
+- **Doc** : les pages existent dès le premier build (le générateur d'autocomplétion exige une page avec `ApiReference` par composant), complétées en fin de spec. La page du fil d'Ariane disait ses séparateurs dessinés en CSS ; corrigé (chevrons du jeu depuis la spec 013).
+- **Captures** : les captures ouvertes de la palette, de la modale, du panneau et des notifications ont été régénérées : derrière leur fond assombri apparaissent désormais les nouveaux cadres de la page des captures ; les fenêtres elles-mêmes ne changent pas.
+- **Seuils de poids** : ajoutés en fin de spec, une fois le repli écrit, plutôt qu'à chaque story.
+- **Build local du playground** : en mode compile (`next build --experimental-build-mode=compile`), comme pour la spec 013.
 
 ## Dependencies & Execution Order
 

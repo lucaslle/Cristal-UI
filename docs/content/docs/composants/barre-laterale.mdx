@@ -1,11 +1,47 @@
 ---
 title: Sidebar
-description: To be written.
+description: "The sections of an app: links, collapsible groups, current page, panel on mobile and collapse to icons. Tags cr-sidebar and cr-sidebar-group, React components CrSidebar and CrSidebarGroup."
 ---
+
+import SidebarBasic from '@/demos/en/sidebar-basic';
+
+## Example
+
+Write the sections as they are inside `cr-sidebar`: `<a href>` links (or your router's `Link`, which renders an `<a>`), with an icon as first child. Sub-sections go in a `cr-sidebar-group`, its icon in the `icon` slot. The links stay yours: Ctrl/Cmd+click, middle click and "Open in new tab" are the browser's own.
+
+Mark the current page with `aria-current="page"` on its link: it is announced, highlighted by a background, a bar on the start edge and a bolder weight, and its group is open from the first paint. If several links carry it, only the first keeps it (console warning).
+
+<Preview>
+  <SidebarBasic />
+</Preview>
+
+<include>../../../demos/en/sidebar-basic.tsx</include>
+
+## On mobile
+
+Under `breakpoint` (768 pixels by default), the sidebar takes no room and opens as a modal panel from the start edge, like the [drawer](/docs/composants/drawer): inert page, Escape, click outside, focus back to the button that opened it. Choosing a section closes it, and so does a screen that gets wide again.
+
+The "Menu" button is the [top bar](/docs/composants/barre-du-haut)'s (`sidebar="sidebar-id"`). Without a top bar, a button of the page calls `toggle()` on the sidebar.
+
+## Collapse to icons
+
+Above the breakpoint, the button at the bottom collapses the sidebar into a column of icons (`collapsed`). Each section keeps its name for screen readers and shows it in a tooltip on hover and focus; a section without an icon shows its initial; a group opens in a floating panel, closed by Escape.
+
+The `crCollapse` event gives the new state on each change: keep it (cookie, preferences) and give it back to `collapsed` on load, so the sidebar shows collapsed straight away.
+
+<Callout>
+  If the user asked their system to reduce motion, collapsing, the group chevron and the panel change without movement.
+</Callout>
+
+## Accessibility
+
+- The sidebar is a navigation region (`nav`) named "Main navigation" (`label` renames it).
+- The current page is announced by `aria-current="page"`, and visible without colour.
+- Each group header is a button that announces "expanded" or "collapsed". Tab goes through sections and headers in display order; Enter and Space open and close a group.
+- The tooltip of the collapsed sidebar hides with Escape, even when the focus is elsewhere.
 
 ## API
 
 <ApiReference tag="cr-sidebar" />
 
 <ApiReference tag="cr-sidebar-group" />
-

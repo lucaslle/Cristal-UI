@@ -56,6 +56,8 @@ export class CrMenu {
 
   componentWillLoad() {
     this.items = readOptions(this.el);
+    // Dans le bouton, l'avatar répéterait le nom (et ses initiales) : le bouton est déjà nommé par label.
+    this.el.querySelectorAll(':scope > cr-avatar[slot="trigger"]').forEach((avatar) => avatar.setAttribute('aria-hidden', 'true'));
   }
 
   componentDidRender() {
@@ -144,9 +146,7 @@ export class CrMenu {
         onKeyDown={this.onTriggerKeyDown}
         onKeyUp={(event: KeyboardEvent) => event.key === ' ' && event.preventDefault()}
       >
-        <slot name="trigger">
-          <span>{this.label}</span>
-        </slot>
+        {custom ? <slot name="trigger" /> : <span>{this.label}</span>}
         <svg class="chevron" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
           <path d={iconChevronDown.join('')} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
         </svg>

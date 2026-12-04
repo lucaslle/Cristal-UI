@@ -1,9 +1,28 @@
 ---
 title: Skip link
-description: To be written.
+description: "\"Skip to content\", visible on the first Tab, to skip the navigation. Tag cr-skip-link, React component CrSkipLink."
 ---
+
+import SkipLinkBasic from '@/demos/en/skip-link-basic';
+
+## Example
+
+Put `cr-skip-link` first in the page. It stays hidden until the first Tab, then shows at the top of the screen; Enter moves the focus to the main content, where the next Tab starts from. The main content is the first `main` element of the page, or the one `target` points to (its id).
+
+<Preview>
+  <SkipLinkBasic />
+</Preview>
+
+<include>../../../demos/en/skip-link-basic.tsx</include>
+
+The text follows the page language ("Skip to content", "Aller au contenu"); `label` replaces it, for instance for a second "Skip to search" link. If the target does not exist, the link does nothing and a warning is written to the console.
+
+## Accessibility
+
+- Required by WCAG (2.4.1, Bypass Blocks) as soon as a navigation block repeats from page to page.
+- The content is reached in two key presses from the top of the page: Tab, then Enter.
+- A target that cannot take focus gets `tabindex="-1"`, so the screen reader reads on from there.
 
 ## API
 
 <ApiReference tag="cr-skip-link" />
-

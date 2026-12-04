@@ -60,7 +60,7 @@ export class CrAvatar {
     const label = this.status ? `${name}, ${t(this.el).avatarStatus[this.status]}` : name;
     return (
       <span class="avatar" part="avatar" role="img" aria-label={label} style={{ '--cr-avatar-shift': String(hueShift(name)) }}>
-        {this.src && !this.failed ? <img class="image" part="image" src={this.src} alt="" onError={() => (this.failed = true)} /> : <span class="initials">{initials(name)}</span>}
+        {this.src && !this.failed ? <img class="image" part="image" src={this.src} alt="" onError={() => (this.failed = true)} /> : <span class="initials" data-initials={initials(name)} />}
         {this.status && (
           <svg class="status" part="status" data-status={this.status} viewBox="0 0 12 12" aria-hidden="true">
             <circle cx="6" cy="6" r={this.status === 'offline' ? 4.5 : 6} />
