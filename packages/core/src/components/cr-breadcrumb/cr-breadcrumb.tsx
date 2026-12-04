@@ -1,5 +1,13 @@
 import { Build, Component, Element, Prop, State, h } from '@stencil/core';
 import { t } from '../../utils/i18n';
+import { iconChevronRight } from '../../icons/paths';
+
+/** Séparateur décoratif : le chevron du jeu, ignoré par les lecteurs d'écran. */
+const Separator = () => (
+  <svg class="separator" viewBox="0 0 24 24" aria-hidden="true">
+    <path d={iconChevronRight.join('')} />
+  </svg>
+);
 
 /**
  * Fil d'Ariane : le chemin jusqu'à la page courante. Les niveaux sont les enfants, écrits tels quels :
@@ -69,12 +77,14 @@ export class CrBreadcrumb {
           {this.items.map((_, index) => [
             index === 1 && collapsed && (
               <li class="more">
+                <Separator />
                 <button type="button" part="more" aria-expanded="false" aria-label={m.breadcrumbMore(count - tail - 1)} onClick={this.expand}>
                   …
                 </button>
               </li>
             ),
             <li key={index} class={{ revealed: foldable && this.expanded && folded(index) }} hidden={collapsed && folded(index)} style={{ '--i': String(index - 1) }}>
+              {index > 0 && <Separator />}
               <slot name={`item-${index}`} />
             </li>,
           ])}

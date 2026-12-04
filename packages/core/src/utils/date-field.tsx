@@ -2,6 +2,7 @@ import { h } from '@stencil/core';
 import { watchAffixes } from './affix';
 import { createPopup } from './popup';
 import { Affix } from './field';
+import { iconCalendar } from '../icons/paths';
 
 interface DateBoxProps {
   inputRef: (el: HTMLInputElement) => void;
@@ -57,9 +58,8 @@ export const DateBox = (props: DateBoxProps) => (
       disabled={props.disabled || props.readonly}
       onClick={props.onToggle}
     >
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <rect x="4" y="5" width="16" height="15" rx="2" />
-        <path d="M4 10h16M9 3v4M15 3v4" />
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d={iconCalendar.join('')} />
       </svg>
     </button>
   </div>

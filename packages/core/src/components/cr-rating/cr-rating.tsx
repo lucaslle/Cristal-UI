@@ -4,13 +4,13 @@ import { fieldProps } from '../../utils/field-props';
 import { FieldText, RequiredMark, describedBy } from '../../utils/field';
 import { t } from '../../utils/i18n';
 import { handleInvalid, setFieldValidity } from '../../utils/validation';
+import { iconStar } from '../../icons/paths';
 
-const STAR = 'M12 3.2l2.7 5.5 6 .9-4.4 4.3 1 6-5.3-2.8-5.4 2.8 1-6-4.3-4.3 6-.9z';
 const WAVE_MS = 60;
 
 const Star = ({ index }: { index: number }) => (
   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style={{ '--i': String(index) }}>
-    <path d={STAR} stroke-linejoin="round" />
+    <path d={iconStar.join('')} stroke-linejoin="round" />
   </svg>
 );
 
