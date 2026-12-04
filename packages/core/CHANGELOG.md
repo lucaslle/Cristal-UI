@@ -1,5 +1,151 @@
 # @cristal-ui/core
 
+## 0.2.0
+
+### Minor Changes
+
+- eccb60a: Champs de formulaire : les 16 champs se règlent de la même façon (voir la page « Formulaires » de la doc).
+
+  - Mêmes réglages partout : `hint`, `error`, `required`, `disabled`, `readonly`, `name`, `size` et `errorAnimation`. L'aide, l'erreur et la marque obligatoire sont reliées au champ et annoncées ; un message `error` posé par le code rend maintenant le formulaire invalide.
+  - `size` (`s`, `m`, `l`) aligne un champ sur un bouton de même taille ; la variable `--cr-field-height` posée sur un conteneur règle tout un formulaire. Sans taille, l'aspect ne change pas, sauf la ligne de la case à cocher et de l'interrupteur, qui fait au moins 24 px de haut.
+  - `crInput` (modification en cours) et `crChange` (valeur validée) sur tous les champs, avec le `detail` déjà émis par chacun.
+  - Zones stylables communes `label`, `control`, `hint` et `error`.
+  - Lecture seule sur tous les champs : atteignable au clavier, valeur envoyée, hors validation.
+  - Slots `start` et `end` dans la bordure du champ texte, de la zone de texte, de la liste déroulante, du sélecteur de date et de la recherche.
+
+  `@cristal-ui/core` est désormais compilé en ES2022 : navigateurs à jour (Chrome, Edge, Firefox, Safari 16 ou plus).
+
+- 32f4509: Champ générique, groupe de champs et récapitulatif des erreurs.
+
+  - `cr-field` habille un contrôle natif ou d'une autre bibliothèque avec le libellé, l'aide, l'erreur et la marque obligatoire des 16 champs, reliés au contrôle pour les lecteurs d'écran ; un contrôle natif suit la validation de Cristal.
+  - `cr-fieldset` regroupe des champs sous un titre annoncé, avec une aide, une erreur commune et la marque obligatoire ; désactivé, il désactive tous les champs qu'il contient.
+  - `cr-error-summary`, placé dans un formulaire, liste les erreurs à l'envoi refusé avec un lien vers chaque champ et prend le focus ; `show()` présente les erreurs renvoyées par le serveur.
+  - Les 16 champs exposent `validity` et `validationMessage` en lecture, comme les champs natifs.
+
+  Generic field, field group and error summary.
+
+  - `cr-field` wraps a native or third-party control with the label, hint, error and required mark of the 16 fields, linked to the control for screen readers; a native control follows Cristal's validation.
+  - `cr-fieldset` groups fields under an announced title, with a hint, a shared error and the required mark; when disabled, it disables every field it contains.
+  - `cr-error-summary`, placed in a form, lists the errors when a submission is refused, with a link to each field, and takes focus; `show()` presents errors returned by the server.
+  - The 16 fields expose `validity` and `validationMessage` as read-only, like native fields.
+
+- 45e87be: Icônes : 39 icônes SVG au trait, une par composant React (`CrIconSearch`, `CrIconClose`…) et en éléments HTML (`cr-icon-search`… via `defineIcons()`). `size` en pixels ou en longueur CSS (sinon `--cr-icon-size`, 24 px par défaut), `color` (sinon la couleur du texte), `label` pour une icône porteuse de sens. Les icônes sont aussi exportées par `@cristal-ui/react/ssr`.
+- 2ebd563: Mode densité.
+
+  - Trois classes, `cr-density-compact`, `cr-density-normal` et `cr-density-comfortable`, livrées avec les tokens : posée sur un conteneur, une classe resserre ou aère d'un cran les champs, boutons, options, lignes de tableau et marges des cartes, modales, tiroirs, alertes, accordéons et fenêtres contextuelles qu'il contient. La plus proche l'emporte ; une taille précisée sur un composant l'emporte sur la densité.
+  - Nouvelles variables : `--cr-option-height`, `--cr-palette-option-height`, `--cr-pagination-height`, `--cr-accordion-padding`.
+  - Le tableau sans `density` prend la densité de son conteneur ; une densité n'est plus mémorisée qu'après un choix dans la barre d'outils.
+
+  Density mode.
+
+  - Three classes, `cr-density-compact`, `cr-density-normal` and `cr-density-comfortable`, shipped with the tokens: set on a container, a class tightens or loosens by one step the fields, buttons, options, table rows and the padding of cards, dialogs, drawers, alerts, accordions and popovers it contains. The nearest one wins; a size set on a component wins over the density.
+  - New variables: `--cr-option-height`, `--cr-palette-option-height`, `--cr-pagination-height`, `--cr-accordion-padding`.
+  - A table without `density` takes its container's density; a density is only remembered after a choice in the toolbar.
+
+- f84e887: Notifications et confirmation appelables depuis le code.
+
+  - `toast({ heading, message, variant, duration, action })` affiche une notification en un appel, sans zone à poser ni état à tenir, et renvoie `{ close(), closed }`. Trois au plus sont visibles ; les erreurs et les notifications avec action restent jusqu'à leur fermeture.
+  - `ask({ question, description, confirmLabel, cancelLabel })` ouvre une modale de confirmation et répond `true` ou `false` ; le focus revient où il était.
+  - `cr-alert` : emplacement `action`, annoncé aux lecteurs d'écran, et raison de la fermeture dans le `detail` de `crClose` (`timeout`, `dismiss`, `code`).
+  - `cr-dialog` : propriétés `alert` (annoncée comme une demande de confirmation) et `description`.
+  - `cr-toaster` : repère « Notifications », et passe au-dessus d'une modale ouverte.
+
+  Notifications and confirmation callable from code.
+
+  - `toast({ heading, message, variant, duration, action })` shows a notification in one call, with no region to place and no state to keep, and returns `{ close(), closed }`. At most three are visible; errors and notifications with an action stay until they are closed.
+  - `ask({ question, description, confirmLabel, cancelLabel })` opens a confirmation dialog and answers `true` or `false`; focus goes back where it was.
+  - `cr-alert`: `action` slot, announced to screen readers, and the reason for closing in the `detail` of `crClose` (`timeout`, `dismiss`, `code`).
+  - `cr-dialog`: `alert` (announced as a confirmation request) and `description` properties.
+  - `cr-toaster`: "Notifications" landmark, and shows above an open modal.
+
+- 1e23d07: Autocomplétion dans l'éditeur et poids des composants.
+
+  - Le paquet contient `custom-elements.json`, la description standard des éléments (balises, attributs, valeurs, événements, zones stylables, variables CSS), déclarée par le champ `customElements`.
+  - Il contient aussi `vscode-data.json` : avec `"html.customData": ["./node_modules/@cristal-ui/core/vscode-data.json"]` dans `.vscode/settings.json`, VS Code propose les balises `cr-*`, leurs attributs et leurs valeurs, avec un lien vers la documentation, en HTML, en Vue et dans les templates Angular.
+  - La documentation indique le poids compressé de chaque composant.
+
+  Editor autocompletion and component sizes.
+
+  - The package contains `custom-elements.json`, the standard description of the elements (tags, attributes, values, events, styling parts, CSS variables), declared by the `customElements` field.
+  - It also contains `vscode-data.json`: with `"html.customData": ["./node_modules/@cristal-ui/core/vscode-data.json"]` in `.vscode/settings.json`, VS Code suggests the `cr-*` tags, their attributes and their values, with a link to the documentation, in HTML, Vue and Angular templates.
+  - The documentation gives the compressed size of each component.
+
+- d616235: Tokens complets et variables CSS documentées, sans changement de rendu par défaut.
+
+  - Nouveaux tokens : rayons `--cr-radius-s` et `--cr-radius-pill`, ombres `--cr-shadow-s` et `--cr-shadow-l`, empilement `--cr-z-tooltip` et `--cr-z-toast`, durées `--cr-duration-*` et courbes `--cr-ease-*`, tailles `--cr-font-size-xs` et `--cr-font-size-xl`, hauteurs de ligne `--cr-line-height-*`, couleur `--cr-color-warning`.
+  - Les formes pilule, les ombres portées, les transitions standard et les tailles de texte des composants suivent ces tokens.
+  - Les champs, le bouton, le bouton-icône, la carte, la modale, le tiroir, les menus et fenêtres contextuelles, l'infobulle, l'alerte, la pastille et le tableau exposent des variables de fond, bordure, rayon et marge intérieure, réglables aussi depuis un conteneur.
+  - La référence d'API de chaque composant a une section « Variables CSS ».
+
+  Complete tokens and documented CSS variables, with no change to the default rendering.
+
+  - New tokens: radii `--cr-radius-s` and `--cr-radius-pill`, shadows `--cr-shadow-s` and `--cr-shadow-l`, stacking `--cr-z-tooltip` and `--cr-z-toast`, durations `--cr-duration-*` and easings `--cr-ease-*`, font sizes `--cr-font-size-xs` and `--cr-font-size-xl`, line heights `--cr-line-height-*`, colour `--cr-color-warning`.
+  - The components' pill shapes, drop shadows, standard transitions and text sizes follow these tokens.
+  - Fields, button, icon button, card, dialog, drawer, menu and popover panels, tooltip, alert, badge and table expose background, border, radius and padding variables, which can also be set on a container.
+  - Each component's API reference has a "CSS variables" section.
+
+- c25b8ff: Zones et états stylables.
+
+  - États ciblables depuis la page avec `:state()` : `invalid`, `user-invalid`, `required`, `disabled`, `readonly` et `empty` sur les 16 champs ; `checked` et `indeterminate` sur la case à cocher et l'interrupteur ; `open` sur la liste déroulante, le sélecteur de date, le menu, la fenêtre contextuelle, la carte au survol, la modale, le tiroir, la palette de commandes et l'élément d'accordéon ; `disabled`, `loading` et `pressed` sur les boutons ; `drag-over` sur le dépôt de fichiers et `dragging` sur la grille déplaçable.
+  - Nouvelles zones (`::part()`) : barre d'outils, titre, en-têtes, lignes, cellules, statuts, pied et sélection du tableau ; grille, cases et empreinte de la grille déplaçable ; chiffres et marqueur du nombre animé ; liste, étapes, coche et indicateur des étapes de traitement.
+  - La référence d'API de chaque composant liste ses états.
+
+  Stylable parts and states.
+
+  - States targetable from the page with `:state()`: `invalid`, `user-invalid`, `required`, `disabled`, `readonly` and `empty` on the 16 fields; `checked` and `indeterminate` on checkbox and switch; `open` on select, date picker, menu, popover, hover card, dialog, drawer, command palette and accordion item; `disabled`, `loading` and `pressed` on buttons; `drag-over` on file upload and `dragging` on the draggable grid.
+  - New parts (`::part()`): toolbar, title, headers, rows, cells, statuses, footer and selection of the table; grid, slots and placeholder of the draggable grid; digits and trend marker of the animated number; list, steps, check and spinner of the processing steps.
+  - Each component's API reference lists its states.
+
+### Patch Changes
+
+- e81a948: Champs de formulaire : réinitialisation et restauration fiables.
+
+  - La recherche revient à sa valeur de départ quand le formulaire est réinitialisé, et se désactive avec son groupe de champs (`fieldset disabled`).
+  - Les 16 champs se réactivent quand leur groupe de champs est réactivé (ils restaient désactivés).
+  - La valeur de départ suit la même règle sur les 16 champs : la dernière valeur posée par la page, jamais une saisie. La réinitialisation y revient, efface les erreurs automatiques et les indications de saisie, et n'émet aucun événement ; le code à usage unique revient à sa valeur de départ au lieu de se vider.
+  - Au retour par l'historique, 13 champs retrouvent la valeur saisie, comme des champs natifs. La carte bancaire, le code à usage unique, le mot de passe et les fichiers ne sont jamais confiés au navigateur. En React, un champ qui reçoit `value` ou `checked` suit la page.
+
+  Form fields: reliable reset and restore.
+
+  - The search field goes back to its default value when the form is reset, and is disabled with its field group (`fieldset disabled`).
+  - The 16 fields are enabled again when their field group is enabled again (they used to stay disabled).
+  - The default value follows the same rule on the 16 fields: the last value set by the page, never something typed. A reset goes back to it, clears automatic errors and typing hints, and emits no event; the one-time code goes back to its default value instead of emptying.
+  - When coming back through history, 13 fields get back what was typed, like native fields. The card, the one-time code, the password and the files are never handed to the browser. In React, a field that receives `value` or `checked` follows the page.
+
+- 7f454eb: Icônes des composants tirées du jeu d'icônes.
+
+  - Les chevrons, croix et coches des composants viennent du jeu d'icônes : même dessin, dessiné à un seul endroit, sans poids de plus.
+  - Nouvelle icône `grip` (`CrIconGrip`, `cr-icon-grip`) : la poignée de déplacement du tiroir et des tuiles de grille.
+  - Changements visibles, pour un seul dessin par idée :
+    - recherches récentes : l'horloge du jeu, cercle tracé en deux arcs (quelques pixels d'anticrénelage) ;
+    - palette de commandes : la loupe du jeu, décalée d'un demi-pixel ;
+    - sélecteur de date : le calendrier du jeu, cadre d'un pixel plus haut, anneaux plus écartés ;
+    - bloc de code : l'icône « copier » du jeu, feuilles un peu plus petites ;
+    - dépôt de fichiers : la flèche du jeu au-dessus d'un trait, au lieu d'un plateau ;
+    - notation : l'étoile du jeu, un peu plus petite ;
+    - alerte : les pictogrammes du jeu, cercle un peu plus petit, signes redessinés ; ils se tracent toujours, contour puis signe ;
+    - fil d'Ariane : le séparateur est le chevron du jeu, à la place d'un angle de bordures ;
+    - tiroir et tuile de grille : la poignée du jeu, points un peu plus gros, identique dans les deux.
+
+  Component icons taken from the icon set.
+
+  - The chevrons, crosses and checkmarks of the components come from the icon set: same drawing, drawn in one place, no extra weight.
+  - New `grip` icon (`CrIconGrip`, `cr-icon-grip`): the drag handle of the drawer and grid tiles.
+  - Visible changes, for one drawing per idea:
+    - recent searches: the set's clock, its circle drawn as two arcs (a few anti-aliasing pixels);
+    - command palette: the set's magnifier, shifted by half a pixel;
+    - date picker: the set's calendar, frame one pixel taller, rings further apart;
+    - code block: the set's copy icon, slightly smaller sheets;
+    - file upload: the set's arrow above a line, instead of a tray;
+    - rating: the set's star, slightly smaller;
+    - alert: the set's pictograms, slightly smaller circle, redrawn signs; they still draw themselves, outline then sign;
+    - breadcrumb: the separator is the set's chevron, instead of a bordered corner;
+    - drawer and grid tile: the set's handle, slightly bigger dots, identical in both.
+
+- Updated dependencies [2ebd563]
+- Updated dependencies [d616235]
+  - @cristal-ui/tokens@0.2.0
+
 ## 0.1.1
 
 ### Patch Changes
