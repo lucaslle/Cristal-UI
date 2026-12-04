@@ -12,7 +12,7 @@ import { nextTyped } from '../../utils/selection';
  */
 @Component({
   tag: 'cr-menu',
-  styleUrls: ['../../global/popup.css', 'cr-menu.css'],
+  styleUrls: ['../../global/popup.css', '../../global/popup-animations.css', '../../global/popup-keyframes.css', 'cr-menu.css'],
   shadow: { delegatesFocus: true },
 })
 export class CrMenu {

@@ -1,0 +1,85 @@
+/* Poignée de largeur, à droite de chaque en-tête. */
+.handle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 8px;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.handle::after {
+  content: '';
+  position: absolute;
+  top: 25%;
+  bottom: 25%;
+  right: 3px;
+  width: 2px;
+  background: var(--cr-color-disabled);
+  border-radius: 1px;
+  transition: background 0.15s;
+}
+
+.handle:hover::after {
+  background: var(--cr-color-primary-indicator);
+}
+
+/* La colonne attrapée vole au-dessus des autres. */
+.flying {
+  position: relative;
+  z-index: 4;
+  background: var(--cr-color-surface);
+  box-shadow: 0 0 0 1px var(--cr-color-primary-indicator), var(--cr-shadow-m);
+  cursor: grabbing;
+}
+
+th.flying {
+  color: var(--cr-color-primary-text);
+}
+
+.drop {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 5;
+  width: 3px;
+  margin-left: -1px;
+  background: var(--cr-color-primary-indicator);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.drop[hidden] {
+  display: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  th,
+  td,
+  .pinned-last {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  tbody tr.selected td {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+
+  .flying,
+  .drop {
+    outline: 2px solid Highlight;
+  }
+}

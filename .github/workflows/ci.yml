@@ -5,6 +5,12 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+  # Rapport des poids en commentaire de la PR, et mesures du dernier passage sur main.
+  pull-requests: write
+  actions: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -16,7 +22,53 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm check:lines
       - run: pnpm test
       - run: pnpm build
+      - name: Poids des composants
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" = pull_request ]; then
+            run=$(gh run list --workflow ci.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+            if [ -n "$run" ]; then gh run download "$run" --name sizes --dir main-sizes || true; fi
+          fi
+          pnpm --filter @cristal-ui/core sizes --json "$PWD/sizes.json" --report "$PWD/sizes.md" --baseline "$PWD/main-sizes/sizes.json"
+      - name: Rapport des poids
+        if: always() && hashFiles('sizes.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat sizes.md >> "$GITHUB_STEP_SUMMARY"
+          if [ "${{ github.event_name }}" = pull_request ]; then
+            gh pr comment ${{ github.event.pull_request.number }} --edit-last --create-if-none --body-file sizes.md || echo "Commentaire impossible (PR venue d'un fork ?) : le rapport reste dans le résumé du job."
+          fi
+      - if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sizes
+          path: sizes.json
       - run: pnpm --filter playground-next exec playwright install --with-deps chromium
       - run: pnpm --filter playground-next test:e2e
+
+  # Captures d'écran : produites et comparées dans le conteneur Playwright, le même que playground/next/scripts/visual.sh.
+  visual:
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.0-noble
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @cristal-ui/tokens --filter @cristal-ui/core --filter @cristal-ui/react --filter playground-next build
+      - run: pnpm --filter playground-next test:visual
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: captures-differences
+          path: playground/next/test-results

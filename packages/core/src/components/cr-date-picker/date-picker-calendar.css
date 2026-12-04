@@ -1,0 +1,127 @@
+/* Le mois qui arrive glisse dans une fenêtre qui le découpe. */
+.days {
+  overflow: hidden;
+}
+
+.grid {
+  border-collapse: separate;
+  border-spacing: 2px;
+}
+
+.grid[data-direction] {
+  animation: cr-date-slide 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.grid[data-direction='prev'] {
+  --cr-date-from: -100%;
+}
+
+th {
+  height: var(--cr-control-xs);
+  padding: 0;
+  font-size: var(--cr-font-size-s);
+  font-weight: var(--cr-font-weight-medium);
+  color: var(--cr-color-text-muted);
+}
+
+td {
+  padding: 0;
+}
+
+.day {
+  position: relative;
+  width: var(--cr-control-m);
+  height: var(--cr-control-m);
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  color: var(--cr-color-text);
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.day:hover:not(:disabled) {
+  background: var(--cr-color-primary-subtle);
+}
+
+/* Aujourd'hui : un point sous le chiffre, pas seulement une couleur. */
+.day[aria-current='date']::after {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  left: calc(50% - 2px);
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.day:disabled {
+  color: var(--cr-color-on-disabled);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+[aria-selected='true'] .day {
+  font-weight: var(--cr-font-weight-bold);
+  color: var(--cr-color-on-primary);
+  background: var(--cr-color-primary);
+  animation: cr-date-pop 0.4s var(--cr-date-spring);
+}
+
+@keyframes cr-date-in {
+  from {
+    transform: scale(0.2);
+  }
+}
+
+@keyframes cr-date-out {
+  to {
+    transform: scale(0);
+  }
+}
+
+@keyframes cr-date-slide {
+  from {
+    transform: translateX(var(--cr-date-from, 100%));
+  }
+}
+
+@keyframes cr-date-pop {
+  from {
+    transform: scale(0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calendar[data-state],
+  .grid[data-direction],
+  [aria-selected='true'] .day {
+    animation: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .calendar {
+    border-color: CanvasText;
+  }
+  [aria-selected='true'] .day {
+    forced-color-adjust: none;
+    color: HighlightText;
+    background: Highlight;
+  }
+  .day:disabled,
+  .nav[aria-disabled='true'] {
+    color: GrayText;
+  }
+}
+
+/* Le champ de texte et ses contenus start / end occupent la place à gauche du bouton calendrier. */
+.box .affixed {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}

@@ -62,3 +62,21 @@ Components emit events prefixed with `cr`. In React, listen to them with `onCrâ€
 ```tsx
 <CrInput label="Search" onCrInput={(event) => setQuery(event.detail)} />
 ```
+
+## Editor autocompletion
+
+In HTML, in a Vue template or in an Angular template, VS Code can suggest the `cr-*` tags, then their attributes, then the allowed values (sizes, variantsâ€¦), each with its description and a link to its documentation page. Add this line to your project's `.vscode/settings.json` file:
+
+```json
+{
+  "html.customData": ["./node_modules/@cristal-ui/core/vscode-data.json"]
+}
+```
+
+- **HTML**: suggestions show up as soon as you type `<cr-`.
+- **Vue**: the official Vue extension reads the same setting for the templates of `.vue` files.
+- **Angular**: for templates written in a separate `.html` file; a template written inside the TypeScript component does not benefit from it.
+
+The file follows the installed version: updating the package brings the new components and attributes, with nothing else to do. The descriptions come from the components' comments, in French.
+
+Other tools can read `custom-elements.json`, the standard description of the elements, shipped with the package and declared by the `customElements` field of its `package.json`. In React, the types already provide autocompletion.

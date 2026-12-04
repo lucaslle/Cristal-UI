@@ -1,0 +1,88 @@
+/* fade */
+.popup[data-animation='fade'][data-state='open'] {
+  animation: cr-fade-in 160ms ease-out;
+}
+.popup[data-animation='fade'][data-state='closing'] {
+  animation: cr-fade-out 120ms ease-in forwards;
+}
+
+/* anchor-pop */
+.popup[data-animation='anchor-pop'][data-state='open'] {
+  animation: cr-pop-in 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.popup[data-animation='anchor-pop'][data-state='closing'] {
+  animation: cr-pop-out 180ms ease-in forwards;
+}
+
+/* turn-over */
+.popup[data-animation='turn-over'][data-state='open'] {
+  animation: cr-turn-in 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.popup[data-animation='turn-over'][data-state='closing'] {
+  animation: cr-turn-out 240ms ease-in forwards;
+}
+
+/* card-deal */
+.popup[data-animation='card-deal'][data-state='open'] {
+  animation: cr-fade-in 120ms ease-out;
+}
+.popup[data-animation='card-deal'][data-state='open'] .item {
+  animation: cr-deal-in 300ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 45ms) both;
+}
+.popup[data-animation='card-deal'][data-state='closing'] {
+  animation: cr-fade-out 160ms ease-in 160ms forwards;
+}
+.popup[data-animation='card-deal'][data-state='closing'] .item {
+  animation: cr-deal-out 180ms ease-in calc(var(--i) * 25ms) forwards;
+}
+
+/* drum-roll */
+.popup[data-animation='drum-roll'][data-state='open'] {
+  animation: cr-fade-in 120ms ease-out;
+}
+.popup[data-animation='drum-roll'][data-state='open'] .item {
+  animation: cr-drum-in 340ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 45ms) both;
+}
+.popup[data-animation='drum-roll'][data-state='closing'] {
+  animation: cr-fade-out 140ms ease-in 180ms forwards;
+}
+.popup[data-animation='drum-roll'][data-state='closing'] .item {
+  animation: cr-drum-out 220ms ease-in calc(var(--i) * 30ms) forwards;
+}
+
+/* outline-trace */
+.popup[data-animation='outline-trace'][data-state='open'] {
+  animation: cr-frame-in 220ms ease-out 200ms both;
+}
+.popup[data-animation='outline-trace'][data-state='open'] .trace-line {
+  animation: cr-trace 520ms ease-out;
+}
+.popup[data-animation='outline-trace'][data-state='open'] .item {
+  animation: cr-wipe-in 220ms ease-out calc(220ms + var(--i) * 35ms) both;
+}
+.popup[data-animation='outline-trace'][data-state='closing'] {
+  animation: cr-fade-out 160ms ease-in 120ms forwards;
+}
+.popup[data-animation='outline-trace'][data-state='closing'] .item {
+  animation: cr-wipe-out 140ms ease-in calc(var(--i) * 20ms) forwards;
+}
+
+/* tile-build */
+.popup[data-animation='tile-build'][data-state='open'] {
+  animation: cr-frame-in 160ms ease-out 260ms both;
+}
+.popup[data-animation='tile-build'][data-state='open'] .tile {
+  animation: cr-tile-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--wave) * 35ms) both;
+}
+.popup[data-animation='tile-build'][data-state='open'] .list {
+  animation: cr-fade-in 160ms ease-out 200ms both;
+}
+.popup[data-animation='tile-build'][data-state='closing'] {
+  animation: cr-frame-out 80ms ease-in forwards;
+}
+.popup[data-animation='tile-build'][data-state='closing'] .list {
+  animation: cr-fade-out 100ms ease-in forwards;
+}
+.popup[data-animation='tile-build'][data-state='closing'] .tile {
+  animation: cr-tile-out 260ms ease-in calc(var(--wave) * 25ms) forwards;
+}

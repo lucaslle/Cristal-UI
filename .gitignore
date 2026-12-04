@@ -8,6 +8,8 @@ packages/*/src/generated/
 .DS_Store
 .stencil/
 packages/core/hydrate/
+packages/core/custom-elements.json
+packages/core/vscode-data.json
 test-results/
 playwright-report/
 .next/

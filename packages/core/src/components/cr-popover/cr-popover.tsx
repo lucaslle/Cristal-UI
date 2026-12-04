@@ -10,7 +10,7 @@ import { Popup, createPopup } from '../../utils/popup';
  */
 @Component({
   tag: 'cr-popover',
-  styleUrls: ['../../global/popup.css', '../cr-menu/cr-menu.css', 'cr-popover.css'],
+  styleUrls: ['../../global/popup.css', '../../global/popup-animations.css', '../../global/popup-keyframes.css', '../cr-menu/cr-menu.css', 'cr-popover.css'],
   shadow: true,
 })
 export class CrPopover {

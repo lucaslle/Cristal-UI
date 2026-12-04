@@ -12,7 +12,7 @@ import { BlocksView, GaugeView, LineView, NumberView, PathView } from '../../uti
  */
 @Component({
   tag: 'cr-stepper',
-  styleUrls: ['cr-stepper.css', 'shapes.css'],
+  styleUrls: ['cr-stepper.css', 'stepper-line.css', 'stepper-number.css', 'shapes.css', 'shapes-blocks.css', 'shapes-gauge.css'],
   shadow: true,
 })
 export class CrStepper {

@@ -18,7 +18,7 @@ import { Footer, Toolbar } from '../../utils/table-view';
  */
 @Component({
   tag: 'cr-table',
-  styleUrls: ['../../global/popup.css', 'cr-table.css', 'table-tools.css', 'table-variants.css'],
+  styleUrls: ['../../global/popup.css', '../../global/popup-animations.css', '../../global/popup-keyframes.css', 'cr-table.css', 'table-sort.css', 'table-resize.css', 'table-tools.css', 'table-variants.css'],
   shadow: true,
 })
 export class CrTable {

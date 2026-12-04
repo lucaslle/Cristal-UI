@@ -1,0 +1,83 @@
+/* Texte indicatif dont le dernier mot défile vers le haut. */
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  overflow: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.window,
+.word {
+  display: block;
+  line-height: 1.5;
+}
+
+.window {
+  overflow: hidden;
+}
+
+.word {
+  animation: cr-search-roll 0.4s var(--cr-search-ease);
+}
+
+/* Pas de fondu : un mot à demi transparent n'aurait pas le contraste requis ; la fenêtre le masque déjà en dessous. */
+@keyframes cr-search-roll {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.recent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cr-spacing-xs);
+  padding: 0 var(--cr-spacing-sm);
+}
+
+.recent-title {
+  font-size: var(--cr-font-size-s);
+  font-weight: var(--cr-font-weight-medium);
+  color: var(--cr-color-text-muted);
+}
+
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cr-spacing-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cr-spacing-xs);
+  min-height: 32px;
+  padding: 0 var(--cr-spacing-sm);
+  font: inherit;
+  font-size: var(--cr-font-size-s);
+  color: var(--cr-color-text);
+  background: var(--cr-color-disabled);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.chip svg {
+  color: var(--cr-color-text-muted);
+}
+
+.ghost {
+  position: fixed;
+  z-index: 1;
+  font-size: var(--cr-font-size-s);
+  color: var(--cr-color-text);
+  white-space: nowrap;
+  transform-origin: 0 50%;
+  pointer-events: none;
+}

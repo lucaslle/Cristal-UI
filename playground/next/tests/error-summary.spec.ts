@@ -23,6 +23,8 @@ test('a refused submission shows the summary, focused, with the count and one li
 
 test('a link takes the focus to its field, with the label on screen', async ({ page }) => {
   await submit(page);
+  // Le récapitulatif prend le focus à l'image suivante : on attend qu'il l'ait, comme la personne qui le lit.
+  await expect(summary(page).getByRole('group')).toBeFocused();
   await links(page).nth(1).focus();
   await page.keyboard.press('Enter');
   const terms = page.getByTestId('terms-field').locator('input');

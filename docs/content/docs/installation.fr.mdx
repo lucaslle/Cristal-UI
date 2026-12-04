@@ -62,3 +62,21 @@ Les composants émettent des événements préfixés par `cr`. En React, ils s'�
 ```tsx
 <CrInput label="Recherche" onCrInput={(event) => setQuery(event.detail)} />
 ```
+
+## Autocomplétion dans l'éditeur
+
+En HTML, dans un template Vue ou dans un template Angular, VS Code peut proposer les balises `cr-*`, puis leurs attributs, puis les valeurs permises (les tailles, les variantes…), chacun avec sa description et un lien vers sa page de documentation. Ajoutez cette ligne dans le fichier `.vscode/settings.json` de votre projet :
+
+```json
+{
+  "html.customData": ["./node_modules/@cristal-ui/core/vscode-data.json"]
+}
+```
+
+- **HTML** : les propositions apparaissent dès que vous tapez `<cr-`.
+- **Vue** : l'extension Vue officielle lit le même réglage pour les templates des fichiers `.vue`.
+- **Angular** : pour les templates écrits dans un fichier `.html` séparé ; un template écrit dans le composant TypeScript n'en profite pas.
+
+Le fichier suit la version installée : une mise à jour du paquet apporte les nouveaux composants et attributs, sans autre geste. Les descriptions viennent des commentaires des composants, en français.
+
+Les autres outils peuvent lire `custom-elements.json`, la description standard des éléments, livrée avec le paquet et déclarée par le champ `customElements` de son `package.json`. En React, les types fournissent déjà l'autocomplétion.

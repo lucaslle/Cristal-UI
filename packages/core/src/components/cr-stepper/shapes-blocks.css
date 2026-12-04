@@ -1,0 +1,65 @@
+/* Level Blocks */
+.blocks {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--cr-spacing-sm);
+  height: 160px;
+}
+
+.block {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 0;
+  padding-bottom: var(--cr-spacing-sm);
+  overflow: hidden;
+  box-sizing: border-box;
+  font-size: var(--cr-font-size-s);
+  font-weight: var(--cr-font-weight-bold);
+  color: var(--cr-color-text-muted);
+  border: 2px dashed var(--cr-color-border);
+  border-radius: var(--cr-radius-m) var(--cr-radius-m) 4px 4px;
+  transition: color 0.2s calc(var(--i) * 90ms + 0.2s), border-color 0.2s calc(var(--i) * 90ms);
+}
+
+.block::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--cr-color-primary);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.45s calc(var(--i) * 90ms) cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.block.done,
+.block.current {
+  color: var(--cr-color-on-primary);
+  border: 2px solid var(--cr-color-primary);
+}
+
+.block.done::before,
+.block.current::before {
+  transform: scaleY(1);
+}
+
+.block span {
+  position: relative;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ball {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  margin: 0 0 6px -8px;
+  background: var(--cr-color-text);
+  border: 3px solid var(--cr-color-surface);
+  border-radius: 50%;
+  box-sizing: border-box;
+}

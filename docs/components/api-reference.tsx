@@ -1,4 +1,11 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import data from '@/generated/components.json';
+
+// Écrit au build par scripts/sizes.mjs, mesuré sur la dernière version publiée ; absent en développement ou sans réseau.
+const sizesFile = join(process.cwd(), 'generated/sizes.json');
+const published: { version?: string; components: Record<string, number> } = existsSync(sizesFile) ? JSON.parse(readFileSync(sizesFile, 'utf8')) : { components: {} };
+const kb = (bytes: number, locale: string) => (bytes / 1000).toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 interface Doc {
   name: string;
@@ -29,8 +36,8 @@ const components = data.components as unknown as ComponentDoc[];
 const reactEvent = (event: string) => `on${event[0].toUpperCase()}${event.slice(1)}`;
 
 const labels = {
-  en: { props: 'Properties', prop: 'Property', default: 'Default', events: 'Events', fallback: 'default', parts: 'CSS parts', partsLead: 'To style it from outside:', name: 'name' },
-  fr: { props: 'Propriétés', prop: 'Propriété', default: 'Défaut', events: 'Événements', fallback: 'par défaut', parts: 'Parts CSS', partsLead: "Pour personnaliser le style depuis l'extérieur :", name: 'nom' },
+  en: { size: (bytes: number, version: string) => `Gzipped size, imported alone: ${kb(bytes, 'en')} kB (version ${version}).`, props: 'Properties', prop: 'Property', default: 'Default', events: 'Events', fallback: 'default', parts: 'CSS parts', partsLead: 'To style it from outside:', name: 'name' },
+  fr: { size: (bytes: number, version: string) => `Poids compressé, importé seul : ${kb(bytes, 'fr-FR')} ko (version ${version}).`, props: 'Propriétés', prop: 'Propriété', default: 'Défaut', events: 'Événements', fallback: 'par défaut', parts: 'Parts CSS', partsLead: "Pour personnaliser le style depuis l'extérieur :", name: 'nom' },
 };
 
 // shortcut: les descriptions viennent des commentaires du code (en français) ; seuls les intitulés sont traduits.
@@ -39,8 +46,11 @@ export function ApiReference({ tag, lang = 'en' }: { tag: string; lang?: string 
   const component = components.find((item) => item.tag === tag);
   if (!component) throw new Error(`Composant inconnu : ${tag}`);
 
+  const size = published.components[tag];
+
   return (
     <>
+      {size !== undefined && published.version && <p>{l.size(size, published.version)}</p>}
       <h3>{l.props}</h3>
       <table>
         <thead>

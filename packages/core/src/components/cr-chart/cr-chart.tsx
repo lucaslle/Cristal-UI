@@ -25,7 +25,7 @@ const KEYS: Record<string, (index: number, count: number) => number> = {
  */
 @Component({
   tag: 'cr-chart',
-  styleUrls: ['cr-chart.css', 'chart-marks.css'],
+  styleUrls: ['cr-chart.css', 'chart-bars.css', 'chart-table.css', 'chart-marks.css'],
   shadow: true,
 })
 export class CrChart {

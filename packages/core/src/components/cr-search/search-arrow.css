@@ -1,0 +1,66 @@
+/* Loupe → flèche : le cercle s'efface, le manche pivote en tige, la pointe se trace. */
+.icon svg * {
+  transform-box: view-box;
+  transition:
+    transform 0.35s var(--cr-search-ease),
+    opacity 0.25s,
+    stroke-dashoffset 0.35s var(--cr-search-ease);
+}
+
+.lens {
+  transform-origin: 10px 10px;
+}
+
+.shaft {
+  transform-origin: 12px 12px;
+  transform: translate(5.25px, 5.25px) rotate(45deg) scaleX(0.56);
+}
+
+.head {
+  opacity: 0;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+}
+
+[data-open] .lens {
+  opacity: 0;
+  transform: scale(0);
+}
+
+[data-open] .shaft {
+  transform: none;
+}
+
+[data-open] .head {
+  opacity: 1;
+  stroke-dashoffset: 0;
+}
+
+.entry {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  min-height: calc(var(--cr-field-height, var(--cr-control-l)) - var(--cr-spacing-sm));
+  padding: 0 var(--cr-spacing-sm) 0 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  outline: none;
+}
+
+input::placeholder,
+.placeholder {
+  color: var(--cr-color-text-muted);
+  opacity: 1;
+}
+
+input::-webkit-search-cancel-button {
+  appearance: none;
+}

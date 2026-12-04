@@ -30,7 +30,9 @@
   "files": [
     "dist",
     "loader",
-    "hydrate"
+    "hydrate",
+    "custom-elements.json",
+    "vscode-data.json"
   ],
   "exports": {
     ".": {
@@ -48,7 +50,8 @@
   },
   "scripts": {
     "build": "stencil build && node scripts/untrack-hydrate-io.mjs",
-    "test": "vitest run"
+    "test": "vitest run",
+    "sizes": "node scripts/sizes.mjs"
   },
   "dependencies": {
     "@cristal-ui/tokens": "workspace:*"
@@ -58,5 +61,6 @@
     "@stencil/react-output-target": "^1.7.0",
     "vitest": "^5.1.0"
   },
-  "collection": "dist/collection/collection-manifest.json"
+  "collection": "dist/collection/collection-manifest.json",
+  "customElements": "custom-elements.json"
 }
