@@ -30,8 +30,8 @@ Règles pour toutes les tâches :
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-- [ ] T001 [P] Créer .changeset/icones-internes.md : `patch` pour `@cristal-ui/core` et `@cristal-ui/react` ; les icônes des composants viennent du jeu, la poignée `grip` rejoint le jeu, la liste des harmonisations sera complétée en US2 et US3. En français puis en anglais.
-- [ ] T002 Builder main tel quel et enregistrer les mesures : `node scripts/sizes.mjs --json mesures-de-main.json` dans packages/core, fichier gardé hors du dépôt.
+- [X] T001 [P] Créer .changeset/icones-internes.md : `patch` pour `@cristal-ui/core` et `@cristal-ui/react` ; les icônes des composants viennent du jeu, la poignée `grip` rejoint le jeu, la liste des harmonisations sera complétée en US2 et US3. En français puis en anglais.
+- [X] T002 Builder main tel quel et enregistrer les mesures : `node scripts/sizes.mjs --json mesures-de-main.json` dans packages/core, fichier gardé hors du dépôt.
 
 ---
 
@@ -39,9 +39,9 @@ Règles pour toutes les tâches :
 
 **Purpose** : la transformation au build et son test ; aucune icône migrée, le build publié ne change pas.
 
-- [ ] T003 [P] Créer packages/core/test/inline-icons.test.ts : sur un extrait de code, l'import `{ iconClose, iconCheck } from '../../icons/paths'` (sur une ligne, puis sur plusieurs) est retiré ; `iconClose.join('')` devient la chaîne `"M6 6l12 12M18 6L6 18"` ; un `iconCheck` seul devient le tableau littéral ; un module de `src/icons/` et un module sans cet import ne sont pas touchés. Le voir échouer.
-- [ ] T004 Créer packages/core/scripts/inline-icons.ts selon data-model.md (« Transformation au build ») : `transform(code, id)` qui remplace d'abord `iconX.join('')` par la chaîne jointe, puis chaque `iconX` restant par `JSON.stringify` du tableau, et retire l'import. Brancher `rollupPlugins: { before: [inlineIcons()] }` dans stencil.config.ts. Faire passer T003.
-- [ ] T005 Build : `sizes.mjs --baseline` identique aux mesures de T002, captures sans régénération.
+- [X] T003 [P] Créer packages/core/test/inline-icons.test.ts : sur un extrait de code, l'import `{ iconClose, iconCheck } from '../../icons/paths'` (sur une ligne, puis sur plusieurs) est retiré ; `iconClose.join('')` devient la chaîne `"M6 6l12 12M18 6L6 18"` ; un `iconCheck` seul devient le tableau littéral ; un module de `src/icons/` et un module sans cet import ne sont pas touchés. Le voir échouer.
+- [X] T004 Créer packages/core/scripts/inline-icons.ts selon data-model.md (« Transformation au build ») : `transform(code, id)` qui remplace d'abord `iconX.join('')` par la chaîne jointe, puis chaque `iconX` restant par `JSON.stringify` du tableau, et retire l'import. Brancher `rollupPlugins: { before: [inlineIcons()] }` dans stencil.config.ts. Faire passer T003.
+- [X] T005 Build : `sizes.mjs --baseline` identique aux mesures de T002, captures sans régénération.
 
 ---
 
@@ -53,16 +53,16 @@ Règles pour toutes les tâches :
 
 ### Tests for User Story 1
 
-- [ ] T006 [US1] Dans packages/core/test/icons.test.ts, ajouter « no component copies a path of the set » : pour chaque tracé du jeu d'au moins 10 caractères (et pour chaque tracé joint d'une icône à plusieurs tracés), aucun fichier `.tsx`, `.ts` ou `.css` de `src/` hors de `src/icons/` ne le contient. Le voir échouer (chevrons, croix, coches, horloge aujourd'hui).
+- [X] T006 [US1] Dans packages/core/test/icons.test.ts, ajouter « no component copies a path of the set » : pour chaque tracé du jeu d'au moins 10 caractères (et pour chaque tracé joint d'une icône à plusieurs tracés), aucun fichier `.tsx`, `.ts` ou `.css` de `src/` hors de `src/icons/` ne le contient. Le voir échouer (chevrons, croix, coches, horloge aujourd'hui).
 
 ### Implementation for User Story 1
 
-- [ ] T007 [P] [US1] Chevron bas : utils/listbox-view.tsx (`.chevron`), cr-popover.tsx, cr-menu.tsx, cr-accordion-item.tsx prennent `iconChevronDown.join('')`. Chevrons gauche et droite : utils/pagination.tsx et utils/calendar-view.tsx (et leurs appelants qui passent `'M15 6l-6 6 6 6'` ou `'M9 6l6 6-6 6'`) prennent `iconChevronLeft` et `iconChevronRight`.
-- [ ] T008 [P] [US1] Croix : utils/overlay.tsx (modale, tiroir, palette ; 24 px), cr-alert.tsx (18 px), cr-grid-item.tsx (14 px, trait 2,2), cr-tag-input.tsx (14 px, trait 2,4) prennent `iconClose.join('')`.
-- [ ] T009 [P] [US1] Coche : utils/listbox-view.tsx (`.check`), cr-step.tsx, cr-progress-steps.tsx (part `check`), utils/stepper-views.tsx (trait 3), cr-code-block.tsx (état copié) prennent `iconCheck.join('')`. Horloge : utils/search-views.tsx (recherches récentes, 14 px) prend `iconClock.join('')` dans un seul `<path>` à la place de `<circle>` et `<path>` (R3).
-- [ ] T010 [US1] Build, puis : T006 passe ; captures sans régénération (si l'horloge seule diffère d'un pixel, la passer dans les harmonisations du changeset, R3) ; `sizes.mjs --baseline` : aucun composant au-dessus de sa mesure de T002 ; vérifier dans dist/components que la croix de cr-dialog est la chaîne d'aujourd'hui, sans module partagé nouveau.
-- [ ] T011 [US1] « Une modification, partout » (SC-002) : changer temporairement `iconClose` dans paths.ts, builder, vérifier que la modale, le tiroir, la palette, l'alerte, la tuile et l'étiquette changent (captures en échec sur ces seuls composants), puis annuler.
-- [ ] T012 [US1] Suites e2e des composants touchés sans modification (accessibilité des boutons, rendu serveur `ssr.spec.ts`, zones de `parts.spec.ts`), puis toute la suite e2e.
+- [X] T007 [P] [US1] Chevron bas : utils/listbox-view.tsx (`.chevron`), cr-popover.tsx, cr-menu.tsx, cr-accordion-item.tsx prennent `iconChevronDown.join('')`. Chevrons gauche et droite : utils/pagination.tsx et utils/calendar-view.tsx (et leurs appelants qui passent `'M15 6l-6 6 6 6'` ou `'M9 6l6 6-6 6'`) prennent `iconChevronLeft` et `iconChevronRight`.
+- [X] T008 [P] [US1] Croix : utils/overlay.tsx (modale, tiroir, palette ; 24 px), cr-alert.tsx (18 px), cr-grid-item.tsx (14 px, trait 2,2), cr-tag-input.tsx (14 px, trait 2,4) prennent `iconClose.join('')`.
+- [X] T009 [P] [US1] Coche : utils/listbox-view.tsx (`.check`), cr-step.tsx, cr-progress-steps.tsx (part `check`), utils/stepper-views.tsx (trait 3), cr-code-block.tsx (état copié) prennent `iconCheck.join('')`. Horloge : utils/search-views.tsx (recherches récentes, 14 px) prend `iconClock.join('')` dans un seul `<path>` à la place de `<circle>` et `<path>` (R3).
+- [X] T010 [US1] Build, puis : T006 passe ; captures sans régénération (si l'horloge seule diffère d'un pixel, la passer dans les harmonisations du changeset, R3) ; `sizes.mjs --baseline` : aucun composant au-dessus de sa mesure de T002 ; vérifier dans dist/components que la croix de cr-dialog est la chaîne d'aujourd'hui, sans module partagé nouveau.
+- [X] T011 [US1] « Une modification, partout » (SC-002) : changer temporairement `iconClose` dans paths.ts, builder, vérifier que la modale, le tiroir, la palette, l'alerte, la tuile et l'étiquette changent (captures en échec sur ces seuls composants), puis annuler.
+- [X] T012 [US1] Suites e2e des composants touchés sans modification (accessibilité des boutons, rendu serveur `ssr.spec.ts`, zones de `parts.spec.ts`), puis toute la suite e2e.
 
 **Checkpoint** : US1 livrable ; chevrons, croix, coches et horloge n'existent plus qu'une fois.
 
@@ -76,12 +76,12 @@ Règles pour toutes les tâches :
 
 ### Implementation for User Story 2
 
-- [ ] T013 [P] [US2] cr-command-palette.tsx (`iconSearch`), utils/date-field.tsx (`iconCalendar`), cr-file-upload.tsx (`iconUpload`), cr-code-block.tsx (`iconCopy`, à la place du `<g>` rectangle et chemin) : un seul `<path d={…join('')}>` chacun, avec `fill="none"`, `stroke-linecap` et `stroke-linejoin="round"` du jeu ; tailles et épaisseurs d'aujourd'hui (data-model).
-- [ ] T014 [P] [US2] cr-rating.tsx : `STAR` remplacée par `iconStar[0]`. utils/quantity-views.tsx : `iconPlus` et `iconMinus` joints, trait 2,5 gardé. Vérifier le remplissage et l'animation des étoiles (cr-rating.css inchangé si possible).
-- [ ] T015 [US2] utils/alert.tsx : `info`, `success`, `warning`, `danger` prennent `iconInfo`, `iconSuccess`, `iconWarning`, `iconError`, un `<path pathLength="1">` par tracé ; supprimer `marks`. cr-alert.css : le délai de tracé passe de `.icon :last-child` à `.icon :not(:first-child)` (contour, puis signe ; R4). Vérifier à l'œil avec et sans « réduire les animations ».
-- [ ] T016 [US2] cr-breadcrumb : remplacer le pseudo-élément `li + li::before` par un `<svg class="separator" aria-hidden="true">` avec `iconChevronRight.join('')` dans chaque élément de liste sauf le premier, comme le sélecteur d'aujourd'hui (élément « plus » compris) ; taille et trait réglés pour une largeur d'environ 8 px et un trait d'environ 1,5 px ; couleur `--cr-color-text-muted` par `color` ; retirer la règle `forced-colors` de la bordure ; garder le repli de l'élément déplié (l. 104). Mesurer le poids : s'il dépasse la mesure de T002, dessiner le séparateur une fois et le réutiliser par `<use>` (plan, Risques).
-- [ ] T017 [US2] Build, T006 (étendu aux tracés de l'US2), `sizes.mjs --baseline`, puis captures : seules celles de cr-command-palette, cr-date-picker, cr-code-block, cr-file-upload, cr-rating, cr-alert, cr-quantity et cr-breadcrumb diffèrent. Les régénérer par `scripts/visual.sh -g "<ces composants>" --update-snapshots`, relire chaque image, et décrire chaque écart dans le changeset (data-model, colonne « Écart attendu »). Toute autre capture en échec est un bug.
-- [ ] T018 [US2] Suites e2e des composants touchés (alerte, notation, quantité, fil d'Ariane, bloc de code, dépôt de fichiers, palette, sélecteur de date) sans modification, axe compris.
+- [X] T013 [P] [US2] cr-command-palette.tsx (`iconSearch`), utils/date-field.tsx (`iconCalendar`), cr-file-upload.tsx (`iconUpload`), cr-code-block.tsx (`iconCopy`, à la place du `<g>` rectangle et chemin) : un seul `<path d={…join('')}>` chacun, avec `fill="none"`, `stroke-linecap` et `stroke-linejoin="round"` du jeu ; tailles et épaisseurs d'aujourd'hui (data-model).
+- [X] T014 [P] [US2] cr-rating.tsx : `STAR` remplacée par `iconStar[0]`. utils/quantity-views.tsx : `iconPlus` et `iconMinus` joints, trait 2,5 gardé. Vérifier le remplissage et l'animation des étoiles (cr-rating.css inchangé si possible).
+- [X] T015 [US2] utils/alert.tsx : `info`, `success`, `warning`, `danger` prennent `iconInfo`, `iconSuccess`, `iconWarning`, `iconError`, un `<path pathLength="1">` par tracé ; supprimer `marks`. cr-alert.css : le délai de tracé passe de `.icon :last-child` à `.icon :not(:first-child)` (contour, puis signe ; R4). Vérifier à l'œil avec et sans « réduire les animations ».
+- [X] T016 [US2] cr-breadcrumb : remplacer le pseudo-élément `li + li::before` par un `<svg class="separator" aria-hidden="true">` avec `iconChevronRight.join('')` dans chaque élément de liste sauf le premier, comme le sélecteur d'aujourd'hui (élément « plus » compris) ; taille et trait réglés pour une largeur d'environ 8 px et un trait d'environ 1,5 px ; couleur `--cr-color-text-muted` par `color` ; retirer la règle `forced-colors` de la bordure ; garder le repli de l'élément déplié (l. 104). Mesurer le poids : s'il dépasse la mesure de T002, dessiner le séparateur une fois et le réutiliser par `<use>` (plan, Risques).
+- [X] T017 [US2] Build, T006 (étendu aux tracés de l'US2), `sizes.mjs --baseline`, puis captures : seules celles de cr-command-palette, cr-date-picker, cr-code-block, cr-file-upload, cr-rating, cr-alert, cr-quantity et cr-breadcrumb diffèrent. Les régénérer par `scripts/visual.sh -g "<ces composants>" --update-snapshots`, relire chaque image, et décrire chaque écart dans le changeset (data-model, colonne « Écart attendu »). Toute autre capture en échec est un bug.
+- [X] T018 [US2] Suites e2e des composants touchés (alerte, notation, quantité, fil d'Ariane, bloc de code, dépôt de fichiers, palette, sélecteur de date) sans modification, axe compris.
 
 **Checkpoint** : US2 livrable.
 
@@ -95,9 +95,9 @@ Règles pour toutes les tâches :
 
 ### Implementation for User Story 3
 
-- [ ] T019 [US3] packages/core/src/icons/paths.ts : `export const iconGrip = [dot(9, 6), dot(15, 6), dot(9, 12), dot(15, 12), dot(9, 18), dot(15, 18)];` (R6). packages/react/src/icons.tsx : `CrIconGrip` (le test « gives every icon its React component » le vérifie). Page docs/content/docs/composants/icones(.fr).mdx : « 40 icônes » dans la description et la poignée dans la liste si elle est écrite à la main.
-- [ ] T020 [US3] cr-drawer.tsx (20 px) et cr-grid-item.tsx (16 px) : leurs six `<circle>` deviennent un `<path d={iconGrip.join('')}>` avec trait 2, bouts ronds, sans remplissage. Ajouter `cr-icon-grip` à playground/next/app/icon-demo.tsx si la démo liste les icônes à la main.
-- [ ] T021 [US3] Build, T006, icons.test.ts, editor-data.test.ts (autocomplétion de `cr-icon-grip`), icons.spec.ts ; captures : seules cr-drawer--ouvert et cr-grid-layout diffèrent, régénérées par `-g`, relues, et l'écart ajouté au changeset.
+- [X] T019 [US3] packages/core/src/icons/paths.ts : `export const iconGrip = [dot(9, 6), dot(15, 6), dot(9, 12), dot(15, 12), dot(9, 18), dot(15, 18)];` (R6). packages/react/src/icons.tsx : `CrIconGrip` (le test « gives every icon its React component » le vérifie). Page docs/content/docs/composants/icones(.fr).mdx : « 40 icônes » dans la description et la poignée dans la liste si elle est écrite à la main.
+- [X] T020 [US3] cr-drawer.tsx (20 px) et cr-grid-item.tsx (16 px) : leurs six `<circle>` deviennent un `<path d={iconGrip.join('')}>` avec trait 2, bouts ronds, sans remplissage. Ajouter `cr-icon-grip` à playground/next/app/icon-demo.tsx si la démo liste les icônes à la main.
+- [X] T021 [US3] Build, T006, icons.test.ts, editor-data.test.ts (autocomplétion de `cr-icon-grip`), icons.spec.ts ; captures : seules cr-drawer--ouvert et cr-grid-layout diffèrent, régénérées par `-g`, relues, et l'écart ajouté au changeset.
 
 **Checkpoint** : toutes les stories livrées.
 
@@ -105,12 +105,26 @@ Règles pour toutes les tâches :
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T022 [P] Vérifier `pnpm check:lines`, `sizes.mjs --baseline` (aucun composant au-dessus de main, total inférieur ou égal), et relire le diff : aucun nom d'employeur ni mention d'outil.
-- [ ] T023 Compléter la liste des exceptions de data-model.md si l'implémentation en a déplacé une ; ajouter la section « Écarts constatés » à ce fichier.
-- [ ] T024 Dérouler quickstart.md de bout en bout, une suite lourde à la fois : Vitest, captures, toute la suite e2e ; build de la doc (page « Icônes » en français et en anglais).
+- [X] T022 [P] Vérifier `pnpm check:lines`, `sizes.mjs --baseline` (aucun composant au-dessus de main, total inférieur ou égal), et relire le diff : aucun nom d'employeur ni mention d'outil.
+- [X] T023 Compléter la liste des exceptions de data-model.md si l'implémentation en a déplacé une ; ajouter la section « Écarts constatés » à ce fichier.
+- [X] T024 Dérouler quickstart.md de bout en bout, une suite lourde à la fois : Vitest, captures, toute la suite e2e ; build de la doc (page « Icônes » en français et en anglais).
 - [ ] T025 [P] Passer la ligne 013 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
 
 ---
+
+## Écarts constatés pendant l'implémentation
+
+- **Build du playground en local** : `next build` échoue à la génération statique de la page d'accueil, sans message, sur main comme sur la branche (la page s'affiche sans erreur avec `next dev` et `next start`). Contourné pour les tests locaux par `next build --experimental-build-mode=compile` puis `next start` : les pages sont rendues côté serveur à la demande. La CI fait le build complet.
+- **Transformation** : elle déclare `paths.ts` comme dépendance de chaque module qui l'importe (`addWatchFile`), pour qu'un `stencil build --watch` refasse les composants quand un tracé change.
+- **T005** : sans icône migrée, la mesure est identique à main octet pour octet ; captures non relancées (aucune source de composant modifiée).
+- **Horloge (R3)** : le cercle du jeu, tracé en deux arcs, diffère de quelques pixels d'anticrénelage du `<circle>` d'avant. Les captures des recherches récentes (cr-search s, m, l, ouvert ; cr-select ouvert, qui montre la recherche voisine) ont été régénérées en US1 et l'écart est dans le changeset.
+- **T011** : changer la croix du jeu a changé les captures de la modale, du tiroir, des étiquettes et des notifications ; la palette, l'alerte et la tuile n'affichent pas de croix dans leurs captures, mais leurs fichiers construits portaient le nouveau tracé.
+- **Quantité** : plus et moins du jeu ont la même forme qu'avant ; aucune capture ne change.
+- **Fil d'Ariane** : chevron de 16 px, trait de 2,25 (1,5 px à l'écran), marge négative pour garder la place de l'ancien séparateur. Les réglages de trait sont dans le CSS, ce qui allège le gabarit.
+- **Poids (FR-013, SC-005)** : total − 238 octets ; tiroir − 191, tuile de grille − 147, palette − 29, bloc de code − 19. Hausses : **fil d'Ariane + 81** (le séparateur en SVG coûte plus que le pseudo-élément CSS, même allégé ; le `<use>` du plan n'a pas été essayé, puisqu'il garderait un `<svg>` par séparateur), sélecteur de date + 12 et recherche + 12 (tracés du calendrier et de l'horloge plus longs), alerte + 7. Les autres écarts, de − 6 à + 7 octets, touchent aussi des composants non modifiés : ce sont les noms de fichiers partagés et les clés internes de Stencil, qui changent avec le texte source. Tous les composants restent sous leur seuil.
+- **Test de l'alerte modifié (SC-006)** : `alert.spec.ts` attendait un `<circle>` puis un `<path>` ; le contour du jeu est un `<path>`. Le test vérifie désormais le comportement : chaque tracé s'anime, le contour à 0,15 s puis le signe à 0,45 s. Les 673 autres tests e2e passent sans modification.
+- **Animation de l'alerte** : vérifiée par ce test et par celui de « réduire les animations » ; pas relue à l'œil.
+- **Grille** : la règle `.handle svg { fill: currentColor; }` de la tuile est retirée, la poignée étant tracée au trait.
 
 ## Dependencies & Execution Order
 

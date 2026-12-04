@@ -56,10 +56,6 @@
   touch-action: none;
 }
 
-.handle svg {
-  fill: currentColor;
-}
-
 .remove {
   cursor: pointer;
 }

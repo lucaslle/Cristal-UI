@@ -1,6 +1,6 @@
 import { Component, Element, Event, EventEmitter, Host, Prop, State, Watch, h } from '@stencil/core';
 import { t } from '../../utils/i18n';
-import { iconClose } from '../../icons/paths';
+import { iconClose, iconGrip } from '../../icons/paths';
 
 /**
  * Élément d'un cr-grid-layout. Se déplace par sa poignée ou sa surface et se redimensionne par son coin ou ses bords.
@@ -91,13 +91,8 @@ export class CrGridItem {
         <div class="card">
           <div class="head">
             <button class="handle" part="handle" type="button" aria-label={t(this.el).itemMove(this.label)} aria-description={t(this.el).itemHelp}>
-              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-                <circle cx="9" cy="6" r="1.6" />
-                <circle cx="15" cy="6" r="1.6" />
-                <circle cx="9" cy="12" r="1.6" />
-                <circle cx="15" cy="12" r="1.6" />
-                <circle cx="9" cy="18" r="1.6" />
-                <circle cx="15" cy="18" r="1.6" />
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d={iconGrip.join('')} />
               </svg>
             </button>
             <span class="title">

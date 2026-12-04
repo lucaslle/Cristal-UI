@@ -3,6 +3,7 @@ import { t } from '../../utils/i18n';
 import { dragFromHeader, followPointer, keyDelta, moveBy, resetMove, resizeBy } from '../../utils/drawer-move';
 import { OverlayContent, backdropClick, releaseScroll, syncDialog } from '../../utils/overlay';
 import { setStates } from '../../utils/states';
+import { iconGrip } from '../../icons/paths';
 
 /**
  * Panneau latéral, basé sur l'élément dialog natif. En variante floating, il se détache des bords de l'écran ;
@@ -105,15 +106,8 @@ export class CrDrawer {
     const canMove = floating && this.movable;
     const handle = canMove && (
       <button class="handle" part="handle" type="button" aria-label={m.moveDrawer} aria-description={m.moveDrawerHint} onKeyDown={this.onHandleKeyDown}>
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-          <g fill="currentColor">
-            <circle cx="9" cy="6" r="1.5" />
-            <circle cx="15" cy="6" r="1.5" />
-            <circle cx="9" cy="12" r="1.5" />
-            <circle cx="15" cy="12" r="1.5" />
-            <circle cx="9" cy="18" r="1.5" />
-            <circle cx="15" cy="18" r="1.5" />
-          </g>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d={iconGrip.join('')} />
         </svg>
       </button>
     );

@@ -13,6 +13,7 @@ import {
   iconSearch,
   iconMenu,
   iconMore,
+  iconGrip,
   iconFilter,
   iconSettings,
   iconEdit,
@@ -93,6 +94,7 @@ export const CrIconMinus = /* @__PURE__ */ icon('CrIconMinus', iconMinus);
 export const CrIconSearch = /* @__PURE__ */ icon('CrIconSearch', iconSearch);
 export const CrIconMenu = /* @__PURE__ */ icon('CrIconMenu', iconMenu);
 export const CrIconMore = /* @__PURE__ */ icon('CrIconMore', iconMore);
+export const CrIconGrip = /* @__PURE__ */ icon('CrIconGrip', iconGrip);
 export const CrIconFilter = /* @__PURE__ */ icon('CrIconFilter', iconFilter);
 export const CrIconSettings = /* @__PURE__ */ icon('CrIconSettings', iconSettings);
 export const CrIconEdit = /* @__PURE__ */ icon('CrIconEdit', iconEdit);
