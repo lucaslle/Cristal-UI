@@ -10,9 +10,9 @@
   font-size: var(--cr-font-size-m);
   color: var(--cr-color-text-muted);
   text-align: center;
-  background: var(--cr-color-surface);
-  border: 2px dashed var(--cr-color-border);
-  border-radius: var(--cr-radius-l);
+  background: var(--cr-field-background, var(--cr-color-surface));
+  border: 2px dashed var(--cr-field-border, var(--cr-color-border));
+  border-radius: var(--cr-field-radius, var(--cr-radius-l));
   transition:
     border-color 0.2s,
     background-color 0.2s;

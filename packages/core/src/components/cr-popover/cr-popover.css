@@ -1,5 +1,5 @@
 .panel {
-  padding: var(--cr-spacing-lg);
+  padding: var(--cr-popup-padding, var(--cr-spacing-lg));
 }
 
 .panel:focus-visible {

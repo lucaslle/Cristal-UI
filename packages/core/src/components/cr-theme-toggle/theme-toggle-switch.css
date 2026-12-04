@@ -8,10 +8,10 @@
 /* Interrupteur : rail de jour clair (lueur de soleil derrière la pastille), rail de nuit sombre (quelques étoiles). Couleurs fixes, tirées de --cr-color-primary : la pastille reste à 3:1 sur son rail dans les deux thèmes de page ; le bord du rail fait le 3:1 avec la page. */
 :host {
   --cr-theme-toggle-ease: cubic-bezier(0.5, 1.35, 0.45, 1);
-  --cr-theme-toggle-day: color-mix(in oklab, var(--cr-color-primary) 12%, white);
-  --cr-theme-toggle-night: color-mix(in oklab, var(--cr-color-primary) 30%, #0a0d1f);
-  --cr-theme-toggle-sun: oklch(from var(--cr-color-primary) min(l, 0.45) c h);
-  --cr-theme-toggle-moon: color-mix(in oklab, var(--cr-color-primary) 10%, white);
+  --_theme-toggle-day: color-mix(in oklab, var(--cr-color-primary) 12%, white);
+  --_theme-toggle-night: color-mix(in oklab, var(--cr-color-primary) 30%, #0a0d1f);
+  --_theme-toggle-sun: oklch(from var(--cr-color-primary) min(l, 0.45) c h);
+  --_theme-toggle-moon: color-mix(in oklab, var(--cr-color-primary) 10%, white);
 }
 
 .switch {
@@ -21,7 +21,7 @@
   height: 32px;
   padding: 0;
   overflow: hidden;
-  background: var(--cr-theme-toggle-day);
+  background: var(--cr-theme-toggle-day, var(--_theme-toggle-day));
   border: 1px solid var(--cr-color-border);
   border-radius: var(--cr-radius-pill);
   cursor: pointer;
@@ -66,7 +66,7 @@
   width: 24px;
   height: 24px;
   color: #fde68a;
-  background: var(--cr-theme-toggle-sun);
+  background: var(--cr-theme-toggle-sun, var(--_theme-toggle-sun));
   border-radius: 50%;
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
   /* L'icône change de couleur d'un coup à mi-chemin du fond : en fondu, les deux couleurs se croiseraient et l'icône disparaîtrait. */
@@ -83,7 +83,7 @@
 }
 
 :host([theme='dark']) .switch {
-  background: var(--cr-theme-toggle-night);
+  background: var(--cr-theme-toggle-night, var(--_theme-toggle-night));
 }
 
 :host([theme='dark']) .switch::before {
@@ -98,8 +98,8 @@
 }
 
 :host([theme='dark']) .thumb {
-  color: var(--cr-theme-toggle-sun);
-  background: var(--cr-theme-toggle-moon);
+  color: var(--cr-theme-toggle-sun, var(--_theme-toggle-sun));
+  background: var(--cr-theme-toggle-moon, var(--_theme-toggle-moon));
   transform: translateX(28px);
 }
 

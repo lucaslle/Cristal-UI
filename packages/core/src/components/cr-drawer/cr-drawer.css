@@ -1,8 +1,8 @@
-/**
- * Variables réglables.
- * @prop --cr-drawer-width: Largeur du tiroir (défaut : 400px, jamais plus que la fenêtre).
- * @prop --cr-drawer-gap: Écart avec les bords de la fenêtre, en variante flottante (défaut : var(--cr-spacing-lg)).
- */
+:host {
+  --_overlay-background: var(--cr-drawer-background, var(--cr-color-surface));
+  --_overlay-padding: var(--cr-drawer-padding, var(--cr-spacing-xl));
+}
+
 .drawer {
   width: min(var(--cr-drawer-width, 400px), 100%);
   height: 100%;
@@ -73,31 +73,31 @@
 
 /* Variante détachée : le panneau flotte à distance des bords, coins arrondis, et glisse depuis plus loin que son bord. */
 :host([variant='floating']) .drawer {
-  --cr-drawer-gap: var(--cr-spacing-lg);
-  width: min(var(--cr-drawer-width, 400px), 100% - 2 * var(--cr-drawer-gap));
-  height: calc(100% - 2 * var(--cr-drawer-gap));
-  margin-block: var(--cr-drawer-gap);
-  border-radius: var(--cr-radius-l);
+  --_drawer-gap: var(--cr-spacing-lg);
+  width: min(var(--cr-drawer-width, 400px), 100% - 2 * var(--cr-drawer-gap, var(--_drawer-gap)));
+  height: calc(100% - 2 * var(--cr-drawer-gap, var(--_drawer-gap)));
+  margin-block: var(--cr-drawer-gap, var(--_drawer-gap));
+  border-radius: var(--cr-drawer-radius, var(--cr-radius-l));
   box-shadow: var(--cr-shadow-l);
   overflow: hidden;
-  --cr-drawer-from: calc(100% + var(--cr-drawer-gap));
+  --cr-drawer-from: calc(100% + var(--cr-drawer-gap, var(--_drawer-gap)));
 }
 
 :host([variant='floating']) .drawer.end {
-  margin-inline-end: var(--cr-drawer-gap);
+  margin-inline-end: var(--cr-drawer-gap, var(--_drawer-gap));
 }
 
 :host([variant='floating']) .drawer.start {
-  margin-inline-start: var(--cr-drawer-gap);
+  margin-inline-start: var(--cr-drawer-gap, var(--_drawer-gap));
 }
 
 :host([variant='floating']) .drawer.start,
 :host([variant='floating']) .drawer.end:dir(rtl) {
-  --cr-drawer-from: calc(-100% - var(--cr-drawer-gap));
+  --cr-drawer-from: calc(-100% - var(--cr-drawer-gap, var(--_drawer-gap)));
 }
 
 :host([variant='floating']) .drawer.start:dir(rtl) {
-  --cr-drawer-from: calc(100% + var(--cr-drawer-gap));
+  --cr-drawer-from: calc(100% + var(--cr-drawer-gap, var(--_drawer-gap)));
 }
 
 /* Déplaçable : l'en-tête sert de poignée. */

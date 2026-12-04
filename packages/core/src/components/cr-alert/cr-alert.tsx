@@ -22,7 +22,7 @@ const initial = new WeakSet<Element>(typeof document !== 'undefined' ? Array.fro
  */
 @Component({
   tag: 'cr-alert',
-  styleUrls: ['cr-alert.css', 'cr-alert-action.css'],
+  styleUrls: ['cr-alert-vars.css', 'cr-alert.css', 'cr-alert-action.css'],
   shadow: true,
 })
 export class CrAlert {

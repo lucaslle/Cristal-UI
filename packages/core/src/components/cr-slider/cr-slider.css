@@ -3,7 +3,7 @@
  * @prop --cr-slider-thumb: Diamètre de la poignée (défaut : la moitié de la hauteur du champ).
  */
 :host {
-  --cr-slider-thumb: calc(var(--cr-field-height, var(--cr-control-m)) / 2);
+  --_slider-thumb: calc(var(--cr-field-height, var(--cr-control-m)) / 2);
 }
 
 /* La hauteur réservée au-dessus du rail accueille la bulle. */
@@ -16,7 +16,7 @@
 .input {
   display: block;
   width: 100%;
-  height: var(--cr-slider-thumb);
+  height: var(--cr-slider-thumb, var(--_slider-thumb));
   margin: 0;
   background: none;
   cursor: pointer;
@@ -42,9 +42,9 @@
 
 .input::-webkit-slider-thumb {
   box-sizing: border-box;
-  width: var(--cr-slider-thumb);
-  height: var(--cr-slider-thumb);
-  margin-top: calc((6px - var(--cr-slider-thumb)) / 2);
+  width: var(--cr-slider-thumb, var(--_slider-thumb));
+  height: var(--cr-slider-thumb, var(--_slider-thumb));
+  margin-top: calc((6px - var(--cr-slider-thumb, var(--_slider-thumb))) / 2);
   background: var(--cr-color-surface);
   border: 4px solid var(--fill);
   border-radius: 50%;
@@ -53,8 +53,8 @@
 
 .input::-moz-range-thumb {
   box-sizing: border-box;
-  width: var(--cr-slider-thumb);
-  height: var(--cr-slider-thumb);
+  width: var(--cr-slider-thumb, var(--_slider-thumb));
+  height: var(--cr-slider-thumb, var(--_slider-thumb));
   background: var(--cr-color-surface);
   border: 4px solid var(--fill);
   border-radius: 50%;
@@ -73,8 +73,8 @@
 /* La bulle suit le centre de la pastille, qui va de son demi-diamètre au bord à 100 % moins ce demi-diamètre. */
 .bubble {
   position: absolute;
-  bottom: calc(var(--cr-slider-thumb) + var(--cr-spacing-xs));
-  left: calc(var(--cr-slider-thumb) / 2 + var(--ratio) * (100% - var(--cr-slider-thumb)));
+  bottom: calc(var(--cr-slider-thumb, var(--_slider-thumb)) + var(--cr-spacing-xs));
+  left: calc(var(--cr-slider-thumb, var(--_slider-thumb)) / 2 + var(--ratio) * (100% - var(--cr-slider-thumb, var(--_slider-thumb))));
   min-width: 2ch;
   padding: 2px var(--cr-spacing-sm);
   font-size: var(--cr-font-size-m);

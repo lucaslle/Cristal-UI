@@ -1,3 +1,9 @@
+/**
+ * Variables réglables. La pastille n'a pas de bordure.
+ * @prop --cr-badge-background: Fond (défaut : selon la variante, un gris clair pour neutral).
+ * @prop --cr-badge-radius: Rayon des coins (défaut : var(--cr-radius-pill)).
+ * @prop --cr-badge-padding: Marge intérieure à gauche et à droite (défaut : var(--cr-spacing-sm)).
+ */
 :host {
   display: inline-flex;
   vertical-align: middle;
@@ -12,15 +18,15 @@
   gap: var(--cr-spacing-xs);
   box-sizing: border-box;
   min-height: 20px;
-  padding: 0 var(--cr-spacing-sm);
+  padding: 0 var(--cr-badge-padding, var(--cr-spacing-sm));
   font-family: var(--cr-font-family);
   font-size: var(--cr-font-size-s);
   font-weight: var(--cr-font-weight-medium);
   line-height: 1.4;
   color: var(--tone-text);
   white-space: nowrap;
-  background: var(--tone-bg);
-  border-radius: var(--cr-radius-pill);
+  background: var(--cr-badge-background, var(--tone-bg));
+  border-radius: var(--cr-badge-radius, var(--cr-radius-pill));
 }
 
 :host([variant='primary']) .badge {

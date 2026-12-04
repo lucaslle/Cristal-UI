@@ -5,10 +5,10 @@
   align-items: center;
   box-sizing: border-box;
   min-height: var(--cr-field-height, var(--cr-control-m));
-  padding: var(--cr-spacing-xs) var(--cr-spacing-sm);
-  background: var(--cr-color-surface);
-  border: 1px solid var(--cr-color-border);
-  border-radius: var(--cr-radius-m);
+  padding: var(--cr-spacing-xs) var(--cr-field-padding, var(--cr-spacing-sm));
+  background: var(--cr-field-background, var(--cr-color-surface));
+  border: 1px solid var(--cr-field-border, var(--cr-color-border));
+  border-radius: var(--cr-field-radius, var(--cr-radius-m));
   cursor: text;
 }
 

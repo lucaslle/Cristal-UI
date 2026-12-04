@@ -8,13 +8,13 @@
 }
 
 :host([data-variant='striped']) tbody tr:hover td {
-  background: var(--cr-table-hover);
+  background: var(--cr-table-hover, var(--_table-hover));
 }
 
 /* cards : chaque ligne est une carte posée sur un fond teinté. */
 :host([data-variant='cards']) {
-  --cr-table-head: color-mix(in oklab, var(--cr-color-primary-subtle) 40%, var(--cr-color-surface));
-  background: var(--cr-table-head);
+  --_table-head: color-mix(in oklab, var(--cr-color-primary-subtle) 40%, var(--cr-color-surface));
+  background: var(--cr-table-head, var(--_table-head));
 }
 
 :host([data-variant='cards']) .scroll {
@@ -61,7 +61,7 @@
 
 /* minimal : sans cadre ni fond d'en-tête, un trait marqué sous les titres. */
 :host([data-variant='minimal']) {
-  --cr-table-head: var(--cr-color-surface);
+  --_table-head: var(--cr-color-surface);
   border-color: transparent;
   box-shadow: none;
 }
@@ -92,7 +92,7 @@
 
 /* grid : toutes les cases bordées, façon tableur ; la case survolée est encadrée. */
 :host([data-variant='grid']) {
-  --cr-table-head: color-mix(in oklab, var(--cr-color-primary-subtle) 70%, var(--cr-color-surface));
+  --_table-head: color-mix(in oklab, var(--cr-color-primary-subtle) 70%, var(--cr-color-surface));
   border-radius: var(--cr-radius-m);
 }
 

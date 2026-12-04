@@ -2,7 +2,7 @@
    Le message reste lisible à chaque image : translation, rotation ou décalage, jamais de fondu sur le texte. */
 .error-frame {
   position: relative;
-  border-radius: var(--cr-radius-m);
+  border-radius: var(--cr-field-radius, var(--cr-radius-m));
 }
 
 .error-text {

@@ -1,9 +1,5 @@
-/**
- * Variables réglables.
- * @prop --cr-alert-accent: Couleur d'accent : barre, icône et titre (défaut : celle de la variante, couleur principale, succès, avertissement ou danger).
- */
 :host {
-  --cr-alert-accent: var(--cr-color-primary-text);
+  --_alert-accent: var(--cr-color-primary-text);
   display: grid;
   grid-template-rows: 1fr;
   font-family: var(--cr-font-family);
@@ -21,16 +17,16 @@
 }
 
 :host([variant='success']) {
-  --cr-alert-accent: var(--cr-color-success);
+  --_alert-accent: var(--cr-color-success);
 }
 
 /* Pas de jeton warning dans le thème : ambre par défaut, assombri (éclairci en sombre) pour garder 3:1 sur le fond teinté. */
 :host([variant='warning']) {
-  --cr-alert-accent: oklch(from var(--cr-color-warning, #d97706) clamp(var(--cr-text-lightness-min), l, 0.55) c h);
+  --_alert-accent: oklch(from var(--cr-color-warning, #d97706) clamp(var(--cr-text-lightness-min), l, 0.55) c h);
 }
 
 :host([variant='danger']) {
-  --cr-alert-accent: var(--cr-color-danger);
+  --_alert-accent: var(--cr-color-danger);
 }
 
 @keyframes cr-alert-unfold {
@@ -48,16 +44,16 @@
   display: flex;
   align-items: flex-start;
   gap: var(--cr-spacing-sm);
-  padding: var(--cr-spacing-lg);
-  background: color-mix(in oklab, var(--cr-alert-accent) 7%, var(--cr-color-surface));
-  border: 1px solid var(--cr-alert-accent);
+  padding: var(--cr-alert-padding, var(--cr-spacing-lg));
+  background: var(--cr-alert-background, color-mix(in oklab, var(--cr-alert-accent, var(--_alert-accent)) 7%, var(--cr-color-surface)));
+  border: 1px solid var(--cr-alert-border, var(--cr-alert-accent, var(--_alert-accent)));
   border-left-width: 4px;
-  border-radius: var(--cr-radius-l);
+  border-radius: var(--cr-alert-radius, var(--cr-radius-l));
 }
 
 .icon {
   flex: none;
-  color: var(--cr-alert-accent);
+  color: var(--cr-alert-accent, var(--_alert-accent));
 }
 
 /* L'icône se trace : contour d'abord, puis le signe. */
@@ -113,7 +109,7 @@
 
 .close:hover {
   color: var(--cr-color-text);
-  background: color-mix(in oklab, var(--cr-alert-accent) 12%, var(--cr-color-surface));
+  background: color-mix(in oklab, var(--cr-alert-accent, var(--_alert-accent)) 12%, var(--cr-color-surface));
 }
 
 .close:focus-visible {
@@ -130,7 +126,7 @@
   position: relative;
   background: var(--cr-color-surface);
   border-color: var(--cr-color-border);
-  border-left-color: var(--cr-alert-accent);
+  border-left-color: var(--cr-alert-accent, var(--_alert-accent));
   box-shadow: var(--cr-shadow-m);
   touch-action: pan-y;
   user-select: none;
@@ -164,7 +160,7 @@
   bottom: 0;
   left: 0;
   height: 3px;
-  background: var(--cr-alert-accent);
+  background: var(--cr-alert-accent, var(--_alert-accent));
   transform-origin: left;
   animation: cr-alert-time linear forwards;
 }

@@ -6,49 +6,51 @@
  * @prop --cr-button-border: Couleur de la bordure (défaut : selon la variante, transparente pour primary).
  * @prop --cr-button-height: Hauteur (défaut : selon size, var(--cr-control-m) en m).
  * @prop --cr-button-icon-size: Taille des icônes (défaut : 24px, 20px en taille xs).
+ * @prop --cr-button-radius: Rayon des coins (défaut : var(--cr-radius-m) ; rond pour un bouton-icône shape="round").
+ * @prop --cr-button-padding: Marge intérieure à gauche et à droite (défaut : var(--cr-spacing-lg), var(--cr-spacing-xs) en variante link ; sans effet sur le bouton-icône, carré).
  */
 :host {
-  --cr-button-height: var(--cr-control-m);
-  --cr-button-icon-size: 24px;
-  --cr-button-background: var(--cr-color-primary);
-  --cr-button-background-hover: var(--cr-color-primary-hover);
-  --cr-button-color: var(--cr-color-on-primary);
-  --cr-button-border: transparent;
+  --_button-height: var(--cr-control-m);
+  --_button-icon-size: 24px;
+  --_button-background: var(--cr-color-primary);
+  --_button-background-hover: var(--cr-color-primary-hover);
+  --_button-color: var(--cr-color-on-primary);
+  --_button-border: transparent;
 
   display: inline-flex;
   vertical-align: middle;
 }
 
 :host([size='xs']) {
-  --cr-button-height: var(--cr-control-xs);
-  --cr-button-icon-size: 20px;
+  --_button-height: var(--cr-control-xs);
+  --_button-icon-size: 20px;
 }
 
 :host([size='s']) {
-  --cr-button-height: var(--cr-control-s);
+  --_button-height: var(--cr-control-s);
 }
 
 :host([size='l']) {
-  --cr-button-height: var(--cr-control-l);
+  --_button-height: var(--cr-control-l);
 }
 
 :host([variant='secondary']) {
-  --cr-button-background: var(--cr-color-primary-subtle);
-  --cr-button-background-hover: var(--cr-color-primary-subtle-hover);
-  --cr-button-color: var(--cr-color-primary-text);
+  --_button-background: var(--cr-color-primary-subtle);
+  --_button-background-hover: var(--cr-color-primary-subtle-hover);
+  --_button-color: var(--cr-color-primary-text);
 }
 
 :host([variant='outline']) {
-  --cr-button-background: transparent;
-  --cr-button-background-hover: var(--cr-color-primary-subtle);
-  --cr-button-color: var(--cr-color-primary-text);
-  --cr-button-border: var(--cr-color-primary-text);
+  --_button-background: transparent;
+  --_button-background-hover: var(--cr-color-primary-subtle);
+  --_button-color: var(--cr-color-primary-text);
+  --_button-border: var(--cr-color-primary-text);
 }
 
 :host([variant='link']) {
-  --cr-button-background: transparent;
-  --cr-button-background-hover: transparent;
-  --cr-button-color: var(--cr-color-primary-text);
+  --_button-background: transparent;
+  --_button-background-hover: transparent;
+  --_button-color: var(--cr-color-primary-text);
 }
 
 :host([full-width]) {
@@ -62,28 +64,28 @@
   align-items: center;
   justify-content: center;
   gap: var(--cr-spacing-sm);
-  min-height: var(--cr-button-height);
-  padding: 0 var(--cr-spacing-lg);
+  min-height: var(--cr-button-height, var(--_button-height));
+  padding: 0 var(--cr-button-padding, var(--cr-spacing-lg));
   font-family: var(--cr-font-family);
   font-size: var(--cr-font-size-m);
   font-weight: var(--cr-font-weight-bold);
   line-height: 1.2;
-  color: var(--cr-button-color);
-  background: var(--cr-button-background);
-  border: 1px solid var(--cr-button-border);
-  border-radius: var(--cr-radius-m);
+  color: var(--cr-button-color, var(--_button-color));
+  background: var(--cr-button-background, var(--_button-background));
+  border: 1px solid var(--cr-button-border, var(--_button-border));
+  border-radius: var(--cr-button-radius, var(--cr-radius-m));
   text-decoration: none;
   cursor: pointer;
 }
 
 :host([variant='link']) .control {
-  padding: 0 var(--cr-spacing-xs);
+  padding: 0 var(--cr-button-padding, var(--cr-spacing-xs));
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 .control:hover:not(:disabled, [aria-disabled='true']) {
-  background: var(--cr-button-background-hover);
+  background: var(--cr-button-background-hover, var(--_button-background-hover));
 }
 
 .control:focus-visible {
@@ -110,8 +112,8 @@
 
 ::slotted([slot='start']),
 ::slotted([slot='end']) {
-  width: var(--cr-button-icon-size);
-  height: var(--cr-button-icon-size);
+  width: var(--cr-button-icon-size, var(--_button-icon-size));
+  height: var(--cr-button-icon-size, var(--_button-icon-size));
   flex-shrink: 0;
 }
 

@@ -1,5 +1,16 @@
+/**
+ * Variables réglables. La modale n'a pas de bordure : elle se détache par son ombre et le voile.
+ * @prop --cr-dialog-background: Fond de la modale (défaut : var(--cr-color-surface)).
+ * @prop --cr-dialog-radius: Rayon des coins (défaut : var(--cr-radius-l)).
+ * @prop --cr-dialog-padding: Marge intérieure à gauche et à droite du contenu et des boutons ; le titre et la croix gardent leur place (défaut : var(--cr-spacing-xl)).
+ */
+:host {
+  --_overlay-background: var(--cr-dialog-background, var(--cr-color-surface));
+  --_overlay-padding: var(--cr-dialog-padding, var(--cr-spacing-xl));
+}
+
 .dialog {
   width: min(560px, calc(100% - 2 * var(--cr-spacing-lg)));
   max-height: calc(100% - 2 * var(--cr-spacing-3xl));
-  border-radius: var(--cr-radius-l);
+  border-radius: var(--cr-dialog-radius, var(--cr-radius-l));
 }

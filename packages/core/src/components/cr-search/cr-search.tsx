@@ -21,7 +21,7 @@ import { byField, restore } from '../../utils/field-memory';
  */
 @Component({
   tag: 'cr-search',
-  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', 'cr-search.css', 'search-arrow.css', 'search-placeholder.css', 'search-no-results.css'],
+  styleUrls: ['../../global/field.css', '../../global/field-box.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', 'cr-search.css', 'search-arrow.css', 'search-placeholder.css', 'search-no-results.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })

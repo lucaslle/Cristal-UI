@@ -1,3 +1,10 @@
+/**
+ * Panneaux qui s'ouvrent : menu, liste déroulante, calendrier, fenêtre contextuelle, carte au survol, colonnes du tableau.
+ * @prop --cr-popup-background: Fond du panneau (défaut : var(--cr-color-surface)).
+ * @prop --cr-popup-border: Couleur de la bordure (défaut : var(--cr-color-border)).
+ * @prop --cr-popup-radius: Rayon des coins (défaut : var(--cr-radius-m)).
+ * @prop --cr-popup-padding: Marge intérieure de la fenêtre contextuelle (défaut : var(--cr-spacing-lg)) ; les menus et listes gardent celle de leurs options.
+ */
 .popup {
   position: fixed;
   inset: auto;
@@ -10,9 +17,9 @@
   font-family: var(--cr-font-family);
   font-size: var(--cr-font-size-m);
   color: var(--cr-color-text);
-  background: var(--cr-color-surface);
-  border: 1px solid var(--cr-color-border);
-  border-radius: var(--cr-radius-m);
+  background: var(--cr-popup-background, var(--cr-color-surface));
+  border: 1px solid var(--cr-popup-border, var(--cr-color-border));
+  border-radius: var(--cr-popup-radius, var(--cr-radius-m));
   box-shadow: var(--cr-shadow-m);
   transform-origin: top left;
 }

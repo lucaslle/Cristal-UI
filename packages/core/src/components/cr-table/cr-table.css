@@ -3,29 +3,32 @@
  * @prop --cr-table-row-padding: Marge haute et basse des cellules (défaut : 10px, 16px en densité large, 4px en densité serrée).
  * @prop --cr-table-head: Fond de l'en-tête (défaut : selon la variante, un mélange de la surface et de la couleur principale).
  * @prop --cr-table-hover: Fond de la ligne survolée (défaut : un mélange de la surface et de la couleur principale).
+ * @prop --cr-table-background: Fond du tableau (défaut : var(--cr-color-surface)).
+ * @prop --cr-table-border: Couleur de la bordure (défaut : var(--cr-color-disabled)).
+ * @prop --cr-table-radius: Rayon des coins (défaut : var(--cr-radius-l)).
  * @prop --cr-table-max-height: Hauteur maximale : au-delà, le tableau défile et l'en-tête reste visible (défaut : none).
  */
 :host {
-  --cr-table-row-padding: 10px;
+  --_table-row-padding: 10px;
   display: block;
   font-family: var(--cr-font-family);
   font-size: var(--cr-font-size-m);
   color: var(--cr-color-text);
-  --cr-table-head: color-mix(in oklab, var(--cr-color-primary-subtle) 45%, var(--cr-color-surface));
-  --cr-table-hover: color-mix(in oklab, var(--cr-color-primary-subtle) 60%, var(--cr-color-surface));
+  --_table-head: color-mix(in oklab, var(--cr-color-primary-subtle) 45%, var(--cr-color-surface));
+  --_table-hover: color-mix(in oklab, var(--cr-color-primary-subtle) 60%, var(--cr-color-surface));
   overflow: hidden;
-  background: var(--cr-color-surface);
-  border: 1px solid var(--cr-color-disabled);
-  border-radius: var(--cr-radius-l);
+  background: var(--cr-table-background, var(--cr-color-surface));
+  border: 1px solid var(--cr-table-border, var(--cr-color-disabled));
+  border-radius: var(--cr-table-radius, var(--cr-radius-l));
   box-shadow: var(--cr-shadow-s), 0 12px 32px -18px color-mix(in oklab, var(--cr-color-primary) 35%, transparent);
 }
 
 :host([data-density='comfortable']) {
-  --cr-table-row-padding: 16px;
+  --_table-row-padding: 16px;
 }
 
 :host([data-density='compact']) {
-  --cr-table-row-padding: 4px;
+  --_table-row-padding: 4px;
 }
 
 .scroll {
@@ -43,7 +46,7 @@ table {
 th,
 td {
   box-sizing: border-box;
-  padding: var(--cr-table-row-padding) var(--cr-spacing-lg);
+  padding: var(--cr-table-row-padding, var(--_table-row-padding)) var(--cr-spacing-lg);
   overflow: hidden;
   text-align: start;
   text-overflow: ellipsis;
@@ -68,7 +71,7 @@ th {
   font-weight: var(--cr-font-weight-bold);
   color: var(--cr-color-text-muted);
   letter-spacing: 0.02em;
-  background: var(--cr-table-head);
+  background: var(--cr-table-head, var(--_table-head));
   cursor: grab;
   user-select: none;
   touch-action: pan-y;
@@ -85,7 +88,7 @@ tr:last-child td {
 }
 
 tbody tr:hover td {
-  background: var(--cr-table-hover);
+  background: var(--cr-table-hover, var(--_table-hover));
 }
 
 /* Pastilles de statut */
