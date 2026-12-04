@@ -108,7 +108,7 @@ Règles pour toutes les tâches :
 - [X] T022 [P] Vérifier `pnpm check:lines`, `sizes.mjs --baseline` (aucun composant au-dessus de main, total inférieur ou égal), et relire le diff : aucun nom d'employeur ni mention d'outil.
 - [X] T023 Compléter la liste des exceptions de data-model.md si l'implémentation en a déplacé une ; ajouter la section « Écarts constatés » à ce fichier.
 - [X] T024 Dérouler quickstart.md de bout en bout, une suite lourde à la fois : Vitest, captures, toute la suite e2e ; build de la doc (page « Icônes » en français et en anglais).
-- [ ] T025 [P] Passer la ligne 013 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
+- [X] T025 [P] Passer la ligne 013 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
 
 ---
 
