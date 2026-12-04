@@ -35,7 +35,7 @@
 }
 
 :host([data-direction]) .digit {
-  animation: cr-flap 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: cr-flap 0.5s var(--cr-ease-standard);
 }
 
 @keyframes cr-flap {
@@ -73,7 +73,7 @@
 }
 
 :host([data-direction]) .roll .name {
-  animation: cr-roll 0.4s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation: cr-roll 0.4s 0.1s var(--cr-ease-standard) backwards;
 }
 
 :host([data-direction='back']) .roll .name {
@@ -102,7 +102,7 @@
   height: 4px;
   background: var(--cr-color-disabled);
   border-radius: 2px;
-  transition: background 0.3s;
+  transition: background var(--cr-duration-slow);
 }
 
 .dash.on {

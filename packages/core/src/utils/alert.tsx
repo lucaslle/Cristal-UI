@@ -1,4 +1,5 @@
 import { h } from '@stencil/core';
+import { durationOf, easeOf } from './motion';
 
 const marks = { info: 'M12 11v6M12 7.5v.01', success: 'M7.5 12.5l3 3 6-6.5', warning: 'M12 10v4M12 17.5v.01', danger: 'M12 7v6M12 16.5v.01' };
 
@@ -15,7 +16,7 @@ const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').match
 /** Sortie : dans la page, le bandeau se replie ; dans un cr-toaster, la notification part du côté indiqué (fondu seul si moins d'animations). */
 export const leave = (host: HTMLElement, box: HTMLElement, toast: boolean, direction: number) =>
   toast
-    ? box.animate([reducedMotion() ? { opacity: 0 } : { opacity: 0, transform: `translateX(${direction * 110}%)` }], { duration: 200, easing: 'ease-in', fill: 'forwards' })
+    ? box.animate([reducedMotion() ? { opacity: 0 } : { opacity: 0, transform: `translateX(${direction * 110}%)` }], { duration: durationOf(box, 'medium', 200), easing: easeOf(box, 'in', 'ease-in'), fill: 'forwards' })
     : host.animate({ gridTemplateRows: ['1fr', '0fr'] }, { duration: reducedMotion() ? 0 : 250, easing: 'ease-in', fill: 'forwards' });
 
 /** La notification suit le pointeur à l'horizontale ; lâchée au-delà d'un tiers de sa largeur, elle part de ce côté, sinon elle revient. */
@@ -37,7 +38,7 @@ export const swipe = (dismiss: (direction: number) => void) => (down: PointerEve
     const from = { transform: box.style.transform, opacity: box.style.opacity };
     box.style.removeProperty('transform');
     box.style.removeProperty('opacity');
-    box.animate([from, {}], { duration: 200, easing: 'ease-out' });
+    box.animate([from, {}], { duration: durationOf(box, 'medium', 200), easing: easeOf(box, 'out', 'ease-out') });
   };
   box.addEventListener('pointermove', move);
   box.addEventListener('pointerup', up);

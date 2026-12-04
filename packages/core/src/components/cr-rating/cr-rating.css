@@ -43,8 +43,8 @@ button.star:disabled {
   stroke-width: 1.5;
   /* Vague : chaque étoile se remplit un peu après la précédente. */
   transition:
-    fill 0.2s calc(var(--i) * 60ms),
-    stroke 0.2s calc(var(--i) * 60ms);
+    fill var(--cr-duration-medium) calc(var(--i) * 60ms),
+    stroke var(--cr-duration-medium) calc(var(--i) * 60ms);
 }
 
 .on .icon {

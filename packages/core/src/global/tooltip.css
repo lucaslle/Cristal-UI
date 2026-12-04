@@ -26,7 +26,7 @@
   scale: 0.4;
   transition-property: scale, display;
   transition-duration: 0.12s;
-  transition-timing-function: ease-in;
+  transition-timing-function: var(--cr-ease-in);
   transition-behavior: allow-discrete;
 }
 

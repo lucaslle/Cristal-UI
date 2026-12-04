@@ -81,7 +81,7 @@
 
 /* Le contenu glisse depuis le côté de l'onglet choisi, sans fondu : un texte à demi transparent ferait échouer le contraste. */
 .panel[data-direction] {
-  animation: cr-segmented-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: cr-segmented-in var(--cr-duration-slow) var(--cr-ease-standard);
 }
 
 .panel[data-direction='prev'] {

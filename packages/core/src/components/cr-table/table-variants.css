@@ -32,7 +32,7 @@
 :host([data-variant='cards']) td {
   background: var(--cr-color-surface);
   border-block: 1px solid var(--cr-color-disabled);
-  transition: border-color 0.2s, background 0.2s;
+  transition: border-color var(--cr-duration-medium), background var(--cr-duration-medium);
 }
 
 :host([data-variant='cards']) td:first-child {

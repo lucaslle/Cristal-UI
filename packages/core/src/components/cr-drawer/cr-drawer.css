@@ -25,7 +25,7 @@
   --cr-drawer-from: 100%;
   translate: var(--cr-drawer-from) 0;
   transition:
-    translate 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
+    translate 0.32s var(--cr-ease-standard),
     display 0.32s allow-discrete,
     overlay 0.32s allow-discrete;
 }

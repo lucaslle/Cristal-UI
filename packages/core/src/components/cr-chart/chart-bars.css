@@ -13,7 +13,7 @@
   align-items: center;
   gap: var(--cr-spacing-sm);
   font-size: var(--cr-font-size-s);
-  transition: opacity 0.2s;
+  transition: opacity var(--cr-duration-medium);
 }
 
 .row.dim {

@@ -3,7 +3,7 @@
 :host([data-variant='panels']) {
   flex: 0 0 var(--cr-accordion-fold, 56px);
   min-width: 0;
-  transition: flex-grow 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: flex-grow 0.5s var(--cr-ease-standard);
 }
 
 :host([data-variant='panels'][open]) {

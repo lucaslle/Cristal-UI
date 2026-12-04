@@ -50,7 +50,7 @@
 }
 
 .tag.pop {
-  animation: cr-tag-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: cr-tag-pop var(--cr-duration-slow) cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .remove {

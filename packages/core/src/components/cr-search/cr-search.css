@@ -24,8 +24,8 @@
   border: 1px solid var(--cr-field-border, var(--cr-color-border));
   border-radius: var(--cr-field-radius, var(--cr-radius-pill));
   transition:
-    border-color 0.2s,
-    box-shadow 0.2s;
+    border-color var(--cr-duration-medium),
+    box-shadow var(--cr-duration-medium);
 }
 
 [data-open] .bar {
@@ -85,8 +85,8 @@
   width: 100%;
   transition:
     width 0.4s var(--cr-search-ease),
-    border-color 0.2s,
-    box-shadow 0.2s;
+    border-color var(--cr-duration-medium),
+    box-shadow var(--cr-duration-medium);
 }
 
 :host([variant='expand']) .root:not([data-open]) .bar {

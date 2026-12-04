@@ -48,7 +48,7 @@
   height: calc(var(--cr-field-height, var(--cr-control-m)) / 2);
   border: 2px solid var(--cr-color-border);
   border-radius: 50%;
-  transition: border-color 0.2s;
+  transition: border-color var(--cr-duration-medium);
 }
 
 [aria-checked='true'] .circle {
@@ -71,16 +71,16 @@
   transition:
     top var(--cr-radio-flow),
     bottom var(--cr-radio-flow) 0.08s,
-    opacity 0.2s,
-    transform 0.2s;
+    opacity var(--cr-duration-medium),
+    transform var(--cr-duration-medium);
 }
 
 .dot[data-direction='down'] {
   transition:
     bottom var(--cr-radio-flow),
     top var(--cr-radio-flow) 0.08s,
-    opacity 0.2s,
-    transform 0.2s;
+    opacity var(--cr-duration-medium),
+    transform var(--cr-duration-medium);
 }
 
 .dot[data-on] {

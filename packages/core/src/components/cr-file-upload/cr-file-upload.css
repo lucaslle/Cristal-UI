@@ -14,8 +14,8 @@
   border: 2px dashed var(--cr-field-border, var(--cr-color-border));
   border-radius: var(--cr-field-radius, var(--cr-radius-l));
   transition:
-    border-color 0.2s,
-    background-color 0.2s;
+    border-color var(--cr-duration-medium),
+    background-color var(--cr-duration-medium);
 }
 
 .icon {

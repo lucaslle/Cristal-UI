@@ -96,7 +96,7 @@
   border-radius: 50%;
   opacity: 0;
   pointer-events: none;
-  animation: cr-avatar-pulse 1.5s ease-out 3;
+  animation: cr-avatar-pulse 1.5s var(--cr-ease-out) 3;
 }
 
 @keyframes cr-avatar-pulse {

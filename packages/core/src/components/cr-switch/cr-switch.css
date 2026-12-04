@@ -76,7 +76,7 @@
 
 /* Croix ↔ coche : les deux traits glissent vers leur nouvelle place. */
 .knob path {
-  transition: d 0.3s var(--cr-switch-ease);
+  transition: d var(--cr-duration-slow) var(--cr-switch-ease);
 }
 
 .label {

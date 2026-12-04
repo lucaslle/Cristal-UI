@@ -31,17 +31,17 @@
   color: var(--cr-color-text-muted);
   cursor: pointer;
   pointer-events: auto;
-  animation: cr-ghost-in 0.2s ease-out;
+  animation: cr-ghost-in var(--cr-duration-medium) var(--cr-ease-out);
 }
 
 .flash {
-  animation: cr-fill 0.5s ease-out;
+  animation: cr-fill 0.5s var(--cr-ease-out);
 }
 
 .filled-hint {
   font-size: var(--cr-font-size-s);
   color: oklch(from var(--cr-color-success) clamp(var(--cr-text-lightness-min), l, var(--cr-text-lightness-max)) c h);
-  animation: cr-ghost-in 0.3s ease-out;
+  animation: cr-ghost-in var(--cr-duration-slow) var(--cr-ease-out);
 }
 
 @keyframes cr-ghost-in {
@@ -97,7 +97,7 @@
   background: var(--level);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.3s;
+  transition: transform 0.35s var(--cr-ease-standard), background var(--cr-duration-slow);
 }
 
 .segment.on::before {

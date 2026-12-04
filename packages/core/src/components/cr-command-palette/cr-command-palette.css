@@ -18,7 +18,7 @@
 }
 
 .dialog[open]::backdrop {
-  animation: cr-palette-backdrop 0.2s ease-out;
+  animation: cr-palette-backdrop var(--cr-duration-medium) var(--cr-ease-out);
 }
 
 @keyframes cr-palette-drop {
@@ -126,8 +126,8 @@ input::placeholder {
 
 .list[data-ready] .thumb {
   transition:
-    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
-    height 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transform 0.25s var(--cr-ease-standard),
+    height 0.25s var(--cr-ease-standard);
 }
 
 .option[data-active] {

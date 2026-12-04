@@ -9,7 +9,7 @@
 
 /* Arrivée : le bandeau se déplie en hauteur, sans fondu (un texte à demi transparent ferait échouer le contraste). */
 :host([data-enter]) {
-  animation: cr-alert-unfold 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: cr-alert-unfold 0.35s var(--cr-ease-standard);
 }
 
 :host([hidden]) {
@@ -59,7 +59,7 @@
 /* L'icône se trace : contour d'abord, puis le signe. */
 .icon * {
   stroke-dasharray: 1 1;
-  animation: cr-alert-draw 0.5s 0.15s ease-out backwards;
+  animation: cr-alert-draw 0.5s 0.15s var(--cr-ease-out) backwards;
 }
 
 .icon :last-child {
@@ -133,7 +133,7 @@
 }
 
 :host([data-toast]) .alert[data-visible] {
-  animation: cr-alert-slide 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: cr-alert-slide 0.4s var(--cr-ease-standard);
 }
 
 /* Avant son message, la notification garde sa zone annoncée vide, masquée mais présente pour les lecteurs d'écran. */

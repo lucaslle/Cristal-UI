@@ -57,7 +57,7 @@
 }
 
 .digits[data-direction] {
-  animation: cr-badge-roll 0.15s ease-out;
+  animation: cr-badge-roll var(--cr-duration-fast) var(--cr-ease-out);
 }
 
 .digits[data-direction='down'] {

@@ -74,7 +74,7 @@
 }
 
 .calendar[data-state='closing'] {
-  animation: cr-date-out 0.15s ease-in forwards;
+  animation: cr-date-out var(--cr-duration-fast) var(--cr-ease-in) forwards;
 }
 
 /* Après un choix, le calendrier laisse le temps au jour choisi de rebondir. */

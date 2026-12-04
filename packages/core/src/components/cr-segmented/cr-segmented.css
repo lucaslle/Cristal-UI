@@ -44,7 +44,7 @@
   border: 0;
   border-radius: var(--cr-radius-pill);
   cursor: pointer;
-  transition: color 0.2s;
+  transition: color var(--cr-duration-medium);
 }
 
 .segment:focus-visible {
