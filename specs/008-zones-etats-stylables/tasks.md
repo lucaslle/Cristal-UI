@@ -195,7 +195,7 @@ Règles pour toutes les tâches :
 - [X] T030 Dérouler quickstart.md de bout en bout, une suite lourde à la fois. Ensuite :
   - vérifier dans le HTML de la doc la section « États » des pages Champ texte, Liste déroulante, Case à cocher et Modale, et les zones du Tableau et de la Grille, en français et en anglais ;
   - relire à l'écran si possible.
-- [ ] T031 [P] Passer la ligne 008 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
+- [X] T031 [P] Passer la ligne 008 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
 
 ---
 
