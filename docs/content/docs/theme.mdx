@@ -95,6 +95,28 @@ Like colour, corners, shadows, stacking and animations are set at the root (or o
 
 Each component also has its own variables (background, border, radius, padding…), listed in the "CSS variables" section of its page.
 
+## Stylable states
+
+Each component announces its states to the browser: the page targets them with `:state(name)`, like a native pseudo-class, with no internal selector. Example: a pink background on fields in error, only after the person typed or tried to submit.
+
+```css
+:is(cr-input, cr-select, cr-date-picker, cr-checkbox):state(user-invalid) {
+  --cr-field-background: #fff1f2;
+}
+
+cr-select:state(open)::part(control) {
+  background: var(--cr-color-primary-subtle);
+}
+```
+
+- **Fields** (all 16): `invalid`, `user-invalid` (invalid after an interaction or a refused submit, removed on reset), `required`, `disabled`, `readonly`, `empty`.
+- **Choices**: `checked` (checkbox, switch), `indeterminate` (checkbox).
+- **Panels**: `open` (select, date picker, menu, popover, hover card, dialog, drawer, command palette, accordion item).
+- **Buttons**: `disabled`, `loading`, `pressed` (toggle icon button).
+- **Dragging**: `drag-over` (file upload), `dragging` (draggable grid).
+
+Each component's states are listed in its API reference. They only exist once the component is active in the browser: server rendering has none. A browser older than Chrome 125, Firefox 126 or Safari 17.4 ignores `:state()` rules; the component keeps its style.
+
 ## Going further: all variables
 
 Every value is a CSS variable prefixed with `--cr-` that you can redefine. Derived colors show the formula that computes them.

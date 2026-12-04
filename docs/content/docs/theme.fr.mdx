@@ -95,6 +95,28 @@ Comme la couleur, les coins, les ombres, l'empilement et les animations se règl
 
 Chaque composant a aussi ses propres variables (fond, bordure, rayon, marge intérieure…), listées dans la section « Variables CSS » de sa page.
 
+## États stylables
+
+Chaque composant annonce ses états au navigateur : la page les cible avec `:state(nom)`, comme une pseudo-classe native, sans sélecteur interne. Exemple : un fond rosé sur les champs en erreur, seulement après une saisie ou une tentative d'envoi.
+
+```css
+:is(cr-input, cr-select, cr-date-picker, cr-checkbox):state(user-invalid) {
+  --cr-field-background: #fff1f2;
+}
+
+cr-select:state(open)::part(control) {
+  background: var(--cr-color-primary-subtle);
+}
+```
+
+- **Champs** (les 16) : `invalid`, `user-invalid` (invalide après interaction ou envoi refusé, retiré au reset), `required`, `disabled`, `readonly`, `empty`.
+- **Choix** : `checked` (case à cocher, interrupteur), `indeterminate` (case à cocher).
+- **Panneaux** : `open` (liste déroulante, sélecteur de date, menu, fenêtre contextuelle, carte au survol, modale, tiroir, palette de commandes, élément d'accordéon).
+- **Boutons** : `disabled`, `loading`, `pressed` (bouton-icône à bascule).
+- **Glisser** : `drag-over` (dépôt de fichiers), `dragging` (grille déplaçable).
+
+Les états de chaque composant sont listés dans sa référence d'API. Ils n'existent qu'une fois le composant actif dans le navigateur : le rendu serveur n'en a pas. Un navigateur antérieur à Chrome 125, Firefox 126 ou Safari 17.4 ignore les règles `:state()` ; le composant garde son style.
+
 ## Aller plus loin : toutes les variables
 
 Chaque valeur est une variable CSS préfixée par `--cr-`, que vous pouvez redéfinir. Les couleurs dérivées affichent la formule qui les calcule.
