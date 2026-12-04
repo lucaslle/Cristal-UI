@@ -175,6 +175,11 @@ export const en = {
   moveDrawerHint: 'Arrow keys move the panel, Shift for bigger steps.',
   resizeDrawer: 'Resize the panel',
   resizeDrawerHint: 'Left and right arrows change the width, up and down the height, Shift for bigger steps.',
+  sidebarLabel: 'Main navigation',
+  sidebarCollapse: 'Collapse navigation',
+  sidebarExpand: 'Expand navigation',
+  menu: 'Menu',
+  skipToContent: 'Skip to content',
 };
 
 export type Messages = typeof en;

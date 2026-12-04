@@ -12,6 +12,7 @@ export const PARTS: Record<string, string> = {
   'cr-grid-item': 'cr-grid-layout',
   'cr-step': 'cr-stepper',
   'cr-tab-panel': 'cr-segmented',
+  'cr-sidebar-group': 'cr-sidebar',
 };
 
 /** Sans état fermé visible : capturés seulement ouverts, dans overlays.spec.ts. */

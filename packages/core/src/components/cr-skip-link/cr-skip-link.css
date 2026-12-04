@@ -1,0 +1,32 @@
+:host {
+  display: contents;
+}
+
+/* Hors de l'écran jusqu'au focus : il reste dans l'ordre de tabulation et lisible par les lecteurs d'écran. */
+a {
+  position: fixed;
+  top: var(--cr-spacing-sm);
+  inset-inline-start: var(--cr-spacing-sm);
+  z-index: var(--cr-z-toast);
+  padding: var(--cr-spacing-sm) var(--cr-spacing-lg);
+  border-radius: var(--cr-radius-m);
+  background: var(--cr-color-primary);
+  color: var(--cr-color-on-primary);
+  font-family: var(--cr-font-family);
+  font-size: var(--cr-font-size-m);
+  font-weight: var(--cr-font-weight-medium);
+  text-decoration: underline;
+  transform: translateY(calc(-100% - var(--cr-spacing-xl)));
+}
+
+a:focus {
+  transform: none;
+  outline: 2px solid var(--cr-color-focus);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  a {
+    border: 2px solid LinkText;
+  }
+}

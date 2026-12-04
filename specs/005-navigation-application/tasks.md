@@ -30,8 +30,8 @@ Règles pour toutes les tâches :
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-- [ ] T001 [P] Créer .changeset/navigation-application.md : `minor` pour `@cristal-ui/core` et `@cristal-ui/react` (quatre composants, slot `trigger` de `cr-menu`), en français puis en anglais.
-- [ ] T002 [P] Ajouter à packages/core/src/utils/messages-fr.ts et messages-en.ts : `sidebarLabel` (Navigation principale, Main navigation), `sidebarCollapse` (Replier la navigation, Collapse navigation), `sidebarExpand` (Déplier la navigation, Expand navigation), `menu` (Menu, Menu), `skipToContent` (Aller au contenu, Skip to content).
+- [X] T001 [P] Créer .changeset/navigation-application.md : `minor` pour `@cristal-ui/core` et `@cristal-ui/react` (quatre composants, slot `trigger` de `cr-menu`), en français puis en anglais.
+- [X] T002 [P] Ajouter à packages/core/src/utils/messages-fr.ts et messages-en.ts : `sidebarLabel` (Navigation principale, Main navigation), `sidebarCollapse` (Replier la navigation, Collapse navigation), `sidebarExpand` (Déplier la navigation, Expand navigation), `menu` (Menu, Menu), `skipToContent` (Aller au contenu, Skip to content).
 
 ---
 
@@ -39,9 +39,9 @@ Règles pour toutes les tâches :
 
 **Purpose** : la logique pure et la page de démonstration.
 
-- [ ] T003 [P] Créer packages/core/test/sidebar.test.ts pour utils/sidebar.ts : `firstCurrent(links)` garde le premier lien `aria-current="page"` et rend les suivants (à nettoyer) ; `initialOf(label)` donne la première lettre en majuscule, en ignorant espaces et ponctuation (« 3 commandes » → « 3 ») ; `narrowRule(breakpoint)` produit la règle `@media (max-width: …)` qui masque la barre, à `breakpoint - 0.02` px. Le voir échouer.
-- [ ] T004 Créer packages/core/src/utils/sidebar.ts (`firstCurrent`, `initialOf`, `narrowRule`) ; faire passer T003.
-- [ ] T005 Créer la page playground/next/app/cadre/page.tsx et ses sections (sous 200 lignes chacune), selon contracts/cadre-application.md : lien d'évitement ; barre du haut « Cristal Commerce » avec deux boutons-icônes, la bascule de thème et le compte de Mia Laurent (Profil, Paramètres, Se déconnecter) ; barre latérale `id="nav"` de 5 rubriques (Tableau de bord, Commandes avec En cours, Expédiées et Retours, Catalogue, Clients, Réglages sans icône) ; `main` avec un titre, un lien et un tableau. Un paramètre d'adresse choisit la page courante (`?page=expediees`), un autre l'état replié (`?replie=1`) ; un statut affiche le dernier `crCollapse` et le dernier `crSelect`. Avant l'US1, la page affiche les éléments non définis sans erreur.
+- [X] T003 [P] Créer packages/core/test/sidebar.test.ts pour utils/sidebar.ts : `firstCurrent(links)` garde le premier lien `aria-current="page"` et rend les suivants (à nettoyer) ; `initialOf(label)` donne la première lettre en majuscule, en ignorant espaces et ponctuation (« 3 commandes » → « 3 ») ; `narrowRule(breakpoint)` produit la règle `@media (max-width: …)` qui masque la barre, à `breakpoint - 0.02` px. Le voir échouer.
+- [X] T004 Créer packages/core/src/utils/sidebar.ts (`firstCurrent`, `initialOf`, `narrowRule`) ; faire passer T003.
+- [X] T005 Créer la page playground/next/app/cadre/page.tsx et ses sections (sous 200 lignes chacune), selon contracts/cadre-application.md : lien d'évitement ; barre du haut « Cristal Commerce » avec deux boutons-icônes, la bascule de thème et le compte de Mia Laurent (Profil, Paramètres, Se déconnecter) ; barre latérale `id="nav"` de 5 rubriques (Tableau de bord, Commandes avec En cours, Expédiées et Retours, Catalogue, Clients, Réglages sans icône) ; `main` avec un titre, un lien et un tableau. Un paramètre d'adresse choisit la page courante (`?page=expediees`), un autre l'état replié (`?replie=1`) ; un statut affiche le dernier `crCollapse` et le dernier `crSelect`. Avant l'US1, la page affiche les éléments non définis sans erreur.
 
 ---
 
@@ -53,13 +53,13 @@ Règles pour toutes les tâches :
 
 ### Tests for User Story 1
 
-- [ ] T006 [US1] Créer playground/next/tests/sidebar.spec.ts sur `/cadre` : un bloc `navigation` nommé « Navigation principale » ; « Tableau de bord » a `aria-current="page"` et se distingue autrement que par la couleur (fond ou barre de bord mesurés) ; deux liens marqués : seul le premier le reste, avertissement en console ; avec `?page=expediees`, le groupe « Commandes » est `aria-expanded="true"` dans le HTML serveur (requête sans JavaScript) et aucun `layout-shift` n'est mesuré au chargement ; Entrée puis Espace sur « Commandes » ferment et rouvrent le groupe ; Tab passe par chaque rubrique et en-tête visibles dans l'ordre, focus visible ; un lien garde son `href` (Ctrl+clic ouvre un onglet : nouvelle page dans le contexte). Le voir échouer.
+- [X] T006 [US1] Créer playground/next/tests/sidebar.spec.ts sur `/cadre` : un bloc `navigation` nommé « Navigation principale » ; « Tableau de bord » a `aria-current="page"` et se distingue autrement que par la couleur (fond ou barre de bord mesurés) ; deux liens marqués : seul le premier le reste, avertissement en console ; avec `?page=expediees`, le groupe « Commandes » est `aria-expanded="true"` dans le HTML serveur (requête sans JavaScript) et aucun `layout-shift` n'est mesuré au chargement ; Entrée puis Espace sur « Commandes » ferment et rouvrent le groupe ; Tab passe par chaque rubrique et en-tête visibles dans l'ordre, focus visible ; un lien garde son `href` (Ctrl+clic ouvre un onglet : nouvelle page dans le contexte). Le voir échouer.
 
 ### Implementation for User Story 1
 
-- [ ] T007 [US1] Créer packages/core/src/components/cr-sidebar-group/ (tsx et css) : `label`, `open` reflété et modifiable, slot `icon`, slot par défaut ; un `<button part="header" aria-expanded aria-controls>` avec icône, libellé et chevron du jeu (tourné à l'ouverture), puis une région `part="items"` ; ouvert dans `componentWillLoad` s'il contient `a[aria-current="page"]` ; états `open`.
-- [ ] T008 [US1] Créer packages/core/src/components/cr-sidebar/ (tsx, css, `cr-sidebar-vars.css` pour les `@prop`) : `label` (défaut `t(el).sidebarLabel`), `<nav part="nav" aria-label>` avec un slot ; style des liens (`::slotted(a)`, `::slotted(a[aria-current='page'])` avec fond et barre au bord de début, focus visible) ; liens des groupes stylés dans `cr-sidebar-group` ; `firstCurrent` au chargement et à chaque changement des enfants (`MutationObserver`), avec retrait et avertissement ; défilement propre à la barre (`overflow-y: auto`, hauteur du conteneur) ; variables `--cr-sidebar-width` (240 px) et `--cr-sidebar-background`. Le `<dialog>` des US3 et US5 n'existe pas encore.
-- [ ] T009 [US1] Build, sidebar.spec.ts, captures existantes sans régénération ; ajouter `cr-sidebar` et `cr-sidebar-group` à la page des captures (playground/next/app/captures/, section navigation) et leurs images (relire, puis `-g` sur ces seules captures) ; seuils dans size-limits.json.
+- [X] T007 [US1] Créer packages/core/src/components/cr-sidebar-group/ (tsx et css) : `label`, `open` reflété et modifiable, slot `icon`, slot par défaut ; un `<button part="header" aria-expanded aria-controls>` avec icône, libellé et chevron du jeu (tourné à l'ouverture), puis une région `part="items"` ; ouvert dans `componentWillLoad` s'il contient `a[aria-current="page"]` ; états `open`.
+- [X] T008 [US1] Créer packages/core/src/components/cr-sidebar/ (tsx, css, `cr-sidebar-vars.css` pour les `@prop`) : `label` (défaut `t(el).sidebarLabel`), `<nav part="nav" aria-label>` avec un slot ; style des liens (`::slotted(a)`, `::slotted(a[aria-current='page'])` avec fond et barre au bord de début, focus visible) ; liens des groupes stylés dans `cr-sidebar-group` ; `firstCurrent` au chargement et à chaque changement des enfants (`MutationObserver`), avec retrait et avertissement ; défilement propre à la barre (`overflow-y: auto`, hauteur du conteneur) ; variables `--cr-sidebar-width` (240 px) et `--cr-sidebar-background`. Le `<dialog>` des US3 et US5 n'existe pas encore.
+- [X] T009 [US1] Build, sidebar.spec.ts, captures existantes sans régénération ; ajouter `cr-sidebar` et `cr-sidebar-group` à la page des captures (playground/next/app/captures/, section navigation) et leurs images (relire, puis `-g` sur ces seules captures) ; seuils dans size-limits.json.
 
 **Checkpoint** : US1 livrable ; une barre latérale complète au-dessus du seuil.
 
@@ -73,12 +73,12 @@ Règles pour toutes les tâches :
 
 ### Tests for User Story 2
 
-- [ ] T010 [P] [US2] Créer playground/next/tests/skip-link.spec.ts sur `/cadre` : lien invisible au chargement (taille visible nulle ou hors écran) ; premier Tab : focalisé, visible, au-dessus de la barre du haut, contraste ≥ 4,5:1 ; Entrée : le focus est sur `main`, le Tab suivant atteint le premier élément focalisable du contenu (SC-002) ; « Skip to content » avec `lang="en"`, et un `label` remplace le texte ; une `target` absente : rien ne bouge, avertissement en console. Le voir échouer.
+- [X] T010 [P] [US2] Créer playground/next/tests/skip-link.spec.ts sur `/cadre` : lien invisible au chargement (taille visible nulle ou hors écran) ; premier Tab : focalisé, visible, au-dessus de la barre du haut, contraste ≥ 4,5:1 ; Entrée : le focus est sur `main`, le Tab suivant atteint le premier élément focalisable du contenu (SC-002) ; « Skip to content » avec `lang="en"`, et un `label` remplace le texte ; une `target` absente : rien ne bouge, avertissement en console. Le voir échouer.
 
 ### Implementation for User Story 2
 
-- [ ] T011 [US2] Créer packages/core/src/components/cr-skip-link/ (tsx et css) : `target`, `label` ; `<a part="link" href>` masqué visuellement, fixé en haut au bord de début au focus (`--cr-z-toast`, couleurs du bouton principal) ; au clic : cible par `target` ou premier `main`, `tabindex="-1"` si besoin, `focus()` et défilement ; cible absente : avertissement.
-- [ ] T012 [US2] Build, skip-link.spec.ts ; capture du lien focalisé ajoutée (relue, `-g`) ; seuil dans size-limits.json.
+- [X] T011 [US2] Créer packages/core/src/components/cr-skip-link/ (tsx et css) : `target`, `label` ; `<a part="link" href>` masqué visuellement, fixé en haut au bord de début au focus (`--cr-z-toast`, couleurs du bouton principal) ; au clic : cible par `target` ou premier `main`, `tabindex="-1"` si besoin, `focus()` et défilement ; cible absente : avertissement.
+- [X] T012 [US2] Build, skip-link.spec.ts ; capture du lien focalisé ajoutée (relue, `-g`) ; seuil dans size-limits.json.
 
 **Checkpoint** : US2 livrable.
 
@@ -92,13 +92,13 @@ Règles pour toutes les tâches :
 
 ### Tests for User Story 3
 
-- [ ] T013 [US3] Créer playground/next/tests/sidebar-mobile.spec.ts : à 375 px, la barre n'occupe aucune place (dès le HTML serveur) et le bouton « Menu » a `aria-expanded="false"` ; il ouvre un panneau modal (page inerte, `aria-expanded="true"`), Tab reste dans le panneau, Échap le ferme et rend le focus au bouton ; un lien du panneau le ferme ; panneau ouvert puis fenêtre à 1024 px : panneau fermé, barre en place, page non inerte et défilable ; aucun défilement horizontal à 375 px et toutes les rubriques atteignables (SC-004). Le voir échouer.
+- [X] T013 [US3] Créer playground/next/tests/sidebar-mobile.spec.ts : à 375 px, la barre n'occupe aucune place (dès le HTML serveur) et le bouton « Menu » a `aria-expanded="false"` ; il ouvre un panneau modal (page inerte, `aria-expanded="true"`), Tab reste dans le panneau, Échap le ferme et rend le focus au bouton ; un lien du panneau le ferme ; panneau ouvert puis fenêtre à 1024 px : panneau fermé, barre en place, page non inerte et défilable ; aucun défilement horizontal à 375 px et toutes les rubriques atteignables (SC-004). Le voir échouer.
 
 ### Implementation for User Story 3
 
-- [ ] T014 [US3] cr-sidebar : envelopper le `<nav>` dans un `<dialog part="panel">` ; `breakpoint` (768), `open` reflété et modifiable, `toggle()`, `crClose` ; `<style>{narrowRule(breakpoint)}</style>` dans le rendu ; au-dessus du seuil, dialog ouvert non modal ; en dessous, `syncDialog` et `releaseScroll` d'`utils/overlay.tsx`, aspect de `global/overlay.css` au bord de début ; clic sur un lien, Échap ou clic à côté : fermeture ; `matchMedia` : au passage du seuil, fermeture et retour en place ; états `panel` et `open`. Extraire dans utils/ ce qui dépasse 200 lignes.
-- [ ] T015 [US3] Créer packages/core/src/components/cr-topbar/ minimal : hôte `role="banner"`, `sidebar` (id) et `menuLabel` ; bouton « Menu » (`part="menu"`, icône `iconMenu`) avant le titre, visible sous le seuil de la barre visée (règle `narrowRule` inversée), qui appelle `toggle()` et suit l'attribut `open` de la barre (`MutationObserver`) pour `aria-expanded` et `aria-controls` ; slot par défaut pour le titre.
-- [ ] T016 [US3] Build, sidebar-mobile.spec.ts, sidebar.spec.ts, et les suites du drawer et des fenêtres (la gestion du défilement est partagée).
+- [X] T014 [US3] cr-sidebar : envelopper le `<nav>` dans un `<dialog part="panel">` ; `breakpoint` (768), `open` reflété et modifiable, `toggle()`, `crClose` ; `<style>{narrowRule(breakpoint)}</style>` dans le rendu ; au-dessus du seuil, dialog ouvert non modal ; en dessous, `syncDialog` et `releaseScroll` d'`utils/overlay.tsx`, aspect de `global/overlay.css` au bord de début ; clic sur un lien, Échap ou clic à côté : fermeture ; `matchMedia` : au passage du seuil, fermeture et retour en place ; états `panel` et `open`. Extraire dans utils/ ce qui dépasse 200 lignes.
+- [X] T015 [US3] Créer packages/core/src/components/cr-topbar/ minimal : hôte `role="banner"`, `sidebar` (id) et `menuLabel` ; bouton « Menu » (`part="menu"`, icône `iconMenu`) avant le titre, visible sous le seuil de la barre visée (règle `narrowRule` inversée), qui appelle `toggle()` et suit l'attribut `open` de la barre (`MutationObserver`) pour `aria-expanded` et `aria-controls` ; slot par défaut pour le titre.
+- [X] T016 [US3] Build, sidebar-mobile.spec.ts, sidebar.spec.ts, et les suites du drawer et des fenêtres (la gestion du défilement est partagée).
 
 **Checkpoint** : US3 livrable.
 
