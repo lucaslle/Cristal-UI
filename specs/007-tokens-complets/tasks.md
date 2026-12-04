@@ -252,7 +252,7 @@ Règles pour toutes les tâches :
 - [X] T032 Dérouler quickstart.md de bout en bout, une suite lourde à la fois (vérifier `pgrep`, en ignorant les boucles d'attente). Ensuite :
   - relire dans le navigateur, en français et en anglais, la page « Thème » et la section « Variables CSS » des pages Bouton, Carte, Modale, Tableau et Champ texte ;
   - arrêter le serveur.
-- [ ] T033 [P] Passer la ligne 007 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
+- [X] T033 [P] Passer la ligne 007 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
 
 ---
 
