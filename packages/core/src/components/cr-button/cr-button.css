@@ -1,3 +1,12 @@
+/**
+ * Variables réglables.
+ * @prop --cr-button-background: Fond du bouton (défaut : selon la variante, var(--cr-color-primary) pour primary).
+ * @prop --cr-button-background-hover: Fond au survol (défaut : selon la variante, var(--cr-color-primary-hover) pour primary).
+ * @prop --cr-button-color: Couleur du texte (défaut : selon la variante, var(--cr-color-on-primary) pour primary).
+ * @prop --cr-button-border: Couleur de la bordure (défaut : selon la variante, transparente pour primary).
+ * @prop --cr-button-height: Hauteur (défaut : selon size, var(--cr-control-m) en m).
+ * @prop --cr-button-icon-size: Taille des icônes (défaut : 24px, 20px en taille xs).
+ */
 :host {
   --cr-button-height: var(--cr-control-m);
   --cr-button-icon-size: 24px;

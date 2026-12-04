@@ -1,3 +1,10 @@
+/**
+ * Variables réglables.
+ * @prop --cr-table-row-padding: Marge haute et basse des cellules (défaut : 10px, 16px en densité large, 4px en densité serrée).
+ * @prop --cr-table-head: Fond de l'en-tête (défaut : selon la variante, un mélange de la surface et de la couleur principale).
+ * @prop --cr-table-hover: Fond de la ligne survolée (défaut : un mélange de la surface et de la couleur principale).
+ * @prop --cr-table-max-height: Hauteur maximale : au-delà, le tableau défile et l'en-tête reste visible (défaut : none).
+ */
 :host {
   --cr-table-row-padding: 10px;
   display: block;

@@ -1,3 +1,9 @@
+/**
+ * Variables réglables.
+ * @prop --cr-weather-glass: Fond du verre dépoli (défaut : la surface, plus ou moins transparente selon le thème).
+ * @prop --cr-weather-tint: Teinte des reflets froids (défaut : un bleu très pâle, adapté au thème).
+ * @prop --cr-weather-warm: Teinte des reflets chauds (défaut : un orangé, adapté au thème).
+ */
 /*
  * Verre dépoli. Le filtre resserre ce qu'il y a derrière (contrast) puis l'éclaircit en thème clair, l'assombrit en sombre
  * (--cr-text-lightness-min vaut 0 en clair, 0,8 en sombre) : même sur du noir ou du blanc pur, le verre garde le texte

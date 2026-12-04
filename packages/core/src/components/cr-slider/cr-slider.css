@@ -1,3 +1,7 @@
+/**
+ * Variables réglables.
+ * @prop --cr-slider-thumb: Diamètre de la poignée (défaut : la moitié de la hauteur du champ).
+ */
 :host {
   --cr-slider-thumb: calc(var(--cr-field-height, var(--cr-control-m)) / 2);
 }

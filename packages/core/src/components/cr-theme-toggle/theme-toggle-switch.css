@@ -1,3 +1,10 @@
+/**
+ * Variables réglables.
+ * @prop --cr-theme-toggle-day: Rail de l'interrupteur en mode jour (défaut : la couleur principale à 12 % dans du blanc).
+ * @prop --cr-theme-toggle-night: Rail en mode nuit (défaut : la couleur principale à 30 % dans un bleu nuit).
+ * @prop --cr-theme-toggle-sun: Couleur du soleil (défaut : la couleur principale, assombrie au besoin).
+ * @prop --cr-theme-toggle-moon: Couleur de la lune (défaut : la couleur principale à 10 % dans du blanc).
+ */
 /* Interrupteur : rail de jour clair (lueur de soleil derrière la pastille), rail de nuit sombre (quelques étoiles). Couleurs fixes, tirées de --cr-color-primary : la pastille reste à 3:1 sur son rail dans les deux thèmes de page ; le bord du rail fait le 3:1 avec la page. */
 :host {
   --cr-theme-toggle-ease: cubic-bezier(0.5, 1.35, 0.45, 1);

@@ -1,3 +1,7 @@
+/**
+ * Variables réglables.
+ * @prop --cr-alert-accent: Couleur d'accent : barre, icône et titre (défaut : celle de la variante, couleur principale, succès, avertissement ou danger).
+ */
 :host {
   --cr-alert-accent: var(--cr-color-primary-text);
   display: grid;

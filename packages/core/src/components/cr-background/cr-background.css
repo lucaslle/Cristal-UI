@@ -1,3 +1,10 @@
+/**
+ * Variables réglables.
+ * @prop --cr-background-base: Couleur du fond (défaut : la surface à peine teintée de la couleur principale).
+ * @prop --cr-background-color-1: Première couleur du motif (défaut : var(--cr-color-primary)).
+ * @prop --cr-background-color-2: Deuxième couleur du motif (défaut : la couleur principale décalée de -70° de teinte).
+ * @prop --cr-background-color-3: Troisième couleur du motif (défaut : la couleur principale décalée de +60° de teinte).
+ */
 /* Couleurs tirées du thème : la principale et deux teintes voisines, posées sur la surface à peine teintée. */
 :host {
   --_base: var(--cr-background-base, color-mix(in oklab, var(--cr-color-primary) 4%, var(--cr-color-surface)));
