@@ -40,7 +40,7 @@ Avec `.join('')` remplacé aussi, la modale retrouve octet pour octet son fichie
 - **Un seul `<path>`** : le tracé est joint en un seul chemin (`iconClose.join('')`), comme aujourd'hui. Deux chemins superposés doublent l'anticrénelage au croisement de la croix.
 - **Exception, l'alerte** : chaque tracé garde son propre `<path pathLength="1">`, pour l'animation qui dessine le contour puis le signe (R4).
 
-**Alternatives considered** : prendre aussi les réglages du jeu en US1 (jointures rondes partout) : un seul rendu dans toute la librairie, mais 8 captures changent pour un arrondi de pointe à peine visible, ce qui contredit SC-003. À reconsidérer si le mainteneur préfère l'uniformité.
+**Alternatives considered** : prendre aussi les réglages du jeu en US1 (jointures rondes partout) : un seul rendu dans toute la librairie, mais 8 captures changent pour un arrondi de pointe à peine visible, ce qui contredit SC-003. Écarté : le mainteneur garde les pointes d'aujourd'hui.
 
 ## R3. L'horloge et les tracés en arc
 

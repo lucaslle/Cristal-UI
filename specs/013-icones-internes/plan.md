@@ -60,7 +60,7 @@ Les composants importent leurs icônes depuis le jeu (`src/icons/paths.ts`) au l
 | VI. Bilingue | Page « Icônes » (40 icônes, poignée) en français et en anglais. | Conforme |
 | VII. Publication maîtrisée | Changeset `patch` pour le core et React, avec la liste des harmonisations. | Conforme |
 
-**Re-check après Phase 1** : la recherche garde en US1 la jointure d'aujourd'hui (R2), pour tenir SC-003. Les `cr-icon-*` ont des jointures rondes, donc la pointe d'un chevron bas diffère à peine entre une `cr-icon-chevron-down` et la liste déroulante. Toujours conforme ; décision à confirmer par le mainteneur.
+**Re-check après Phase 1** : la recherche garde en US1 la jointure d'aujourd'hui (R2), pour tenir SC-003. Les `cr-icon-*` ont des jointures rondes, donc la pointe d'un chevron bas diffère à peine entre une `cr-icon-chevron-down` et la liste déroulante. Toujours conforme ; décision confirmée par le mainteneur.
 
 ## Project Structure
 
