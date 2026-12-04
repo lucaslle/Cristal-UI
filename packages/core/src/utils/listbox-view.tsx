@@ -1,6 +1,7 @@
 import type { Messages } from './i18n';
 import { h } from '@stencil/core';
 import { ListOption, matchRange } from './listbox';
+import { iconCheck, iconChevronDown } from '../icons/paths';
 
 interface OptionListProps {
   options: ListOption[];
@@ -38,7 +39,7 @@ const Check = ({ multiple, checked }: { multiple: boolean; checked: boolean }) =
   ) : (
     checked && (
       <svg class="check" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-        <path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        <path d={iconCheck.join('')} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
       </svg>
     )
   );
@@ -135,7 +136,7 @@ export const ComboTrigger = (props: ComboTriggerProps) => (
   >
     <span class={{ value: true, placeholder: props.isPlaceholder }}>{props.text}</span>
     <svg class="chevron" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-      <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      <path d={iconChevronDown.join('')} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
     </svg>
   </button>
 );

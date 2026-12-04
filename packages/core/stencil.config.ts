@@ -1,9 +1,12 @@
 import { Config } from '@stencil/core';
 import { reactOutputTarget } from '@stencil/react-output-target';
 import { writeEditorData } from './scripts/editor-data';
+import { inlineIcons } from './scripts/inline-icons';
 
 export const config: Config = {
   namespace: 'cristal',
+  // Les composants importent leurs icônes du jeu ; le build écrit le tracé à la place (spec 013).
+  rollupPlugins: { before: [inlineIcons()] },
   outputTargets: [
     { type: 'dist', esmLoaderPath: '../loader' },
     { type: 'dist-custom-elements', externalRuntime: false, customElementsExportBehavior: 'single-export-module' },

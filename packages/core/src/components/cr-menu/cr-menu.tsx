@@ -4,6 +4,7 @@ import { Popup, PopupAnimation, createPopup } from '../../utils/popup';
 import { PopupPanel } from '../../utils/popup-view';
 import { nextTyped } from '../../utils/selection';
 import { setStates } from '../../utils/states';
+import { iconChevronDown } from '../../icons/paths';
 
 /**
  * Menu d'actions. Les actions sont des éléments option enfants.
@@ -141,7 +142,7 @@ export class CrMenu {
       >
         <span>{this.label}</span>
         <svg class="chevron" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-          <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <path d={iconChevronDown.join('')} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
         </svg>
       </button>,
       <PopupPanel panelRef={(el) => (this.panel = el)} part="menu" animation={this.animation}>

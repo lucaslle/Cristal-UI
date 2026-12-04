@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { iconName } from '../src/icons/define';
 import * as paths from '../src/icons/paths';
@@ -26,5 +26,14 @@ describe('icons', () => {
         expect(value, key).toBeLessThanOrEqual(24);
       }
     }
+  });
+
+  it('no component copies a path of the set', () => {
+    const src = new URL('../src/', import.meta.url);
+    const files = readdirSync(src, { recursive: true, encoding: 'utf8' }).filter((file) => /\.(tsx?|css)$/.test(file) && !file.startsWith('icons/') && file !== 'components.d.ts');
+    // Un tracé court (M5 12h14) peut appartenir à un autre dessin : seuls les tracés d'au moins 10 caractères sont cherchés.
+    const traces = Object.entries(paths).flatMap(([key, ds]) => [...ds, ...(ds.length > 1 ? [ds.join('')] : [])].filter((d) => d.length >= 10).map((d) => [key, d]));
+    const copies = new Set(files.flatMap((file) => traces.filter(([, d]) => readFileSync(new URL(file, src), 'utf8').includes(d)).map(([key]) => `${file}: ${key}`)));
+    expect([...copies]).toEqual([]);
   });
 });

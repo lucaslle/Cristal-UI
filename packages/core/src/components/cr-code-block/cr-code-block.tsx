@@ -1,5 +1,6 @@
 import { Component, Element, Host, Prop, State, h } from '@stencil/core';
 import { t } from '../../utils/i18n';
+import { iconCheck } from '../../icons/paths';
 
 /**
  * Bloc de code avec bouton Copier : commande d'installation, extrait de configuration, exemple d'appel.
@@ -51,7 +52,7 @@ export class CrCodeBlock {
           <button class="copy" part="copy" type="button" data-copied={this.copied} aria-label={this.label ? m.copyCode(this.label) : undefined} onClick={this.copy}>
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
               {this.copied === 'done' ? (
-                <path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d={iconCheck.join('')} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
               ) : (
                 <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
                   <rect x="8" y="8" width="12" height="12" rx="2" />

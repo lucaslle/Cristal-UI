@@ -1,6 +1,7 @@
 import { h } from '@stencil/core';
 import type { Messages } from './i18n';
 import { Magnifier } from './illustrations';
+import { iconClock } from '../icons/paths';
 
 export const ROLL_MS = 1000;
 /** Au plus 4 changements de mot (moins de 5 s) : un défilement sans fin gênerait la lecture (RGAA 13.8). */
@@ -30,8 +31,7 @@ export const MorphIcon = () => (
 
 export const ClockIcon = () => (
   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-    <circle cx="12" cy="12" r="9" />
-    <path d="M12 7v5l3 2" />
+    <path d={iconClock.join('')} />
   </svg>
 );
 

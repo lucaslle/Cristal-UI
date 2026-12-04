@@ -1,6 +1,7 @@
 import { Build, Component, Element, Event, EventEmitter, Host, Prop, State, Watch, h } from '@stencil/core';
 import { t } from '../../utils/i18n';
 import { AlertIcon, leave, swipe } from '../../utils/alert';
+import { iconClose } from '../../icons/paths';
 
 export type AlertCloseReason = 'timeout' | 'dismiss' | 'code';
 
@@ -142,7 +143,7 @@ export class CrAlert {
             {visible && (toast || this.dismissible) && (
               <button type="button" class="close" part="close" aria-label={m.close} onClick={() => this.close()}>
                 <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                  <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  <path d={iconClose.join('')} stroke="currentColor" stroke-width="2" stroke-linecap="round" />
                 </svg>
               </button>
             )}

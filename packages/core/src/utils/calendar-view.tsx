@@ -1,6 +1,7 @@
 import { h } from '@stencil/core';
 import { formatLong, inRange, monthEnd, monthStart, monthWeeks, sameDay, today, weekDays } from './date';
 import type { Messages } from './i18n';
+import { iconChevronLeft, iconChevronRight } from '../icons/paths';
 
 export interface CalendarProps {
   /** Jour qui porte l'arrêt de tabulation ; le mois affiché est le sien. */
@@ -37,11 +38,11 @@ const Calendar = ({ focused, selected, min, max, locale, m, direction, onMonth, 
   );
   return [
     <div class="header">
-      {nav(-1, !!min && monthStart(focused) <= min, m.previousMonth, 'M15 6l-6 6 6 6')}
+      {nav(-1, !!min && monthStart(focused) <= min, m.previousMonth, iconChevronLeft.join(''))}
       <span class="month" id="month" aria-live="polite">
         {month}
       </span>
-      {nav(1, !!max && monthEnd(focused) >= max, m.nextMonth, 'M9 6l6 6-6 6')}
+      {nav(1, !!max && monthEnd(focused) >= max, m.nextMonth, iconChevronRight.join(''))}
     </div>,
     <div class="days">
       <table key={month} class="grid" role="grid" aria-labelledby="month" data-direction={direction} onKeyDown={onGridKeyDown}>
