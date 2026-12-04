@@ -83,3 +83,16 @@ export const onScrollbar = (event: PointerEvent) => {
   const rect = el.getBoundingClientRect();
   return event.clientX - rect.left - el.clientLeft > el.clientWidth || event.clientY - rect.top - el.clientTop > el.clientHeight;
 };
+
+/** Prévient quand la largeur de l'élément passe sous le seuil (ou repasse au-dessus) ; rien sans ResizeObserver. */
+export const watchNarrow = (el: Element, below: () => number, onChange: (narrow: boolean) => void) => {
+  if (typeof ResizeObserver === 'undefined') return undefined;
+  let narrow = false;
+  const observer = new ResizeObserver(([entry]) => {
+    if (entry.contentRect.width < below() === narrow) return;
+    narrow = !narrow;
+    onChange(narrow);
+  });
+  observer.observe(el);
+  return observer;
+};

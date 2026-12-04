@@ -1,5 +1,6 @@
-import { Component, Element, Event, EventEmitter, Host, Prop, Watch, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, EventEmitter, Host, Prop, Watch, h } from '@stencil/core';
 import { Popup, createPopup } from '../../utils/popup';
+import { setStates } from '../../utils/states';
 
 /**
  * Fenêtre contextuelle : petit panneau non modal ouvert par un bouton, pour du contenu interactif (formulaire court, réglages…).
@@ -15,6 +16,7 @@ import { Popup, createPopup } from '../../utils/popup';
 })
 export class CrPopover {
   @Element() el!: HTMLCrPopoverElement;
+  @AttachInternals() internals!: ElementInternals;
 
   /** Libellé du bouton, qui nomme aussi le panneau pour les lecteurs d'écran (obligatoire). */
   @Prop() label!: string;
@@ -89,6 +91,10 @@ export class CrPopover {
     const next = event.relatedTarget as Node | null;
     if (next && !this.el.contains(next)) this.popup?.close();
   };
+
+  componentDidRender() {
+    setStates(this.internals, { open: this.open });
+  }
 
   render() {
     return (

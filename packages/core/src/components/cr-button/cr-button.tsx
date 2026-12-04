@@ -1,5 +1,6 @@
 import { AttachInternals, Component, Host, Prop, h } from '@stencil/core';
 import { Control } from '../../utils/button-control';
+import { setStates } from '../../utils/states';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'link';
 export type ButtonSize = 'xs' | 's' | 'm' | 'l';
@@ -50,6 +51,10 @@ export class CrButton {
     if (this.type === 'submit') form?.requestSubmit();
     if (this.type === 'reset') form?.reset();
   };
+
+  componentDidRender() {
+    setStates(this.internals, { disabled: this.disabled, loading: this.loading });
+  }
 
   render() {
     return (

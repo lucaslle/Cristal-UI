@@ -40,6 +40,8 @@ export const isEmpty = (field: Valued) => {
 
 interface Field extends Valued {
   internals?: ElementInternals;
+  open?: boolean;
+  indeterminate?: boolean;
   required?: boolean;
   isDisabled?: boolean;
   readonly?: boolean;
@@ -56,5 +58,9 @@ export const fieldStates = (field: Field) => {
     disabled: !!field.isDisabled,
     readonly: !!field.readonly,
     empty: isEmpty(field),
+    // Liste déroulante et sélecteur de date (ouvert), case à cocher et interrupteur (coché, indéterminé).
+    ...(typeof field.open === 'boolean' && { open: field.open }),
+    ...(typeof field.checked === 'boolean' && { checked: field.checked && !field.indeterminate }),
+    ...(typeof field.indeterminate === 'boolean' && { indeterminate: field.indeterminate }),
   });
 };

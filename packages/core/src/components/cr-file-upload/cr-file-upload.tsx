@@ -5,6 +5,7 @@ import { FieldHeader, describedBy } from '../../utils/field';
 import { FileList, accepts, sameFile } from '../../utils/file-upload';
 import { t } from '../../utils/i18n';
 import { handleInvalid, setFieldValidity } from '../../utils/validation';
+import { setStates } from '../../utils/states';
 
 /**
  * Dépôt de fichiers : une zone où glisser des fichiers, qui est aussi un vrai sélecteur de fichiers natif, atteignable au clavier.
@@ -54,6 +55,7 @@ export class CrFileUpload extends Mixin(fieldProps) {
   }
 
   componentDidRender() {
+    setStates(this.internals, { 'drag-over': this.over });
     const data = new FormData();
     this.files.forEach((file) => data.append(this.name!, file));
     this.internals.setFormValue(this.name && this.files.length ? data : null, null);

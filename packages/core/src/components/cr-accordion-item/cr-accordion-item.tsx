@@ -1,6 +1,7 @@
-import { Component, Element, Event, EventEmitter, Host, Prop, State, Watch, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, EventEmitter, Host, Prop, State, Watch, h } from '@stencil/core';
 import { AccordionAnimation, AccordionVariant, EASE, reveal } from '../../utils/accordion';
 import { reducedMotion } from '../../utils/popup';
+import { setStates } from '../../utils/states';
 
 /**
  * Section d'un accordéon, à placer dans cr-accordion.
@@ -16,6 +17,7 @@ import { reducedMotion } from '../../utils/popup';
 })
 export class CrAccordionItem {
   @Element() el!: HTMLCrAccordionItemElement;
+  @AttachInternals() internals!: ElementInternals;
 
   /** Titre de la section. */
   @Prop() label!: string;
@@ -56,6 +58,7 @@ export class CrAccordionItem {
   }
 
   componentDidRender() {
+    setStates(this.internals, { open: this.open });
     const panel = this.panel;
     if (this.pending === undefined || !panel) return;
     const open = this.pending;

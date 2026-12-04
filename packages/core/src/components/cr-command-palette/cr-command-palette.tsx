@@ -1,9 +1,10 @@
-import { Build, Component, Element, Event, EventEmitter, Listen, Prop, State, Watch, h } from '@stencil/core';
+import { AttachInternals, Build, Component, Element, Event, EventEmitter, Listen, Prop, State, Watch, h } from '@stencil/core';
 import { CommandList } from '../../utils/command-list';
 import { t } from '../../utils/i18n';
 import { ListOption, readOptions, watchOptions } from '../../utils/listbox';
 import { releaseScroll, syncDialog } from '../../utils/overlay';
 import { firstEnabled, moveWithin, visibleIndices } from '../../utils/selection';
+import { setStates } from '../../utils/states';
 
 /** Élément qui a le focus, en descendant dans les shadow roots. */
 const focused = () => {
@@ -31,6 +32,7 @@ const focused = () => {
 })
 export class CrCommandPalette {
   @Element() el!: HTMLCrCommandPaletteElement;
+  @AttachInternals() internals!: ElementInternals;
 
   /** Ouvre ou ferme la palette. */
   @Prop({ mutable: true, reflect: true }) open = false;
@@ -93,6 +95,7 @@ export class CrCommandPalette {
   }
 
   componentDidRender() {
+    setStates(this.internals, { open: this.open });
     const option = this.listbox?.querySelector<HTMLElement>('[data-active]');
     if (!this.thumb || !this.listbox) return;
     this.thumb.hidden = !option;

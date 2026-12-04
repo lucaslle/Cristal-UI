@@ -1,9 +1,10 @@
-import { Component, Element, Event, EventEmitter, Host, Listen, Method, Prop, State, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, EventEmitter, Host, Listen, Method, Prop, State, h } from '@stencil/core';
 import { t } from '../../utils/i18n';
-import { holdStill, onControl, onScrollbar, rectsOf, settle, slide, track } from '../../utils/grid-drag';
+import { holdStill, onControl, onScrollbar, rectsOf, settle, slide, track, watchNarrow } from '../../utils/grid-drag';
 import { GridLayoutItem, describe, itemOf, keyLayout, loadItems, plain, saveItems } from '../../utils/grid-keys';
 import { GridItem, moveItem, placeAll, resizeItem, sameLayout, updateItem } from '../../utils/grid-layout';
 import { GridOverlay } from '../../utils/grid-overlay';
+import { setStates } from '../../utils/states';
 
 /**
  * Grille déplaçable : des éléments cr-grid-item que l'utilisateur déplace (poignée ou carte entière) et redimensionne par leur coin ou leurs bords.
@@ -17,6 +18,7 @@ import { GridOverlay } from '../../utils/grid-overlay';
 })
 export class CrGridLayout {
   @Element() el!: HTMLElement;
+  @AttachInternals() internals!: ElementInternals;
 
   /** Nombre de colonnes de la grille. */
   @Prop() columns = 12;
@@ -61,6 +63,10 @@ export class CrGridLayout {
     this.sync(true);
   }
 
+  componentDidRender() {
+    setStates(this.internals, { dragging: !!this.ghost });
+  }
+
   /** Applique une disposition : place chaque élément dans la grille, les autres glissent jusqu'à leur nouvelle place. */
   private apply(next: GridItem[], dragged?: HTMLElement, animate = true) {
     const before = rectsOf(this.widgets());
@@ -81,14 +87,7 @@ export class CrGridLayout {
   private resizeObserver?: ResizeObserver;
 
   connectedCallback() {
-    if (typeof ResizeObserver === 'undefined') return;
-    this.resizeObserver = new ResizeObserver(([entry]) => {
-      const narrow = entry.contentRect.width < this.stackBelow;
-      if (narrow === this.narrow) return;
-      this.narrow = narrow;
-      this.apply(this.layout, undefined, false);
-    });
-    this.resizeObserver.observe(this.el);
+    this.resizeObserver = watchNarrow(this.el, () => this.stackBelow, (narrow) => ((this.narrow = narrow), this.apply(this.layout, undefined, false)));
   }
 
   disconnectedCallback() {
