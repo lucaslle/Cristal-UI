@@ -9,6 +9,7 @@ Navigation d'application.
 - `cr-topbar` : barre du haut avec titre, actions, zone utilisateur et bouton « Menu » relié à la barre latérale.
 - `cr-skip-link` : lien « Aller au contenu », visible au focus.
 - `cr-menu` : slot `trigger` pour montrer un avatar et un nom dans le bouton.
+- `cr-avatar` : les initiales sont dessinées en contenu généré (`::before`) et non plus en texte ; même rendu, même nom pour les lecteurs d'écran.
 
 App navigation.
 
@@ -16,3 +17,4 @@ App navigation.
 - `cr-topbar`: a top bar with title, actions, user area and a "Menu" button linked to the sidebar.
 - `cr-skip-link`: a "Skip to content" link, visible on focus.
 - `cr-menu`: a `trigger` slot to show an avatar and a name in the button.
+- `cr-avatar`: the initials are drawn as generated content (`::before`) instead of text; same look, same name for screen readers.
