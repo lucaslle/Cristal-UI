@@ -1,0 +1,74 @@
+/* Aucun résultat : la loupe secoue la tête, puis le « ? » apparaît. */
+.empty {
+  display: flex;
+  align-items: center;
+  gap: var(--cr-spacing-lg);
+  padding: var(--cr-spacing-lg);
+}
+
+.empty-icon {
+  flex: none;
+  color: var(--cr-color-primary-text);
+}
+
+.shake {
+  transform-box: view-box;
+  transform-origin: 20px 20px;
+  animation: cr-search-shake 0.6s ease-in-out;
+}
+
+.question {
+  font-size: 16px;
+  font-weight: var(--cr-font-weight-bold);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cr-search-pop 0.4s 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+}
+
+.empty strong {
+  display: block;
+}
+
+.hint {
+  font-size: var(--cr-font-size-s);
+  color: var(--cr-color-text-muted);
+}
+
+@keyframes cr-search-shake {
+  20%,
+  60% {
+    transform: rotate(-12deg);
+  }
+  40%,
+  80% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes cr-search-pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host([variant='expand']) .bar,
+  .bar,
+  .icon svg * {
+    transition: none;
+  }
+  .word,
+  .shake,
+  .question {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-open] .bar {
+    outline: 2px solid Highlight;
+  }
+  .chip {
+    border: 1px solid ButtonText;
+  }
+}

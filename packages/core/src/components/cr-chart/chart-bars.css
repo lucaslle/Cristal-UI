@@ -1,0 +1,98 @@
+/* Barres horizontales */
+.bars {
+  display: grid;
+  gap: var(--cr-spacing-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(80px, 32%) 1fr;
+  align-items: center;
+  gap: var(--cr-spacing-sm);
+  font-size: var(--cr-font-size-s);
+  transition: opacity 0.2s;
+}
+
+.row.dim {
+  opacity: 0.45;
+}
+
+.bar-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bar-track {
+  display: grid;
+  gap: 2px;
+}
+
+.bar-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bar-value {
+  font-variant-numeric: tabular-nums;
+  color: var(--cr-color-text-muted);
+  white-space: nowrap;
+}
+
+/* Donut */
+.donut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cr-spacing-lg) var(--cr-spacing-2xl, 32px);
+}
+
+.ring {
+  position: relative;
+  flex: none;
+}
+
+.center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.center strong {
+  font-size: 1em;
+  font-weight: var(--cr-font-weight-bold);
+}
+
+.center span {
+  max-width: 9em;
+  font-size: var(--cr-font-size-s);
+  color: var(--cr-color-text-muted);
+}
+
+.legend-donut {
+  display: grid;
+  margin: 0;
+}
+
+.legend-donut li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--cr-spacing-sm);
+}
+
+.legend-donut .on {
+  color: var(--cr-color-text);
+  font-weight: var(--cr-font-weight-bold);
+}
+
+.legend-share {
+  font-variant-numeric: tabular-nums;
+}

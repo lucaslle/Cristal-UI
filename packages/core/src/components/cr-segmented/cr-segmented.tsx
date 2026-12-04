@@ -22,7 +22,7 @@ import { setFieldValidity } from '../../utils/validation';
  */
 @Component({
   tag: 'cr-segmented',
-  styleUrls: ['../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', 'cr-segmented.css'],
+  styleUrls: ['../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', 'cr-segmented.css', 'segmented-clip.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })

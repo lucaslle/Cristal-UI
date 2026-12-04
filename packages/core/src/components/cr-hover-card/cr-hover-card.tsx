@@ -10,7 +10,7 @@ import { followAnchor } from '../../utils/listbox';
  */
 @Component({
   tag: 'cr-hover-card',
-  styleUrls: ['../../global/popup.css', 'cr-hover-card.css'],
+  styleUrls: ['../../global/popup.css', '../../global/popup-animations.css', '../../global/popup-keyframes.css', 'cr-hover-card.css'],
   shadow: true,
 })
 export class CrHoverCard {
