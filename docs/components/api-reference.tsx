@@ -1,6 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import data from '@/generated/components.json';
+import { NamedTable } from './api-sections';
+import { statesOf } from './api-states';
 
 // Écrit au build par scripts/sizes.mjs, mesuré sur la dernière version publiée ; absent en développement ou sans réseau.
 const sizesFile = join(process.cwd(), 'generated/sizes.json');
@@ -37,8 +39,8 @@ const components = data.components as unknown as ComponentDoc[];
 const reactEvent = (event: string) => `on${event[0].toUpperCase()}${event.slice(1)}`;
 
 const labels = {
-  en: { size: (bytes: number, version: string) => `Gzipped size, imported alone: ${kb(bytes, 'en')} kB (version ${version}).`, props: 'Properties', prop: 'Property', default: 'Default', events: 'Events', fallback: 'default', parts: 'CSS parts', partsLead: 'To style it from outside:', name: 'name', vars: 'CSS variables', varsLead: 'Set on the element, on a container or on the page:' },
-  fr: { size: (bytes: number, version: string) => `Poids compressé, importé seul : ${kb(bytes, 'fr-FR')} ko (version ${version}).`, props: 'Propriétés', prop: 'Propriété', default: 'Défaut', events: 'Événements', fallback: 'par défaut', parts: 'Parts CSS', partsLead: "Pour personnaliser le style depuis l'extérieur :", name: 'nom', vars: 'Variables CSS', varsLead: 'À poser sur le composant, sur un conteneur ou sur la page :' },
+  en: { size: (bytes: number, version: string) => `Gzipped size, imported alone: ${kb(bytes, 'en')} kB (version ${version}).`, props: 'Properties', prop: 'Property', default: 'Default', events: 'Events', fallback: 'default', parts: 'CSS parts', partsLead: 'To style it from outside:', name: 'name', vars: 'CSS variables', varsLead: 'Set on the element, on a container or on the page:', states: 'States', statesLead: 'To style the component in a given state:', state: 'State', meaning: 'Meaning' },
+  fr: { size: (bytes: number, version: string) => `Poids compressé, importé seul : ${kb(bytes, 'fr-FR')} ko (version ${version}).`, props: 'Propriétés', prop: 'Propriété', default: 'Défaut', events: 'Événements', fallback: 'par défaut', parts: 'Parts CSS', partsLead: "Pour personnaliser le style depuis l'extérieur :", name: 'nom', vars: 'Variables CSS', varsLead: 'À poser sur le composant, sur un conteneur ou sur la page :', states: 'États', statesLead: 'Pour styler le composant dans un état :', state: 'État', meaning: 'Sens' },
 };
 
 // shortcut: les descriptions viennent des commentaires du code (en français) ; seuls les intitulés sont traduits.
@@ -48,6 +50,7 @@ export function ApiReference({ tag, lang = 'en' }: { tag: string; lang?: string 
   if (!component) throw new Error(`Composant inconnu : ${tag}`);
 
   const size = published.components[tag];
+  const states = statesOf(tag);
 
   return (
     <>
@@ -154,32 +157,26 @@ export function ApiReference({ tag, lang = 'en' }: { tag: string; lang?: string 
         </tbody>
       </table>
 
-      {component.styles.length > 0 && (
-        <>
-          <h3>{l.vars}</h3>
-          <p>
-            {l.varsLead} <code>{`${tag} { ${component.styles[0].name}: … }`}</code>
-          </p>
-          <table>
-            <thead>
-              <tr>
-                <th>Variable</th>
-                <th>Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              {component.styles.map((style) => (
-                <tr key={style.name}>
-                  <td>
-                    <code>{style.name}</code>
-                  </td>
-                  <td>{style.docs}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </>
-      )}
+      <NamedTable
+        title={l.states}
+        lead={
+          <>
+            {l.statesLead} <code>{`${tag}:state(${states[0]?.name}) { … }`}</code>
+          </>
+        }
+        head={[l.state, l.meaning]}
+        rows={states}
+      />
+      <NamedTable
+        title={l.vars}
+        lead={
+          <>
+            {l.varsLead} <code>{`${tag} { ${component.styles[0]?.name}: … }`}</code>
+          </>
+        }
+        head={['Variable', 'Description']}
+        rows={component.styles}
+      />
     </>
   );
 }

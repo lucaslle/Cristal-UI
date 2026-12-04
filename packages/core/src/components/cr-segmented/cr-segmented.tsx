@@ -1,9 +1,9 @@
-import { AttachInternals, Build, Component, Element, Event, EventEmitter, Host, Mixin, Prop, State, Watch, h } from '@stencil/core';
+import { AttachInternals, Build, Component, Element, Event, EventEmitter, Host, Listen, Mixin, Prop, State, Watch, h } from '@stencil/core';
 import { byField, restore } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { FieldText, RequiredMark } from '../../utils/field';
 import { ListOption, watchOptions } from '../../utils/listbox';
-import { countUp, observeThumb, placeThumb, readSegments, tabPanels } from '../../utils/segmented-segments';
+import { countFor, observeThumb, placeThumb, readSegments, tabPanels } from '../../utils/segmented-segments';
 import { SegmentContent, fieldAria, segmentRole, tabPanel } from '../../utils/segmented-tabs';
 import { setFieldValidity } from '../../utils/validation';
 
@@ -51,6 +51,7 @@ export class CrSegmented extends Mixin(fieldProps) {
   @Event() crInput: EventEmitter<string>;
 
   @State() options: ListOption[] = [];
+  @State() touched = false;
   /** Nombre affiché pendant que le compteur de l'option choisie compte. */
   @State() counting?: number;
   @State() direction?: 'next' | 'prev';
@@ -102,7 +103,11 @@ export class CrSegmented extends Mixin(fieldProps) {
 
   formResetCallback() {
     if (!this.tabs()) this.value = this.initial;
+    this.touched = false;
   }
+
+  // Touché après un choix ou un envoi refusé, comme les autres champs (état user-invalid).
+  @Listen('invalid') onInvalid() { this.touched = true; }
 
   formStateRestoreCallback(state: string) {
     restore(this, () => (this.value = state));
@@ -119,11 +124,9 @@ export class CrSegmented extends Mixin(fieldProps) {
     byField(this, () => (this.value = value));
     this.crInput.emit(value);
     this.crChange.emit(value);
+    this.touched = true;
     this.stopCount?.();
-    this.counting = undefined;
-    const count = Number(this.options.find((option) => option.value === value)?.count);
-    if (!Number.isFinite(count) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    this.stopCount = countUp(count, (counting) => (this.counting = counting));
+    this.stopCount = countFor(this.options, value, (counting) => (this.counting = counting));
   }
 
   private onKeyDown = (event: KeyboardEvent) => {

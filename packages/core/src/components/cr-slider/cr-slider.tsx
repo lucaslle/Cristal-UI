@@ -1,4 +1,4 @@
-import { AttachInternals, Component, Element, Event, EventEmitter, Mixin, Prop, Watch, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, Watch, h } from '@stencil/core';
 import { byField, restore } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { FieldHeader, describedBy } from '../../utils/field';
@@ -40,6 +40,8 @@ export class CrSlider extends Mixin(fieldProps) {
   /** Émis quand l'utilisateur relâche la pastille ou change la valeur au clavier ; detail : la valeur. */
   @Event() crChange: EventEmitter<number>;
 
+  @State() touched = false;
+
   private input?: HTMLInputElement;
   private initialValue = 0;
   private fromField = false;
@@ -61,6 +63,13 @@ export class CrSlider extends Mixin(fieldProps) {
 
   formResetCallback() {
     this.value = this.initialValue;
+    this.touched = false;
+  }
+
+  // Comme les autres champs : touché après une modification validée ou un envoi refusé (état user-invalid).
+  @Listen('invalid')
+  onInvalid() {
+    this.touched = true;
   }
 
   formStateRestoreCallback(state: string) {
@@ -96,7 +105,7 @@ export class CrSlider extends Mixin(fieldProps) {
             aria-invalid={this.error ? 'true' : undefined}
             aria-describedby={describedBy({ id: 'control', hint: this.hint, error: this.error })}
             onInput={this.onInput}
-            onChange={() => this.crChange.emit(this.value)}
+            onChange={() => ((this.touched = true), this.crChange.emit(this.value))}
           />
           <span class="bubble" part="bubble" aria-hidden="true">
             {value.toLocaleString(t(this.el).locale)}

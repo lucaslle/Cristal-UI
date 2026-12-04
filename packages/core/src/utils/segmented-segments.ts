@@ -47,3 +47,11 @@ export const observeThumb = (host: HTMLElement, group: HTMLElement, place: () =>
   requestAnimationFrame(() => host.setAttribute('data-ready', ''));
   return resize;
 };
+
+/** Le compteur du segment choisi (data-count) monte depuis 0 ; rien sans compteur ou avec moins d'animations. Renvoie l'arrêt. */
+export const countFor = (options: { value: string; count?: string }[], value: string, onFrame: (value?: number) => void) => {
+  onFrame(undefined);
+  const count = Number(options.find((option) => option.value === value)?.count);
+  if (!Number.isFinite(count) || matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+  return countUp(count, onFrame);
+};
