@@ -106,3 +106,14 @@ test('the table follows its container until the person chooses a density, which 
   await expect(table).toHaveAttribute('data-density', 'comfortable');
   await expect.poll(() => measure(page, 'table', 'tbody td', 'paddingTop')).toBe('16px');
 });
+
+test('one comfortable class goes one step up, without leaving the scale or breaking the payment form', async ({ page }) => {
+  await choose(page, 'comfortable');
+  await expect.poll(() => sizes(page)).toEqual(await expected(page, 'comfortable'));
+  expect(await measure(page, 'big-button', 'button.control', 'height')).toBe(await token(page, '--cr-control-l'));
+  const overflow = await page.getByTestId('payment').evaluate((form) => {
+    const box = form.getBoundingClientRect();
+    return [...form.querySelectorAll('*')].filter((element) => element.getBoundingClientRect().right > box.right + 1).map((element) => element.localName);
+  });
+  expect(overflow).toEqual([]);
+});
