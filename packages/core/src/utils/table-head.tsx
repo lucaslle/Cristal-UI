@@ -31,6 +31,7 @@ const SortIcon = ({ sort }: { sort?: SortDirection }) => (
 export const HeaderCell = (p: HeaderProps) => (
   <th
     scope="col"
+    part="header"
     {...p.attributes}
     class={{ ...p.attributes.class, sortable: !!p.meta?.sortable }}
     tabIndex={p.active ? 0 : -1}
