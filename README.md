@@ -574,3 +574,30 @@ pnpm --filter docs dev
 ```
 
 Le site de documentation (`docs/`) est publié sur GitHub Pages à chaque fusion sur `main`.
+
+### Captures d'écran
+
+Chaque composant de la page `/captures` du playground est comparé à une image de référence, en thème clair et sombre ; les 16 champs le sont en tailles `s`, `m` et `l`, et les composants qui s'ouvrent le sont ouverts. Le rendu du texte dépend de la machine : les références ne sont produites et comparées que dans le conteneur Playwright, le même qu'en CI. Il faut Docker, sur Linux ou WSL.
+
+```bash
+pnpm build
+pnpm --filter playground-next visual          # compare
+pnpm --filter playground-next visual:update   # régénère, après un changement d'apparence voulu
+```
+
+Commitez les images régénérées dans la même PR : la relecture voit l'avant et l'après. En cas d'échec en CI, l'artefact `captures-differences` contient, pour chaque composant, l'image attendue, l'image obtenue et leur différence. Un nouveau composant doit avoir son cadre sur `/captures`, sinon la CI le nomme.
+
+### Poids des composants
+
+La CI mesure le poids compressé de chaque composant importé seul et le compare à son seuil dans `packages/core/size-limits.json`. Le rapport, avec l'écart par rapport à `main`, est publié en commentaire de la PR.
+
+```bash
+pnpm --filter @cristal-ui/core sizes            # mesure et compare
+pnpm --filter @cristal-ui/core sizes --update   # ajoute le seuil d'un nouveau composant (poids + 10 %)
+```
+
+Une prise de poids voulue se valide en relevant le seuil à la main dans `size-limits.json`, dans la PR.
+
+### Taille des fichiers
+
+Un fichier source écrit à la main fait moins de 200 lignes. `pnpm check:lines` le vérifie, en CI aussi ; les fichiers générés et le playground sont ignorés.
