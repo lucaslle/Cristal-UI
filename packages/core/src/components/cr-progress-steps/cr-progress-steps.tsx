@@ -5,6 +5,10 @@ import { t } from '../../utils/i18n';
  * Étapes d'un traitement qui s'enchaînent (« Recherche », « Lecture », « Rédaction… ») :
  * les étapes passées sont cochées, l'étape en cours a un indicateur qui tourne, les suivantes n'apparaissent pas encore.
  * Chaque nouvelle étape est annoncée aux lecteurs d'écran.
+ * @part list - La liste des étapes.
+ * @part step - Chaque étape.
+ * @part check - La coche d'une étape terminée.
+ * @part spinner - L'indicateur de l'étape en cours.
  */
 @Component({
   tag: 'cr-progress-steps',
@@ -24,18 +28,18 @@ export class CrProgressSteps {
   render() {
     const messages = t(this.el);
     return (
-      <ol aria-label={this.label ?? messages.progress} aria-live="polite">
+      <ol part="list" aria-label={this.label ?? messages.progress} aria-live="polite">
         {this.steps.slice(0, this.current + 1).map((step, index) => {
           const state = index < this.current ? 'done' : 'current';
           return (
-            <li key={index} class={state} aria-current={state === 'current' ? 'step' : undefined}>
+            <li key={index} part="step" class={state} aria-current={state === 'current' ? 'step' : undefined}>
               <span class="icon" aria-hidden="true">
                 {state === 'done' ? (
-                  <svg class="tick" viewBox="0 0 24 24" width="16" height="16">
+                  <svg class="tick" part="check" viewBox="0 0 24 24" width="16" height="16">
                     <path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
                   </svg>
                 ) : (
-                  <span class="spinner" />
+                  <span class="spinner" part="spinner" />
                 )}
               </span>
               {step}

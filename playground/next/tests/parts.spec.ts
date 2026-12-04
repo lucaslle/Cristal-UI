@@ -45,3 +45,31 @@ test('a selected row and its cells carry the selected part, the others do not', 
   expect(rows[0]).not.toContain('rgb(7, 7, 7)');
   expect(rows[0]).not.toContain('rgb(8, 8, 8)');
 });
+
+test('the grid shows its slots and placeholder parts while an item is moved', async ({ page }) => {
+  const grid = page.getByTestId('grid');
+  const parts = ['grid', 'slot', 'placeholder'];
+  await mark(page, 'cr-grid-layout', parts);
+  await grid.scrollIntoViewIfNeeded();
+  await expect.poll(() => grid.locator('cr-grid-item').first().evaluate((el) => (el as HTMLElement).style.gridColumn)).not.toBe('');
+  const box = (await grid.getByRole('button', { name: 'Déplacer Ventes' }).boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 + 80, box.y + box.height / 2 + 40, { steps: 5 });
+  await expect.poll(() => check(grid, parts)).toEqual(expected(parts));
+  await page.mouse.up();
+});
+
+test('the animated number keeps its digit part during and after the animation, and steps show check and spinner', async ({ page }) => {
+  const number = page.getByTestId('number');
+  await mark(page, 'cr-number', ['digits', 'digit']);
+  await page.getByTestId('number-up').click();
+  await expect.poll(() => check(number, ['digits', 'digit'])).toEqual(expected(['digits', 'digit']));
+  await expect.poll(() => number.evaluate((el) => el.shadowRoot!.getAnimations().length)).toBe(0);
+  expect(await check(number, ['digits', 'digit'])).toEqual(expected(['digits', 'digit']));
+
+  const steps = page.getByTestId('steps');
+  const stepParts = ['list', 'step', 'check', 'spinner'];
+  await mark(page, 'cr-progress-steps', stepParts);
+  await expect.poll(() => check(steps, stepParts)).toEqual(expected(stepParts));
+});

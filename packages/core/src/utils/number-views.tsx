@@ -10,7 +10,7 @@ const REEL = [...'0123456789'];
 
 /** Compteur kilométrique : une colonne 0-9 glisse dans une fenêtre d'un chiffre ; la transition CSS passe par les chiffres intermédiaires. */
 const roll = (part: NumberPart, before: string) => (
-  <span key={part.key} class="cell roll">
+  <span key={part.key} class="cell roll" part="digit">
     <span class="sizer">{part.char}</span>
     <span class={{ reel: true, enter: !before }} style={{ '--digit': part.char }}>
       {REEL.map((digit) => (
@@ -23,11 +23,11 @@ const roll = (part: NumberPart, before: string) => (
 /** Tableau d'aéroport : la moitié haute de l'ancien chiffre se rabat, puis la moitié basse du nouveau descend. */
 const flap = (part: NumberPart, before: string, run: number) =>
   before === part.char ? (
-    <span key={part.key} class="cell tile">
+    <span key={part.key} class="cell tile" part="digit">
       {part.char}
     </span>
   ) : (
-    <span key={`${part.key}-${run}`} class="cell tile flip">
+    <span key={`${part.key}-${run}`} class="cell tile flip" part="digit">
       <span class="sizer">{part.char}</span>
       <span class="half top">
         <span>{part.char}</span>
@@ -46,14 +46,14 @@ const flap = (part: NumberPart, before: string, run: number) =>
 
 /** Échange : l'ancien chiffre sort, le nouveau entre par le côté opposé (style --order : rang parmi les chiffres qui changent). */
 const swap = (part: NumberPart, before: string, run: number, order: number) => (
-  <span key={`${part.key}-${run}`} class="cell swap" style={{ '--order': String(order) }}>
+  <span key={`${part.key}-${run}`} class="cell swap" part="digit" style={{ '--order': String(order) }}>
     <span class="in">{part.char}</span>
     {before && <span class="out">{before}</span>}
   </span>
 );
 
 const plain = (part: NumberPart, scrambled?: string) => (
-  <span key={part.key} class={{ cell: true, scrambled: scrambled !== undefined }}>
+  <span key={part.key} class={{ cell: true, scrambled: scrambled !== undefined }} part="digit">
     {scrambled ?? part.char}
   </span>
 );

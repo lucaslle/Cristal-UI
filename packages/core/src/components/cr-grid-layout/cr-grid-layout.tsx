@@ -10,6 +10,9 @@ import { setStates } from '../../utils/states';
  * Grille déplaçable : des éléments cr-grid-item que l'utilisateur déplace (poignée ou carte entière) et redimensionne par leur coin ou leurs bords.
  * Les autres éléments s'écartent pendant le déplacement, puis tout se tasse vers le haut.
  * @slot - Les éléments cr-grid-item.
+ * @part grid - La grille.
+ * @part slot - Chaque case de repère, affichée pendant un déplacement (pas l'élément slot).
+ * @part placeholder - L'empreinte de dépôt, là où l'élément déplacé va se poser.
  */
 @Component({
   tag: 'cr-grid-layout',
@@ -183,7 +186,7 @@ export class CrGridLayout {
   render() {
     return (
       <Host>
-        <div ref={(el) => (this.grid = el)} class={{ grid: true, dragging: !!this.ghost }} role="group" aria-label={this.label ?? t(this.el).grid} style={{ '--cols': `${this.columns}`, '--row': `${this.rowHeight}px`, '--gap': `${this.gap}px` }}>
+        <div part="grid" ref={(el) => (this.grid = el)} class={{ grid: true, dragging: !!this.ghost }} role="group" aria-label={this.label ?? t(this.el).grid} style={{ '--cols': `${this.columns}`, '--row': `${this.rowHeight}px`, '--gap': `${this.gap}px` }}>
           <GridOverlay ghost={this.ghost} layout={this.layout} columns={this.columns} />
           <slot onSlotchange={() => this.layout.length && this.sync()} />
         </div>
