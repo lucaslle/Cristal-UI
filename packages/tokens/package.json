@@ -29,7 +29,7 @@
     "./tokens-dark.css": "./build/tokens-dark.css"
   },
   "scripts": {
-    "build": "style-dictionary build --config config.json && style-dictionary build --config config-dark.js"
+    "build": "style-dictionary build --config config.json && style-dictionary build --config config-dark.js && node scripts/density.mjs"
   },
   "devDependencies": {
     "style-dictionary": "^5.8.0"

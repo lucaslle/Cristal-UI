@@ -3,6 +3,7 @@
  * @prop --cr-popup-background: Fond du panneau (défaut : var(--cr-color-surface)).
  * @prop --cr-popup-border: Couleur de la bordure (défaut : var(--cr-color-border)).
  * @prop --cr-popup-radius: Rayon des coins (défaut : var(--cr-radius-m)).
+ * @prop --cr-option-height: Hauteur minimale d'une option de menu ou de liste (défaut : var(--cr-control-s)).
  * @prop --cr-popup-padding: Marge intérieure de la fenêtre contextuelle (défaut : var(--cr-spacing-lg)) ; les menus et listes gardent celle de leurs options.
  */
 .popup {
@@ -43,7 +44,7 @@
   gap: var(--cr-spacing-sm);
   box-sizing: border-box;
   width: 100%;
-  min-height: var(--cr-control-s);
+  min-height: var(--cr-option-height, var(--cr-control-s));
   padding: 0 var(--cr-spacing-sm);
   font: inherit;
   color: inherit;

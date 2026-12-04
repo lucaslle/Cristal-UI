@@ -1,3 +1,6 @@
+/**
+ * @prop --cr-accordion-padding: Marge intérieure du titre (à gauche et à droite) et du contenu (défaut : var(--cr-spacing-lg)).
+ */
 :host {
   position: relative;
   display: block;
@@ -20,7 +23,7 @@
   box-sizing: border-box;
   width: 100%;
   min-height: var(--cr-control-l);
-  padding: var(--cr-spacing-sm) var(--cr-spacing-lg);
+  padding: var(--cr-spacing-sm) var(--cr-accordion-padding, var(--cr-spacing-lg));
   font-family: inherit;
   font-size: var(--cr-font-size-m);
   font-weight: var(--cr-font-weight-bold);
@@ -73,7 +76,7 @@
 }
 
 .content {
-  padding: 0 var(--cr-spacing-lg) var(--cr-spacing-lg);
+  padding: 0 var(--cr-accordion-padding, var(--cr-spacing-lg)) var(--cr-accordion-padding, var(--cr-spacing-lg));
 }
 
 /* Accent Bar : une barre en dégradé pousse le long de la section ouverte, le numéro s'allume. */
