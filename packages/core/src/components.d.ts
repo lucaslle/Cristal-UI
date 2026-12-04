@@ -1745,6 +1745,7 @@ export namespace Components {
      * Barre latérale d'une application : les rubriques sont des liens a href écrits par l'application,
      * et des cr-sidebar-group pour les sous-rubriques. La page courante se marque par aria-current="page" sur son lien.
      * Sous le seuil (breakpoint), elle n'occupe aucune place et s'ouvre en panneau modal, depuis le bord de début.
+     * Au-dessus, elle se replie en icônes (collapsed) : chaque rubrique montre son libellé en infobulle, son initiale si elle n'a pas d'icône.
      */
     interface CrSidebar {
         /**
@@ -1752,6 +1753,11 @@ export namespace Components {
           * @default 768
          */
         "breakpoint": number;
+        /**
+          * Repliée en icônes, au-dessus du seuil (sans effet en panneau).
+          * @default false
+         */
+        "collapsed": boolean;
         /**
           * Nom du bloc de navigation (« Main navigation », ou « Navigation principale » en français, par défaut).
          */
@@ -1769,8 +1775,14 @@ export namespace Components {
     /**
      * Rubrique de la barre latérale qui regroupe des sous-rubriques : un en-tête qui les montre ou les masque.
      * Le groupe est ouvert au chargement s'il contient la page courante (un lien aria-current="page").
+     * Barre repliée, l'en-tête n'est plus qu'une icône, et les sous-rubriques s'ouvrent dans un panneau flottant à côté.
      */
     interface CrSidebarGroup {
+        /**
+          * Barre latérale repliée : posé par cr-sidebar.
+          * @default false
+         */
+        "collapsed": boolean;
         /**
           * Libellé de l'en-tête (obligatoire).
          */
@@ -3161,11 +3173,13 @@ declare global {
     };
     interface HTMLCrSidebarElementEventMap {
         "crClose": void;
+        "crCollapse": boolean;
     }
     /**
      * Barre latérale d'une application : les rubriques sont des liens a href écrits par l'application,
      * et des cr-sidebar-group pour les sous-rubriques. La page courante se marque par aria-current="page" sur son lien.
      * Sous le seuil (breakpoint), elle n'occupe aucune place et s'ouvre en panneau modal, depuis le bord de début.
+     * Au-dessus, elle se replie en icônes (collapsed) : chaque rubrique montre son libellé en infobulle, son initiale si elle n'a pas d'icône.
      */
     interface HTMLCrSidebarElement extends Components.CrSidebar, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCrSidebarElementEventMap>(type: K, listener: (this: HTMLCrSidebarElement, ev: CrSidebarCustomEvent<HTMLCrSidebarElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -3184,6 +3198,7 @@ declare global {
     /**
      * Rubrique de la barre latérale qui regroupe des sous-rubriques : un en-tête qui les montre ou les masque.
      * Le groupe est ouvert au chargement s'il contient la page courante (un lien aria-current="page").
+     * Barre repliée, l'en-tête n'est plus qu'une icône, et les sous-rubriques s'ouvrent dans un panneau flottant à côté.
      */
     interface HTMLCrSidebarGroupElement extends Components.CrSidebarGroup, HTMLStencilElement {
     }
@@ -5417,6 +5432,7 @@ declare namespace LocalJSX {
      * Barre latérale d'une application : les rubriques sont des liens a href écrits par l'application,
      * et des cr-sidebar-group pour les sous-rubriques. La page courante se marque par aria-current="page" sur son lien.
      * Sous le seuil (breakpoint), elle n'occupe aucune place et s'ouvre en panneau modal, depuis le bord de début.
+     * Au-dessus, elle se replie en icônes (collapsed) : chaque rubrique montre son libellé en infobulle, son initiale si elle n'a pas d'icône.
      */
     interface CrSidebar {
         /**
@@ -5424,6 +5440,11 @@ declare namespace LocalJSX {
           * @default 768
          */
         "breakpoint"?: number;
+        /**
+          * Repliée en icônes, au-dessus du seuil (sans effet en panneau).
+          * @default false
+         */
+        "collapsed"?: boolean;
         /**
           * Nom du bloc de navigation (« Main navigation », ou « Navigation principale » en français, par défaut).
          */
@@ -5433,6 +5454,10 @@ declare namespace LocalJSX {
          */
         "onCrClose"?: (event: CrSidebarCustomEvent<void>) => void;
         /**
+          * Émis à chaque changement de collapsed, par le bouton ou par le code ; detail : le nouvel état, à garder pour le rendre au chargement.
+         */
+        "onCrCollapse"?: (event: CrSidebarCustomEvent<boolean>) => void;
+        /**
           * Panneau ouvert, sous le seuil seulement.
           * @default false
          */
@@ -5441,8 +5466,14 @@ declare namespace LocalJSX {
     /**
      * Rubrique de la barre latérale qui regroupe des sous-rubriques : un en-tête qui les montre ou les masque.
      * Le groupe est ouvert au chargement s'il contient la page courante (un lien aria-current="page").
+     * Barre repliée, l'en-tête n'est plus qu'une icône, et les sous-rubriques s'ouvrent dans un panneau flottant à côté.
      */
     interface CrSidebarGroup {
+        /**
+          * Barre latérale repliée : posé par cr-sidebar.
+          * @default false
+         */
+        "collapsed"?: boolean;
         /**
           * Libellé de l'en-tête (obligatoire).
          */
@@ -6401,10 +6432,12 @@ declare namespace LocalJSX {
         "label": string;
         "breakpoint": number;
         "open": boolean;
+        "collapsed": boolean;
     }
     interface CrSidebarGroupAttributes {
         "label": string;
         "open": boolean;
+        "collapsed": boolean;
     }
     interface CrSkeletonAttributes {
         "shape": 'line' | 'block' | 'circle';
@@ -6829,11 +6862,13 @@ declare module "@stencil/core" {
              * Barre latérale d'une application : les rubriques sont des liens a href écrits par l'application,
              * et des cr-sidebar-group pour les sous-rubriques. La page courante se marque par aria-current="page" sur son lien.
              * Sous le seuil (breakpoint), elle n'occupe aucune place et s'ouvre en panneau modal, depuis le bord de début.
+             * Au-dessus, elle se replie en icônes (collapsed) : chaque rubrique montre son libellé en infobulle, son initiale si elle n'a pas d'icône.
              */
             "cr-sidebar": LocalJSX.IntrinsicElements["cr-sidebar"] & JSXBase.HTMLAttributes<HTMLCrSidebarElement>;
             /**
              * Rubrique de la barre latérale qui regroupe des sous-rubriques : un en-tête qui les montre ou les masque.
              * Le groupe est ouvert au chargement s'il contient la page courante (un lien aria-current="page").
+             * Barre repliée, l'en-tête n'est plus qu'une icône, et les sous-rubriques s'ouvrent dans un panneau flottant à côté.
              */
             "cr-sidebar-group": LocalJSX.IntrinsicElements["cr-sidebar-group"] & JSXBase.HTMLAttributes<HTMLCrSidebarGroupElement>;
             /**

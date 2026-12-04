@@ -25,6 +25,23 @@ export function Navigation() {
           <a href="/captures">Réglages</a>
         </CrSidebar>
       </Frame>
+      <Frame name="cr-sidebar--repliee">
+        <CrSidebar style={{ position: 'static' }} collapsed>
+          <a href="/captures" aria-current="page">
+            <CrIconHome />
+            Tableau de bord
+          </a>
+          <CrSidebarGroup label="Commandes">
+            <CrIconCart slot="icon" />
+            <a href="/captures">En cours</a>
+          </CrSidebarGroup>
+          <a href="/captures">
+            <CrIconUser />
+            Clients
+          </a>
+          <a href="/captures">Réglages</a>
+        </CrSidebar>
+      </Frame>
       <Frame name="cr-topbar" wide>
         <CrTopbar style={{ position: 'relative' }}>
           Cristal Commerce

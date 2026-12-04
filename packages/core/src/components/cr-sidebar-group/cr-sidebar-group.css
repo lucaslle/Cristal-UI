@@ -40,3 +40,43 @@
     transition: none;
   }
 }
+
+/* Barre repliée : l'icône seule, centrée ; le libellé reste le nom du bouton. */
+:host([collapsed]) .header {
+  padding-inline: 10px;
+}
+
+:host([collapsed]) .label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:host([collapsed]) .chevron {
+  display: none;
+}
+
+/* Panneau flottant à côté de l'icône, placé par le code. */
+.items[popover] {
+  position: fixed;
+  inset: auto;
+  min-width: 200px;
+  margin: 0;
+  padding: var(--cr-spacing-xs);
+  border: 1px solid var(--cr-color-border);
+  border-radius: var(--cr-radius-m);
+  background: var(--cr-color-surface);
+  color: var(--cr-color-text);
+  box-shadow: var(--cr-shadow-l);
+}
+
+.items[popover]:not(:popover-open) {
+  display: none;
+}
+
+:host([collapsed]) ::slotted(a) {
+  padding-inline-start: var(--cr-spacing-sm);
+}

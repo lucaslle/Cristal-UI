@@ -13,6 +13,7 @@ const settable = [
   '--cr-palette-option-height',
   '--cr-option-height',
   '--cr-sidebar-background',
+  '--cr-sidebar-collapsed-width',
   '--cr-sidebar-width',
   '--cr-topbar-background',
   '--cr-topbar-height',

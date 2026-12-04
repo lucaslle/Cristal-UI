@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { extraCurrents, initialOf, narrowQuery, narrowRule } from '../src/utils/sidebar';
+import { extraCurrents, initialOf, narrowQuery, narrowRule, wideRule } from '../src/utils/sidebar';
 
 const link = (current?: string) => ({ getAttribute: (name: string) => (name === 'aria-current' ? (current ?? null) : null) }) as unknown as Element;
 
@@ -24,9 +24,10 @@ describe('initialOf', () => {
   });
 });
 
-describe('narrowQuery and narrowRule', () => {
-  it('match screens strictly narrower than the breakpoint', () => {
+describe('narrowQuery, narrowRule and wideRule', () => {
+  it('split screens at the breakpoint: narrower below it, wide from it', () => {
     expect(narrowQuery(768)).toBe('(max-width: 767.98px)');
     expect(narrowRule(768, ':host{display:none}')).toBe('@media (max-width: 767.98px){:host{display:none}}');
+    expect(wideRule(768, ':host{width:56px}')).toBe('@media (min-width: 768px){:host{width:56px}}');
   });
 });

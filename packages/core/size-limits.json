@@ -60,5 +60,9 @@
   "cr-theme-toggle": 22200,
   "cr-toaster": 18000,
   "cr-tooltip": 13300,
-  "cr-weather": 25400
+  "cr-weather": 25400,
+  "cr-sidebar-group": 14800,
+  "cr-sidebar": 22900,
+  "cr-skip-link": 18300,
+  "cr-topbar": 19500
 }

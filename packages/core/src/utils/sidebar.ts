@@ -9,3 +9,6 @@ export const narrowQuery = (breakpoint: number) => `(max-width: ${breakpoint - 0
 
 /** Règle CSS appliquée sous le seuil, écrite dans le rendu pour être là dès le rendu serveur. */
 export const narrowRule = (breakpoint: number, css: string) => `@media ${narrowQuery(breakpoint)}{${css}}`;
+
+/** Règle CSS appliquée à partir du seuil : la barre repliée, qui n'existe pas en panneau. */
+export const wideRule = (breakpoint: number, css: string) => `@media (min-width: ${breakpoint}px){${css}}`;

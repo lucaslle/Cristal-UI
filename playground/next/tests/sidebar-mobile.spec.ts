@@ -54,7 +54,7 @@ test('turning the screen wider closes the panel; the sidebar is back and the pag
   await page.setViewportSize({ width: 1024, height: 740 });
   await expect(page.getByRole('link', { name: 'Tableau de bord' })).toBeVisible();
   expect(await page.getByTestId('sidebar').evaluate((el) => el.shadowRoot!.querySelector('dialog')!.matches(':modal'))).toBe(false);
-  expect(await page.getByTestId('sidebar').evaluate((el) => el.getBoundingClientRect().width)).toBeGreaterThan(100);
+  await expect.poll(() => page.getByTestId('sidebar').evaluate((el) => el.getBoundingClientRect().width)).toBe(240);
   await expect(menu(page)).toBeHidden();
   expect(await page.evaluate(() => document.documentElement.style.overflow)).not.toBe('hidden');
   await page.getByRole('link', { name: 'Voir le tableau' }).click();
