@@ -1,0 +1,54 @@
+---
+title: Densité
+description: "Resserrer ou aérer tout un écran d'un seul réglage : compacte, normale ou confortable."
+---
+
+import DensitySwitch from '@/demos/density-switch';
+
+## Une classe sur un conteneur
+
+Posez `cr-density-compact` ou `cr-density-comfortable` sur n'importe quel conteneur, jusqu'à `<html>` : les champs, boutons, options, lignes de tableau et marges des composants qu'il contient se resserrent ou s'aèrent d'un cran. Les classes sont livrées avec les tokens : rien d'autre à importer.
+
+<Preview>
+  <DensitySwitch />
+</Preview>
+
+<include>../../demos/density-switch.tsx</include>
+
+```tsx
+<main className="cr-density-compact">
+  {/* tout l'écran en compact */}
+  <section className="cr-density-normal">{/* sauf cette partie */}</section>
+</main>
+```
+
+La classe la plus proche l'emporte ; `cr-density-normal` remet la densité par défaut dans une partie de l'écran. Sans classe, rien ne change.
+
+## Ce qui change d'un cran
+
+| Réglage | Compacte | Normale | Confortable |
+|---|---|---|---|
+| Hauteur des champs et des boutons | 36 px | 40 px | 48 px |
+| Options des menus et des listes | 30 px | 36 px | 40 px |
+| Options de la palette de commandes | 36 px | 40 px | 48 px |
+| Boutons de pagination | 30 px | 36 px | 40 px |
+| Marge des cartes, alertes, fenêtres contextuelles, accordéons | 8 px | 16 px | 24 px |
+| Marge des modales et des tiroirs | 16 px | 24 px | 32 px |
+| Marge des lignes du tableau | 4 px | 10 px | 16 px |
+
+Les valeurs viennent des tokens (`--cr-control-*`, `--cr-spacing-*`) : si votre thème les change, les crans suivent. Le texte ne change pas de taille, ni les couleurs, ni les animations ; le graphique, le mini-graphique, la météo, le fond animé et le nombre animé ne changent pas. Même en compact, chaque élément cliquable garde au moins 24 × 24 pixels.
+
+## Ce qui l'emporte sur la densité
+
+Du plus fort au plus faible :
+
+1. **La taille précisée sur un composant** : `size` d'un champ ou d'un bouton, `density` du tableau.
+2. **La hauteur d'un bloc de champs** (`--cr-field-height` posée sur un conteneur, voir [Formulaires](/docs/formulaires#taille)).
+3. **La classe de densité la plus proche.**
+4. **La valeur par défaut** du composant.
+
+Le tableau sans `density` prend la densité de son conteneur ; dès que la personne choisit une densité dans sa barre d'outils, son choix l'emporte et reste mémorisé (`storageKey`). La recherche, plus haute que les autres champs par défaut, prend leur hauteur en compact et en confortable.
+
+Chaque réglage est aussi une variable CSS que vous pouvez poser seule : `--cr-field-height`, `--cr-button-height`, `--cr-option-height`, `--cr-palette-option-height`, `--cr-pagination-height`, `--cr-accordion-padding`, `--cr-card-padding`, `--cr-dialog-padding`, `--cr-drawer-padding`, `--cr-popup-padding`, `--cr-alert-padding` et `--cr-table-row-padding`.
+
+La densité ne s'adapte pas seule à la taille de l'écran ni à une préférence de la personne : posez la classe selon vos propres critères.
