@@ -10,7 +10,7 @@ le plan et les tâches (`speckit-plan`, `speckit-tasks`) se font au moment de d�
 | 2 | [003](003-notifications-par-code/spec.md) | Notifications et confirmation appelables par code | | Livrée |
 | 3 | [004](004-champ-formulaire-generique/spec.md) | Champ de formulaire générique, groupe de champs, récapitulatif des erreurs | 001, 002 | Livrée |
 | 4 | [011](011-outillage-qualite/spec.md) | Captures d'écran, poids, autocomplétion, fichiers sous 200 lignes | 001 | Livrée |
-| 5 | [007](007-tokens-complets/spec.md) | Tokens complets et variables CSS documentées | 001, 011 | Tâches |
+| 5 | [007](007-tokens-complets/spec.md) | Tokens complets et variables CSS documentées | 001, 011 | En cours |
 | 6 | [008](008-zones-etats-stylables/spec.md) | Zones et états stylables | 001 | Spec |
 | 7 | [009](009-mode-densite/spec.md) | Mode densité | 001, 007 | Spec |
 | 8 | [013](013-icones-internes/spec.md) | Icônes internes tirées du jeu d'icônes | PR #52, 011 | Spec |

@@ -37,11 +37,11 @@ Règles pour toutes les tâches :
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-- [ ] T001 [P] Créer .changeset/tokens-complets.md : `minor` pour `@cristal-ui/tokens` et `@cristal-ui/core`, en français puis en anglais. Il annonce :
+- [X] T001 [P] Créer .changeset/tokens-complets.md : `minor` pour `@cristal-ui/tokens` et `@cristal-ui/core`, en français puis en anglais. Il annonce :
   - les familles de tokens ajoutées ;
   - les variables des 27 composants ;
   - la section « Variables CSS » de la doc.
-- [ ] T002 [P] Ajouter les 19 tokens de data-model.md :
+- [X] T002 [P] Ajouter les 19 tokens de data-model.md :
   - `packages/tokens/src/size.json` : rayons `s` et `pill`, ombres `s` et `l`, `z.tooltip` et `z.toast` ;
   - `src/font.json` : `size.xs`, `size.xl`, `line-height.*` ;
   - `src/color.json` : `warning` ;
@@ -49,7 +49,7 @@ Règles pour toutes les tâches :
   - `dark/color.json` : `shadow.s`, `shadow.l`, `color.warning`.
 
   Construire, puis vérifier dans `build/tokens.css` et `build/tokens-dark.css` les noms exacts (`--cr-radius-pill`, `--cr-z-toast`, `--cr-duration-fast`, `--cr-ease-standard`, `--cr-line-height-normal`…) et les valeurs, que les tokens existants ne changent pas (diff du fichier construit), et que les captures passent sans régénération.
-- [ ] T003 [P] Créer la page playground/next/app/tokens/page.tsx (et une section client à côté si elle dépasse 200 lignes). Elle contient :
+- [X] T003 [P] Créer la page playground/next/app/tokens/page.tsx (et une section client à côté si elle dépasse 200 lignes). Elle contient :
   - **un en-tête collant** `data-testid="sticky-header"` à `z-index: 1500` ;
   - **une infobulle et un bouton** qui affiche une notification ;
   - **un conteneur** `data-testid="tuned"` avec un exemplaire de chacun des 27 composants de FR-012, sans réglage dans la page ;
@@ -61,7 +61,7 @@ Règles pour toutes les tâches :
 
 **Purpose** : la page « Thème » présente les nouveaux tokens. Elle ne dépend d'aucune story et sert à toutes.
 
-- [ ] T004 Dans docs/content/docs/theme.fr.mdx et theme.mdx, avant « Aller plus loin : toutes les variables », ajouter une section par famille (FR-015) :
+- [X] T004 Dans docs/content/docs/theme.fr.mdx et theme.mdx, avant « Aller plus loin : toutes les variables », ajouter une section par famille (FR-015) :
   - rayons ;
   - ombres ;
   - empilement, avec l'ordre expliqué : couche supérieure du navigateur, puis notifications, puis infobulle ;
@@ -81,7 +81,7 @@ Règles pour toutes les tâches :
 
 ### Tests for User Story 1
 
-- [ ] T005 [US1] Créer playground/next/tests/tokens.spec.ts, partie formes, sur `/captures`, dans les deux thèmes :
+- [X] T005 [US1] Créer playground/next/tests/tokens.spec.ts, partie formes, sur `/captures`, dans les deux thèmes :
   - **Rayons à 0** : poser `--cr-radius-s|m|l|pill: 0` sur `:root`, puis parcourir tous les éléments des composants, shadow DOM compris. Le test échoue en nommant chaque élément dont `border-radius` n'est pas nul, sauf `50%` et les détails listés dans data-model.md (liste écrite dans le test).
   - **Pilule changée** : `--cr-radius-pill: 7px`. Pastilles, étiquettes, contrôle segmenté, interrupteur et curseur ont 7px.
   - **Ombres** : poser `--cr-shadow-s|m|l` à des valeurs repérables. Chaque ombre portée neutre des composants a l'une d'elles. Les exceptions du data-model sont listées dans le test.
@@ -90,7 +90,7 @@ Règles pour toutes les tâches :
 
 ### Implementation for User Story 1
 
-- [ ] T006 [P] [US1] Remplacer `999px` par `var(--cr-radius-pill)` dans les 17 fichiers CSS suivants :
+- [X] T006 [P] [US1] Remplacer `999px` par `var(--cr-radius-pill)` dans les 17 fichiers CSS suivants :
   - global/pause-toggle.css ;
   - cr-badge, cr-tag-input, cr-table, cr-skeleton, cr-slider, cr-switch, cr-quantity et cr-progress ;
   - cr-segmented.css et segmented-clip.css ;
@@ -99,12 +99,12 @@ Règles pour toutes les tâches :
   - cr-grid-item-resize.css et card-digits.css.
 
   Faire de même dans les deux fichiers TypeScript qui l'écrivent : utils/segmented-segments.ts et utils/box.ts.
-- [ ] T007 [P] [US1] Remplacer les deux `border-radius: 4px` par `var(--cr-radius-s)`. Vérifier qu'aucun `6px` ni `12px` de rayon ne reste en dur ; sinon, `--cr-radius-m` ou `-l`.
-- [ ] T008 [US1] Ombres :
+- [X] T007 [P] [US1] Remplacer les deux `border-radius: 4px` par `var(--cr-radius-s)`. Vérifier qu'aucun `6px` ni `12px` de rayon ne reste en dur ; sinon, `--cr-radius-m` ou `-l`.
+- [X] T008 [US1] Ombres :
   - `--cr-shadow-s` dans cr-grid-item.css et dans la première couche de l'ombre de cr-table.css. La seconde couche, colorée par la couleur principale, reste ;
   - `--cr-shadow-l` dans cr-drawer.css (tiroir flottant) ;
   - relire les ombres en plusieurs lignes (cr-grid-item-variants.css, cr-weather.css, card-visual.css, field-error-motion.css, theme-toggle-switch.css) et passer au token toute couche égale à un token.
-- [ ] T009 [US1] Build, `visual` sans régénération (194 images identiques), puis tokens.spec.ts (formes) et toute la suite e2e. `grep -rn 999px packages/core/src` ne renvoie rien (SC-002).
+- [X] T009 [US1] Build, `visual` sans régénération (194 images identiques), puis tokens.spec.ts (formes) et toute la suite e2e. `grep -rn 999px packages/core/src` ne renvoie rien (SC-002).
 
 **Checkpoint** : US1 livrable. Une marque change ses coins et ses ombres en trois lignes, et le rendu par défaut est identique.
 
@@ -118,7 +118,7 @@ Règles pour toutes les tâches :
 
 ### Tests for User Story 2
 
-- [ ] T010 [P] [US2] Créer packages/core/test/css-variables.test.ts. Il lit `docs/generated/components.json` et compare les `styles` (`annotation: 'prop'`) à deux listes écrites dans le test : réglables et internes, celles de data-model.md, complétées par les variables de l'US3.
+- [X] T010 [P] [US2] Créer packages/core/test/css-variables.test.ts. Il lit `docs/generated/components.json` et compare les `styles` (`annotation: 'prop'`) à deux listes écrites dans le test : réglables et internes, celles de data-model.md, complétées par les variables de l'US3.
   - Chaque réglable est documentée sur au moins un composant, avec une description qui contient « défaut ».
   - Aucune interne n'apparaît.
 
@@ -126,8 +126,8 @@ Règles pour toutes les tâches :
 
 ### Implementation for User Story 2
 
-- [ ] T011 [US2] Lire l'usage de `--cr-slider-thumb` et `--cr-alert-accent`, puis les classer réglable ou interne. Mettre à jour data-model.md.
-- [ ] T012 [US2] Ajouter un commentaire `@prop --nom: rôle (défaut : valeur).` en tête du fichier CSS qui lit chaque variable réglable existante :
+- [X] T011 [US2] Lire l'usage de `--cr-slider-thumb` et `--cr-alert-accent`, puis les classer réglable ou interne. Mettre à jour data-model.md.
+- [X] T012 [US2] Ajouter un commentaire `@prop --nom: rôle (défaut : valeur).` en tête du fichier CSS qui lit chaque variable réglable existante :
   - bouton ;
   - `--cr-icon-size` ;
   - graphique ;
@@ -139,8 +139,8 @@ Règles pour toutes les tâches :
   - et les deux variables classées en T011.
 
   `--cr-field-height` l'a déjà. Un commentaire d'un fichier partagé (`global/…`) est repris par chaque composant qui l'inclut.
-- [ ] T013 [US2] Dans docs/components/api-reference.tsx, ajouter la section « Variables CSS » / « CSS variables » après les zones stylables : un tableau nom et description, lu dans `component.styles`, absent quand la liste est vide. Intitulés traduits, comme les autres sections (FR-010).
-- [ ] T014 [US2] Build de core puis de la doc. Vérifier dans le HTML produit la section sur les pages Bouton, Tableau et Tiroir, en français et en anglais, puis lancer T010.
+- [X] T013 [US2] Dans docs/components/api-reference.tsx, ajouter la section « Variables CSS » / « CSS variables » après les zones stylables : un tableau nom et description, lu dans `component.styles`, absent quand la liste est vide. Intitulés traduits, comme les autres sections (FR-010).
+- [X] T014 [US2] Build de core puis de la doc. Vérifier dans le HTML produit la section sur les pages Bouton, Tableau et Tiroir, en français et en anglais, puis lancer T010.
 
 **Checkpoint** : US2 livrable sans changement de rendu. Les réglages existants deviennent trouvables.
 
@@ -154,7 +154,7 @@ Règles pour toutes les tâches :
 
 ### Tests for User Story 3
 
-- [ ] T015 [US3] Créer playground/next/tests/component-variables.spec.ts sur `/tokens`. Poser sur `data-testid="tuned"` :
+- [X] T015 [US3] Créer playground/next/tests/component-variables.spec.ts sur `/tokens`. Poser sur `data-testid="tuned"` :
   - `--cr-field-background|border|radius|padding` ;
   - `--cr-button-*` ;
   - `--cr-card-*`, `--cr-dialog-*`, `--cr-drawer-*`, `--cr-alert-*`, `--cr-badge-*`, `--cr-tooltip-*` ;
@@ -169,17 +169,17 @@ Règles pour toutes les tâches :
 
 ### Implementation for User Story 3
 
-- [ ] T016 [US3] Les 16 champs.
+- [X] T016 [US3] Les 16 champs.
   - **Champs à boîte** (texte, zone de texte, liste, recherche, date, code, étiquettes, carte bancaire, dépôt, quantité) : dans global/field.css, le fond, la bordure, le rayon et la marge intérieure de la zone `control` lisent `var(--cr-field-background, …)`, `--cr-field-border`, `--cr-field-radius` et `--cr-field-padding`, avec la valeur actuelle en repli. Ajouter les `@prop`.
   - **Autres champs** (case, interrupteur, boutons radio, contrôle segmenté, curseur, notation) : la même variable s'applique à leur zone `control`, quand la propriété y a un sens. Par exemple pas de marge intérieure sur une case. Ce qui ne s'applique pas est écrit dans le `@prop`.
-- [ ] T017 [US3] Bouton et bouton-icône (cr-button.css, cr-icon-button.css) :
+- [X] T017 [US3] Bouton et bouton-icône (cr-button.css, cr-icon-button.css) :
   - passer au modèle en deux couches. Les variantes et les tailles posent `--_background`, `--_height`… ; les variables publiques sont lues avec ce repli ;
   - ajouter `--cr-button-radius` et `--cr-button-padding` ;
   - mettre à jour les `@prop` de T012.
-- [ ] T018 [P] [US3] Carte, modale, tiroir : `--cr-card-*`, `--cr-dialog-*`, `--cr-drawer-*` (`background`, `border`, `radius`, `padding`), avec `@prop`. La marge intérieure de la modale ne déplace pas le bouton de fermeture par rapport au bord.
-- [ ] T019 [P] [US3] Alerte, pastille, infobulle : `--cr-alert-*`, `--cr-badge-*`, `--cr-tooltip-*`, avec `@prop`. L'infobulle est dans global/tooltip.css, partagé avec les composants qui l'affichent.
-- [ ] T020 [P] [US3] Panneaux de menu et de fenêtre contextuelle (global/popup.css) : `--cr-popup-*`. Tableau : `--cr-table-background`, `-border`, `-radius`. Avec `@prop`.
-- [ ] T021 [US3] Compléter les listes de T010 avec les nouvelles variables. Build, `visual` sans régénération, component-variables.spec.ts, T010, et toute la suite e2e. Vérifier le poids (`sizes`) : un seuil dépassé est relevé à la main, dans la PR, et noté dans les écarts.
+- [X] T018 [P] [US3] Carte, modale, tiroir : `--cr-card-*`, `--cr-dialog-*`, `--cr-drawer-*` (`background`, `border`, `radius`, `padding`), avec `@prop`. La marge intérieure de la modale ne déplace pas le bouton de fermeture par rapport au bord.
+- [X] T019 [P] [US3] Alerte, pastille, infobulle : `--cr-alert-*`, `--cr-badge-*`, `--cr-tooltip-*`, avec `@prop`. L'infobulle est dans global/tooltip.css, partagé avec les composants qui l'affichent.
+- [X] T020 [P] [US3] Panneaux de menu et de fenêtre contextuelle (global/popup.css) : `--cr-popup-*`. Tableau : `--cr-table-background`, `-border`, `-radius`. Avec `@prop`.
+- [X] T021 [US3] Compléter les listes de T010 avec les nouvelles variables. Build, `visual` sans régénération, component-variables.spec.ts, T010, et toute la suite e2e. Vérifier le poids (`sizes`) : un seuil dépassé est relevé à la main, dans la PR, et noté dans les écarts.
 
 **Checkpoint** : US3 livrable. Un écran règle ses champs, cartes et modales sans sélecteur interne.
 
@@ -193,7 +193,7 @@ Règles pour toutes les tâches :
 
 ### Tests for User Story 4
 
-- [ ] T022 [US4] Dans playground/next/tests/tokens.spec.ts, partie animations :
+- [X] T022 [US4] Dans playground/next/tests/tokens.spec.ts, partie animations :
   - doubler `--cr-duration-fast|medium|slow` et lire `transition-duration` (ou la durée de l'animation d'ouverture) sur un bouton survolé, un champ, le menu ouvert, la liste déroulante ouverte et le tiroir ouvert : le double de la valeur par défaut (SC-006) ;
   - avec `reducedMotion: 'reduce'` et les mêmes tokens doublés, aucune transition sur ces éléments (FR-016) ;
   - le nombre animé garde sa durée.
@@ -202,15 +202,15 @@ Règles pour toutes les tâches :
 
 ### Implementation for User Story 4
 
-- [ ] T023 [US4] Dans les `transition` et les animations d'ouverture et de fermeture des composants standard, remplacer **les seules valeurs égales** :
+- [X] T023 [US4] Dans les `transition` et les animations d'ouverture et de fermeture des composants standard, remplacer **les seules valeurs égales** :
   - `0.15s`, `0.2s`, `0.3s` ;
   - `cubic-bezier(0.2, 0.8, 0.2, 1)`, `ease-in`, `ease-out`, `cubic-bezier(0.3, 1.5, 0.5, 1)`.
 
   Composants standard : bouton, bouton-icône, champs (global/field*.css), case, interrupteur, boutons radio, contrôle segmenté, curseur, menu et panneaux (global/popup*.css), liste, date, fenêtre contextuelle, carte au survol, infobulle, modale, tiroir, palette, accordéon, alerte, notifications, onglets, pagination, fil d'Ariane, tableau.
 
   Ne pas toucher : nombre animé, météo, fond animé, bascule de thème, erreurs animées, quantité, code, étapes en forme, grille déplaçable. Travailler par lots de quelques composants, captures après chaque lot.
-- [ ] T024 [US4] Animations pilotées par le code (utils/popup.ts, utils/overlay.tsx, utils/accordion.ts, utils/alert.tsx, cr-select.tsx…) : une durée ou une courbe égale à un token est lue depuis le token, par `getComputedStyle(host).getPropertyValue('--cr-duration-…')`, convertie en millisecondes, avec la valeur actuelle en repli. Une durée de délai (minuterie, annonce) n'est pas une animation et ne change pas. Ajouter un test unitaire de la conversion (`0.2s` → 200, `150ms` → 150).
-- [ ] T025 [US4] Build, `visual` sans régénération, tokens.spec.ts (animations) et toute la suite e2e.
+- [X] T024 [US4] Animations pilotées par le code (utils/popup.ts, utils/overlay.tsx, utils/accordion.ts, utils/alert.tsx, cr-select.tsx…) : une durée ou une courbe égale à un token est lue depuis le token, par `getComputedStyle(host).getPropertyValue('--cr-duration-…')`, convertie en millisecondes, avec la valeur actuelle en repli. Une durée de délai (minuterie, annonce) n'est pas une animation et ne change pas. Ajouter un test unitaire de la conversion (`0.2s` → 200, `150ms` → 150).
+- [X] T025 [US4] Build, `visual` sans régénération, tokens.spec.ts (animations) et toute la suite e2e.
 
 **Checkpoint** : US4 livrable. Doubler trois tokens ralentit les transitions standard.
 
@@ -224,7 +224,7 @@ Règles pour toutes les tâches :
 
 ### Tests for User Story 5
 
-- [ ] T026 [US5] Dans tokens.spec.ts, partie empilement, sur `/tokens` :
+- [X] T026 [US5] Dans tokens.spec.ts, partie empilement, sur `/tokens` :
   - avec les valeurs par défaut, `getComputedStyle` de l'infobulle et de la zone des notifications donne 10 et 1000 ;
   - avec `--cr-z-tooltip: 1600` et `--cr-z-toast: 2000`, ils donnent ces valeurs, et l'infobulle passe devant l'en-tête collant (`elementFromPoint` au centre de l'infobulle).
 
@@ -232,15 +232,15 @@ Règles pour toutes les tâches :
 
 ### Implementation for User Story 5
 
-- [ ] T027 [P] [US5] `z-index: var(--cr-z-tooltip)` dans global/tooltip.css, et `var(--cr-z-toast)` dans la zone des notifications (cr-toaster).
-- [ ] T028 [P] Typographie (FR-007, FR-009) :
+- [X] T027 [P] [US5] `z-index: var(--cr-z-tooltip)` dans global/tooltip.css, et `var(--cr-z-toast)` dans la zone des notifications (cr-toaster).
+- [X] T028 [P] Typographie (FR-007, FR-009) :
   - tailles en pixels égales à un token : `11px` (cr-icon-button), `12px` (shapes-gauge.css), `14px` (field-error.css), `16px` (search-no-results.css, cr-empty-state.css, cr-otp.css) ;
   - hauteurs de ligne `1.3`, `1.5` et `1.6` ;
   - à relire aussi : cr-segmented.css, global/tooltip.css, cr-slider.css, card-digits.css, cr-code-block.css, cr-hover-card.css, search-placeholder.css, cr-kbd.css.
 
   `line-height: 1` et les valeurs en `cqw` restent.
-- [ ] T029 [P] Avertissement (FR-008) : `var(--cr-color-warning)` sans valeur de secours dans cr-input.css, cr-table.css et cr-alert.css.
-- [ ] T030 [US5] Build, `visual` sans régénération, tokens.spec.ts (empilement) et toute la suite e2e. `grep -rn 'color-warning, #'` ne renvoie rien.
+- [X] T029 [P] Avertissement (FR-008) : `var(--cr-color-warning)` sans valeur de secours dans cr-input.css, cr-table.css et cr-alert.css.
+- [X] T030 [US5] Build, `visual` sans régénération, tokens.spec.ts (empilement) et toute la suite e2e. `grep -rn 'color-warning, #'` ne renvoie rien.
 
 **Checkpoint** : toutes les stories livrées.
 
@@ -248,13 +248,43 @@ Règles pour toutes les tâches :
 
 ## Phase 8: Polish & Cross-Cutting Concerns
 
-- [ ] T031 [P] Vérifier `pnpm check:lines` et `pnpm --filter @cristal-ui/core sizes`, et relire le diff : aucun nom d'employeur ni mention d'outil dans le code, la doc ou les commits.
-- [ ] T032 Dérouler quickstart.md de bout en bout, une suite lourde à la fois (vérifier `pgrep`, en ignorant les boucles d'attente). Ensuite :
+- [X] T031 [P] Vérifier `pnpm check:lines` et `pnpm --filter @cristal-ui/core sizes`, et relire le diff : aucun nom d'employeur ni mention d'outil dans le code, la doc ou les commits.
+- [X] T032 Dérouler quickstart.md de bout en bout, une suite lourde à la fois (vérifier `pgrep`, en ignorant les boucles d'attente). Ensuite :
   - relire dans le navigateur, en français et en anglais, la page « Thème » et la section « Variables CSS » des pages Bouton, Carte, Modale, Tableau et Champ texte ;
   - arrêter le serveur.
 - [ ] T033 [P] Passer la ligne 007 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
 
 ---
+
+## Écarts constatés pendant l'implémentation
+
+- **Trois fichiers e2e au lieu de `tokens.spec.ts`** : `tokens-shapes.spec.ts` (rayons, ombres), `tokens-motion.spec.ts` (durées) et `tokens-layers.spec.ts` (empilement), pour rester sous 200 lignes chacun.
+- **Variables de champ sur les 9 champs à boîte** : texte, zone de texte, liste, date, carte bancaire, recherche, étiquettes, code et dépôt de fichiers.
+  - Les 7 contrôles à choix (case, interrupteur, boutons radio, contrôle segmenté, curseur, notation, quantité) n'ont pas de boîte où fond, bordure ou marge aient un sens commun. Ce sont des indicateurs dans la couleur principale, et le contrôle segmenté a 4 variantes qui dessinent leur rail différemment.
+  - SC-005 est donc atteint pour 20 composants sur 27 : les 9 champs à boîte, le bouton, le bouton-icône, la carte, la modale, le tiroir, le menu, la fenêtre contextuelle, l'infobulle, l'alerte, la pastille et le tableau.
+- **Pas de variable de bordure** sur la modale, le tiroir, l'infobulle et la pastille : ils n'ont pas de bordure, et en ajouter une décalerait la mise en page.
+- **Marge intérieure** : seulement où une marge existe.
+  - La modale et le tiroir : sur le contenu et les boutons. Le titre et la croix ne bougent pas (US3, scénario 3).
+  - Les panneaux : seulement la fenêtre contextuelle. Les menus et listes gardent la marge de leurs options.
+  - Ni le bouton-icône (carré), ni les cases du code, ni la zone de dépôt, ni le champ de carte bancaire (place de l'icône).
+- **Modèle en deux couches étendu à toutes les variables documentées définies sur l'hôte** (bouton, alerte, tableau, tiroir, curseur, bascule de thème), pour que chacune se règle aussi depuis un conteneur. `--cr-slider-thumb` et `--cr-alert-accent` sont classées réglables (T011).
+- **`.error-frame`** (global/field-error.css) lit aussi `--cr-field-radius` : il reposait le rayon de la liste déroulante après field.css.
+- **Documentation dans des fichiers à part** (`global/field-box.css`, `cr-alert-vars.css`, `cr-drawer-vars.css`), qui ne contiennent que des commentaires `@prop`. Le premier sert aux 9 champs à boîte sans toucher à cr-field ni à cr-fieldset. Les deux autres ramènent cr-alert.css et cr-drawer.css sous 200 lignes. Le commit de l'US3 a été corrigé avant d'être poussé, car il passait la limite.
+- **Exceptions de rayon et d'ombre**, écrites dans le test avec leur raison :
+  - le point du bouton radio (rayon calculé en pixels, rond par nature) ;
+  - le dessin de la carte bancaire ;
+  - l'ombre de poignée de la bascule de thème ;
+  - le halo de l'étape active.
+  - Les anneaux (`0 0 0 2px`) et les ombres intérieures ne sont pas des ombres portées.
+  - Les secondes couches d'ombre des cartes de la grille et du tableau gardent leur valeur : seule la première couche, égale à `--cr-shadow-s`, suit le token.
+- **Animations** : 67 déclarations passent aux tokens, dans les composants standard. Les délais, les valeurs voisines (0.25 s, 0.35 s, ressorts proches), les styles d'animation des menus (`fade`, `anchor-pop`…), le chargeur et les animations signature gardent leurs valeurs. Côté code, seule la notification (sortie, retour après glissement) suivait des valeurs égales aux tokens. Elle les lit par `utils/motion.ts`.
+- **Typographie** : la hauteur de ligne 1.3 du dessin de la carte bancaire reste.
+- **Thème sombre** : `--cr-shadow-s`, `--cr-shadow-l` et `--cr-color-warning` gardent la valeur du thème clair, celle d'aujourd'hui (research R2, R6).
+- **Poids** : le seuil de la feuille de tokens passe de 1,3 à 1,6 ko (19 tokens ajoutés). Les composants restent dans leurs seuils.
+- **Ordre des tests** :
+  - Le test des formes a été lancé avant les remplacements. Il a servi d'inventaire, puis il est passé.
+  - Les tests des variables, des durées et de l'empilement ont été écrits après le code.
+- **T032** : les pages « Thème », Bouton, Carte, Modale, Tableau et Champ texte ont été vérifiées dans le HTML produit par le build de la doc, en français et en anglais (sections « Variables CSS », familles de tokens), mais pas relues à l'écran.
 
 ## Dependencies & Execution Order
 

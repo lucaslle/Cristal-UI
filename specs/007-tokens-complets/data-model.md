@@ -60,9 +60,9 @@
 | `--cr-background-base`, `-color-1`, `-color-2`, `-color-3` | `--cr-pagination-spring`, `--cr-palette-spring` |
 | `--cr-theme-toggle-day`, `-night`, `-sun`, `-moon` | `--cr-radio-flow`, `--cr-search-ease`, `--cr-switch-ease` |
 | `--cr-weather-glass`, `-tint`, `-warm` | `--cr-segmented-from`, `--cr-segmented-spring` |
-| `--cr-slider-thumb`, `--cr-alert-accent` (à confirmer en lisant leur usage) | `--cr-theme-toggle-ease` |
+| `--cr-slider-thumb`, `--cr-alert-accent` | `--cr-theme-toggle-ease` |
 
-Une variable déjà citée dans la doc est réglable. Une variable posée par le code JavaScript ou par une animation est interne. Le classement final des deux cas « à confirmer » est noté dans les écarts de tasks.md.
+Une variable déjà citée dans la doc est réglable. Une variable posée par le code JavaScript ou par une animation est interne.
 
 **Variables nouvelles** (FR-012, FR-013) : voir research R8.
 
