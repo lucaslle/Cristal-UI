@@ -59,7 +59,7 @@
   padding: 0 5px;
   box-sizing: border-box;
   font-family: var(--cr-font-family);
-  font-size: 11px;
+  font-size: var(--cr-font-size-xs);
   font-weight: var(--cr-font-weight-bold);
   line-height: 18px;
   text-align: center;

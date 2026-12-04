@@ -9,7 +9,7 @@
 .tooltip {
   --gap: 8px;
   position: absolute;
-  z-index: 10;
+  z-index: var(--cr-z-tooltip);
   display: none;
   box-sizing: border-box;
   width: max-content;
@@ -18,7 +18,7 @@
   font-family: var(--cr-font-family);
   font-size: var(--cr-font-size-s);
   font-weight: var(--cr-font-weight-medium);
-  line-height: 1.3;
+  line-height: var(--cr-line-height-tight);
   color: var(--cr-color-surface);
   background: var(--cr-tooltip-background, var(--cr-color-text));
   border-radius: var(--cr-tooltip-radius, var(--cr-radius-m));

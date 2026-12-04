@@ -13,7 +13,7 @@
 .window,
 .word {
   display: block;
-  line-height: 1.5;
+  line-height: var(--cr-line-height-normal);
 }
 
 .window {

@@ -18,7 +18,7 @@
 }
 
 .question {
-  font-size: 16px;
+  font-size: var(--cr-font-size-l);
   font-weight: var(--cr-font-weight-bold);
   transform-box: fill-box;
   transform-origin: center;

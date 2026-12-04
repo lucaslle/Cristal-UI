@@ -32,7 +32,7 @@
 }
 
 .mark text {
-  font-size: 12px;
+  font-size: var(--cr-font-size-s);
   fill: var(--cr-color-text-muted);
 }
 
@@ -59,7 +59,7 @@
 }
 
 .hub-text {
-  font-size: 12px;
+  font-size: var(--cr-font-size-s);
   font-weight: var(--cr-font-weight-bold);
   fill: var(--cr-color-on-primary);
   text-anchor: middle;

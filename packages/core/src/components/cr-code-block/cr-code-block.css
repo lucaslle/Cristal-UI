@@ -78,7 +78,7 @@ pre {
   overflow-x: auto;
   font-family: var(--cr-font-mono);
   font-size: var(--cr-font-size-m);
-  line-height: 1.6;
+  line-height: var(--cr-line-height-relaxed);
   tab-size: 2;
 }
 

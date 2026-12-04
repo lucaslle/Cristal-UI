@@ -119,7 +119,7 @@ tbody tr:hover td {
 }
 
 .chip.warning {
-  --tone: var(--cr-color-warning, #d97706);
+  --tone: var(--cr-color-warning);
 }
 
 .chip.danger {
