@@ -29,7 +29,7 @@ export const CellValue = ({ row, meta, onOpen }: CellProps) => {
         {text}
       </button>
     );
-  return <span class={tone ? `text chip ${tone}` : 'text'}>{text}</span>;
+  return <span class={tone ? `text chip ${tone}` : 'text'} part={tone ? 'status' : undefined}>{text}</span>;
 };
 
 interface CheckProps {
@@ -44,10 +44,12 @@ interface CheckProps {
 export const SelectCell = ({ head, checked, indeterminate, label, onChange }: CheckProps) => {
   const box = <input type="checkbox" checked={checked} indeterminate={indeterminate} aria-label={label} onChange={onChange} />;
   return head ? (
-    <th class="select" scope="col">
+    <th class="select" scope="col" part="header">
       {box}
     </th>
   ) : (
-    <td class="select">{box}</td>
+    <td class="select" part={checked ? 'cell selected' : 'cell'}>
+      {box}
+    </td>
   );
 };

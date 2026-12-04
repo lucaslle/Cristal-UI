@@ -1,6 +1,7 @@
-import { Component, Element, Event, EventEmitter, Prop, Watch, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, EventEmitter, Prop, Watch, h } from '@stencil/core';
 import { t } from '../../utils/i18n';
 import { OverlayContent, backdropClick, releaseScroll, syncDialog } from '../../utils/overlay';
+import { setStates } from '../../utils/states';
 
 /**
  * Fenêtre modale, basée sur l'élément dialog natif.
@@ -20,6 +21,7 @@ import { OverlayContent, backdropClick, releaseScroll, syncDialog } from '../../
 })
 export class CrDialog {
   @Element() el!: HTMLElement;
+  @AttachInternals() internals!: ElementInternals;
 
   /** Ouvre ou ferme la fenêtre. */
   @Prop({ mutable: true, reflect: true }) open = false;
@@ -60,6 +62,10 @@ export class CrDialog {
     this.open = false;
     this.crClose.emit();
   };
+
+  componentDidRender() {
+    setStates(this.internals, { open: this.open });
+  }
 
   render() {
     return (

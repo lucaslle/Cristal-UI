@@ -1,5 +1,6 @@
-import { Component, Element, Host, Listen, Prop, State, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Host, Listen, Prop, State, h } from '@stencil/core';
 import { followAnchor } from '../../utils/listbox';
+import { setStates } from '../../utils/states';
 
 /**
  * Carte au survol : aperçu d'un lien (profil, page, produit) qui s'ouvre quand le pointeur s'y attarde ou que le focus clavier y arrive.
@@ -15,6 +16,7 @@ import { followAnchor } from '../../utils/listbox';
 })
 export class CrHoverCard {
   @Element() el!: HTMLCrHoverCardElement;
+  @AttachInternals() internals!: ElementInternals;
 
   /** Délai avant l'ouverture au survol, en millisecondes : un simple passage du pointeur n'ouvre rien. */
   @Prop() openDelay = 500;
@@ -62,6 +64,10 @@ export class CrHoverCard {
   private onFocusIn = (event: FocusEvent) => {
     if ((event.composedPath()[0] as Element).matches(':focus-visible')) this.toggle(true);
   };
+
+  componentDidRender() {
+    setStates(this.internals, { open: this.open });
+  }
 
   render() {
     return (

@@ -1,5 +1,6 @@
 import type { Messages } from './i18n';
 import { replayError } from './field-error';
+import { fieldStates } from './states';
 
 export type FieldKind = 'text' | 'email' | 'url' | 'number' | 'checkbox' | 'select' | 'select-multiple';
 
@@ -42,4 +43,6 @@ export const fieldValidity = ({ error, readonly, disabled }: FieldState, flags: 
 export const setFieldValidity = (field: FieldState & { internals: ElementInternals }, flags: ValidityStateFlags, message: string, anchor?: HTMLElement) => {
   const result = fieldValidity(field, flags, message);
   field.internals.setValidity(result.flags, result.message, anchor);
+  // Les états stylables (:state) suivent la validité qu'on vient de poser.
+  fieldStates(field);
 };

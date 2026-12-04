@@ -12,6 +12,9 @@ const SETTLE_MS = 1400;
  * Nombre animé : quand value change, les chiffres passent à la nouvelle valeur en s'animant, au choix (animation).
  * Il prend la taille, la graisse et la couleur du texte autour ; les chiffres ont tous la même largeur.
  * Le nombre est formaté dans la langue de la page ; les lecteurs d'écran et le copier-coller lisent directement la valeur finale.
+ * @part digits - L'ensemble des chiffres.
+ * @part digit - Chaque chiffre, pendant et après l'animation.
+ * @part trend - Le marqueur de hausse ou de baisse (animation count).
  */
 @Component({
   tag: 'cr-number',
@@ -82,8 +85,8 @@ export class CrNumber {
     return (
       <Host>
         {/* Les chiffres animés sont pour les yeux ; les lecteurs d'écran lisent la valeur finale, juste après. */}
-        <span class={{ digits: true, [`trend-${trend}`]: !!trend }} data-trend={this.change?.trend} aria-hidden="true">
-          {trend && <span key={`marker-${this.change!.run}`} class="marker" />}
+        <span part="digits" class={{ digits: true, [`trend-${trend}`]: !!trend }} data-trend={this.change?.trend} aria-hidden="true">
+          {trend && <span key={`marker-${this.change!.run}`} class="marker" part="trend" />}
           {renderParts(this.animation, this.parts(count ? this.shown : this.value), this.change, this.scrambled)}
         </span>
         <span class="sr-only">{formatNumber(this.parts(this.value))}</span>

@@ -1,7 +1,8 @@
-import { Component, Element, Event, EventEmitter, Prop, Watch, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, EventEmitter, Prop, Watch, h } from '@stencil/core';
 import { t } from '../../utils/i18n';
 import { dragFromHeader, followPointer, keyDelta, moveBy, resetMove, resizeBy } from '../../utils/drawer-move';
 import { OverlayContent, backdropClick, releaseScroll, syncDialog } from '../../utils/overlay';
+import { setStates } from '../../utils/states';
 
 /**
  * Panneau latéral, basé sur l'élément dialog natif. En variante floating, il se détache des bords de l'écran ;
@@ -24,6 +25,7 @@ import { OverlayContent, backdropClick, releaseScroll, syncDialog } from '../../
 })
 export class CrDrawer {
   @Element() el!: HTMLElement;
+  @AttachInternals() internals!: ElementInternals;
 
   /** Ouvre ou ferme le panneau. */
   @Prop({ mutable: true, reflect: true }) open = false;
@@ -92,6 +94,10 @@ export class CrDrawer {
     this.open = false;
     this.crClose.emit();
   };
+
+  componentDidRender() {
+    setStates(this.internals, { open: this.open });
+  }
 
   render() {
     const m = t(this.el);

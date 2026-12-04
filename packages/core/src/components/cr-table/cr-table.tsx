@@ -15,6 +15,15 @@ import { Footer, Toolbar } from '../../utils/table-view';
  * Options : tri par colonne (sortable), cases de sélection (selectable), ligne cliquable (colonne primary),
  * cellules libres remplies par des enfants slot="<colonne>-<id>" (colonne slot).
  * @part columns - Le panneau « Colonnes ».
+ * @part toolbar - La barre d'outils (titre, colonnes, densité).
+ * @part title - Le titre du tableau.
+ * @part table - L'élément table.
+ * @part head - La ligne d'en-tête.
+ * @part header - Chaque en-tête de colonne, fixée ou non.
+ * @part row - Chaque ligne ; avec selected quand elle est sélectionnée (::part(row selected)).
+ * @part cell - Chaque cellule ; avec selected dans une ligne sélectionnée.
+ * @part status - L'étiquette de statut d'une cellule (colonne badges).
+ * @part footer - Le pied du tableau.
  */
 @Component({
   tag: 'cr-table',
@@ -137,7 +146,7 @@ export class CrTable {
           onReset={cols.reset}
         />
         <div class={{ scroll: true, scrolled: this.scrolled }} onScroll={(event) => (this.scrolled = (event.target as HTMLElement).scrollLeft > 0)}>
-          <table ref={(el) => (cols.table = el)} aria-labelledby="title" aria-rowcount={this.rows.length + 1} style={{ width: `${visible.reduce((sum, c) => sum + c.width, this.selectable ? SELECT_WIDTH : 0)}px` }}>
+          <table part="table" ref={(el) => (cols.table = el)} aria-labelledby="title" aria-rowcount={this.rows.length + 1} style={{ width: `${visible.reduce((sum, c) => sum + c.width, this.selectable ? SELECT_WIDTH : 0)}px` }}>
             <colgroup>
               {this.selectable && <col style={{ width: `${SELECT_WIDTH}px` }} />}
               {visible.map((c) => (
@@ -145,7 +154,7 @@ export class CrTable {
               ))}
             </colgroup>
             <thead>
-              <tr aria-rowindex={1}>
+              <tr part="head" aria-rowindex={1}>
                 {this.selectable && <SelectCell head checked={picked.all} indeterminate={picked.some} label={m.selectAll} onChange={() => this.select(picked.toggleAll())} />}
                 {visible.map((c) => (
                   <HeaderCell

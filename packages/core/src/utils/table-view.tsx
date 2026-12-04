@@ -22,8 +22,8 @@ interface ToolbarProps {
 export const Toolbar = (props: ToolbarProps) => {
   const shown = props.state.filter((column) => !column.hidden).length;
   return (
-    <div class="toolbar">
-      <span id="title" class="title">
+    <div class="toolbar" part="toolbar">
+      <span id="title" class="title" part="title">
         {props.label}
       </span>
       <div class="tools">
@@ -68,7 +68,7 @@ export const Toolbar = (props: ToolbarProps) => {
 export const Footer = ({ state, density, sortable, m }: { state: ColumnState[]; density: TableDensity; sortable: boolean; m: Messages }) => {
   const help = m.tableHelp;
   return (
-    <div class="footer">
+    <div class="footer" part="footer">
       <p class="status">{summary(state, density, m)}</p>
       <p id="help" class="help">
         {help.onHeader} <kbd>←</kbd> <kbd>→</kbd> {help.neighbour} · <kbd>Alt</kbd> + <kbd>←</kbd> <kbd>→</kbd> {help.move} · <kbd>{help.shift}</kbd> + <kbd>←</kbd> <kbd>→</kbd> {help.width} ·{' '}

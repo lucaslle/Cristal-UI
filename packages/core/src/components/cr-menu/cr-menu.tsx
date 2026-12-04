@@ -1,8 +1,9 @@
-import { Build, Component, Element, Event, EventEmitter, Prop, State, h } from '@stencil/core';
+import { AttachInternals, Build, Component, Element, Event, EventEmitter, Prop, State, h } from '@stencil/core';
 import { ListOption, edgeIndex, keyMove, matchIndex, readOptions, revealInList, watchOptions } from '../../utils/listbox';
 import { Popup, PopupAnimation, createPopup } from '../../utils/popup';
 import { PopupPanel } from '../../utils/popup-view';
 import { nextTyped } from '../../utils/selection';
+import { setStates } from '../../utils/states';
 
 /**
  * Menu d'actions. Les actions sont des éléments option enfants.
@@ -17,6 +18,7 @@ import { nextTyped } from '../../utils/selection';
 })
 export class CrMenu {
   @Element() el!: HTMLElement;
+  @AttachInternals() internals!: ElementInternals;
 
   /** Libellé du bouton qui ouvre le menu. */
   @Prop() label!: string;
@@ -54,6 +56,7 @@ export class CrMenu {
   }
 
   componentDidRender() {
+    setStates(this.internals, { open: this.open });
     if (this.popup || !this.panel || !this.trigger) return;
     this.popup = createPopup({
       popup: this.panel,

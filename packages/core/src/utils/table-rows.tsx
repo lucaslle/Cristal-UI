@@ -37,11 +37,11 @@ export const Rows = ({ rows, limit, visible, cell, meta, idOf, onOpen, selection
     const id = idOf(row, index);
     const selected = !!selection?.ids.has(id);
     return (
-      <tr aria-rowindex={index + 2} class={{ selected, clickable }} onClick={clickable ? (event) => rowClick(event, () => onOpen(row)) : undefined}>
+      <tr part={selected ? 'row selected' : 'row'} aria-rowindex={index + 2} class={{ selected, clickable }} onClick={clickable ? (event) => rowClick(event, () => onOpen(row)) : undefined}>
         {selection && <SelectCell checked={selected} label={selection.labelOf(row)} onChange={() => selection.onToggle(id)} />}
         {visible.map((column) => {
           const info = meta.get(column.key);
-          return <td {...cell(column)}>{info?.slot ? <slot name={`${column.key}-${id}`} /> : <CellValue row={row} meta={info} onOpen={() => onOpen(row)} />}</td>;
+          return <td {...cell(column)} part={selected ? 'cell selected' : 'cell'}>{info?.slot ? <slot name={`${column.key}-${id}`} /> : <CellValue row={row} meta={info} onOpen={() => onOpen(row)} />}</td>;
         })}
       </tr>
     );

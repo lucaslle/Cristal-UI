@@ -1,6 +1,7 @@
 import { AttachInternals, Component, Event, EventEmitter, Host, Prop, State, Watch, h } from '@stencil/core';
 import { Control } from '../../utils/button-control';
 import type { ButtonSize, ButtonType } from '../cr-button/cr-button';
+import { setStates } from '../../utils/states';
 
 export type IconButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost';
 export type TooltipPlacement = 'top' | 'bottom' | 'start' | 'end';
@@ -90,6 +91,10 @@ export class CrIconButton {
   };
 
   private reset = () => (this.dismissed = false);
+
+  componentDidRender() {
+    setStates(this.internals, { disabled: this.disabled, loading: this.loading, pressed: this.toggle && this.pressed });
+  }
 
   render() {
     const counted = this.badge !== undefined && this.badge !== '';
