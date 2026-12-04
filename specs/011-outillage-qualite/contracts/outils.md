@@ -5,7 +5,7 @@
 | Commande | Effet | Code de sortie |
 |---|---|---|
 | `pnpm check:lines` | Vérifie la règle des 200 lignes ([data-model](../data-model.md#règle-des-200-lignes)). | 1 si un fichier atteint 200 lignes, avec la liste |
-| `pnpm --filter @cristal-ui/core sizes` | Mesure, affiche le rapport, compare aux seuils. Avec `--report <fichier>` : écrit aussi le rapport Markdown. Avec `--baseline <sizes.json>` : ajoute l'écart. | 1 si un composant dépasse son seuil ou n'en a pas |
+| `pnpm --filter @cristal-ui/core sizes` | Mesure, affiche le rapport, compare aux seuils. Avec `--json <fichier>` : écrit les mesures. Avec `--report <fichier>` : écrit aussi le rapport Markdown. Avec `--baseline <sizes.json>` : ajoute l'écart. | 1 si un composant dépasse son seuil ou n'en a pas |
 | `pnpm --filter @cristal-ui/core sizes --update` | Ajoute les seuils manquants (poids + 10 %). | 0 |
 | `pnpm --filter playground-next test:visual` | Compare les captures dans le conteneur Playwright. | 1 au premier écart |
 | `pnpm --filter playground-next visual:update` | Régénère les références dans le même conteneur. | 0 |
