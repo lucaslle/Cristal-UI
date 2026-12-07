@@ -8,6 +8,8 @@ import { iconChevronDown } from '../../icons/paths';
 
 /**
  * Menu d'actions. Les actions sont des éléments option enfants.
+ * Le slot trigger remplace le libellé visible du bouton, par exemple par un avatar et un nom (zone utilisateur de cr-topbar).
+ * @slot trigger - Contenu du bouton à la place du libellé ; label (ou accessible-label) reste son nom.
  * @part trigger - Le bouton qui ouvre le menu.
  * @part menu - Le panneau du menu.
  * @part item - Une action.
@@ -54,6 +56,8 @@ export class CrMenu {
 
   componentWillLoad() {
     this.items = readOptions(this.el);
+    // Dans le bouton, l'avatar répéterait le nom (et ses initiales) : le bouton est déjà nommé par label.
+    this.el.querySelectorAll(':scope > cr-avatar[slot="trigger"]').forEach((avatar) => avatar.setAttribute('aria-hidden', 'true'));
   }
 
   componentDidRender() {
@@ -124,23 +128,25 @@ export class CrMenu {
   };
 
   render() {
+    // shortcut: lu au rendu, un déclencheur ajouté après coup n'est pris qu'au rendu suivant.
+    const custom = !!this.el.querySelector(':scope > [slot="trigger"]');
     return [
       <button
         ref={(el) => (this.trigger = el)}
         id="trigger"
-        class="menu-trigger"
+        class={{ 'menu-trigger': true, custom }}
         part="trigger"
         type="button"
         aria-haspopup="menu"
         aria-expanded={this.open ? 'true' : 'false'}
         aria-controls="menu"
-        aria-label={this.accessibleLabel}
+        aria-label={this.accessibleLabel ?? (custom ? this.label : undefined)}
         disabled={this.disabled}
         onClick={() => (this.popup?.isOpen() ? this.close(false) : this.openAt('first'))}
         onKeyDown={this.onTriggerKeyDown}
         onKeyUp={(event: KeyboardEvent) => event.key === ' ' && event.preventDefault()}
       >
-        <span>{this.label}</span>
+        {custom ? <slot name="trigger" /> : <span>{this.label}</span>}
         <svg class="chevron" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
           <path d={iconChevronDown.join('')} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
         </svg>

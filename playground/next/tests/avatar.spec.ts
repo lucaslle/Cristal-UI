@@ -8,13 +8,15 @@ test.beforeEach(async ({ page }) => {
 
 const avatars = (page: Page) => page.getByTestId('avatars');
 const group = (page: Page) => page.getByTestId('avatar-group');
+/** Initiales dessinées (contenu généré, sans texte dans le DOM), entre guillemets. */
+const initials = (page: Page, name: string) => page.locator(`cr-avatar[name="${name}"]`).first().evaluate((el) => getComputedStyle(el.shadowRoot!.querySelector('.initials')!, '::before').content);
 const background = (page: Page, selector: string) => page.locator(selector).first().evaluate((el) => getComputedStyle(el.shadowRoot!.querySelector('.avatar')!).backgroundColor);
 
 test('each avatar is an image named by the person and the status', async ({ page }) => {
   for (const name of ['Marie Dupont, en ligne', 'Karim Benali, absent', 'Léa Martin, occupé', 'Tom Petit, hors ligne']) {
     await expect(avatars(page).getByRole('img', { name, exact: true })).toBeVisible();
   }
-  await expect(avatars(page).getByRole('img', { name: 'Marie Dupont, en ligne' })).toHaveText('MD');
+  expect(await initials(page, 'Marie Dupont')).toBe('"MD"');
 });
 
 test('statuses differ by shape, and the online halo pulses three times then stops', async ({ page }) => {
@@ -31,14 +33,13 @@ test('statuses differ by shape, and the online halo pulses three times then stop
 
 test('a photo replaces the initials, and the initials come back when it fails to load', async ({ page }) => {
   await expect(page.locator('cr-avatar[name="Karim Benali"]').locator('img')).toBeVisible();
-  const broken = avatars(page).getByRole('img', { name: 'Tom Petit, hors ligne' });
-  await expect(broken).toHaveText('TP');
+  expect(await initials(page, 'Tom Petit')).toBe('"TP"');
   await Promise.all([
     page.waitForResponse('**/photo-introuvable.png'),
     avatars(page).locator('cr-avatar[name="Tom Petit"]').evaluate((el: HTMLElement & { src?: string }) => (el.src = '/photo-introuvable.png')),
   ]);
   await expect(avatars(page).locator('cr-avatar[name="Tom Petit"]').locator('img')).toHaveCount(0);
-  await expect(broken).toHaveText('TP');
+  expect(await initials(page, 'Tom Petit')).toBe('"TP"');
 });
 
 test('the initials colour comes from the name: same name, same colour', async ({ page }) => {

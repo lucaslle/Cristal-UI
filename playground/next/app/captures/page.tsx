@@ -3,6 +3,7 @@ import { Actions } from './actions';
 import { Data } from './data';
 import { Display } from './display';
 import { Fields } from './fields';
+import { Navigation } from './navigation';
 
 export const metadata = { title: 'Cristal — captures' };
 
@@ -14,6 +15,7 @@ export default function CapturesPage() {
       <Display />
       <Data />
       <Actions />
+      <Navigation />
       <Hydrated />
     </main>
   );

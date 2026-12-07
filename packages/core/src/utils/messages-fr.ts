@@ -178,4 +178,9 @@ export const fr: Messages = {
   moveDrawerHint: 'Les flèches déplacent le panneau, Maj pour aller plus loin.',
   resizeDrawer: 'Redimensionner le panneau',
   resizeDrawerHint: 'Flèches gauche et droite : largeur, haut et bas : hauteur ; Maj pour aller plus loin.',
+  sidebarLabel: 'Navigation principale',
+  sidebarCollapse: 'Replier la navigation',
+  sidebarExpand: 'Déplier la navigation',
+  menu: 'Menu',
+  skipToContent: 'Aller au contenu',
 };

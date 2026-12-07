@@ -1,0 +1,47 @@
+---
+title: Barre latérale
+description: "Les rubriques d'une application : liens, groupes dépliables, page courante, panneau sur mobile et repli en icônes. Balises cr-sidebar et cr-sidebar-group, composants React CrSidebar et CrSidebarGroup."
+---
+
+import SidebarBasic from '@/demos/sidebar-basic';
+
+## Exemple
+
+Écrivez les rubriques telles quelles dans `cr-sidebar` : des liens `<a href>` (ou les `Link` de votre routeur, qui rendent un `<a>`), avec une icône en premier enfant. Les sous-rubriques vont dans un `cr-sidebar-group`, son icône dans le slot `icon`. Les liens restent les vôtres : Ctrl/Cmd+clic, clic molette et « Ouvrir dans un nouvel onglet » sont ceux du navigateur.
+
+Marquez la page courante avec `aria-current="page"` sur son lien : elle est annoncée, mise en avant par un fond, une barre au bord de début et une graisse plus forte, et son groupe est ouvert dès le premier affichage. Si plusieurs liens la portent, seul le premier la garde (avertissement en console).
+
+<Preview>
+  <SidebarBasic />
+</Preview>
+
+<include>../../../demos/sidebar-basic.tsx</include>
+
+## Sur mobile
+
+Sous `breakpoint` (768 pixels par défaut), la barre n'occupe plus de place et s'ouvre en panneau modal depuis le bord de début, comme le [panneau latéral](/docs/composants/drawer) : page inerte, Échap, clic à côté, focus rendu au bouton qui l'a ouvert. Le choix d'une rubrique le ferme, et un écran qui redevient large aussi.
+
+Le bouton « Menu » est celui de la [barre du haut](/docs/composants/barre-du-haut) (`sidebar="id-de-la-barre"`). Sans barre du haut, un bouton de la page appelle `toggle()` sur la barre.
+
+## Repli en icônes
+
+Au-dessus du seuil, le bouton en bas de la barre la replie en une colonne d'icônes (`collapsed`). Chaque rubrique garde son nom pour les lecteurs d'écran et le montre en infobulle au survol et au focus ; une rubrique sans icône montre son initiale ; un groupe s'ouvre dans un panneau flottant, fermé par Échap.
+
+L'événement `crCollapse` donne le nouvel état à chaque changement : gardez-le (cookie, préférences) et rendez-le à `collapsed` au chargement, pour que la barre s'affiche directement repliée.
+
+<Callout>
+  Si l'utilisateur a demandé à son système de réduire les animations, le repli, le chevron des groupes et le panneau changent sans mouvement.
+</Callout>
+
+## Accessibilité
+
+- La barre est une zone de navigation (`nav`) nommée « Navigation principale » (`label` la renomme).
+- La page courante est annoncée par `aria-current="page"`, et visible sans la couleur.
+- Chaque en-tête de groupe est un bouton qui annonce « développé » ou « réduit ». Tab parcourt rubriques et en-têtes dans l'ordre d'affichage ; Entrée et Espace ouvrent et ferment un groupe.
+- L'infobulle de la barre repliée se masque avec Échap, même quand le focus est ailleurs.
+
+## API
+
+<ApiReference tag="cr-sidebar" />
+
+<ApiReference tag="cr-sidebar-group" />

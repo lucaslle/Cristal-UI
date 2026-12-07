@@ -25,7 +25,7 @@ Beyond `max` levels (4 by default), the middle ones collapse behind a "…" butt
 
 - The breadcrumb is a navigation region (`nav`) named "Breadcrumb", with an ordered list: one list item per level.
 - The last level gets `aria-current="page"`; it also stands out without colour, since it is not a link (no underline).
-- Separators are drawn in CSS, without text: screen readers do not read them.
+- Separators are decorative chevrons, hidden from screen readers.
 - The "…" button is named by what it does ("Show 3 hidden levels") and has `aria-expanded`. Once the levels are revealed, it goes away and focus moves to the first revealed link.
 
 ## API

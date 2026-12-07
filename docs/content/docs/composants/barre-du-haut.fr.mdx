@@ -1,0 +1,34 @@
+---
+title: Barre du haut
+description: "La bannière d'une application : titre, actions et zone utilisateur, avec le bouton Menu de la barre latérale. Balise cr-topbar, composant React CrTopbar."
+---
+
+import TopbarBasic from '@/demos/topbar-basic';
+
+## Exemple
+
+Le titre s'écrit tel quel dans `cr-topbar`, les actions dans le slot `actions` (boutons, [boutons-icônes](/docs/composants/bouton-icone), [bascule de thème](/docs/composants/bascule-theme), menus), la zone utilisateur dans le slot `user`. La barre reste en haut quand la page défile.
+
+La zone utilisateur est un [menu](/docs/composants/menu) dont le slot `trigger` montre l'avatar et le nom : même clavier, même événement `onCrSelect`. Nommez-le avec `accessible-label` (« Compte de Mia Laurent »).
+
+<Preview>
+  <TopbarBasic />
+</Preview>
+
+<include>../../../demos/topbar-basic.tsx</include>
+
+## Écran étroit
+
+Le titre se tronque avec des points de suspension sans chevaucher les actions ; sous 480 pixels de large, la zone utilisateur ne garde que l'avatar.
+
+Avec `sidebar="id-de-la-barre"`, la barre du haut affiche un bouton « Menu » au début, sous le seuil de cette [barre latérale](/docs/composants/barre-laterale) : il ouvre son panneau et annonce s'il est ouvert. Elle publie aussi sa hauteur (`--cr-topbar-offset`) : la barre latérale se place dessous et défile seule.
+
+## Accessibilité
+
+- La barre est la bannière de la page (`role="banner"`) : une seule par page.
+- Le bouton « Menu » est nommé (`menu-label` le renomme) et porte `aria-expanded`.
+- Dans le bouton du compte, l'avatar est masqué aux lecteurs d'écran : le bouton est déjà nommé.
+
+## API
+
+<ApiReference tag="cr-topbar" />

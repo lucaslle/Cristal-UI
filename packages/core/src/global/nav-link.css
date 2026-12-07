@@ -1,0 +1,45 @@
+/* Rubriques de la barre latérale : les liens écrits par l'application, et l'en-tête d'un groupe. */
+::slotted(a),
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--cr-spacing-sm);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--cr-control-m);
+  padding: var(--cr-spacing-xs) var(--cr-spacing-sm);
+  border: 0;
+  border-radius: var(--cr-radius-m);
+  background: none;
+  color: var(--cr-color-text);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  --cr-icon-size: 20px;
+}
+
+::slotted(a:hover),
+.header:hover {
+  background: var(--cr-color-primary-subtle);
+}
+
+/* Page courante : fond, barre au bord de début et graisse, pas seulement la couleur. */
+::slotted(a[aria-current='page']) {
+  background: var(--cr-color-primary-subtle);
+  box-shadow: inset 3px 0 0 var(--cr-color-primary-indicator);
+  color: var(--cr-color-primary-text);
+  font-weight: var(--cr-font-weight-medium);
+}
+
+::slotted(a:focus-visible),
+.header:focus-visible {
+  outline: 2px solid var(--cr-color-focus);
+  outline-offset: -2px;
+}
+
+@media (forced-colors: active) {
+  ::slotted(a[aria-current='page']) {
+    box-shadow: inset 3px 0 0 Highlight;
+  }
+}

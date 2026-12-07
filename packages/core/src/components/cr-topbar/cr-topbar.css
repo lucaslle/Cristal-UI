@@ -1,0 +1,66 @@
+/* Bannière fixée en haut quand la page défile, au-dessus du contenu. */
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--cr-topbar-background, var(--cr-color-surface));
+  border-block-end: 1px solid var(--cr-color-border);
+  font-family: var(--cr-font-family);
+  font-size: var(--cr-font-size-m);
+  color: var(--cr-color-text);
+}
+
+/* Conteneur nommé : un menu de compte y masque le nom quand la barre est étroite. */
+.bar {
+  container: cr-topbar / inline-size;
+  display: flex;
+  align-items: center;
+  gap: var(--cr-spacing-sm);
+  box-sizing: border-box;
+  min-height: var(--cr-topbar-height, 56px);
+  padding: var(--cr-spacing-xs) var(--cr-spacing-lg);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--cr-font-size-l);
+  font-weight: var(--cr-font-weight-medium);
+}
+
+.actions,
+.user {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--cr-spacing-xs);
+}
+
+/* Bouton « Menu » : affiché sous le seuil de la barre latérale, par la règle écrite dans le rendu. */
+.menu {
+  display: none;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--cr-control-m);
+  height: var(--cr-control-m);
+  padding: 0;
+  border: 0;
+  border-radius: var(--cr-radius-m);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.menu:hover {
+  background: var(--cr-color-primary-subtle);
+}
+
+.menu:focus-visible {
+  outline: 2px solid var(--cr-color-focus);
+  outline-offset: 2px;
+}

@@ -19,6 +19,18 @@
   cursor: pointer;
 }
 
+/* Déclencheur personnalisé (avatar et nom) : moins de marge au début, l'avatar fait son propre cadre. */
+.custom {
+  padding-inline-start: var(--cr-spacing-xs);
+}
+
+/* Dans une barre du haut étroite, seul l'avatar reste dans le bouton. */
+@container cr-topbar (width < 480px) {
+  ::slotted([slot='trigger']:not(cr-avatar)) {
+    display: none;
+  }
+}
+
 .menu-trigger:hover:not(:disabled) {
   background: var(--cr-color-primary-subtle-hover);
 }

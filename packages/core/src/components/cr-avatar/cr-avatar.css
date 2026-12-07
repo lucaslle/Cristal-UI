@@ -135,3 +135,9 @@
     stroke: Canvas;
   }
 }
+
+/* Initiales en contenu généré : l'avatar est nommé par aria-label, et dans un bouton (zone utilisateur), elles ne comptent pas
+   comme un texte visible absent de son nom (WCAG 2.5.3). */
+.initials::before {
+  content: attr(data-initials);
+}

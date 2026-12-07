@@ -1,0 +1,53 @@
+---
+title: Cadre d'application
+description: "Assembler le lien d'évitement, la barre du haut et la barre latérale autour du contenu, avec une grille."
+---
+
+import AppFrame from '@/demos/app-frame';
+
+Le cadre d'une application tient en trois composants, chacun utilisable seul : le [lien d'évitement](/docs/composants/lien-d-evitement), la [barre du haut](/docs/composants/barre-du-haut) et la [barre latérale](/docs/composants/barre-laterale). Aucun composant ne les assemble : une grille de deux lignes et deux colonnes suffit.
+
+<Preview>
+  <AppFrame />
+</Preview>
+
+<include>../../demos/app-frame.tsx</include>
+
+## Dans une page
+
+```html
+<body>
+  <cr-skip-link></cr-skip-link>
+  <div class="cadre">
+    <cr-topbar sidebar="nav">Cristal Commerce …</cr-topbar>
+    <cr-sidebar id="nav">…</cr-sidebar>
+    <main>…</main>
+  </div>
+</body>
+```
+
+```css
+.cadre { display: grid; grid-template: auto 1fr / auto 1fr; min-height: 100vh; }
+cr-topbar { grid-column: 1 / -1; }
+```
+
+C'est tout le style à écrire. Sous 768 pixels, la barre latérale n'occupe plus de colonne et la barre du haut affiche son bouton « Menu ».
+
+## Page courante avec Next.js
+
+Posez `aria-current="page"` sur le lien de la page affichée, par exemple en comparant son adresse à `usePathname()` :
+
+```tsx
+<Link href="/commandes" aria-current={pathname === '/commandes' ? 'page' : undefined}>
+  <CrIconCart />
+  Commandes
+</Link>
+```
+
+## Garder le repli
+
+`crCollapse` donne le nouvel état de la barre latérale. Enregistrez-le dans un cookie et relisez-le au rendu serveur : la barre s'affiche directement repliée, sans changer de largeur au chargement.
+
+```tsx
+<CrSidebar collapsed={collapsed} onCrCollapse={(event) => (document.cookie = `sidebar-collapsed=${event.detail}; path=/`)}>
+```

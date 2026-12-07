@@ -1161,6 +1161,7 @@ export namespace Components {
     }
     /**
      * Menu d'actions. Les actions sont des éléments option enfants.
+     * Le slot trigger remplace le libellé visible du bouton, par exemple par un avatar et un nom (zone utilisateur de cr-topbar).
      */
     interface CrMenu {
         /**
@@ -1741,6 +1742,58 @@ export namespace Components {
         "values": string[];
     }
     /**
+     * Barre latérale d'une application : les rubriques sont des liens a href écrits par l'application,
+     * et des cr-sidebar-group pour les sous-rubriques. La page courante se marque par aria-current="page" sur son lien.
+     * Sous le seuil (breakpoint), elle n'occupe aucune place et s'ouvre en panneau modal, depuis le bord de début.
+     * Au-dessus, elle se replie en icônes (collapsed) : chaque rubrique montre son libellé en infobulle, son initiale si elle n'a pas d'icône.
+     */
+    interface CrSidebar {
+        /**
+          * Largeur d'écran, en pixels, sous laquelle la barre devient un panneau.
+          * @default 768
+         */
+        "breakpoint": number;
+        /**
+          * Repliée en icônes, au-dessus du seuil (sans effet en panneau).
+          * @default false
+         */
+        "collapsed": boolean;
+        /**
+          * Nom du bloc de navigation (« Main navigation », ou « Navigation principale » en français, par défaut).
+         */
+        "label"?: string;
+        /**
+          * Panneau ouvert, sous le seuil seulement.
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * Ouvre ou ferme le panneau (sous le seuil).
+         */
+        "toggle": () => Promise<void>;
+    }
+    /**
+     * Rubrique de la barre latérale qui regroupe des sous-rubriques : un en-tête qui les montre ou les masque.
+     * Le groupe est ouvert au chargement s'il contient la page courante (un lien aria-current="page").
+     * Barre repliée, l'en-tête n'est plus qu'une icône, et les sous-rubriques s'ouvrent dans un panneau flottant à côté.
+     */
+    interface CrSidebarGroup {
+        /**
+          * Barre latérale repliée : posé par cr-sidebar.
+          * @default false
+         */
+        "collapsed": boolean;
+        /**
+          * Libellé de l'en-tête (obligatoire).
+         */
+        "label": string;
+        /**
+          * Sous-rubriques affichées.
+          * @default false
+         */
+        "open": boolean;
+    }
+    /**
      * Forme grise qui pulse à la place d'un contenu en cours de chargement.
      * Masquée des lecteurs d'écran : signalez le chargement sur le conteneur (aria-busy) ou avec cr-loader.
      */
@@ -1758,6 +1811,20 @@ export namespace Components {
           * Largeur, toute valeur CSS (« 60% », « 120px »).
          */
         "width"?: string;
+    }
+    /**
+     * Lien d'évitement « Aller au contenu », à placer en premier dans la page : masqué jusqu'au premier Tab,
+     * il porte le focus sur le contenu principal, d'où repart la tabulation suivante.
+     */
+    interface CrSkipLink {
+        /**
+          * Texte du lien (« Skip to content », ou « Aller au contenu » en français, par défaut).
+         */
+        "label"?: string;
+        /**
+          * Identifiant du contenu principal ; par défaut, le premier élément main de la page.
+         */
+        "target"?: string;
     }
     /**
      * Curseur : choix d'une valeur numérique dans un intervalle, à la souris, au doigt ou au clavier (flèches, Page précédente/suivante, Début, Fin).
@@ -2187,6 +2254,21 @@ export namespace Components {
         "text": string;
     }
     /**
+     * Barre du haut d'une application, bannière de la page : titre au début, actions, puis zone utilisateur.
+     * Avec sidebar, un bouton « Menu » ouvre la barre latérale quand elle est en panneau (écran étroit).
+     * Elle publie sa hauteur dans --cr-topbar-offset, sur la racine : la barre latérale se place dessous.
+     */
+    interface CrTopbar {
+        /**
+          * Nom du bouton « Menu » (« Menu » par défaut).
+         */
+        "menuLabel"?: string;
+        /**
+          * Identifiant de la cr-sidebar qu'ouvre le bouton « Menu ». Sans lui, pas de bouton.
+         */
+        "sidebar"?: string;
+    }
+    /**
      * Carte de verre dépoli dont le temps qu'il fait se voit sur le verre : gouttes qui perlent et coulent, buée, givre, chaleur, vent.
      * Le contenu (ville, température, détails) est celui de l'application, dans la page, lisible et cliquable ; l'effet est décoratif,
      * derrière lui. Un bouton dans le coin met l'animation en pause ; elle démarre en pause, sur une image fixe, quand l'utilisateur
@@ -2305,6 +2387,10 @@ export interface CrSegmentedCustomEvent<T> extends CustomEvent<T> {
 export interface CrSelectCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCrSelectElement;
+}
+export interface CrSidebarCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCrSidebarElement;
 }
 export interface CrSliderCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -2838,6 +2924,7 @@ declare global {
     }
     /**
      * Menu d'actions. Les actions sont des éléments option enfants.
+     * Le slot trigger remplace le libellé visible du bouton, par exemple par un avatar et un nom (zone utilisateur de cr-topbar).
      */
     interface HTMLCrMenuElement extends Components.CrMenu, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCrMenuElementEventMap>(type: K, listener: (this: HTMLCrMenuElement, ev: CrMenuCustomEvent<HTMLCrMenuElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -3084,6 +3171,41 @@ declare global {
         prototype: HTMLCrSelectElement;
         new (): HTMLCrSelectElement;
     };
+    interface HTMLCrSidebarElementEventMap {
+        "crClose": void;
+        "crCollapse": boolean;
+    }
+    /**
+     * Barre latérale d'une application : les rubriques sont des liens a href écrits par l'application,
+     * et des cr-sidebar-group pour les sous-rubriques. La page courante se marque par aria-current="page" sur son lien.
+     * Sous le seuil (breakpoint), elle n'occupe aucune place et s'ouvre en panneau modal, depuis le bord de début.
+     * Au-dessus, elle se replie en icônes (collapsed) : chaque rubrique montre son libellé en infobulle, son initiale si elle n'a pas d'icône.
+     */
+    interface HTMLCrSidebarElement extends Components.CrSidebar, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCrSidebarElementEventMap>(type: K, listener: (this: HTMLCrSidebarElement, ev: CrSidebarCustomEvent<HTMLCrSidebarElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCrSidebarElementEventMap>(type: K, listener: (this: HTMLCrSidebarElement, ev: CrSidebarCustomEvent<HTMLCrSidebarElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCrSidebarElement: {
+        prototype: HTMLCrSidebarElement;
+        new (): HTMLCrSidebarElement;
+    };
+    /**
+     * Rubrique de la barre latérale qui regroupe des sous-rubriques : un en-tête qui les montre ou les masque.
+     * Le groupe est ouvert au chargement s'il contient la page courante (un lien aria-current="page").
+     * Barre repliée, l'en-tête n'est plus qu'une icône, et les sous-rubriques s'ouvrent dans un panneau flottant à côté.
+     */
+    interface HTMLCrSidebarGroupElement extends Components.CrSidebarGroup, HTMLStencilElement {
+    }
+    var HTMLCrSidebarGroupElement: {
+        prototype: HTMLCrSidebarGroupElement;
+        new (): HTMLCrSidebarGroupElement;
+    };
     /**
      * Forme grise qui pulse à la place d'un contenu en cours de chargement.
      * Masquée des lecteurs d'écran : signalez le chargement sur le conteneur (aria-busy) ou avec cr-loader.
@@ -3093,6 +3215,16 @@ declare global {
     var HTMLCrSkeletonElement: {
         prototype: HTMLCrSkeletonElement;
         new (): HTMLCrSkeletonElement;
+    };
+    /**
+     * Lien d'évitement « Aller au contenu », à placer en premier dans la page : masqué jusqu'au premier Tab,
+     * il porte le focus sur le contenu principal, d'où repart la tabulation suivante.
+     */
+    interface HTMLCrSkipLinkElement extends Components.CrSkipLink, HTMLStencilElement {
+    }
+    var HTMLCrSkipLinkElement: {
+        prototype: HTMLCrSkipLinkElement;
+        new (): HTMLCrSkipLinkElement;
     };
     interface HTMLCrSliderElementEventMap {
         "crInput": number;
@@ -3301,6 +3433,17 @@ declare global {
         new (): HTMLCrTooltipElement;
     };
     /**
+     * Barre du haut d'une application, bannière de la page : titre au début, actions, puis zone utilisateur.
+     * Avec sidebar, un bouton « Menu » ouvre la barre latérale quand elle est en panneau (écran étroit).
+     * Elle publie sa hauteur dans --cr-topbar-offset, sur la racine : la barre latérale se place dessous.
+     */
+    interface HTMLCrTopbarElement extends Components.CrTopbar, HTMLStencilElement {
+    }
+    var HTMLCrTopbarElement: {
+        prototype: HTMLCrTopbarElement;
+        new (): HTMLCrTopbarElement;
+    };
+    /**
      * Carte de verre dépoli dont le temps qu'il fait se voit sur le verre : gouttes qui perlent et coulent, buée, givre, chaleur, vent.
      * Le contenu (ville, température, détails) est celui de l'application, dans la page, lisible et cliquable ; l'effet est décoratif,
      * derrière lui. Un bouton dans le coin met l'animation en pause ; elle démarre en pause, sur une image fixe, quand l'utilisateur
@@ -3359,7 +3502,10 @@ declare global {
         "cr-search": HTMLCrSearchElement;
         "cr-segmented": HTMLCrSegmentedElement;
         "cr-select": HTMLCrSelectElement;
+        "cr-sidebar": HTMLCrSidebarElement;
+        "cr-sidebar-group": HTMLCrSidebarGroupElement;
         "cr-skeleton": HTMLCrSkeletonElement;
+        "cr-skip-link": HTMLCrSkipLinkElement;
         "cr-slider": HTMLCrSliderElement;
         "cr-sparkline": HTMLCrSparklineElement;
         "cr-step": HTMLCrStepElement;
@@ -3372,6 +3518,7 @@ declare global {
         "cr-theme-toggle": HTMLCrThemeToggleElement;
         "cr-toaster": HTMLCrToasterElement;
         "cr-tooltip": HTMLCrTooltipElement;
+        "cr-topbar": HTMLCrTopbarElement;
         "cr-weather": HTMLCrWeatherElement;
     }
 }
@@ -4593,6 +4740,7 @@ declare namespace LocalJSX {
     }
     /**
      * Menu d'actions. Les actions sont des éléments option enfants.
+     * Le slot trigger remplace le libellé visible du bouton, par exemple par un avatar et un nom (zone utilisateur de cr-topbar).
      */
     interface CrMenu {
         /**
@@ -5281,6 +5429,62 @@ declare namespace LocalJSX {
         "values"?: string[];
     }
     /**
+     * Barre latérale d'une application : les rubriques sont des liens a href écrits par l'application,
+     * et des cr-sidebar-group pour les sous-rubriques. La page courante se marque par aria-current="page" sur son lien.
+     * Sous le seuil (breakpoint), elle n'occupe aucune place et s'ouvre en panneau modal, depuis le bord de début.
+     * Au-dessus, elle se replie en icônes (collapsed) : chaque rubrique montre son libellé en infobulle, son initiale si elle n'a pas d'icône.
+     */
+    interface CrSidebar {
+        /**
+          * Largeur d'écran, en pixels, sous laquelle la barre devient un panneau.
+          * @default 768
+         */
+        "breakpoint"?: number;
+        /**
+          * Repliée en icônes, au-dessus du seuil (sans effet en panneau).
+          * @default false
+         */
+        "collapsed"?: boolean;
+        /**
+          * Nom du bloc de navigation (« Main navigation », ou « Navigation principale » en français, par défaut).
+         */
+        "label"?: string;
+        /**
+          * Émis à chaque fermeture du panneau : Échap, bouton Fermer, clic à côté, choix d'une rubrique, passage au-dessus du seuil.
+         */
+        "onCrClose"?: (event: CrSidebarCustomEvent<void>) => void;
+        /**
+          * Émis à chaque changement de collapsed, par le bouton ou par le code ; detail : le nouvel état, à garder pour le rendre au chargement.
+         */
+        "onCrCollapse"?: (event: CrSidebarCustomEvent<boolean>) => void;
+        /**
+          * Panneau ouvert, sous le seuil seulement.
+          * @default false
+         */
+        "open"?: boolean;
+    }
+    /**
+     * Rubrique de la barre latérale qui regroupe des sous-rubriques : un en-tête qui les montre ou les masque.
+     * Le groupe est ouvert au chargement s'il contient la page courante (un lien aria-current="page").
+     * Barre repliée, l'en-tête n'est plus qu'une icône, et les sous-rubriques s'ouvrent dans un panneau flottant à côté.
+     */
+    interface CrSidebarGroup {
+        /**
+          * Barre latérale repliée : posé par cr-sidebar.
+          * @default false
+         */
+        "collapsed"?: boolean;
+        /**
+          * Libellé de l'en-tête (obligatoire).
+         */
+        "label": string;
+        /**
+          * Sous-rubriques affichées.
+          * @default false
+         */
+        "open"?: boolean;
+    }
+    /**
      * Forme grise qui pulse à la place d'un contenu en cours de chargement.
      * Masquée des lecteurs d'écran : signalez le chargement sur le conteneur (aria-busy) ou avec cr-loader.
      */
@@ -5298,6 +5502,20 @@ declare namespace LocalJSX {
           * Largeur, toute valeur CSS (« 60% », « 120px »).
          */
         "width"?: string;
+    }
+    /**
+     * Lien d'évitement « Aller au contenu », à placer en premier dans la page : masqué jusqu'au premier Tab,
+     * il porte le focus sur le contenu principal, d'où repart la tabulation suivante.
+     */
+    interface CrSkipLink {
+        /**
+          * Texte du lien (« Skip to content », ou « Aller au contenu » en français, par défaut).
+         */
+        "label"?: string;
+        /**
+          * Identifiant du contenu principal ; par défaut, le premier élément main de la page.
+         */
+        "target"?: string;
     }
     /**
      * Curseur : choix d'une valeur numérique dans un intervalle, à la souris, au doigt ou au clavier (flèches, Page précédente/suivante, Début, Fin).
@@ -5787,6 +6005,21 @@ declare namespace LocalJSX {
         "text": string;
     }
     /**
+     * Barre du haut d'une application, bannière de la page : titre au début, actions, puis zone utilisateur.
+     * Avec sidebar, un bouton « Menu » ouvre la barre latérale quand elle est en panneau (écran étroit).
+     * Elle publie sa hauteur dans --cr-topbar-offset, sur la racine : la barre latérale se place dessous.
+     */
+    interface CrTopbar {
+        /**
+          * Nom du bouton « Menu » (« Menu » par défaut).
+         */
+        "menuLabel"?: string;
+        /**
+          * Identifiant de la cr-sidebar qu'ouvre le bouton « Menu ». Sans lui, pas de bouton.
+         */
+        "sidebar"?: string;
+    }
+    /**
      * Carte de verre dépoli dont le temps qu'il fait se voit sur le verre : gouttes qui perlent et coulent, buée, givre, chaleur, vent.
      * Le contenu (ville, température, détails) est celui de l'application, dans la page, lisible et cliquable ; l'effet est décoratif,
      * derrière lui. Un bouton dans le coin met l'animation en pause ; elle démarre en pause, sur une image fixe, quand l'utilisateur
@@ -6195,10 +6428,25 @@ declare namespace LocalJSX {
         "placeholder": string;
         "animation": PopupAnimation;
     }
+    interface CrSidebarAttributes {
+        "label": string;
+        "breakpoint": number;
+        "open": boolean;
+        "collapsed": boolean;
+    }
+    interface CrSidebarGroupAttributes {
+        "label": string;
+        "open": boolean;
+        "collapsed": boolean;
+    }
     interface CrSkeletonAttributes {
         "shape": 'line' | 'block' | 'circle';
         "width": string;
         "height": string;
+    }
+    interface CrSkipLinkAttributes {
+        "target": string;
+        "label": string;
     }
     interface CrSliderAttributes {
         "name": string;
@@ -6290,6 +6538,10 @@ declare namespace LocalJSX {
         "text": string;
         "placement": TooltipPlacement;
     }
+    interface CrTopbarAttributes {
+        "sidebar": string;
+        "menuLabel": string;
+    }
     interface CrWeatherAttributes {
         "condition": WeatherCondition;
         "controls": boolean;
@@ -6343,7 +6595,10 @@ declare namespace LocalJSX {
         "cr-search": Omit<CrSearch, keyof CrSearchAttributes> & { [K in keyof CrSearch & keyof CrSearchAttributes]?: CrSearch[K] } & { [K in keyof CrSearch & keyof CrSearchAttributes as `attr:${K}`]?: CrSearchAttributes[K] } & { [K in keyof CrSearch & keyof CrSearchAttributes as `prop:${K}`]?: CrSearch[K] } & OneOf<"label", CrSearch["label"], CrSearchAttributes["label"]>;
         "cr-segmented": Omit<CrSegmented, keyof CrSegmentedAttributes> & { [K in keyof CrSegmented & keyof CrSegmentedAttributes]?: CrSegmented[K] } & { [K in keyof CrSegmented & keyof CrSegmentedAttributes as `attr:${K}`]?: CrSegmentedAttributes[K] } & { [K in keyof CrSegmented & keyof CrSegmentedAttributes as `prop:${K}`]?: CrSegmented[K] } & OneOf<"label", CrSegmented["label"], CrSegmentedAttributes["label"]>;
         "cr-select": Omit<CrSelect, keyof CrSelectAttributes> & { [K in keyof CrSelect & keyof CrSelectAttributes]?: CrSelect[K] } & { [K in keyof CrSelect & keyof CrSelectAttributes as `attr:${K}`]?: CrSelectAttributes[K] } & { [K in keyof CrSelect & keyof CrSelectAttributes as `prop:${K}`]?: CrSelect[K] } & OneOf<"label", CrSelect["label"], CrSelectAttributes["label"]>;
+        "cr-sidebar": Omit<CrSidebar, keyof CrSidebarAttributes> & { [K in keyof CrSidebar & keyof CrSidebarAttributes]?: CrSidebar[K] } & { [K in keyof CrSidebar & keyof CrSidebarAttributes as `attr:${K}`]?: CrSidebarAttributes[K] } & { [K in keyof CrSidebar & keyof CrSidebarAttributes as `prop:${K}`]?: CrSidebar[K] };
+        "cr-sidebar-group": Omit<CrSidebarGroup, keyof CrSidebarGroupAttributes> & { [K in keyof CrSidebarGroup & keyof CrSidebarGroupAttributes]?: CrSidebarGroup[K] } & { [K in keyof CrSidebarGroup & keyof CrSidebarGroupAttributes as `attr:${K}`]?: CrSidebarGroupAttributes[K] } & { [K in keyof CrSidebarGroup & keyof CrSidebarGroupAttributes as `prop:${K}`]?: CrSidebarGroup[K] } & OneOf<"label", CrSidebarGroup["label"], CrSidebarGroupAttributes["label"]>;
         "cr-skeleton": Omit<CrSkeleton, keyof CrSkeletonAttributes> & { [K in keyof CrSkeleton & keyof CrSkeletonAttributes]?: CrSkeleton[K] } & { [K in keyof CrSkeleton & keyof CrSkeletonAttributes as `attr:${K}`]?: CrSkeletonAttributes[K] } & { [K in keyof CrSkeleton & keyof CrSkeletonAttributes as `prop:${K}`]?: CrSkeleton[K] };
+        "cr-skip-link": Omit<CrSkipLink, keyof CrSkipLinkAttributes> & { [K in keyof CrSkipLink & keyof CrSkipLinkAttributes]?: CrSkipLink[K] } & { [K in keyof CrSkipLink & keyof CrSkipLinkAttributes as `attr:${K}`]?: CrSkipLinkAttributes[K] } & { [K in keyof CrSkipLink & keyof CrSkipLinkAttributes as `prop:${K}`]?: CrSkipLink[K] };
         "cr-slider": Omit<CrSlider, keyof CrSliderAttributes> & { [K in keyof CrSlider & keyof CrSliderAttributes]?: CrSlider[K] } & { [K in keyof CrSlider & keyof CrSliderAttributes as `attr:${K}`]?: CrSliderAttributes[K] } & { [K in keyof CrSlider & keyof CrSliderAttributes as `prop:${K}`]?: CrSlider[K] } & OneOf<"label", CrSlider["label"], CrSliderAttributes["label"]>;
         "cr-sparkline": Omit<CrSparkline, keyof CrSparklineAttributes> & { [K in keyof CrSparkline & keyof CrSparklineAttributes]?: CrSparkline[K] } & { [K in keyof CrSparkline & keyof CrSparklineAttributes as `attr:${K}`]?: CrSparklineAttributes[K] } & { [K in keyof CrSparkline & keyof CrSparklineAttributes as `prop:${K}`]?: CrSparkline[K] } & OneOf<"label", CrSparkline["label"], CrSparklineAttributes["label"]>;
         "cr-step": Omit<CrStep, keyof CrStepAttributes> & { [K in keyof CrStep & keyof CrStepAttributes]?: CrStep[K] } & { [K in keyof CrStep & keyof CrStepAttributes as `attr:${K}`]?: CrStepAttributes[K] } & { [K in keyof CrStep & keyof CrStepAttributes as `prop:${K}`]?: CrStep[K] } & OneOf<"label", CrStep["label"], CrStepAttributes["label"]>;
@@ -6356,6 +6611,7 @@ declare namespace LocalJSX {
         "cr-theme-toggle": Omit<CrThemeToggle, keyof CrThemeToggleAttributes> & { [K in keyof CrThemeToggle & keyof CrThemeToggleAttributes]?: CrThemeToggle[K] } & { [K in keyof CrThemeToggle & keyof CrThemeToggleAttributes as `attr:${K}`]?: CrThemeToggleAttributes[K] } & { [K in keyof CrThemeToggle & keyof CrThemeToggleAttributes as `prop:${K}`]?: CrThemeToggle[K] };
         "cr-toaster": CrToaster;
         "cr-tooltip": Omit<CrTooltip, keyof CrTooltipAttributes> & { [K in keyof CrTooltip & keyof CrTooltipAttributes]?: CrTooltip[K] } & { [K in keyof CrTooltip & keyof CrTooltipAttributes as `attr:${K}`]?: CrTooltipAttributes[K] } & { [K in keyof CrTooltip & keyof CrTooltipAttributes as `prop:${K}`]?: CrTooltip[K] } & OneOf<"text", CrTooltip["text"], CrTooltipAttributes["text"]>;
+        "cr-topbar": Omit<CrTopbar, keyof CrTopbarAttributes> & { [K in keyof CrTopbar & keyof CrTopbarAttributes]?: CrTopbar[K] } & { [K in keyof CrTopbar & keyof CrTopbarAttributes as `attr:${K}`]?: CrTopbarAttributes[K] } & { [K in keyof CrTopbar & keyof CrTopbarAttributes as `prop:${K}`]?: CrTopbar[K] };
         "cr-weather": Omit<CrWeather, keyof CrWeatherAttributes> & { [K in keyof CrWeather & keyof CrWeatherAttributes]?: CrWeather[K] } & { [K in keyof CrWeather & keyof CrWeatherAttributes as `attr:${K}`]?: CrWeatherAttributes[K] } & { [K in keyof CrWeather & keyof CrWeatherAttributes as `prop:${K}`]?: CrWeather[K] };
     }
 }
@@ -6537,6 +6793,7 @@ declare module "@stencil/core" {
             "cr-loader": LocalJSX.IntrinsicElements["cr-loader"] & JSXBase.HTMLAttributes<HTMLCrLoaderElement>;
             /**
              * Menu d'actions. Les actions sont des éléments option enfants.
+             * Le slot trigger remplace le libellé visible du bouton, par exemple par un avatar et un nom (zone utilisateur de cr-topbar).
              */
             "cr-menu": LocalJSX.IntrinsicElements["cr-menu"] & JSXBase.HTMLAttributes<HTMLCrMenuElement>;
             /**
@@ -6602,10 +6859,28 @@ declare module "@stencil/core" {
              */
             "cr-select": LocalJSX.IntrinsicElements["cr-select"] & JSXBase.HTMLAttributes<HTMLCrSelectElement>;
             /**
+             * Barre latérale d'une application : les rubriques sont des liens a href écrits par l'application,
+             * et des cr-sidebar-group pour les sous-rubriques. La page courante se marque par aria-current="page" sur son lien.
+             * Sous le seuil (breakpoint), elle n'occupe aucune place et s'ouvre en panneau modal, depuis le bord de début.
+             * Au-dessus, elle se replie en icônes (collapsed) : chaque rubrique montre son libellé en infobulle, son initiale si elle n'a pas d'icône.
+             */
+            "cr-sidebar": LocalJSX.IntrinsicElements["cr-sidebar"] & JSXBase.HTMLAttributes<HTMLCrSidebarElement>;
+            /**
+             * Rubrique de la barre latérale qui regroupe des sous-rubriques : un en-tête qui les montre ou les masque.
+             * Le groupe est ouvert au chargement s'il contient la page courante (un lien aria-current="page").
+             * Barre repliée, l'en-tête n'est plus qu'une icône, et les sous-rubriques s'ouvrent dans un panneau flottant à côté.
+             */
+            "cr-sidebar-group": LocalJSX.IntrinsicElements["cr-sidebar-group"] & JSXBase.HTMLAttributes<HTMLCrSidebarGroupElement>;
+            /**
              * Forme grise qui pulse à la place d'un contenu en cours de chargement.
              * Masquée des lecteurs d'écran : signalez le chargement sur le conteneur (aria-busy) ou avec cr-loader.
              */
             "cr-skeleton": LocalJSX.IntrinsicElements["cr-skeleton"] & JSXBase.HTMLAttributes<HTMLCrSkeletonElement>;
+            /**
+             * Lien d'évitement « Aller au contenu », à placer en premier dans la page : masqué jusqu'au premier Tab,
+             * il porte le focus sur le contenu principal, d'où repart la tabulation suivante.
+             */
+            "cr-skip-link": LocalJSX.IntrinsicElements["cr-skip-link"] & JSXBase.HTMLAttributes<HTMLCrSkipLinkElement>;
             /**
              * Curseur : choix d'une valeur numérique dans un intervalle, à la souris, au doigt ou au clavier (flèches, Page précédente/suivante, Début, Fin).
              * Une bulle suit la pastille en affichant la valeur et grossit pendant le glissement ou au focus ; la partie remplie du rail suit la valeur.
@@ -6667,6 +6942,12 @@ declare module "@stencil/core" {
              * Le texte décrit aussi cet élément pour les lecteurs d'écran. Échap la masque ; on peut la survoler sans qu'elle disparaisse.
              */
             "cr-tooltip": LocalJSX.IntrinsicElements["cr-tooltip"] & JSXBase.HTMLAttributes<HTMLCrTooltipElement>;
+            /**
+             * Barre du haut d'une application, bannière de la page : titre au début, actions, puis zone utilisateur.
+             * Avec sidebar, un bouton « Menu » ouvre la barre latérale quand elle est en panneau (écran étroit).
+             * Elle publie sa hauteur dans --cr-topbar-offset, sur la racine : la barre latérale se place dessous.
+             */
+            "cr-topbar": LocalJSX.IntrinsicElements["cr-topbar"] & JSXBase.HTMLAttributes<HTMLCrTopbarElement>;
             /**
              * Carte de verre dépoli dont le temps qu'il fait se voit sur le verre : gouttes qui perlent et coulent, buée, givre, chaleur, vent.
              * Le contenu (ville, température, détails) est celui de l'application, dans la page, lisible et cliquable ; l'effet est décoratif,
