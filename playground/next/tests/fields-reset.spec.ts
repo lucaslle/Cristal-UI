@@ -16,7 +16,7 @@ test.describe('cr-search', () => {
     await reset(page);
     await expect(box(page)).toHaveValue('');
     await expect(box(page)).toHaveAttribute('placeholder', 'Rechercher');
-    expect((await formEntries(page))['f-search']).toEqual(['']);
+    await expect.poll(async () => (await formEntries(page))['f-search']).toEqual(['']);
   });
 
   test('a reset goes back to the value set by the page', async ({ page }) => {
@@ -24,7 +24,7 @@ test.describe('cr-search', () => {
     await box(page).fill('chaussures');
     await reset(page);
     await expect(box(page)).toHaveValue('sacs');
-    expect((await formEntries(page))['f-search']).toEqual(['sacs']);
+    await expect.poll(async () => (await formEntries(page))['f-search']).toEqual(['sacs']);
   });
 
   test('a reset hides the "required" error until the next submit', async ({ page }) => {
@@ -48,10 +48,10 @@ test.describe('cr-search', () => {
     await expect(field(page, 'cr-search')).toHaveCount(1);
     await page.evaluate(() => ((document.getElementById('group') as HTMLFieldSetElement).disabled = true));
     await expect(box(page)).toBeDisabled();
-    expect((await formEntries(page))['f-search']).toBeUndefined();
+    await expect.poll(async () => (await formEntries(page))['f-search']).toBeUndefined();
     await page.evaluate(() => ((document.getElementById('group') as HTMLFieldSetElement).disabled = false));
     await expect(box(page)).toBeEnabled();
-    expect((await formEntries(page))['f-search']).toEqual(['lampe']);
+    await expect.poll(async () => (await formEntries(page))['f-search']).toEqual(['lampe']);
   });
 });
 
@@ -106,7 +106,8 @@ for (const { tag } of fields) {
     await (changes[tag] ?? interactions[tag])(page);
     // Une personne ne réinitialise pas dans la même image que sa saisie : on laisse le champ se rendre.
     await nextFrame(page);
-    expect(await entriesOf(page, name)).not.toEqual(expected);
+    // La valeur du formulaire suit le rendu du champ : on l'attend, comme après le reset.
+    await expect.poll(() => entriesOf(page, name)).not.toEqual(expected);
     await recordEvents(page);
     await reset(page);
     await expect.poll(() => entriesOf(page, name)).toEqual(expected);
