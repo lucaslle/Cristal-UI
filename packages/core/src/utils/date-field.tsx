@@ -77,3 +77,12 @@ export const calendarPopup = (host: HTMLElement, panel: HTMLElement, toggle: HTM
       onClosed();
     },
   });
+
+/**
+ * Texte remis au format en quittant une saisie : écrit aussi dans l'élément. S'il est égal à celui du dernier rendu
+ * (la même date retapée autrement, champ quitté aussitôt), le rendu ne réécrirait pas la saisie, qui garderait la frappe.
+ */
+export const settle = (input: HTMLInputElement | undefined, text: string) => {
+  if (input) input.value = text;
+  return text;
+};
