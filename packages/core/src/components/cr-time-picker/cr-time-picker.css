@@ -1,0 +1,7 @@
+.box {
+  max-width: 200px;
+}
+
+.list {
+  font-variant-numeric: tabular-nums;
+}

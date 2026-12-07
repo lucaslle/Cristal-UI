@@ -30,8 +30,8 @@ Règles pour toutes les tâches :
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-- [ ] T001 [P] Créer .changeset/plage-dates-heure.md : `minor` pour `@cristal-ui/core` et `@cristal-ui/react` (deux champs), en français puis en anglais.
-- [ ] T002 [P] Ajouter à packages/core/src/utils/messages-fr.ts et messages-en.ts les textes de data-model.md (« Textes intégrés ») : `rangeFrom`, `rangeTo`, `rangeChoose`, `rangeStart`, `rangeEnd`, `rangeStartMissing`, `rangeEndMissing`, `rangeOrder`, `rangePresets`, les cinq `preset…`, `timeHint`, `timeFormat`, `timeRange`, `timeChoose`, `timeList`. Si un fichier dépasse 200 lignes, regrouper ces textes dans un objet imbriqué.
+- [X] T001 [P] Créer .changeset/plage-dates-heure.md : `minor` pour `@cristal-ui/core` et `@cristal-ui/react` (deux champs), en français puis en anglais.
+- [X] T002 [P] Ajouter à packages/core/src/utils/messages-fr.ts et messages-en.ts les textes de data-model.md (« Textes intégrés ») : `rangeFrom`, `rangeTo`, `rangeChoose`, `rangeStart`, `rangeEnd`, `rangeStartMissing`, `rangeEndMissing`, `rangeOrder`, `rangePresets`, les cinq `preset…`, `timeHint`, `timeFormat`, `timeRange`, `timeChoose`, `timeList`. Si un fichier dépasse 200 lignes, regrouper ces textes dans un objet imbriqué.
 
 ---
 
@@ -39,10 +39,10 @@ Règles pour toutes les tâches :
 
 **Purpose** : la logique pure des deux champs, testée à date fixe.
 
-- [ ] T003 [P] Créer packages/core/test/date-range.test.ts : `orderRange(a, b)` (du plus ancien au plus récent, un seul jour valide) ; `pickDay(state, day)` selon le tableau « Choix au calendrier » de data-model.md ; `dayMark(day, start, end, preview?)` (`start`, `end`, `inside`, `preview`) ; `presetRange(key, today)` pour les cinq mots-clés au 10 mars 2025 (« 7 derniers jours » = 4–10 mars), au 31 mai, et « Mois dernier » en janvier (décembre de l'année précédente) ; `parsePreset('2025-01-08/2025-02-04')` ; `rangeProblem` (ordre de data-model.md : format, bornes, obligatoire, début ou fin manquant, fin avant début ; saisie visée). Le voir échouer.
-- [ ] T004 [P] Créer packages/core/test/time.test.ts : `parseTime` pour chaque saisie acceptée et refusée de data-model.md ; `formatTime('fr-FR' | 'en-US', …)` (« 14:30 », « 2:30 PM », « 12:00 AM », « 12:00 PM », espace normale avant AM/PM) ; `timeSlots('09:00', '19:00', 30)` (21 créneaux), sans bornes (48), pas de 1 minute (1 440) ; `nearestSlot` ; `timeProblem` (format, bornes affichées dans la langue, obligatoire). Le voir échouer.
-- [ ] T005 Créer packages/core/src/utils/date-range.ts (sur utils/date.ts) et faire passer T003.
-- [ ] T006 Créer packages/core/src/utils/time.ts et faire passer T004.
+- [X] T003 [P] Créer packages/core/test/date-range.test.ts : `orderRange(a, b)` (du plus ancien au plus récent, un seul jour valide) ; `pickDay(state, day)` selon le tableau « Choix au calendrier » de data-model.md ; `dayMark(day, start, end, preview?)` (`start`, `end`, `inside`, `preview`) ; `presetRange(key, today)` pour les cinq mots-clés au 10 mars 2025 (« 7 derniers jours » = 4–10 mars), au 31 mai, et « Mois dernier » en janvier (décembre de l'année précédente) ; `parsePreset('2025-01-08/2025-02-04')` ; `rangeProblem` (ordre de data-model.md : format, bornes, obligatoire, début ou fin manquant, fin avant début ; saisie visée). Le voir échouer.
+- [X] T004 [P] Créer packages/core/test/time.test.ts : `parseTime` pour chaque saisie acceptée et refusée de data-model.md ; `formatTime('fr-FR' | 'en-US', …)` (« 14:30 », « 2:30 PM », « 12:00 AM », « 12:00 PM », espace normale avant AM/PM) ; `timeSlots('09:00', '19:00', 30)` (21 créneaux), sans bornes (48), pas de 1 minute (1 440) ; `nearestSlot` ; `timeProblem` (format, bornes affichées dans la langue, obligatoire). Le voir échouer.
+- [X] T005 Créer packages/core/src/utils/date-range.ts (sur utils/date.ts) et faire passer T003.
+- [X] T006 Créer packages/core/src/utils/time.ts et faire passer T004.
 
 ---
 
@@ -54,7 +54,7 @@ Règles pour toutes les tâches :
 
 ### Tests for User Story 1
 
-- [ ] T007 [US1] Ajouter `cr-date-range` (« Période de commande », `name="f-periode"`) à la page `/champs` (playground/next/app/fields-common-demo.tsx), puis créer playground/next/tests/date-range.spec.ts :
+- [X] T007 [US1] Ajouter `cr-date-range` (« Période de commande », `name="f-periode"`) à la page `/champs` (playground/next/app/fields-common-demo.tsx), puis créer playground/next/tests/date-range.spec.ts :
   - « 1/3/2025 » et « 15/03/2025 » tapés puis champ quitté : affichage « 01/03/2025 » et « 15/03/2025 », formulaire `f-periode-start=2025-03-01`, `f-periode-end=2025-03-15` ;
   - calendrier : 1er puis 15 mars à la souris, puis au clavier ; `aria-selected` sur les 15 jours, début et fin annoncés par leur nom, forme différente des jours compris ; fermeture ;
   - 15 puis 1er : période remise dans l'ordre ;
@@ -67,15 +67,15 @@ Règles pour toutes les tâches :
 
 ### Implementation for User Story 1
 
-- [ ] T008 [US1] Étendre packages/core/src/utils/calendar-view.tsx : propriétés facultatives `range` (`start`, `end`) et `onPreview` ; avec une période, `aria-multiselectable` sur la grille, `aria-selected` sur les jours de la période, `data-mark` (`dayMark`) sur chaque jour, nom du début et de la fin complété (`rangeStart`, `rangeEnd`). Styles des marques dans packages/core/src/components/cr-date-picker/date-picker-calendar.css (pastilles pleines aux bouts, bande continue entre eux, aperçu au survol en pointillé), sans effet sans `data-mark`. Vérifier date-picker.spec.ts et les captures du sélecteur de date : inchangés.
-- [ ] T009 [US1] Créer packages/core/src/components/cr-date-range/ (tsx, css, et utils/date-range-view.tsx pour la boîte aux deux saisies) :
+- [X] T008 [US1] Étendre packages/core/src/utils/calendar-view.tsx : propriétés facultatives `range` (`start`, `end`) et `onPreview` ; avec une période, `aria-multiselectable` sur la grille, `aria-selected` sur les jours de la période, `data-mark` (`dayMark`) sur chaque jour, nom du début et de la fin complété (`rangeStart`, `rangeEnd`). Styles des marques dans packages/core/src/components/cr-date-picker/date-picker-calendar.css (pastilles pleines aux bouts, bande continue entre eux, aperçu au survol en pointillé), sans effet sans `data-mark`. Vérifier date-picker.spec.ts et les captures du sélecteur de date : inchangés.
+- [X] T009 [US1] Créer packages/core/src/components/cr-date-range/ (tsx, css, et utils/date-range-view.tsx pour la boîte aux deux saisies) :
   - `start`, `end`, `min`, `max`, `fieldProps` ; deux saisies `part="control start"` et `part="control end"` reliées par `aria-labelledby` au libellé et à « du » ou « au » masqués ; bouton `part="button"` (icône calendrier) ;
   - saisie comme `cr-date-picker` (texte, valeur ISO, remise au format en quittant) ;
   - calendrier par `CalendarPanel` avec `range` et `pickDay` ; fermé après la fin ;
   - `FormData` `{name}-start` et `{name}-end` ; `rangeProblem` sur la saisie visée ; `fieldStates` (dont `open`) ;
   - `crInput` et `crChange` avec `{ start, end }` ;
   - `formResetCallback`, `formStateRestoreCallback` (lecture du `FormData`).
-- [ ] T010 [US1] Build, date-range.test.ts, date-range.spec.ts, date-picker.spec.ts, captures existantes sans régénération.
+- [X] T010 [US1] Build, date-range.test.ts, date-range.spec.ts, date-picker.spec.ts, captures existantes sans régénération.
 
 **Checkpoint** : US1 livrable.
 
@@ -89,7 +89,7 @@ Règles pour toutes les tâches :
 
 ### Tests for User Story 2
 
-- [ ] T011 [US2] Dans date-range.spec.ts, partie raccourcis, horloge figée au 10 mars 2025 (`page.clock.setFixedTime`) sur une plage avec `presets="today last-7-days last-30-days this-month last-month"` et l'option « Soldes d'hiver » :
+- [X] T011 [US2] Dans date-range.spec.ts, partie raccourcis, horloge figée au 10 mars 2025 (`page.clock.setFixedTime`) sur une plage avec `presets="today last-7-days last-30-days this-month last-month"` et l'option « Soldes d'hiver » :
   - ouvrir puis « 7 derniers jours » : 04/03/2025 – 10/03/2025, calendrier fermé (deux actions) ;
   - l'option propre remplit sa période ;
   - en rouvrant, le raccourci correspondant a `aria-pressed="true"` ;
@@ -100,8 +100,8 @@ Règles pour toutes les tâches :
 
 ### Implementation for User Story 2
 
-- [ ] T012 [US2] cr-date-range : `presets` ; options enfants lues par `readOptions` et `parsePreset` ; liste `part="presets"` de boutons `part="preset"` dans le panneau du calendrier (à côté de la grille, au-dessus sur écran étroit), dans le piège de Tab de `CalendarPanel` ; `aria-pressed` pour celui qui correspond, coche visible ; `aria-disabled` hors bornes ; un choix remplit, émet les signaux et ferme. Calcul des périodes à l'ouverture du calendrier.
-- [ ] T013 [US2] Build, date-range.spec.ts complet, date-range.test.ts.
+- [X] T012 [US2] cr-date-range : `presets` ; options enfants lues par `readOptions` et `parsePreset` ; liste `part="presets"` de boutons `part="preset"` dans le panneau du calendrier (à côté de la grille, au-dessus sur écran étroit), dans le piège de Tab de `CalendarPanel` ; `aria-pressed` pour celui qui correspond, coche visible ; `aria-disabled` hors bornes ; un choix remplit, émet les signaux et ferme. Calcul des périodes à l'ouverture du calendrier.
+- [X] T013 [US2] Build, date-range.spec.ts complet, date-range.test.ts.
 
 **Checkpoint** : US2 livrable.
 
@@ -115,7 +115,7 @@ Règles pour toutes les tâches :
 
 ### Tests for User Story 3
 
-- [ ] T014 [US3] Ajouter `cr-time-picker` (« Heure de retrait », `name="f-heure"`, `min="09:00"`, `max="19:00"`) à la page `/champs`, puis créer playground/next/tests/time-picker.spec.ts :
+- [X] T014 [US3] Ajouter `cr-time-picker` (« Heure de retrait », `name="f-heure"`, `min="09:00"`, `max="19:00"`) à la page `/champs`, puis créer playground/next/tests/time-picker.spec.ts :
   - « 14h30 » puis champ quitté : « 14:30 », envoi `f-heure=14:30` ;
   - `lang="en"` : « 2:30 pm » → « 2:30 PM », envoi `14:30` ;
   - Flèche bas ouvre la liste (`aria-expanded`), flèches et Entrée choisissent, la liste se ferme, le focus reste dans la saisie ; Échap ferme sans choisir ;
@@ -126,12 +126,12 @@ Règles pour toutes les tâches :
 
 ### Implementation for User Story 3
 
-- [ ] T015 [US3] Créer packages/core/src/components/cr-time-picker/ (tsx, css) :
+- [X] T015 [US3] Créer packages/core/src/components/cr-time-picker/ (tsx, css) :
   - `value`, `min`, `max`, `step` (30), `fieldProps` ;
   - saisie `role="combobox"` (`aria-autocomplete="none"`, `aria-expanded`, `aria-controls`, `aria-activedescendant`), bouton `part="button"` (icône horloge) ;
   - liste `part="listbox"` par `createPopup` et `OptionList`, clavier par `keyMove` (plus Alt+Flèche bas, Page haut, Page bas), `revealInList` ;
   - texte remis au format en quittant ; `timeProblem` ; `fieldStates` (dont `open`) ; signaux ; reset et restauration comme `cr-date-picker`.
-- [ ] T016 [US3] Build, time.test.ts, time-picker.spec.ts.
+- [X] T016 [US3] Build, time.test.ts, time-picker.spec.ts.
 
 **Checkpoint** : US3 livrable.
 

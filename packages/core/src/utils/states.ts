@@ -22,6 +22,8 @@ interface Valued {
   digits?: string;
   expiry?: string;
   cvc?: string;
+  start?: string;
+  end?: string;
 }
 
 /** Le champ n'a pas de valeur : rien ne serait envoyé ou rien n'est choisi (data-model, « Vide »). */
@@ -34,6 +36,7 @@ export const isEmpty = (field: Valued) => {
   if (Array.isArray(field.values) && (field.multiple || !('value' in field))) return field.values.length === 0;
   if (typeof field.digits === 'string') return !field.digits && !field.expiry && !field.cvc;
   if (tag === 'cr-rating') return !field.value;
+  if (tag === 'cr-date-range') return !field.start && !field.end;
   const value = field.value;
   return value === '' || value === null || value === undefined || Number.isNaN(value);
 };

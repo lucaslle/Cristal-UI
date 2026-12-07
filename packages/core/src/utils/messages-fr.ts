@@ -82,6 +82,15 @@ export const fr: Messages = {
   previousMonth: 'Mois précédent',
   nextMonth: 'Mois suivant',
   firstDay: 1,
+  range: { from: 'du', to: 'au', choose: 'Choisir une période', start: 'début de la période', end: 'fin de la période', startMissing: 'Saisissez la date de début.', endMissing: 'Saisissez la date de fin.', order: 'La date de fin doit suivre la date de début.', presets: 'Raccourcis' },
+  presets: { today: 'Aujourd’hui', 'last-7-days': '7 derniers jours', 'last-30-days': '30 derniers jours', 'this-month': 'Ce mois-ci', 'last-month': 'Mois dernier' },
+  time: {
+    hint: 'Format : HH:MM',
+    format: 'Saisissez une heure valide au format HH:MM.',
+    range: (from, to) => (from && to ? `Choisissez une heure entre ${from} et ${to}.` : from ? `Choisissez une heure à partir de ${from}.` : `Choisissez une heure jusqu’à ${to}.`),
+    choose: 'Choisir une heure',
+    list: 'Horaires proposés',
+  },
 
   ratingStar: (count, max) => `${count} ${count > 1 ? 'étoiles' : 'étoile'} sur ${max}`,
   ratingImage: (label, value, max) => `${label} : ${value} sur ${max}`,

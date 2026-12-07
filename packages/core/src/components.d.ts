@@ -16,6 +16,7 @@ import { FieldSize } from "./utils/field-props";
 import { ErrorAnimation } from "./utils/field";
 import { CardValue } from "./components/cr-card-input/cr-card-input";
 import { ChartSeries, ChartType } from "./utils/chart-scale";
+import { DateRangeValue } from "./utils/date-range";
 import { GridLayoutItem } from "./utils/grid-keys";
 import { IconButtonVariant, TooltipPlacement } from "./components/cr-icon-button/cr-icon-button";
 import { ButtonSize as ButtonSize1, ButtonType as ButtonType1 } from "./components/cr-button/cr-button";
@@ -42,6 +43,7 @@ export { FieldSize } from "./utils/field-props";
 export { ErrorAnimation } from "./utils/field";
 export { CardValue } from "./components/cr-card-input/cr-card-input";
 export { ChartSeries, ChartType } from "./utils/chart-scale";
+export { DateRangeValue } from "./utils/date-range";
 export { GridLayoutItem } from "./utils/grid-keys";
 export { IconButtonVariant, TooltipPlacement } from "./components/cr-icon-button/cr-icon-button";
 export { ButtonSize as ButtonSize1, ButtonType as ButtonType1 } from "./components/cr-button/cr-button";
@@ -621,6 +623,74 @@ export namespace Components {
           * @default ''
          */
         "value": string;
+    }
+    /**
+     * Plage de dates : début et fin tapés dans le format de la langue (comme cr-date-picker), ou choisis au calendrier,
+     * le premier jour puis le dernier, ou d'un raccourci (« 7 derniers jours »…). Envoie name-start et name-end (dates ISO) avec le formulaire.
+     */
+    interface CrDateRange {
+        /**
+          * Désactive le champ : ni focus, ni modification, ni envoi.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Date de fin, au format ISO AAAA-MM-JJ ; chaîne vide sans date.
+          * @default ''
+         */
+        "end": string;
+        /**
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
+         */
+        "error"?: string;
+        /**
+          * Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble.
+          * @default 'none'
+         */
+        "errorAnimation": ErrorAnimation;
+        /**
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
+         */
+        "hint"?: string;
+        /**
+          * Libellé affiché au-dessus des deux dates (obligatoire).
+         */
+        "label": string;
+        /**
+          * Dernière date possible, au format ISO AAAA-MM-JJ.
+         */
+        "max"?: string;
+        /**
+          * Première date possible, au format ISO AAAA-MM-JJ.
+         */
+        "min"?: string;
+        /**
+          * Nom envoyé avec le formulaire.
+         */
+        "name"?: string;
+        /**
+          * Raccourcis prêts à l'emploi, séparés par des espaces : today, last-7-days, last-30-days, this-month, last-month.
+         */
+        "presets"?: string;
+        /**
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
+        /**
+          * Date de début, au format ISO AAAA-MM-JJ ; chaîne vide sans date.
+          * @default ''
+         */
+        "start": string;
     }
     /**
      * Fenêtre modale, basée sur l'élément dialog natif.
@@ -2227,6 +2297,70 @@ export namespace Components {
         "variant": ThemeToggleVariant;
     }
     /**
+     * Sélecteur d'heure : heure tapée dans le format de la langue (14:30 en français, 2:30 PM en anglais, saisie libre)
+     * ou choisie dans une liste d'horaires bornée (motif combobox de l'APG). La valeur s'écrit HH:MM sur 24 heures.
+     */
+    interface CrTimePicker {
+        /**
+          * Désactive le champ : ni focus, ni modification, ni envoi.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
+         */
+        "error"?: string;
+        /**
+          * Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble.
+          * @default 'none'
+         */
+        "errorAnimation": ErrorAnimation;
+        /**
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
+         */
+        "hint"?: string;
+        /**
+          * Libellé affiché au-dessus du champ (obligatoire).
+         */
+        "label": string;
+        /**
+          * Dernière heure possible, HH:MM.
+         */
+        "max"?: string;
+        /**
+          * Première heure possible, HH:MM.
+         */
+        "min"?: string;
+        /**
+          * Nom envoyé avec le formulaire.
+         */
+        "name"?: string;
+        /**
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
+        /**
+          * Intervalle, en minutes, entre deux horaires proposés ; une heure tapée hors intervalle reste acceptée.
+          * @default 30
+         */
+        "step": number;
+        /**
+          * Heure choisie, au format HH:MM sur 24 heures ; chaîne vide sans heure.
+          * @default ''
+         */
+        "value": string;
+    }
+    /**
      * Zone fixe en bas à droite de l'écran qui empile les cr-alert en notifications, la plus récente en bas.
      * C'est un repère « Notifications » : on l'atteint au clavier ou au lecteur d'écran pour activer une action.
      * Elle s'affiche dans la couche supérieure du navigateur, au-dessus d'une modale ouverte avant elle.
@@ -2319,6 +2453,10 @@ export interface CrConfirmCustomEvent<T> extends CustomEvent<T> {
 export interface CrDatePickerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCrDatePickerElement;
+}
+export interface CrDateRangeCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCrDateRangeElement;
 }
 export interface CrDialogCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -2419,6 +2557,10 @@ export interface CrTextareaCustomEvent<T> extends CustomEvent<T> {
 export interface CrThemeToggleCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCrThemeToggleElement;
+}
+export interface CrTimePickerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCrTimePickerElement;
 }
 declare global {
     /**
@@ -2687,6 +2829,28 @@ declare global {
     var HTMLCrDatePickerElement: {
         prototype: HTMLCrDatePickerElement;
         new (): HTMLCrDatePickerElement;
+    };
+    interface HTMLCrDateRangeElementEventMap {
+        "crChange": DateRangeValue;
+        "crInput": DateRangeValue;
+    }
+    /**
+     * Plage de dates : début et fin tapés dans le format de la langue (comme cr-date-picker), ou choisis au calendrier,
+     * le premier jour puis le dernier, ou d'un raccourci (« 7 derniers jours »…). Envoie name-start et name-end (dates ISO) avec le formulaire.
+     */
+    interface HTMLCrDateRangeElement extends Components.CrDateRange, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCrDateRangeElementEventMap>(type: K, listener: (this: HTMLCrDateRangeElement, ev: CrDateRangeCustomEvent<HTMLCrDateRangeElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCrDateRangeElementEventMap>(type: K, listener: (this: HTMLCrDateRangeElement, ev: CrDateRangeCustomEvent<HTMLCrDateRangeElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCrDateRangeElement: {
+        prototype: HTMLCrDateRangeElement;
+        new (): HTMLCrDateRangeElement;
     };
     interface HTMLCrDialogElementEventMap {
         "crClose": void;
@@ -3410,6 +3574,28 @@ declare global {
         prototype: HTMLCrThemeToggleElement;
         new (): HTMLCrThemeToggleElement;
     };
+    interface HTMLCrTimePickerElementEventMap {
+        "crChange": string;
+        "crInput": string;
+    }
+    /**
+     * Sélecteur d'heure : heure tapée dans le format de la langue (14:30 en français, 2:30 PM en anglais, saisie libre)
+     * ou choisie dans une liste d'horaires bornée (motif combobox de l'APG). La valeur s'écrit HH:MM sur 24 heures.
+     */
+    interface HTMLCrTimePickerElement extends Components.CrTimePicker, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCrTimePickerElementEventMap>(type: K, listener: (this: HTMLCrTimePickerElement, ev: CrTimePickerCustomEvent<HTMLCrTimePickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCrTimePickerElementEventMap>(type: K, listener: (this: HTMLCrTimePickerElement, ev: CrTimePickerCustomEvent<HTMLCrTimePickerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCrTimePickerElement: {
+        prototype: HTMLCrTimePickerElement;
+        new (): HTMLCrTimePickerElement;
+    };
     /**
      * Zone fixe en bas à droite de l'écran qui empile les cr-alert en notifications, la plus récente en bas.
      * C'est un repère « Notifications » : on l'atteint au clavier ou au lecteur d'écran pour activer une action.
@@ -3474,6 +3660,7 @@ declare global {
         "cr-command-palette": HTMLCrCommandPaletteElement;
         "cr-confirm": HTMLCrConfirmElement;
         "cr-date-picker": HTMLCrDatePickerElement;
+        "cr-date-range": HTMLCrDateRangeElement;
         "cr-dialog": HTMLCrDialogElement;
         "cr-drawer": HTMLCrDrawerElement;
         "cr-empty-state": HTMLCrEmptyStateElement;
@@ -3516,6 +3703,7 @@ declare global {
         "cr-tag-input": HTMLCrTagInputElement;
         "cr-textarea": HTMLCrTextareaElement;
         "cr-theme-toggle": HTMLCrThemeToggleElement;
+        "cr-time-picker": HTMLCrTimePickerElement;
         "cr-toaster": HTMLCrToasterElement;
         "cr-tooltip": HTMLCrTooltipElement;
         "cr-topbar": HTMLCrTopbarElement;
@@ -4152,6 +4340,86 @@ declare namespace LocalJSX {
           * @default ''
          */
         "value"?: string;
+    }
+    /**
+     * Plage de dates : début et fin tapés dans le format de la langue (comme cr-date-picker), ou choisis au calendrier,
+     * le premier jour puis le dernier, ou d'un raccourci (« 7 derniers jours »…). Envoie name-start et name-end (dates ISO) avec le formulaire.
+     */
+    interface CrDateRange {
+        /**
+          * Désactive le champ : ni focus, ni modification, ni envoi.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Date de fin, au format ISO AAAA-MM-JJ ; chaîne vide sans date.
+          * @default ''
+         */
+        "end"?: string;
+        /**
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
+         */
+        "error"?: string;
+        /**
+          * Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble.
+          * @default 'none'
+         */
+        "errorAnimation"?: ErrorAnimation;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
+         */
+        "hint"?: string;
+        /**
+          * Libellé affiché au-dessus des deux dates (obligatoire).
+         */
+        "label": string;
+        /**
+          * Dernière date possible, au format ISO AAAA-MM-JJ.
+         */
+        "max"?: string;
+        /**
+          * Première date possible, au format ISO AAAA-MM-JJ.
+         */
+        "min"?: string;
+        /**
+          * Nom envoyé avec le formulaire.
+         */
+        "name"?: string;
+        /**
+          * Émis quand la période change (choix au calendrier, ou champ quitté après saisie) ; detail : { start, end } en ISO.
+         */
+        "onCrChange"?: (event: CrDateRangeCustomEvent<DateRangeValue>) => void;
+        /**
+          * Émis quand la période change en cours de saisie ou au calendrier ; detail : { start, end } en ISO (vides si non reconnues).
+         */
+        "onCrInput"?: (event: CrDateRangeCustomEvent<DateRangeValue>) => void;
+        /**
+          * Raccourcis prêts à l'emploi, séparés par des espaces : today, last-7-days, last-30-days, this-month, last-month.
+         */
+        "presets"?: string;
+        /**
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
+        /**
+          * Date de début, au format ISO AAAA-MM-JJ ; chaîne vide sans date.
+          * @default ''
+         */
+        "start"?: string;
     }
     /**
      * Fenêtre modale, basée sur l'élément dialog natif.
@@ -5982,6 +6250,82 @@ declare namespace LocalJSX {
         "variant"?: ThemeToggleVariant;
     }
     /**
+     * Sélecteur d'heure : heure tapée dans le format de la langue (14:30 en français, 2:30 PM en anglais, saisie libre)
+     * ou choisie dans une liste d'horaires bornée (motif combobox de l'APG). La valeur s'écrit HH:MM sur 24 heures.
+     */
+    interface CrTimePicker {
+        /**
+          * Désactive le champ : ni focus, ni modification, ni envoi.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
+         */
+        "error"?: string;
+        /**
+          * Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble.
+          * @default 'none'
+         */
+        "errorAnimation"?: ErrorAnimation;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
+         */
+        "hint"?: string;
+        /**
+          * Libellé affiché au-dessus du champ (obligatoire).
+         */
+        "label": string;
+        /**
+          * Dernière heure possible, HH:MM.
+         */
+        "max"?: string;
+        /**
+          * Première heure possible, HH:MM.
+         */
+        "min"?: string;
+        /**
+          * Nom envoyé avec le formulaire.
+         */
+        "name"?: string;
+        /**
+          * Émis quand l'heure change (choix dans la liste, ou champ quitté après saisie) ; detail : HH:MM, ou une chaîne vide.
+         */
+        "onCrChange"?: (event: CrTimePickerCustomEvent<string>) => void;
+        /**
+          * Émis quand l'heure change en cours de saisie ou au choix dans la liste ; detail : HH:MM, vide si elle n'est pas reconnue.
+         */
+        "onCrInput"?: (event: CrTimePickerCustomEvent<string>) => void;
+        /**
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
+        /**
+          * Intervalle, en minutes, entre deux horaires proposés ; une heure tapée hors intervalle reste acceptée.
+          * @default 30
+         */
+        "step"?: number;
+        /**
+          * Heure choisie, au format HH:MM sur 24 heures ; chaîne vide sans heure.
+          * @default ''
+         */
+        "value"?: string;
+    }
+    /**
      * Zone fixe en bas à droite de l'écran qui empile les cr-alert en notifications, la plus récente en bas.
      * C'est un repère « Notifications » : on l'atteint au clavier ou au lecteur d'écran pour activer une action.
      * Elle s'affiche dans la couche supérieure du navigateur, au-dessus d'une modale ouverte avant elle.
@@ -6172,6 +6516,22 @@ declare namespace LocalJSX {
         "value": string;
         "min": string;
         "max": string;
+    }
+    interface CrDateRangeAttributes {
+        "name": string;
+        "hint": string;
+        "error": string;
+        "required": boolean;
+        "disabled": boolean;
+        "readonly": boolean;
+        "size": FieldSize;
+        "errorAnimation": ErrorAnimation;
+        "label": string;
+        "start": string;
+        "end": string;
+        "min": string;
+        "max": string;
+        "presets": string;
     }
     interface CrDialogAttributes {
         "open": boolean;
@@ -6534,6 +6894,21 @@ declare namespace LocalJSX {
         "variant": ThemeToggleVariant;
         "icon": ThemeToggleIcon;
     }
+    interface CrTimePickerAttributes {
+        "name": string;
+        "hint": string;
+        "error": string;
+        "required": boolean;
+        "disabled": boolean;
+        "readonly": boolean;
+        "size": FieldSize;
+        "errorAnimation": ErrorAnimation;
+        "label": string;
+        "value": string;
+        "min": string;
+        "max": string;
+        "step": number;
+    }
     interface CrTooltipAttributes {
         "text": string;
         "placement": TooltipPlacement;
@@ -6567,6 +6942,7 @@ declare namespace LocalJSX {
         "cr-command-palette": Omit<CrCommandPalette, keyof CrCommandPaletteAttributes> & { [K in keyof CrCommandPalette & keyof CrCommandPaletteAttributes]?: CrCommandPalette[K] } & { [K in keyof CrCommandPalette & keyof CrCommandPaletteAttributes as `attr:${K}`]?: CrCommandPaletteAttributes[K] } & { [K in keyof CrCommandPalette & keyof CrCommandPaletteAttributes as `prop:${K}`]?: CrCommandPalette[K] } & OneOf<"label", CrCommandPalette["label"], CrCommandPaletteAttributes["label"]>;
         "cr-confirm": Omit<CrConfirm, keyof CrConfirmAttributes> & { [K in keyof CrConfirm & keyof CrConfirmAttributes]?: CrConfirm[K] } & { [K in keyof CrConfirm & keyof CrConfirmAttributes as `attr:${K}`]?: CrConfirmAttributes[K] } & { [K in keyof CrConfirm & keyof CrConfirmAttributes as `prop:${K}`]?: CrConfirm[K] } & OneOf<"question", CrConfirm["question"], CrConfirmAttributes["question"]>;
         "cr-date-picker": Omit<CrDatePicker, keyof CrDatePickerAttributes> & { [K in keyof CrDatePicker & keyof CrDatePickerAttributes]?: CrDatePicker[K] } & { [K in keyof CrDatePicker & keyof CrDatePickerAttributes as `attr:${K}`]?: CrDatePickerAttributes[K] } & { [K in keyof CrDatePicker & keyof CrDatePickerAttributes as `prop:${K}`]?: CrDatePicker[K] } & OneOf<"label", CrDatePicker["label"], CrDatePickerAttributes["label"]>;
+        "cr-date-range": Omit<CrDateRange, keyof CrDateRangeAttributes> & { [K in keyof CrDateRange & keyof CrDateRangeAttributes]?: CrDateRange[K] } & { [K in keyof CrDateRange & keyof CrDateRangeAttributes as `attr:${K}`]?: CrDateRangeAttributes[K] } & { [K in keyof CrDateRange & keyof CrDateRangeAttributes as `prop:${K}`]?: CrDateRange[K] } & OneOf<"label", CrDateRange["label"], CrDateRangeAttributes["label"]>;
         "cr-dialog": Omit<CrDialog, keyof CrDialogAttributes> & { [K in keyof CrDialog & keyof CrDialogAttributes]?: CrDialog[K] } & { [K in keyof CrDialog & keyof CrDialogAttributes as `attr:${K}`]?: CrDialogAttributes[K] } & { [K in keyof CrDialog & keyof CrDialogAttributes as `prop:${K}`]?: CrDialog[K] } & OneOf<"label", CrDialog["label"], CrDialogAttributes["label"]>;
         "cr-drawer": Omit<CrDrawer, keyof CrDrawerAttributes> & { [K in keyof CrDrawer & keyof CrDrawerAttributes]?: CrDrawer[K] } & { [K in keyof CrDrawer & keyof CrDrawerAttributes as `attr:${K}`]?: CrDrawerAttributes[K] } & { [K in keyof CrDrawer & keyof CrDrawerAttributes as `prop:${K}`]?: CrDrawer[K] } & OneOf<"label", CrDrawer["label"], CrDrawerAttributes["label"]>;
         "cr-empty-state": Omit<CrEmptyState, keyof CrEmptyStateAttributes> & { [K in keyof CrEmptyState & keyof CrEmptyStateAttributes]?: CrEmptyState[K] } & { [K in keyof CrEmptyState & keyof CrEmptyStateAttributes as `attr:${K}`]?: CrEmptyStateAttributes[K] } & { [K in keyof CrEmptyState & keyof CrEmptyStateAttributes as `prop:${K}`]?: CrEmptyState[K] } & OneOf<"heading", CrEmptyState["heading"], CrEmptyStateAttributes["heading"]>;
@@ -6609,6 +6985,7 @@ declare namespace LocalJSX {
         "cr-tag-input": Omit<CrTagInput, keyof CrTagInputAttributes> & { [K in keyof CrTagInput & keyof CrTagInputAttributes]?: CrTagInput[K] } & { [K in keyof CrTagInput & keyof CrTagInputAttributes as `attr:${K}`]?: CrTagInputAttributes[K] } & { [K in keyof CrTagInput & keyof CrTagInputAttributes as `prop:${K}`]?: CrTagInput[K] } & OneOf<"label", CrTagInput["label"], CrTagInputAttributes["label"]>;
         "cr-textarea": Omit<CrTextarea, keyof CrTextareaAttributes> & { [K in keyof CrTextarea & keyof CrTextareaAttributes]?: CrTextarea[K] } & { [K in keyof CrTextarea & keyof CrTextareaAttributes as `attr:${K}`]?: CrTextareaAttributes[K] } & { [K in keyof CrTextarea & keyof CrTextareaAttributes as `prop:${K}`]?: CrTextarea[K] } & OneOf<"label", CrTextarea["label"], CrTextareaAttributes["label"]>;
         "cr-theme-toggle": Omit<CrThemeToggle, keyof CrThemeToggleAttributes> & { [K in keyof CrThemeToggle & keyof CrThemeToggleAttributes]?: CrThemeToggle[K] } & { [K in keyof CrThemeToggle & keyof CrThemeToggleAttributes as `attr:${K}`]?: CrThemeToggleAttributes[K] } & { [K in keyof CrThemeToggle & keyof CrThemeToggleAttributes as `prop:${K}`]?: CrThemeToggle[K] };
+        "cr-time-picker": Omit<CrTimePicker, keyof CrTimePickerAttributes> & { [K in keyof CrTimePicker & keyof CrTimePickerAttributes]?: CrTimePicker[K] } & { [K in keyof CrTimePicker & keyof CrTimePickerAttributes as `attr:${K}`]?: CrTimePickerAttributes[K] } & { [K in keyof CrTimePicker & keyof CrTimePickerAttributes as `prop:${K}`]?: CrTimePicker[K] } & OneOf<"label", CrTimePicker["label"], CrTimePickerAttributes["label"]>;
         "cr-toaster": CrToaster;
         "cr-tooltip": Omit<CrTooltip, keyof CrTooltipAttributes> & { [K in keyof CrTooltip & keyof CrTooltipAttributes]?: CrTooltip[K] } & { [K in keyof CrTooltip & keyof CrTooltipAttributes as `attr:${K}`]?: CrTooltipAttributes[K] } & { [K in keyof CrTooltip & keyof CrTooltipAttributes as `prop:${K}`]?: CrTooltip[K] } & OneOf<"text", CrTooltip["text"], CrTooltipAttributes["text"]>;
         "cr-topbar": Omit<CrTopbar, keyof CrTopbarAttributes> & { [K in keyof CrTopbar & keyof CrTopbarAttributes]?: CrTopbar[K] } & { [K in keyof CrTopbar & keyof CrTopbarAttributes as `attr:${K}`]?: CrTopbarAttributes[K] } & { [K in keyof CrTopbar & keyof CrTopbarAttributes as `prop:${K}`]?: CrTopbar[K] };
@@ -6715,6 +7092,11 @@ declare module "@stencil/core" {
              * les mois glissent du côté de la navigation et le jour choisi s'affiche avec un petit rebond.
              */
             "cr-date-picker": LocalJSX.IntrinsicElements["cr-date-picker"] & JSXBase.HTMLAttributes<HTMLCrDatePickerElement>;
+            /**
+             * Plage de dates : début et fin tapés dans le format de la langue (comme cr-date-picker), ou choisis au calendrier,
+             * le premier jour puis le dernier, ou d'un raccourci (« 7 derniers jours »…). Envoie name-start et name-end (dates ISO) avec le formulaire.
+             */
+            "cr-date-range": LocalJSX.IntrinsicElements["cr-date-range"] & JSXBase.HTMLAttributes<HTMLCrDateRangeElement>;
             /**
              * Fenêtre modale, basée sur l'élément dialog natif.
              */
@@ -6930,6 +7312,11 @@ declare module "@stencil/core" {
              * Suit aussi les changements de data-theme faits ailleurs (sélecteur de thème de l'application). Garder le choix est laissé à l'application.
              */
             "cr-theme-toggle": LocalJSX.IntrinsicElements["cr-theme-toggle"] & JSXBase.HTMLAttributes<HTMLCrThemeToggleElement>;
+            /**
+             * Sélecteur d'heure : heure tapée dans le format de la langue (14:30 en français, 2:30 PM en anglais, saisie libre)
+             * ou choisie dans une liste d'horaires bornée (motif combobox de l'APG). La valeur s'écrit HH:MM sur 24 heures.
+             */
+            "cr-time-picker": LocalJSX.IntrinsicElements["cr-time-picker"] & JSXBase.HTMLAttributes<HTMLCrTimePickerElement>;
             /**
              * Zone fixe en bas à droite de l'écran qui empile les cr-alert en notifications, la plus récente en bas.
              * C'est un repère « Notifications » : on l'atteint au clavier ou au lecteur d'écran pour activer une action.
