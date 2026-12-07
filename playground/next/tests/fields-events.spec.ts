@@ -15,6 +15,7 @@ const detailKind: Partial<Record<FieldTag, string>> = {
   'cr-file-upload': 'array',
   'cr-tag-input': 'array',
   'cr-card-input': 'object',
+  'cr-date-range': 'object',
 };
 
 const listen = (page: Page, tag: FieldTag) =>
@@ -51,6 +52,7 @@ test('a value changed by code emits nothing', async ({ page }) => {
     'cr-quantity': 3,
     'cr-otp': '1234',
     'cr-date-picker': '2026-05-12',
+    'cr-time-picker': '10:00',
     'cr-search': 'chaise',
     'cr-segmented': 'csv',
   };

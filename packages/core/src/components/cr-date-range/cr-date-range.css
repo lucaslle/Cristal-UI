@@ -1,6 +1,15 @@
-/* Deux dates côte à côte : la boîte est plus large que celle du sélecteur de date. */
+/* Deux dates côte à côte : la boîte est plus large que celle du sélecteur de date, et le tiret a sa place entre elles. */
 .box {
   max-width: 400px;
+}
+
+.box .affixed {
+  gap: var(--cr-spacing-xs);
+}
+
+/* Avec les raccourcis, le calendrier s'élargit pour garder le mois entier (au-dessus sur un écran étroit, plus bas). */
+.calendar:has(.with-presets) {
+  max-width: min(560px, calc(100vw - 2 * var(--cr-spacing-sm)));
 }
 
 .box .control {

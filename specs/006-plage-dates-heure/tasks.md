@@ -143,9 +143,9 @@ Règles pour toutes les tâches :
 
 **Independent Test** : quickstart.md, scénario « Réglages communs, reset, restauration ».
 
-- [ ] T017 [US4] Ajouter `cr-date-range` et `cr-time-picker` à playground/next/tests/fields.ts : `fields` (`canBeEmpty: true`, `box`, `aligned: true`) et `interactions` (taper une période, une heure) ; dans fields-reset.spec.ts, leurs `pageValues` et `changes`. Lancer toutes les suites communes (`fields-*.spec.ts`, `field-states.spec.ts`, `field-error.spec.ts`, `fieldset.spec.ts`) et corriger les deux champs jusqu'à ce qu'elles passent sans modifier leurs attentes.
-- [ ] T018 [US4] Captures : ajouter les deux champs à la liste `FIELDS` de playground/next/tests/visual/capture.ts et à playground/next/app/captures/fields.tsx (une période et une heure posées), plus le calendrier de plage ouvert et la liste d'heures ouverte dans les captures ouvertes ; relire chaque nouvelle image, puis `-g` sur ces seules captures. Les captures existantes restent identiques.
-- [ ] T019 [US4] Seuils de poids des deux composants (`sizes --update`, qui n'ajoute que les manquants) ; variables documentées (`@prop`) ajoutées à css-variables.test.ts s'il y en a.
+- [X] T017 [US4] Ajouter `cr-date-range` et `cr-time-picker` à playground/next/tests/fields.ts : `fields` (`canBeEmpty: true`, `box`, `aligned: true`) et `interactions` (taper une période, une heure) ; dans fields-reset.spec.ts, leurs `pageValues` et `changes`. Lancer toutes les suites communes (`fields-*.spec.ts`, `field-states.spec.ts`, `field-error.spec.ts`, `fieldset.spec.ts`) et corriger les deux champs jusqu'à ce qu'elles passent sans modifier leurs attentes.
+- [X] T018 [US4] Captures : ajouter les deux champs à la liste `FIELDS` de playground/next/tests/visual/capture.ts et à playground/next/app/captures/fields.tsx (une période et une heure posées), plus le calendrier de plage ouvert et la liste d'heures ouverte dans les captures ouvertes ; relire chaque nouvelle image, puis `-g` sur ces seules captures. Les captures existantes restent identiques.
+- [X] T019 [US4] Seuils de poids des deux composants (`sizes --update`, qui n'ajoute que les manquants) ; variables documentées (`@prop`) ajoutées à css-variables.test.ts s'il y en a.
 
 **Checkpoint** : toutes les stories livrées.
 

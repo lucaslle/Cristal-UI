@@ -25,6 +25,8 @@ test('two dates typed in the French format are shown formatted and sent as two I
   await to(page).fill('15.03.2025');
   await to(page).press('Tab');
   await expect(from(page)).toHaveValue('01/03/2025');
+  // Le premier Tab mène au bouton du calendrier, encore dans le champ ; le second quitte le champ et valide la période.
+  await page.keyboard.press('Tab');
   await expect(to(page)).toHaveValue('15/03/2025');
   await expect(page.getByTestId('range-value')).toHaveText('{"start":"2025-03-01","end":"2025-03-15"}');
   await expect(await submit(page)).toContainText('["periode-start","2025-03-01"],["periode-end","2025-03-15"]');
@@ -135,4 +137,22 @@ test.describe('shortcuts', () => {
     await page.getByTestId('range-en').getByRole('button', { name: 'Choose a period' }).click();
     await expect(page.getByRole('dialog', { name: 'Choose a period' }).getByRole('button', { name: 'Last 7 days', exact: true })).toBeVisible();
   });
+});
+
+test('the same value retyped another way, the field left at once, is shown formatted again (date picker, range, time)', async ({ page }) => {
+  const cases = [
+    [page.getByTestId('witness').locator('input'), '1/3/2025', '01.03.2025', '01/03/2025'],
+    [page.getByTestId('range').locator('input').first(), '1/3/2025', '01.03.2025', '01/03/2025'],
+    [page.getByTestId('time').locator('input'), '14:30', '14h30', '14:30'],
+  ] as const;
+  for (const [input, first, again, shown] of cases) {
+    await input.fill(first);
+    await input.press('Tab');
+    await expect(input).toHaveValue(shown);
+    // Sans attendre de rendu entre la frappe et le départ du champ.
+    await input.fill(again);
+    await input.press('Tab');
+    await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+    await expect(input).toHaveValue(shown);
+  }
 });

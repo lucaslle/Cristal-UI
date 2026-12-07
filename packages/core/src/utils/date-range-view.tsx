@@ -20,13 +20,15 @@ interface RangeBoxProps {
   describedBy?: string;
   onInput: (side: Side, event: Event) => void;
   onChange: () => void;
+  /** Le focus quitte la boîte (pas pour passer d'une date à l'autre ou au bouton). */
+  onLeave: () => void;
   onEnter: () => void;
   onToggle: () => void;
 }
 
 /** Deux saisies (du, au) dans une même boîte, puis le bouton du calendrier ; chacune est nommée par le libellé et « du » ou « au ». */
 export const RangeBox = (props: RangeBoxProps) => (
-  <div class="box error-frame">
+  <div class="box error-frame" onFocusout={(event: FocusEvent) => !(event.currentTarget as HTMLElement).contains(event.relatedTarget as Node) && props.onLeave()}>
     <span class="affixed" ref={watchAffixes}>
       <Affix side="start" />
       {(['start', 'end'] as const).map((side) => [

@@ -8,7 +8,7 @@ const keep = (entries: Record<string, string[]>, wanted: boolean) => Object.from
 const ready = (page: Page) =>
   page.waitForFunction(() => document.documentElement.hasAttribute('data-hydrated') && [...document.querySelectorAll('*')].every((el) => !el.localName.startsWith('cr-') || el.classList.contains('hydrated')));
 
-/** Remplit les 16 champs et les extras, part sur une autre page et revient par l'historique ; renvoie les valeurs d'avant le départ. */
+/** Remplit les 18 champs et les extras, part sur une autre page et revient par l'historique ; renvoie les valeurs d'avant le départ. */
 const fillLeaveAndComeBack = async (page: Page) => {
   for (const { tag } of fields) await interactions[tag](page);
   await extras(page).locator('cr-input').getByRole('textbox').fill('secret-123');
@@ -36,7 +36,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/champs/restauration');
 });
 
-test('after going back, the 13 restorable fields show and send what the person had entered', async ({ page }) => {
+test('after going back, the 15 restorable fields show and send what the person had entered', async ({ page }) => {
   const before = await fillLeaveAndComeBack(page);
   await expect.poll(async () => keep(await after(page), false)).toEqual(keep(before, false));
   await expect(field(page, 'cr-input').getByRole('textbox')).toHaveValue('Ada Lovelace');

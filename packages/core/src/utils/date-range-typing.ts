@@ -1,6 +1,7 @@
 import type { EventEmitter } from '@stencil/core';
 import { formatDate, fromIso, parseDate, toIso } from './date';
 import type { DateRangeValue } from './date-range';
+import { settle } from './date-field';
 import { byField } from './field-memory';
 
 type Side = 'start' | 'end';
@@ -8,6 +9,7 @@ type Side = 'start' | 'end';
 /** Ce que la saisie de cr-date-range lit et écrit sur le composant. */
 export interface RangeTyping extends DateRangeValue {
   texts: Record<Side, string>;
+  inputs: Partial<Record<Side, HTMLInputElement>>;
   touched: boolean;
   before?: DateRangeValue;
   locale: () => string;
@@ -30,11 +32,16 @@ export const typeIn = (field: RangeTyping, side: Side, text: string) => {
   field.crInput.emit(value(field));
 };
 
-/** Champ quitté : les dates reconnues sont remises au format, et un changement depuis le début de la saisie est validé. */
-export const leave = (field: RangeTyping) => {
+/** Une saisie quittée (même pour l'autre date) : les dates reconnues sont remises au format. */
+export const reformat = (field: RangeTyping) => {
   field.touched = true;
-  const reformat = (text: string) => formatDate(field.locale(), parseDate(field.locale(), text)) || text;
-  field.texts = { start: reformat(field.texts.start), end: reformat(field.texts.end) };
+  const again = (text: string) => formatDate(field.locale(), parseDate(field.locale(), text)) || text;
+  field.texts = { start: settle(field.inputs.start, again(field.texts.start)), end: settle(field.inputs.end, again(field.texts.end)) };
+};
+
+/** Le champ entier quitté (ou Entrée) : un changement depuis le début de la saisie est validé, une seule fois pour les deux dates. */
+export const commit = (field: RangeTyping) => {
+  reformat(field);
   if (field.before && (field.before.start !== field.start || field.before.end !== field.end)) field.crChange.emit(value(field));
   field.before = undefined;
 };

@@ -4,7 +4,7 @@ import { fieldProps } from '../../utils/field-props';
 import { addMonths, clampDate, dateForKey, datePattern, fromIso, monthDirection, parseDate, toIso, today } from '../../utils/date';
 import { type DateRangeValue, pickDay, rangeFormData, rangeProblem } from '../../utils/date-range';
 import { RangeBox } from '../../utils/date-range-view';
-import { leave, setRange, textsOf, typeIn } from '../../utils/date-range-typing';
+import { commit, reformat, setRange, textsOf, typeIn } from '../../utils/date-range-typing';
 import { RangeCalendar, presetsOf } from '../../utils/date-range-calendar';
 import { calendarPopup } from '../../utils/date-field';
 import { FieldHeader, describedBy } from '../../utils/field';
@@ -62,7 +62,7 @@ export class CrDateRange extends Mixin(fieldProps) {
   @State() hover?: Date;
   @State() touched = false;
 
-  private inputs: Partial<Record<keyof DateRangeValue, HTMLInputElement>> = {};
+  inputs: Partial<Record<keyof DateRangeValue, HTMLInputElement>> = {};
   private toggle?: HTMLButtonElement;
   private panel?: HTMLElement;
   private popup?: Popup;
@@ -176,8 +176,9 @@ export class CrDateRange extends Mixin(fieldProps) {
           toggleRef={(el) => (this.toggle = el)}
           describedBy={describedBy({ id: 'control', hint, error })}
           onInput={(side, event) => typeIn(this, side, (event.target as HTMLInputElement).value)}
-          onChange={() => leave(this)}
-          onEnter={() => (leave(this), this.internals.form?.requestSubmit())}
+          onChange={() => reformat(this)}
+          onLeave={() => commit(this)}
+          onEnter={() => (commit(this), this.internals.form?.requestSubmit())}
           onToggle={() => (this.popup?.isOpen() ? this.popup.close() : this.show())}
         />
         <RangeCalendar

@@ -1,7 +1,7 @@
 import type { Page } from './fixtures';
 
 /**
- * Les 16 champs de la démo fields-common-demo.
+ * Les 18 champs de la démo fields-common-demo.
  * - `canBeEmpty` : le champ peut n'avoir aucune valeur (un curseur, un contrôle segmenté ou une quantité en ont toujours une).
  * - `box` : l'élément dont la taille suit `size`, dans le shadow DOM.
  * - `aligned` : à taille égale, la hauteur de `box` est celle d'un bouton ; sinon elle grandit seulement avec la taille.
@@ -18,6 +18,8 @@ export const fields = [
   { tag: 'cr-quantity', canBeEmpty: false, box: '[part~="control"]', aligned: true },
   { tag: 'cr-otp', canBeEmpty: true, box: '.box', aligned: false },
   { tag: 'cr-date-picker', canBeEmpty: true, box: '.control', aligned: true },
+  { tag: 'cr-date-range', canBeEmpty: true, box: '.control', aligned: true },
+  { tag: 'cr-time-picker', canBeEmpty: true, box: '.control', aligned: true },
   { tag: 'cr-file-upload', canBeEmpty: true, box: '.zone', aligned: false },
   { tag: 'cr-tag-input', canBeEmpty: true, box: '.tags', aligned: true },
   { tag: 'cr-card-input', canBeEmpty: true, box: '.control', aligned: true },
@@ -89,6 +91,17 @@ export const interactions: Record<FieldTag, (page: Page) => Promise<void>> = {
   'cr-date-picker': async (page) => {
     const box = field(page, 'cr-date-picker').getByRole('textbox');
     await box.fill('12/05/2026');
+    await box.blur();
+  },
+  'cr-date-range': async (page) => {
+    const [start, end] = [field(page, 'cr-date-range').getByRole('textbox').first(), field(page, 'cr-date-range').getByRole('textbox').last()];
+    await start.fill('04/05/2026');
+    await end.fill('12/05/2026');
+    await end.blur();
+  },
+  'cr-time-picker': async (page) => {
+    const box = field(page, 'cr-time-picker').getByRole('combobox');
+    await box.fill('14h30');
     await box.blur();
   },
   'cr-file-upload': (page) => field(page, 'cr-file-upload').locator('input[type="file"]').setInputFiles({ name: 'devis.txt', mimeType: 'text/plain', buffer: Buffer.from('devis') }),

@@ -9,6 +9,7 @@ import { createPopup, type Popup } from '../../utils/popup';
 import { PopupPanel } from '../../utils/popup-view';
 import { formatTime, nearestSlot, parseTime, timeProblem, timeSlots } from '../../utils/time';
 import { TimeBox } from '../../utils/time-view';
+import { settle } from '../../utils/date-field';
 import { handleInvalid, setFieldValidity } from '../../utils/validation';
 
 /**
@@ -127,7 +128,7 @@ export class CrTimePicker extends Mixin(fieldProps) {
 
   private onChange = () => {
     this.touched = true;
-    this.text = formatTime(this.locale(), parseTime(this.text) ?? '') || this.text;
+    this.text = settle(this.input, formatTime(this.locale(), parseTime(this.text) ?? '') || this.text);
     if (this.valueBeforeTyping !== undefined && this.valueBeforeTyping !== this.value) this.crChange.emit(this.value);
     this.valueBeforeTyping = undefined;
   };

@@ -1,5 +1,5 @@
 {
-  "total": 242400,
+  "total": 272900,
   "tokens": 2100,
   "cr-accordion-item": 17400,
   "cr-accordion": 20900,
@@ -64,5 +64,7 @@
   "cr-sidebar-group": 14800,
   "cr-sidebar": 22900,
   "cr-skip-link": 18300,
-  "cr-topbar": 19500
+  "cr-topbar": 19500,
+  "cr-date-range": 33900,
+  "cr-time-picker": 32100
 }
