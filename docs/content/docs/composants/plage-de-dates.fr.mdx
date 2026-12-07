@@ -1,7 +1,42 @@
 ---
 title: Plage de dates
-description: À compléter.
+description: "Une période, du… au…, tapée ou choisie au calendrier, avec des raccourcis comme « 7 derniers jours ». Balise cr-date-range, composant React CrDateRange."
 ---
+
+import DateRangeBasic from '@/demos/date-range-basic';
+
+## Exemple
+
+`cr-date-range` reprend le [sélecteur de date](/docs/composants/selecteur-de-date) pour une période : deux saisies, « du » et « au », dans le format de la langue de la page (`JJ/MM/AAAA` en français, `MM/DD/YYYY` en anglais, rappelé sous le libellé), et un calendrier où l'on choisit le premier jour, puis le dernier. Deux jours choisis dans le désordre sont remis dans l'ordre.
+
+Dans le calendrier, le début et la fin sont des disques pleins et les jours compris une bande claire ; tant que seul le début est choisi, le jour survolé montre la période à venir.
+
+<Preview>
+  <DateRangeBasic />
+</Preview>
+
+<include>../../../demos/date-range-basic.tsx</include>
+
+## Raccourcis
+
+`presets` ajoute des raccourcis prêts à l'emploi, calculés à partir d'aujourd'hui : `today` (Aujourd'hui), `last-7-days` (7 derniers jours, aujourd'hui compris), `last-30-days`, `this-month` (du 1er à aujourd'hui) et `last-month` (le mois précédent entier). Les vôtres s'écrivent en éléments `<option>`, la période en valeur : `<option value="2026-01-07/2026-02-03">Soldes d'hiver</option>`.
+
+Un raccourci remplit les deux dates et ferme le calendrier. Celui de la période choisie est marqué, ceux qui sortent de `min`–`max` sont désactivés.
+
+## Dans un formulaire
+
+`start`, `end`, `min` et `max` s'écrivent au format ISO `AAAA-MM-JJ`. Le formulaire reçoit `name-start` et `name-end` (par exemple `periode-start=2026-03-01`). `onCrChange` donne `{ start, end }` quand la personne quitte le champ, choisit au calendrier ou prend un raccourci.
+
+L'envoi est bloqué par une date impossible ou hors de l'intervalle, une fin antérieure au début, ou, avec `required`, une date manquante ; le message vise la saisie à corriger. Une période d'un seul jour est valide.
+
+## Accessibilité
+
+- Les deux saisies sont nommées par le libellé suivi de « du » ou « au » ; le format attendu est rappelé et relié aux deux.
+- Le calendrier suit le motif Date Picker Dialog de l'APG, avec le clavier du sélecteur de date ; les raccourcis sont dans le parcours de Tab.
+- Les jours de la période sont sélectionnés (`aria-selected`), et le début et la fin annoncés comme tels (« samedi 1 mars 2025, début de la période ») ; un raccourci choisi porte `aria-pressed`.
+- Rien ne repose sur la couleur seule : disques pleins et gras pour le début et la fin, bande pour les jours compris, jours hors intervalle barrés.
+
+Les réglages communs à tous les champs (taille, aide, erreur, obligatoire, lecture seule, événements, zones stylables) sont décrits dans [Formulaires](/docs/formulaires).
 
 ## API
 

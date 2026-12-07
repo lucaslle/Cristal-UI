@@ -1,7 +1,42 @@
 ---
 title: Date range
-description: To be written.
+description: "A period, from… to…, typed or picked in the calendar, with shortcuts such as \"Last 7 days\". Tag cr-date-range, React component CrDateRange."
 ---
+
+import DateRangeBasic from '@/demos/en/date-range-basic';
+
+## Example
+
+`cr-date-range` takes the [date picker](/docs/composants/selecteur-de-date) to a period: two inputs, "from" and "to", in the page language format (`MM/DD/YYYY` in English, `JJ/MM/AAAA` in French, shown under the label), and a calendar where you pick the first day, then the last. Two days picked in the wrong order are put back in order.
+
+In the calendar, the start and the end are full discs and the days between a light band; while only the start is picked, the hovered day previews the period.
+
+<Preview>
+  <DateRangeBasic />
+</Preview>
+
+<include>../../../demos/en/date-range-basic.tsx</include>
+
+## Shortcuts
+
+`presets` adds ready-made shortcuts, computed from today: `today`, `last-7-days` (today included), `last-30-days`, `this-month` (from the 1st to today) and `last-month` (the whole previous month). Yours are `<option>` elements, with the period as value: `<option value="2026-01-07/2026-02-03">Winter sales</option>`.
+
+A shortcut fills both dates and closes the calendar. The one matching the chosen period is marked, those outside `min`–`max` are disabled.
+
+## In a form
+
+`start`, `end`, `min` and `max` use the ISO format `YYYY-MM-DD`. The form receives `name-start` and `name-end` (for instance `period-start=2026-03-01`). `onCrChange` gives `{ start, end }` when the person leaves the field, picks in the calendar or takes a shortcut.
+
+Submitting is blocked by an impossible or out-of-range date, an end before the start, or, with `required`, a missing date; the message targets the input to fix. A one-day period is valid.
+
+## Accessibility
+
+- The two inputs are named by the label followed by "from" or "to"; the expected format is shown and linked to both.
+- The calendar follows the APG Date Picker Dialog pattern, with the date picker keyboard; the shortcuts are in the Tab sequence.
+- The days of the period are selected (`aria-selected`), and the start and the end announced as such ("Saturday, March 1, 2025, start of the period"); a chosen shortcut has `aria-pressed`.
+- Nothing relies on colour alone: full bold discs for the start and the end, a band for the days between, out-of-range days crossed out.
+
+The settings shared by all fields (size, hint, error, required, read only, events, styleable parts) are described in [Forms](/docs/formulaires).
 
 ## API
 

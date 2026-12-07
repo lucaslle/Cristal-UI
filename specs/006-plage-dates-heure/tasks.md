@@ -153,13 +153,28 @@ Règles pour toutes les tâches :
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T020 [P] Créer playground/next/tests/temporal-a11y.spec.ts : axe sans violation pour les deux champs dans les états normal, aide, erreur, obligatoire, lecture seule et désactivé, plus calendrier et liste ouverts, dans les deux thèmes (SC-005) ; cibles du calendrier et des raccourcis d'au moins 24 × 24 px à 375 px de large, sans défilement horizontal.
-- [ ] T021 [P] Doc : pages docs/content/docs/composants/plage-de-dates et selecteur-d-heure (.fr.mdx et .mdx, après « Sélecteur de date » dans meta.json et meta.fr.json), avec démos (docs/demos/ et en/) et `ApiReference` ; page « Formulaires » (formulaires.fr.mdx et .mdx) : 18 champs, et les deux nouveaux dans la liste ; commentaire de `fieldProps` (« 18 champs »).
-- [ ] T022 [P] Vérifier `pnpm check:lines`, `pnpm --filter @cristal-ui/core sizes`, et relire le diff : aucun nom d'employeur ni mention d'outil.
-- [ ] T023 Dérouler quickstart.md de bout en bout, une suite lourde à la fois : Vitest, captures, toute la suite e2e ; build de la doc, pages vérifiées en français et en anglais.
+- [X] T020 [P] Créer playground/next/tests/temporal-a11y.spec.ts : axe sans violation pour les deux champs dans les états normal, aide, erreur, obligatoire, lecture seule et désactivé, plus calendrier et liste ouverts, dans les deux thèmes (SC-005) ; cibles du calendrier et des raccourcis d'au moins 24 × 24 px à 375 px de large, sans défilement horizontal.
+- [X] T021 [P] Doc : pages docs/content/docs/composants/plage-de-dates et selecteur-d-heure (.fr.mdx et .mdx, après « Sélecteur de date » dans meta.json et meta.fr.json), avec démos (docs/demos/ et en/) et `ApiReference` ; page « Formulaires » (formulaires.fr.mdx et .mdx) : 18 champs, et les deux nouveaux dans la liste ; commentaire de `fieldProps` (« 18 champs »).
+- [X] T022 [P] Vérifier `pnpm check:lines`, `pnpm --filter @cristal-ui/core sizes`, et relire le diff : aucun nom d'employeur ni mention d'outil.
+- [X] T023 Dérouler quickstart.md de bout en bout, une suite lourde à la fois : Vitest, captures, toute la suite e2e ; build de la doc, pages vérifiées en français et en anglais.
 - [ ] T024 [P] Passer la ligne 006 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
 
 ---
+
+## Écarts constatés pendant l'implémentation
+
+- **Page de test dédiée** : les tests propres aux deux champs tournent sur une page `/temps` (formulaire français, section anglaise, sélecteur de date témoin pour SC-004) ; la page `/champs` les reçoit pour les suites communes (US4).
+- **Ordre et commits** : `/temps` utilise les deux champs ; le sélecteur d'heure (US3) a donc été écrit avec la plage, et US1 à US3 sont dans un même commit.
+- **« Valeur validée » de la plage** : `crChange` part quand le focus quitte tout le champ (la boîte), pas en passant de « du » à « au » ni au bouton du calendrier ; une seule validation pour les deux dates. Le premier Tab après la date de fin mène au bouton du calendrier, encore dans le champ.
+- **Clavier du calendrier de plage** : Entrée et Espace choisissent le jour focalisé de l'état, pas le bouton qui a le focus du DOM. Une frappe plus rapide que le rendu choisissait sinon le jour précédent.
+- **Raccourcis** : `CalendarPanel` reçoit des enfants (la liste des raccourcis), placés à côté du mois et ajoutés à son piège de Tab ; sans enfants, le calendrier du sélecteur de date ne change pas. Avec raccourcis, le panneau s'élargit jusqu'à 560 px (au-dessus du mois sur un écran étroit).
+- **Sélecteur d'heure** : un texte illisible (« 25:10 ») restait effacé par l'observateur de `value` ; il est gardé, pour que la personne le corrige. Page haut et Page bas ne sont pas gérés dans la liste (flèches, Début, Fin suffisent ; la spec ne les demande pas).
+- **Correctif du sélecteur de date, demandé en cours de route** : une date retapée autrement (« 01.03.2025 » après « 01/03/2025 ») et quittée aussitôt gardait la frappe, parce que le texte remis au format égalait celui du dernier rendu et que le rendu ne réécrivait pas la saisie. `settle` (`utils/date-field.tsx`) écrit le texte dans l'élément ; il sert au sélecteur de date, à la plage et à l'heure. Un test couvre les trois champs ; le changeset le mentionne.
+- **SC-004** : les deux champs sont vidés entre deux cas et comparés deux images après le départ du champ (affichage et `aria-invalid`).
+- **Suites communes** : deux listes écrites à la main ont reçu les deux champs (le sélecteur du test du `fieldset`, la démo de restauration) ; la table des types de `detail` déclare `object` pour la plage, comme pour la carte bancaire. Aucune attente n'a changé. 290 tests sur 290.
+- **Captures** : les deux champs sont en fin de page des captures (`time-fields.tsx`), pour ne déplacer aucun cadre existant ; aucune image existante ne change. Playwright écrit les images manquantes au premier passage : celles de la plage, écrites avant le réglage de la largeur du calendrier et de l'écart entre les dates, ont été régénérées et relues.
+- **Écran étroit** : les deux saisies de la plage n'ont plus de largeur propre (`width: 0`, elles grandissent dans la boîte) ; sinon le champ débordait à 375 px, et le calendrier avec lui.
+- **Poids** : seuils de `cr-date-range` (33,9 ko) et `cr-time-picker` (32,1 ko) ajoutés ; le seuil du total passe de 242,4 à 272,9 ko (mesure + 10 %, la règle de `sizes.mjs`), les deux champs ajoutant environ 8 ko propres.
 
 ## Dependencies & Execution Order
 

@@ -3,7 +3,7 @@ import type { ErrorAnimation } from './field';
 
 export type FieldSize = 's' | 'm' | 'l';
 
-/** Réglages communs aux 16 champs de formulaire, déclarés une seule fois : `export class CrX extends Mixin(fieldProps)`. */
+/** Réglages communs aux 18 champs de formulaire, déclarés une seule fois : `export class CrX extends Mixin(fieldProps)`. */
 export const fieldProps = <B extends MixedInCtor>(Base: B) => {
   class FieldProps extends Base {
     /** Nom envoyé avec le formulaire. */

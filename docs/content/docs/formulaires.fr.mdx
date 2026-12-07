@@ -1,6 +1,6 @@
 ---
 title: Formulaires
-description: Les réglages communs aux 16 champs de formulaire, qui s'écrivent partout de la même façon.
+description: Les réglages communs aux 18 champs de formulaire, qui s'écrivent partout de la même façon.
 ---
 
 import FieldsSizes from '@/demos/fields-sizes';
@@ -11,12 +11,12 @@ import ErrorSummaryBasic from '@/demos/error-summary-basic';
 
 ## Les réglages communs
 
-Les 16 champs se règlent de la même façon :
+Les 18 champs se règlent de la même façon :
 
 - [champ texte](/docs/composants/champ-texte), [zone de texte](/docs/composants/zone-de-texte), [liste déroulante](/docs/composants/liste-deroulante), [recherche](/docs/composants/recherche) ;
 - [case à cocher](/docs/composants/case-a-cocher), [interrupteur](/docs/composants/interrupteur), [boutons radio](/docs/composants/boutons-radio), [contrôle segmenté](/docs/composants/controle-segmente) ;
 - [curseur](/docs/composants/curseur), [notation](/docs/composants/notation), [quantité](/docs/composants/quantite), [code](/docs/composants/code) ;
-- [sélecteur de date](/docs/composants/selecteur-de-date), [dépôt de fichiers](/docs/composants/depot-de-fichiers), [étiquettes](/docs/composants/etiquettes), [carte bancaire](/docs/composants/carte-bancaire).
+- [sélecteur de date](/docs/composants/selecteur-de-date), [plage de dates](/docs/composants/plage-de-dates), [sélecteur d’heure](/docs/composants/selecteur-d-heure), [dépôt de fichiers](/docs/composants/depot-de-fichiers), [étiquettes](/docs/composants/etiquettes), [carte bancaire](/docs/composants/carte-bancaire).
 
 Pour un contrôle natif ou d'une autre bibliothèque, un groupe de champs ou la liste des erreurs à l'envoi : [habiller un autre contrôle](#habiller-un-autre-contrôle), [groupe de champs](#groupe-de-champs), [récapitulatif des erreurs](#récapitulatif-des-erreurs).
 
@@ -114,7 +114,7 @@ Masquez un contenu décoratif aux lecteurs d'écran (`aria-hidden`) ; un bouton 
 
 ## Habiller un autre contrôle
 
-`cr-field` donne à un contrôle natif (`input type="color"`, `select`, case à cocher…) ou à un contrôle d'une autre bibliothèque le libellé, l'aide, l'erreur et la marque obligatoire des 16 champs, avec les mêmes propriétés, le même aspect et les mêmes zones stylables. Le libellé devient le nom du contrôle, l'aide et l'erreur sa description : vous n'écrivez aucun lien vous-même.
+`cr-field` donne à un contrôle natif (`input type="color"`, `select`, case à cocher…) ou à un contrôle d'une autre bibliothèque le libellé, l'aide, l'erreur et la marque obligatoire des 18 champs, avec les mêmes propriétés, le même aspect et les mêmes zones stylables. Le libellé devient le nom du contrôle, l'aide et l'erreur sa description : vous n'écrivez aucun lien vous-même.
 
 <Preview>
   <FieldGeneric />
@@ -184,7 +184,7 @@ En React, un champ qui reçoit `value` (ou `checked`) suit la page : la valeur p
 
 La restauration ne concerne pas le retour instantané, où le navigateur garde la page entière en mémoire, ni la navigation interne d'une application d'une seule page.
 
-**Groupe de champs.** Les 16 champs se désactivent avec le `fieldset` qui les contient, et se réactivent avec lui.
+**Groupe de champs.** Les 18 champs se désactivent avec le `fieldset` qui les contient, et se réactivent avec lui.
 
 ## API de CrField
 
