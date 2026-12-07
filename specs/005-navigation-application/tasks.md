@@ -150,7 +150,7 @@ Règles pour toutes les tâches :
 - [X] T026 [P] Doc : pages docs/content/docs/composants/barre-laterale, barre-du-haut et lien-d-evitement (.fr.mdx et .mdx, rubrique « Navigation et progression » de meta.json et meta.fr.json), avec démos (docs/demos/ et en/) et `ApiReference` ; page docs/content/docs/cadre-application(.fr).mdx avec l'exemple complet de contracts/cadre-application.md, la grille, la mémorisation du repli (cookie lu au rendu serveur) et la page courante avec `Link` de Next.js ; section « Déclencheur personnalisé » sur la page du menu.
 - [X] T027 [P] Vérifier `pnpm check:lines`, `pnpm --filter @cristal-ui/core sizes`, et relire le diff : aucun nom d'employeur ni mention d'outil.
 - [X] T028 Dérouler quickstart.md de bout en bout, une suite lourde à la fois : Vitest, captures (194 images d'avant inchangées), toute la suite e2e ; build de la doc, pages vérifiées en français et en anglais.
-- [ ] T029 [P] Passer la ligne 005 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
+- [X] T029 [P] Passer la ligne 005 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
 
 ---
 
