@@ -17,7 +17,7 @@ Une page « Nouveautés » / « What's new » dans la doc, construite à chaque 
 - **Changesets bilingues** :
   - blocs `<!-- fr -->` et `<!-- en -->`, consigne d'action en citation `**À faire :**` / `**To do:**` ;
   - une vérification en CI ;
-  - les 12 changesets en attente réécrits ;
+  - les 12 changesets en attente passés au format (marqueurs ; anglais ajouté à deux d'entre eux) ;
   - une section du README.
 
 ## Technical Context
@@ -54,7 +54,7 @@ Aucune dépendance nouvelle.
 **Scale/Scope** :
 - 2 modules purs et leurs tests, 2 scripts (doc, CI) ;
 - 2 composants de doc, 2 pages MDX ;
-- 12 changesets réécrits ;
+- 12 changesets au format bilingue, dont 2 à traduire ;
 - `ci.yml`, `pages.yml`, `package.json`, `docs/package.json`, README.
 
 ## Constitution Check
@@ -124,7 +124,7 @@ README.md                      # section Changesets
 2. **US1** (P1) : script de la doc, composant serveur, pages et navigation ; `pages.yml` en historique complet.
 3. **US2** (P2) : vue client, choix de version, adresse, annonce.
 4. **US3** (P3) :
-   - réécrire les 12 changesets en attente ;
+   - passer les 12 changesets en attente au format, traduire les 2 qui n'ont que le français ;
    - `check-changesets.mjs` et les étapes de `ci.yml` ;
    - section du README.
 5. **Vérification** : quickstart, axe, `check:lines`, build de la doc.

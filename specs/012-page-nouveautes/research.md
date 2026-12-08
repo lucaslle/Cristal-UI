@@ -10,7 +10,7 @@ Constat au démarrage du plan (branche principale après la spec 006) :
 - **Chiffres de la spec vérifiés** : 54 hash distincts ; 3 dans un seul journal, 44 dans deux, 7 dans trois.
 - **Groupe `fixed`** (`.changeset/config.json`) : les trois paquets gardent le même numéro.
 - **Pas d'étiquette git** : la publication part de la fusion de la PR « Version des paquets ». `git log --first-parent -m -S'## 0.1.1' -- packages/core/CHANGELOG.md` donne la fusion sur `main` (2026-11-26 pour 0.1.0 et 0.1.1, comme `npm view @cristal-ui/core time`).
-- **Changesets en attente** : 12 fichiers dans `.changeset/`, tous en français (specs 001 à 006 et icônes), qui feront la prochaine version.
+- **Changesets en attente** : 12 fichiers dans `.changeset/` (specs 001 à 006 et icônes), qui feront la prochaine version. Dix ont déjà un texte français puis un texte anglais, sans marqueur ; `apis-formulaire-uniformes.md` et `icones.md` sont en français seulement.
 - **Doc** :
   - Next.js et Fumadocs, export statique, `/en/docs/…` et `/fr/docs/…` (`parser: 'dot'`, fichiers `x.mdx` et `x.fr.mdx`) ;
   - un générateur existe déjà, `docs/scripts/sizes.mjs`, lancé par `pnpm build` avant `next build`, qui écrit `docs/generated/sizes.json` (ignoré par git) ;
@@ -98,13 +98,19 @@ Il sert au script de la doc (R1) et à la vérification de la CI (R7). Les deux 
 
 ## R8. Les 12 changesets en attente
 
-**Decision** : chacun est réécrit au format bilingue dans cette spec, avant d'activer la vérification : le texte français reste, l'anglais s'ajoute, et une consigne d'action est ajoutée là où une application doit changer quelque chose. Les candidats repérés :
+**Decision** : chacun passe au format bilingue dans cette spec, avant d'activer la vérification :
+
+- les dix qui ont déjà les deux textes reçoivent les marqueurs `<!-- fr -->` et `<!-- en -->` ;
+- `apis-formulaire-uniformes.md` et `icones.md` reçoivent leur texte anglais ;
+- une consigne d'action est ajoutée, dans les deux langues, là où une application doit changer quelque chose.
+
+Les candidats repérés pour une consigne :
 
 - `navigation-application.md` : les initiales de `cr-avatar` ne sont plus dans `textContent` ;
 - `apis-formulaire-uniformes.md` : un message `error` posé par le code rend le formulaire invalide ;
 - les autres sont relus un à un pendant l'implémentation.
 
-**Rationale** : sinon la CI échoue sur `main` dès la fusion, et la prochaine version (0.2.0) n'aurait que du français. La PR « Version des paquets » se met à jour seule à la fusion.
+**Rationale** : sinon la CI échoue sur `main` dès la fusion, et les entrées de la prochaine version (0.2.0) seraient lues comme un seul bloc en anglais, français compris. La PR « Version des paquets » se met à jour seule à la fusion.
 
 ## R9. Affichage
 
