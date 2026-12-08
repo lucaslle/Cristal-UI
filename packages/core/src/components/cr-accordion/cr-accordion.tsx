@@ -73,7 +73,7 @@ export class CrAccordion {
   @Listen('crToggle')
   onToggle(event: CustomEvent<boolean>) {
     const item = event.target as HTMLCrAccordionItemElement;
-    if (item.parentElement !== this.el) return;
+    if (!this.items().includes(item)) return;
     if (event.detail && !this.multiple && !this.toggleAll) this.items().forEach((other) => other !== item && other.open && (other.open = false));
     this.allOpen = this.items().every((other) => other.open || other.disabled);
   }

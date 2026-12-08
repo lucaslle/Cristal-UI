@@ -66,5 +66,10 @@
   "cr-skip-link": 18300,
   "cr-topbar": 19500,
   "cr-date-range": 33900,
-  "cr-time-picker": 32100
+  "cr-time-picker": 32100,
+  "cr-collapsible": 17300,
+  "cr-divider": 12300,
+  "cr-heading": 12600,
+  "cr-link": 19300,
+  "cr-text": 12400
 }

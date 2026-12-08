@@ -1,0 +1,12 @@
+:host {
+  display: block;
+}
+
+[part='heading'] {
+  margin: 0 0 var(--cr-spacing-sm);
+  font-family: var(--cr-font-family);
+  font-weight: var(--cr-font-weight-bold);
+  line-height: var(--cr-line-height-tight);
+  color: var(--cr-color-text);
+  overflow-wrap: anywhere;
+}

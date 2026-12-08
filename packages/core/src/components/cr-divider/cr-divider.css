@@ -1,0 +1,16 @@
+:host {
+  display: block;
+  margin-block: var(--cr-divider-spacing, var(--cr-spacing-lg));
+  border-top: 1px solid var(--cr-divider-color, var(--cr-color-border));
+}
+
+:host([orientation='vertical']) {
+  display: inline-block;
+  align-self: stretch;
+  min-height: 1lh;
+  vertical-align: middle;
+  margin-block: 0;
+  margin-inline: var(--cr-divider-spacing, var(--cr-spacing-sm));
+  border-top: 0;
+  border-left: 1px solid var(--cr-divider-color, var(--cr-color-border));
+}

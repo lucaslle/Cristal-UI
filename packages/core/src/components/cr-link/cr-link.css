@@ -1,0 +1,46 @@
+:host {
+  display: inline;
+}
+
+a {
+  font: inherit;
+  color: var(--cr-link-color, var(--cr-color-primary-text));
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+  border-radius: var(--cr-radius-s);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+a[href]:hover {
+  color: var(--cr-link-hover-color, var(--cr-color-text));
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--cr-color-focus);
+  outline-offset: 2px;
+}
+
+/* Le gluon U+2060 et l'icône ne se séparent pas : l'icône reste sur la ligne du dernier mot. */
+.icon {
+  white-space: nowrap;
+}
+
+svg {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-inline-start: 0.2em;
+  vertical-align: -0.1em;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

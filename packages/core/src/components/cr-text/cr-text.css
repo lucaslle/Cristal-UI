@@ -1,0 +1,29 @@
+:host {
+  display: block;
+  margin-bottom: var(--cr-spacing-lg);
+}
+
+:host(:last-child) {
+  margin-bottom: 0;
+}
+
+p {
+  margin: 0;
+  font-family: var(--cr-font-family);
+  font-size: var(--cr-font-size-m);
+  line-height: var(--cr-line-height-normal);
+  color: var(--cr-color-text);
+  overflow-wrap: anywhere;
+}
+
+:host([size='s']) p {
+  font-size: var(--cr-font-size-s);
+}
+
+:host([size='l']) p {
+  font-size: var(--cr-font-size-l);
+}
+
+:host([muted]) p {
+  color: var(--cr-color-text-muted);
+}
