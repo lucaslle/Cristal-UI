@@ -11,10 +11,20 @@ const root = join(docs, '..');
 const out = join(docs, 'generated/changelog.json');
 const read = (name) => readFileSync(join(root, `packages/${name}/CHANGELOG.md`), 'utf8');
 
-const dateOf = (version) => {
+const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
+// Dans un clone superficiel, le seul commit contient déjà tous les titres : il donnerait sa propre date à chaque version.
+const shallow = (() => {
   try {
-    const log = execFileSync('git', ['log', '--first-parent', '-m', `-S## ${version}`, '--format=%cs', '--', 'packages/core/CHANGELOG.md'], { cwd: root, encoding: 'utf8' });
-    return log.trim().split('\n').at(-1) || null;
+    return git('rev-parse', '--is-shallow-repository') === 'true';
+  } catch {
+    return true;
+  }
+})();
+
+const dateOf = (version) => {
+  if (shallow) return null;
+  try {
+    return git('log', '--first-parent', '-m', `-S## ${version}`, '--format=%cs', '--', 'packages/core/CHANGELOG.md').split('\n').at(-1) || null;
   } catch {
     return null;
   }
