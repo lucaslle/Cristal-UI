@@ -1,0 +1,30 @@
+---
+title: Collapsible
+description: A standalone block that opens and closes. Tag cr-collapsible, React component CrCollapsible.
+---
+
+import CollapsibleBasic from '@/demos/en/collapsible-basic';
+
+## Example
+
+`cr-collapsible` is an "Advanced options" or "Order details" block, without an accordion around it. It has the look, motion and names of an [accordion](/docs/composants/accordeon) section: `label`, `open`, `disabled`, the `meta` slot on the right of the header and `onCrToggle` (`event.detail` is `true` on opening). `headingLevel` sets the level of its header, 3 by default.
+
+<Preview column>
+  <CollapsibleBasic />
+</Preview>
+
+<include>../../../demos/en/collapsible-basic.tsx</include>
+
+## When to use it
+
+For one block on its own, `cr-collapsible`. For several related sections, where opening one may close the others, the [accordion](/docs/composants/accordeon). Placed in an accordion, the block stays on its own.
+
+## Accessibility
+
+- The header is a heading of level `headingLevel` holding a button with `aria-expanded`.
+- Closed, the content is hidden from everyone: neither shown, nor announced, nor focusable.
+- A block open on load is open from its first render, without motion; nothing moves with "reduce motion".
+
+## API
+
+<ApiReference tag="cr-collapsible" />

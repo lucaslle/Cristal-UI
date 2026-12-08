@@ -1,8 +1,9 @@
 import { AttachInternals, Component, Element, Event, EventEmitter, Host, Prop, State, Watch, h } from '@stencil/core';
 import { AccordionAnimation, AccordionVariant, EASE, reveal } from '../../utils/accordion';
+import { slide } from '../../utils/collapse';
+import { CollapseItem } from '../../utils/collapse-view';
 import { reducedMotion } from '../../utils/popup';
 import { setStates } from '../../utils/states';
-import { iconChevronDown } from '../../icons/paths';
 
 /**
  * Section d'un accordéon, à placer dans cr-accordion.
@@ -68,18 +69,7 @@ export class CrAccordionItem {
     const { variant, animation } = this.config();
     if (open && animation === 'cascade') reveal(this.content?.assignedElements({ flatten: true }) ?? []);
     if (variant === 'panels') return this.widen(panel, open);
-    if (reducedMotion()) {
-      this.closing = false;
-      return;
-    }
-    const height = `${panel.scrollHeight}px`;
-    panel.style.overflow = 'hidden';
-    this.running = panel.animate({ height: open ? ['0px', height] : [height, '0px'], opacity: open ? [0, 1] : [1, 0] }, { duration: 300, easing: EASE });
-    this.running.oncancel = () => (panel.style.overflow = '');
-    this.running.onfinish = () => {
-      panel.style.overflow = '';
-      if (!open) this.closing = false;
-    };
+    this.running = slide(panel, open, () => (this.closing = false));
   }
 
   /** Panneaux : pendant l'élargissement, le contenu ne défile pas et reste invisible, puis apparaît en fondu. */
@@ -100,36 +90,20 @@ export class CrAccordionItem {
     const { variant, animation, numbered, level, index } = this.config();
     return (
       <Host data-variant={variant} data-animation={animation}>
-        <div class="item">
-          <div role="heading" aria-level={level}>
-            <button
-              id="header"
-              class="header"
-              part="header"
-              type="button"
-              aria-expanded={this.open ? 'true' : 'false'}
-              aria-controls="panel"
-              disabled={this.disabled}
-              onClick={this.toggle}
-            >
-              {numbered && <span class="number">{String(index + 1).padStart(2, '0')}</span>}
-              <span class="label">{this.label}</span>
-              <span class="meta">
-                <slot name="meta" />
-              </span>
-              {variant !== 'panels' && (
-                <svg class="chevron" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-                  <path d={iconChevronDown.join('')} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                </svg>
-              )}
-            </button>
-          </div>
-          <div ref={(el) => (this.panel = el)} id="panel" class="panel" part="panel" role="region" aria-labelledby="header" hidden={!this.open && !this.closing}>
-            <div ref={(el) => (this.box = el)} class="content">
-              <slot ref={(el) => (this.content = el as HTMLSlotElement)} />
-            </div>
-          </div>
-        </div>
+        <CollapseItem
+          label={this.label}
+          level={level}
+          open={this.open}
+          disabled={this.disabled}
+          shown={this.open || this.closing}
+          chevron={variant !== 'panels'}
+          onToggle={this.toggle}
+          panelRef={(el) => (this.panel = el)}
+          boxRef={(el) => (this.box = el)}
+          slotRef={(el) => (this.content = el)}
+        >
+          {numbered && <span class="number">{String(index + 1).padStart(2, '0')}</span>}
+        </CollapseItem>
       </Host>
     );
   }

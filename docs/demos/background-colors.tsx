@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { CrBackground, CrBox } from '@cristal-ui/react';
+import { CrBackground, CrBox, CrText } from '@cristal-ui/react';
 
 const block: CSSProperties = { padding: '32px 24px 56px', borderRadius: 'var(--cr-radius-l)' };
 
@@ -9,7 +9,7 @@ export default function BackgroundColors() {
       <div className="cr-theme" style={{ '--cr-color-primary': '#e11d48' } as CSSProperties}>
         <CrBackground variant="aurora" style={block}>
           <strong>Thème rose</strong>
-          <p>Les couleurs suivent la couleur principale du thème.</p>
+          <CrText>Les couleurs suivent la couleur principale du thème.</CrText>
         </CrBackground>
       </div>
       {/* Fond clair choisi à la main : cr-theme garde le texte du thème clair, même quand la page est sombre. */}
@@ -27,7 +27,7 @@ export default function BackgroundColors() {
         }
       >
         <strong>Couleurs choisies</strong>
-        <p>Les trois couleurs sont données en CSS.</p>
+        <CrText>Les trois couleurs sont données en CSS.</CrText>
       </CrBackground>
     </CrBox>
   );

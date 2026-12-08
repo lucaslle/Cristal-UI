@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CrAvatar, CrIconBell, CrIconButton, CrIconCart, CrIconEdit, CrIconHome, CrIconUser, CrMenu, CrSidebar, CrSidebarGroup, CrTopbar } from '@cristal-ui/react';
+import { CrAvatar, CrHeading, CrIconBell, CrIconButton, CrIconCart, CrIconEdit, CrIconHome, CrIconUser, CrMenu, CrSidebar, CrSidebarGroup, CrTopbar } from '@cristal-ui/react';
 
 /** Le cadre complet ; dans une vraie page, la grille occupe tout l'écran (min-height: 100vh) et le lien d'évitement vient en premier. */
 export default function AppFrame() {
@@ -43,7 +43,7 @@ export default function AppFrame() {
         <a href="#reglages">Settings</a>
       </CrSidebar>
       <main style={{ padding: 'var(--cr-spacing-xl)', minWidth: 0 }}>
-        <h2 style={{ marginTop: 0 }}>Orders in progress</h2>
+        <CrHeading level={2}>Orders in progress</CrHeading>
       </main>
     </div>
   );

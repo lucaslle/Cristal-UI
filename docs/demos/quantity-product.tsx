@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CrBox, CrQuantity, CrSegmented } from '@cristal-ui/react';
+import { CrBox, CrHeading, CrQuantity, CrSegmented, CrText } from '@cristal-ui/react';
 
 const animations = [
   ['press', 'Pression'],
@@ -30,8 +30,8 @@ export default function QuantityProduct() {
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 24, padding: 24, borderRadius: 'var(--cr-radius-l)', background: 'var(--cr-color-surface)', boxShadow: 'var(--cr-shadow-m)' }}>
         <div aria-hidden="true" style={{ width: 64, height: 64, borderRadius: 'var(--cr-radius-l)', background: 'radial-gradient(circle at 35% 30%, var(--cr-color-primary-subtle), var(--cr-color-primary))' }} />
         <div style={{ minWidth: 120 }}>
-          <h3 style={{ margin: 0 }}>Mug Orbite</h3>
-          <p style={{ margin: '4px 0 0', color: 'var(--cr-color-text-muted)' }}>{(PRICE * (quantity ?? 0)).toLocaleString('fr-FR')} €</p>
+          <CrHeading level={3}>Mug Orbite</CrHeading>
+          <CrText muted>{(PRICE * (quantity ?? 0)).toLocaleString('fr-FR')} €</CrText>
         </div>
         <CrQuantity label="Quantité" max={9} value={quantity} animation={animations[animation][0]} onCrInput={(event) => setQuantity(event.detail)} />
       </div>

@@ -1,0 +1,36 @@
+---
+title: Lien
+description: Un lien de texte, souligné, qui annonce un nouvel onglet. Balise cr-link, composant React CrLink.
+---
+
+import LinkBasic from '@/demos/link-basic';
+
+## Exemple
+
+`cr-link` est un lien dans une phrase : il prend la police et la taille du texte qui l'entoure, et il est souligné pour ne pas dépendre de la seule couleur.
+
+Avec `external`, ou `target="_blank"`, le lien s'ouvre dans un nouvel onglet : une icône suit son dernier mot, sur la même ligne, et son nom se termine par « (s'ouvre dans un nouvel onglet) ».
+
+<Preview>
+  <LinkBasic />
+</Preview>
+
+<include>../../../demos/link-basic.tsx</include>
+
+## Quand l'utiliser
+
+- Pour un lien dans le texte courant, `cr-link`. Pour une action isolée (« Télécharger », « Se connecter »), `cr-button` avec `href`.
+- Dans une application Next.js, les liens internes qui ne doivent pas recharger la page gardent `Link` de Next.js ; `cr-link` recharge la page.
+- Sans `href`, le texte reste du texte : pas de lien, hors de la tabulation.
+- Un lien sans texte (une icône seule) demande `label`, son nom accessible ; sans l'un ni l'autre, un avertissement s'affiche en console.
+
+## Accessibilité
+
+- Un vrai élément `a` : Entrée, Ctrl+clic et le menu contextuel marchent comme pour tout lien.
+- Le contour du focus suit chaque ligne d'un lien coupé.
+- Le nouvel onglet est dit dans le nom du lien, dans la langue de la page.
+- Couleurs : `--cr-link-color` et `--cr-link-hover-color`.
+
+## API
+
+<ApiReference tag="cr-link" />

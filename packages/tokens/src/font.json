@@ -7,7 +7,13 @@
       "s": { "$value": "12px", "$type": "dimension" },
       "m": { "$value": "14px", "$type": "dimension" },
       "l": { "$value": "16px", "$type": "dimension" },
-      "xl": { "$value": "20px", "$type": "dimension" }
+      "xl": { "$value": "20px", "$type": "dimension" },
+      "heading-1": { "$value": "32px", "$type": "dimension" },
+      "heading-2": { "$value": "24px", "$type": "dimension" },
+      "heading-3": { "$value": "{font.size.xl}", "$type": "dimension" },
+      "heading-4": { "$value": "18px", "$type": "dimension" },
+      "heading-5": { "$value": "{font.size.l}", "$type": "dimension" },
+      "heading-6": { "$value": "{font.size.m}", "$type": "dimension" }
     },
     "weight": {
       "medium": { "$value": "500", "$type": "fontWeight" },

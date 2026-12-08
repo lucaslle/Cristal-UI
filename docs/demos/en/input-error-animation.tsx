@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CrBox, CrButton, CrInput, CrSegmented } from '@cristal-ui/react';
+import { CrBox, CrButton, CrHeading, CrInput, CrSegmented, CrText } from '@cristal-ui/react';
 
 const animations = [
   ['zigzag', 'Zigzag'],
@@ -33,16 +33,16 @@ export default function InputErrorAnimation() {
         }}
       >
         <div>
-          <h3 style={{ margin: 0 }}>Create your account</h3>
-          <p style={{ margin: '4px 0 0', color: 'var(--cr-color-text-muted)' }}>We will send you a sign-in link.</p>
+          <CrHeading level={3}>Create your account</CrHeading>
+          <CrText muted>We will send you a sign-in link.</CrText>
         </div>
         <CrInput label="Email" name="email" type="email" autocomplete="email" required errorAnimation={animations[animation][0]} onCrInput={() => setSent('')} />
         <CrButton type="submit" fullWidth>
           Continue
         </CrButton>
-        <p role="status" style={{ margin: 0 }}>
+        <CrText role="status">
           {sent && `Link sent to ${sent}.`}
-        </p>
+        </CrText>
       </form>
     </CrBox>
   );

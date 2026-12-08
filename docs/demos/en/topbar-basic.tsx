@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CrAvatar, CrBox, CrIconBell, CrIconButton, CrMenu, CrThemeToggle, CrTopbar } from '@cristal-ui/react';
+import { CrAvatar, CrBox, CrIconBell, CrIconButton, CrMenu, CrText, CrThemeToggle, CrTopbar } from '@cristal-ui/react';
 
 export default function TopbarBasic() {
   const [chosen, setChosen] = useState('');
@@ -21,9 +21,9 @@ export default function TopbarBasic() {
           <option value="deconnexion">Sign out</option>
         </CrMenu>
       </CrTopbar>
-      <p>
+      <CrText>
         Chosen action: {chosen || 'none'}
-      </p>
+      </CrText>
     </CrBox>
   );
 }

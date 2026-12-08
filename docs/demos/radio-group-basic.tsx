@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CrBox, CrRadioGroup } from '@cristal-ui/react';
+import { CrBox, CrRadioGroup, CrText } from '@cristal-ui/react';
 
 export default function RadioGroupBasic() {
   const [delivery, setDelivery] = useState('standard');
@@ -16,7 +16,7 @@ export default function RadioGroupBasic() {
         </option>
         <option value="store">Retrait en magasin</option>
       </CrRadioGroup>
-      <p>Livraison choisie : {delivery}</p>
+      <CrText>Livraison choisie : {delivery}</CrText>
     </CrBox>
   );
 }

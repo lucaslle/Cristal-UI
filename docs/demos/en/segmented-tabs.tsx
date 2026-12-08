@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CrBox, CrSegmented, CrTabPanel } from '@cristal-ui/react';
+import { CrBox, CrSegmented, CrTabPanel, CrText } from '@cristal-ui/react';
 
 const variants = ['underline', 'thumb'] as const;
 
@@ -13,13 +13,13 @@ export default function SegmentedTabs() {
       {variants.map((variant) => (
         <CrSegmented key={variant} label={`Product sheet, ${variant} style`} variant={variant} fit value={tab} onCrChange={(event) => setTab(event.detail)}>
           <CrTabPanel label="Description" value="description">
-            <p>Solid oak desk lamp, washed linen shade.</p>
+            <CrText>Solid oak desk lamp, washed linen shade.</CrText>
           </CrTabPanel>
           <CrTabPanel label="Specifications" value="specs">
-            <p>Height 45 cm, E27 bulb included, 2 m fabric cable.</p>
+            <CrText>Height 45 cm, E27 bulb included, 2 m fabric cable.</CrText>
           </CrTabPanel>
           <CrTabPanel label="Reviews (128)" value="reviews">
-            <p>4.6 out of 5: “Lovely warm light, assembled in two minutes.”</p>
+            <CrText>4.6 out of 5: “Lovely warm light, assembled in two minutes.”</CrText>
           </CrTabPanel>
         </CrSegmented>
       ))}

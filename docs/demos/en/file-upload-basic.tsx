@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CrBox, CrFileUpload } from '@cristal-ui/react';
+import { CrBox, CrFileUpload, CrText } from '@cristal-ui/react';
 
 export default function FileUploadBasic() {
   const [count, setCount] = useState(0);
@@ -17,7 +17,7 @@ export default function FileUploadBasic() {
         onCrChange={(event) => setCount(event.detail.length)}
       />
       <CrFileUpload label="Profile picture (locked)" disabled />
-      <p>{count === 1 ? '1 file chosen' : `${count} files chosen`}</p>
+      <CrText>{count === 1 ? '1 file chosen' : `${count} files chosen`}</CrText>
     </CrBox>
   );
 }

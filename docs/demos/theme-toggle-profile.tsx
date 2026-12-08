@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useSyncExternalStore } from 'react';
-import { CrAvatar, CrBox, CrSegmented, CrSwitch, CrThemeToggle } from '@cristal-ui/react';
+import { CrAvatar, CrBox, CrSegmented, CrSwitch, CrText, CrThemeToggle } from '@cristal-ui/react';
 
 const transitions = [
   ['circle', 'Cercle'],
@@ -40,12 +40,14 @@ export default function ThemeToggleProfile() {
             <CrAvatar name="Léa Simon" size="l" />
             <div>
               <strong>Léa Simon</strong>
-              <p style={{ margin: 0, color: 'var(--cr-color-text-muted)' }}>@lea.simon</p>
+              <CrText muted>@lea.simon</CrText>
             </div>
           </CrBox>
-          <p style={{ display: 'flex', justifyContent: 'space-between', margin: 0 }}>
-            Apparence <span style={{ color: 'var(--cr-color-text-muted)' }}>{theme === 'dark' ? 'Sombre' : 'Clair'} ›</span>
-          </p>
+          <CrText style={{ margin: 0 }}>
+            <span style={{ display: 'flex', justifyContent: 'space-between' }}>
+              Apparence <span style={{ color: 'var(--cr-color-text-muted)' }}>{theme === 'dark' ? 'Sombre' : 'Clair'} ›</span>
+            </span>
+          </CrText>
           <CrSwitch label="Notifications" checked />
         </CrBox>
       </section>

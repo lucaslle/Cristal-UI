@@ -17,6 +17,7 @@ import { ErrorAnimation } from "./utils/field";
 import { CardValue } from "./components/cr-card-input/cr-card-input";
 import { ChartSeries, ChartType } from "./utils/chart-scale";
 import { DateRangeValue } from "./utils/date-range";
+import { DividerOrientation } from "./components/cr-divider/cr-divider";
 import { GridLayoutItem } from "./utils/grid-keys";
 import { IconButtonVariant, TooltipPlacement } from "./components/cr-icon-button/cr-icon-button";
 import { ButtonSize as ButtonSize1, ButtonType as ButtonType1 } from "./components/cr-button/cr-button";
@@ -27,6 +28,7 @@ import { QuantityAnimation } from "./utils/quantity";
 import { StepperVariant } from "./utils/stepper";
 import { TableColumn, TableDensity, TableLayout, TableVariant } from "./utils/table-layout";
 import { TableSort } from "./utils/table-sort";
+import { TextSize } from "./components/cr-text/cr-text";
 import { Theme, ThemeToggleVariant } from "./components/cr-theme-toggle/cr-theme-toggle";
 import { ThemeTransition } from "./utils/theme-transitions";
 import { ThemeToggleIcon } from "./utils/theme-toggle-views";
@@ -44,6 +46,7 @@ export { ErrorAnimation } from "./utils/field";
 export { CardValue } from "./components/cr-card-input/cr-card-input";
 export { ChartSeries, ChartType } from "./utils/chart-scale";
 export { DateRangeValue } from "./utils/date-range";
+export { DividerOrientation } from "./components/cr-divider/cr-divider";
 export { GridLayoutItem } from "./utils/grid-keys";
 export { IconButtonVariant, TooltipPlacement } from "./components/cr-icon-button/cr-icon-button";
 export { ButtonSize as ButtonSize1, ButtonType as ButtonType1 } from "./components/cr-button/cr-button";
@@ -54,6 +57,7 @@ export { QuantityAnimation } from "./utils/quantity";
 export { StepperVariant } from "./utils/stepper";
 export { TableColumn, TableDensity, TableLayout, TableVariant } from "./utils/table-layout";
 export { TableSort } from "./utils/table-sort";
+export { TextSize } from "./components/cr-text/cr-text";
 export { Theme, ThemeToggleVariant } from "./components/cr-theme-toggle/cr-theme-toggle";
 export { ThemeTransition } from "./utils/theme-transitions";
 export { ThemeToggleIcon } from "./utils/theme-toggle-views";
@@ -520,6 +524,31 @@ export namespace Components {
         "label"?: string;
     }
     /**
+     * Bloc repliable seul (« Options avancées », « Détail de la commande »), avec l'aspect, l'animation et les noms
+     * de la section d'accordéon. Pour plusieurs sections liées, préférer cr-accordion.
+     */
+    interface CrCollapsible {
+        /**
+          * Désactive le bloc.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Niveau de titre de l'en-tête, de 1 à 6.
+          * @default 3
+         */
+        "headingLevel": number;
+        /**
+          * Titre du bloc.
+         */
+        "label": string;
+        /**
+          * Bloc ouvert.
+          * @default false
+         */
+        "open": boolean;
+    }
+    /**
      * Palette de commandes : une fenêtre modale avec un champ qui filtre une liste de commandes (motif combobox).
      * Les commandes sont des éléments option enfants ; data-group les range sous un titre de groupe.
      * Ctrl+K (⌘K sur Mac) l'ouvre de n'importe où dans la page. Haut et Bas parcourent les commandes, Entrée choisit, Échap ferme.
@@ -723,6 +752,18 @@ export namespace Components {
           * @default false
          */
         "open": boolean;
+    }
+    /**
+     * Séparateur entre deux zones, horizontal ou vertical, annoncé comme tel et jamais focalisable.
+     * @prop --cr-divider-color - Couleur du trait (--cr-color-border).
+     * @prop --cr-divider-spacing - Marge de part et d'autre du trait (--cr-spacing-lg en horizontal, --cr-spacing-sm en vertical).
+     */
+    interface CrDivider {
+        /**
+          * Sens du trait : horizontal entre deux blocs, vertical entre deux éléments d'une ligne.
+          * @default 'horizontal'
+         */
+        "orientation": DividerOrientation;
     }
     /**
      * Panneau latéral, basé sur l'élément dialog natif. En variante floating, il se détache des bords de l'écran ;
@@ -1039,6 +1080,20 @@ export namespace Components {
         "storageKey"?: string;
     }
     /**
+     * Titre de niveau level (h1 à h6), dont la taille visible se règle à part avec size.
+     */
+    interface CrHeading {
+        /**
+          * Niveau du titre, de 1 à 6 ; toute autre valeur vaut 2.
+          * @default 2
+         */
+        "level": number;
+        /**
+          * Taille visible, de 1 (la plus grande) à 6 ; sans valeur, celle du niveau.
+         */
+        "size"?: number;
+    }
+    /**
      * Carte au survol : aperçu d'un lien (profil, page, produit) qui s'ouvre quand le pointeur s'y attarde ou que le focus clavier y arrive.
      * On peut la survoler sans qu'elle se ferme ; Échap la ferme. C'est un aperçu : tout ce qu'elle montre doit aussi se trouver derrière le lien.
      */
@@ -1214,6 +1269,33 @@ export namespace Components {
           * Raccourci, touches séparées par + : « Mod+K », « Shift+Alt+P ». Mod, Ctrl, Alt et Shift s'adaptent au système.
          */
         "keys"?: string;
+    }
+    /**
+     * Lien de texte, souligné, à la police et à la taille du texte autour.
+     * Un nouvel onglet (external ou target="_blank") est signalé par une icône collée au dernier mot
+     * et par « (s'ouvre dans un nouvel onglet) » dans le nom du lien.
+     * Préférer cr-button avec href pour une action isolée, et Link de Next.js pour un lien interne sans rechargement.
+     * @prop --cr-link-color - Couleur du lien (--cr-color-primary-text).
+     * @prop --cr-link-hover-color - Couleur au survol (--cr-color-text).
+     */
+    interface CrLink {
+        /**
+          * Ouvre le lien dans un nouvel onglet (target="_blank"), signalé à l'œil et au lecteur d'écran.
+          * @default false
+         */
+        "external": boolean;
+        /**
+          * Adresse du lien. Sans href, le texte reste du texte : ni lien, ni focalisable.
+         */
+        "href"?: string;
+        /**
+          * Nom accessible quand le lien n'a pas de texte.
+         */
+        "label"?: string;
+        /**
+          * Cible du lien ; _blank l'ouvre dans un nouvel onglet, signalé comme avec external.
+         */
+        "target"?: string;
     }
     /**
      * Indicateur de chargement de durée inconnue. Sa taille suit la taille du texte (font-size).
@@ -2205,6 +2287,21 @@ export namespace Components {
         "values": string[];
     }
     /**
+     * Paragraphe à la police, la taille et l'interlignage du thème.
+     */
+    interface CrText {
+        /**
+          * Ton secondaire, plus discret (--cr-color-text-muted).
+          * @default false
+         */
+        "muted": boolean;
+        /**
+          * Taille du texte : s (12 px), m (14 px) ou l (16 px).
+          * @default 'm'
+         */
+        "size": TextSize;
+    }
+    /**
      * Zone de texte sur plusieurs lignes qui grandit d'une ligne à la fois, avec un léger rebond.
      */
     interface CrTextarea {
@@ -2441,6 +2538,10 @@ export interface CrCardInputCustomEvent<T> extends CustomEvent<T> {
 export interface CrCheckboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCrCheckboxElement;
+}
+export interface CrCollapsibleCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCrCollapsibleElement;
 }
 export interface CrCommandPaletteCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -2761,6 +2862,27 @@ declare global {
         prototype: HTMLCrCodeBlockElement;
         new (): HTMLCrCodeBlockElement;
     };
+    interface HTMLCrCollapsibleElementEventMap {
+        "crToggle": boolean;
+    }
+    /**
+     * Bloc repliable seul (« Options avancées », « Détail de la commande »), avec l'aspect, l'animation et les noms
+     * de la section d'accordéon. Pour plusieurs sections liées, préférer cr-accordion.
+     */
+    interface HTMLCrCollapsibleElement extends Components.CrCollapsible, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCrCollapsibleElementEventMap>(type: K, listener: (this: HTMLCrCollapsibleElement, ev: CrCollapsibleCustomEvent<HTMLCrCollapsibleElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCrCollapsibleElementEventMap>(type: K, listener: (this: HTMLCrCollapsibleElement, ev: CrCollapsibleCustomEvent<HTMLCrCollapsibleElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCrCollapsibleElement: {
+        prototype: HTMLCrCollapsibleElement;
+        new (): HTMLCrCollapsibleElement;
+    };
     interface HTMLCrCommandPaletteElementEventMap {
         "crSelect": string;
         "crClose": void;
@@ -2871,6 +2993,17 @@ declare global {
     var HTMLCrDialogElement: {
         prototype: HTMLCrDialogElement;
         new (): HTMLCrDialogElement;
+    };
+    /**
+     * Séparateur entre deux zones, horizontal ou vertical, annoncé comme tel et jamais focalisable.
+     * @prop --cr-divider-color - Couleur du trait (--cr-color-border).
+     * @prop --cr-divider-spacing - Marge de part et d'autre du trait (--cr-spacing-lg en horizontal, --cr-spacing-sm en vertical).
+     */
+    interface HTMLCrDividerElement extends Components.CrDivider, HTMLStencilElement {
+    }
+    var HTMLCrDividerElement: {
+        prototype: HTMLCrDividerElement;
+        new (): HTMLCrDividerElement;
     };
     interface HTMLCrDrawerElementEventMap {
         "crClose": void;
@@ -3004,6 +3137,15 @@ declare global {
         new (): HTMLCrGridLayoutElement;
     };
     /**
+     * Titre de niveau level (h1 à h6), dont la taille visible se règle à part avec size.
+     */
+    interface HTMLCrHeadingElement extends Components.CrHeading, HTMLStencilElement {
+    }
+    var HTMLCrHeadingElement: {
+        prototype: HTMLCrHeadingElement;
+        new (): HTMLCrHeadingElement;
+    };
+    /**
      * Carte au survol : aperçu d'un lien (profil, page, produit) qui s'ouvre quand le pointeur s'y attarde ou que le focus clavier y arrive.
      * On peut la survoler sans qu'elle se ferme ; Échap la ferme. C'est un aperçu : tout ce qu'elle montre doit aussi se trouver derrière le lien.
      */
@@ -3073,6 +3215,20 @@ declare global {
     var HTMLCrKbdElement: {
         prototype: HTMLCrKbdElement;
         new (): HTMLCrKbdElement;
+    };
+    /**
+     * Lien de texte, souligné, à la police et à la taille du texte autour.
+     * Un nouvel onglet (external ou target="_blank") est signalé par une icône collée au dernier mot
+     * et par « (s'ouvre dans un nouvel onglet) » dans le nom du lien.
+     * Préférer cr-button avec href pour une action isolée, et Link de Next.js pour un lien interne sans rechargement.
+     * @prop --cr-link-color - Couleur du lien (--cr-color-primary-text).
+     * @prop --cr-link-hover-color - Couleur au survol (--cr-color-text).
+     */
+    interface HTMLCrLinkElement extends Components.CrLink, HTMLStencilElement {
+    }
+    var HTMLCrLinkElement: {
+        prototype: HTMLCrLinkElement;
+        new (): HTMLCrLinkElement;
     };
     /**
      * Indicateur de chargement de durée inconnue. Sa taille suit la taille du texte (font-size).
@@ -3530,6 +3686,15 @@ declare global {
         prototype: HTMLCrTagInputElement;
         new (): HTMLCrTagInputElement;
     };
+    /**
+     * Paragraphe à la police, la taille et l'interlignage du thème.
+     */
+    interface HTMLCrTextElement extends Components.CrText, HTMLStencilElement {
+    }
+    var HTMLCrTextElement: {
+        prototype: HTMLCrTextElement;
+        new (): HTMLCrTextElement;
+    };
     interface HTMLCrTextareaElementEventMap {
         "crInput": string;
         "crChange": string;
@@ -3657,11 +3822,13 @@ declare global {
         "cr-chart": HTMLCrChartElement;
         "cr-checkbox": HTMLCrCheckboxElement;
         "cr-code-block": HTMLCrCodeBlockElement;
+        "cr-collapsible": HTMLCrCollapsibleElement;
         "cr-command-palette": HTMLCrCommandPaletteElement;
         "cr-confirm": HTMLCrConfirmElement;
         "cr-date-picker": HTMLCrDatePickerElement;
         "cr-date-range": HTMLCrDateRangeElement;
         "cr-dialog": HTMLCrDialogElement;
+        "cr-divider": HTMLCrDividerElement;
         "cr-drawer": HTMLCrDrawerElement;
         "cr-empty-state": HTMLCrEmptyStateElement;
         "cr-error-summary": HTMLCrErrorSummaryElement;
@@ -3670,11 +3837,13 @@ declare global {
         "cr-file-upload": HTMLCrFileUploadElement;
         "cr-grid-item": HTMLCrGridItemElement;
         "cr-grid-layout": HTMLCrGridLayoutElement;
+        "cr-heading": HTMLCrHeadingElement;
         "cr-hover-card": HTMLCrHoverCardElement;
         "cr-icon-button": HTMLCrIconButtonElement;
         "cr-image": HTMLCrImageElement;
         "cr-input": HTMLCrInputElement;
         "cr-kbd": HTMLCrKbdElement;
+        "cr-link": HTMLCrLinkElement;
         "cr-loader": HTMLCrLoaderElement;
         "cr-menu": HTMLCrMenuElement;
         "cr-number": HTMLCrNumberElement;
@@ -3701,6 +3870,7 @@ declare global {
         "cr-tab-panel": HTMLCrTabPanelElement;
         "cr-table": HTMLCrTableElement;
         "cr-tag-input": HTMLCrTagInputElement;
+        "cr-text": HTMLCrTextElement;
         "cr-textarea": HTMLCrTextareaElement;
         "cr-theme-toggle": HTMLCrThemeToggleElement;
         "cr-time-picker": HTMLCrTimePickerElement;
@@ -4213,6 +4383,35 @@ declare namespace LocalJSX {
         "label"?: string;
     }
     /**
+     * Bloc repliable seul (« Options avancées », « Détail de la commande »), avec l'aspect, l'animation et les noms
+     * de la section d'accordéon. Pour plusieurs sections liées, préférer cr-accordion.
+     */
+    interface CrCollapsible {
+        /**
+          * Désactive le bloc.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Niveau de titre de l'en-tête, de 1 à 6.
+          * @default 3
+         */
+        "headingLevel"?: number;
+        /**
+          * Titre du bloc.
+         */
+        "label": string;
+        /**
+          * Émis quand le bloc s'ouvre ou se ferme ; detail : true si ouvert.
+         */
+        "onCrToggle"?: (event: CrCollapsibleCustomEvent<boolean>) => void;
+        /**
+          * Bloc ouvert.
+          * @default false
+         */
+        "open"?: boolean;
+    }
+    /**
      * Palette de commandes : une fenêtre modale avec un champ qui filtre une liste de commandes (motif combobox).
      * Les commandes sont des éléments option enfants ; data-group les range sous un titre de groupe.
      * Ctrl+K (⌘K sur Mac) l'ouvre de n'importe où dans la page. Haut et Bas parcourent les commandes, Entrée choisit, Échap ferme.
@@ -4456,6 +4655,18 @@ declare namespace LocalJSX {
           * @default false
          */
         "open"?: boolean;
+    }
+    /**
+     * Séparateur entre deux zones, horizontal ou vertical, annoncé comme tel et jamais focalisable.
+     * @prop --cr-divider-color - Couleur du trait (--cr-color-border).
+     * @prop --cr-divider-spacing - Marge de part et d'autre du trait (--cr-spacing-lg en horizontal, --cr-spacing-sm en vertical).
+     */
+    interface CrDivider {
+        /**
+          * Sens du trait : horizontal entre deux blocs, vertical entre deux éléments d'une ligne.
+          * @default 'horizontal'
+         */
+        "orientation"?: DividerOrientation;
     }
     /**
      * Panneau latéral, basé sur l'élément dialog natif. En variante floating, il se détache des bords de l'écran ;
@@ -4792,6 +5003,20 @@ declare namespace LocalJSX {
         "storageKey"?: string;
     }
     /**
+     * Titre de niveau level (h1 à h6), dont la taille visible se règle à part avec size.
+     */
+    interface CrHeading {
+        /**
+          * Niveau du titre, de 1 à 6 ; toute autre valeur vaut 2.
+          * @default 2
+         */
+        "level"?: number;
+        /**
+          * Taille visible, de 1 (la plus grande) à 6 ; sans valeur, celle du niveau.
+         */
+        "size"?: number;
+    }
+    /**
      * Carte au survol : aperçu d'un lien (profil, page, produit) qui s'ouvre quand le pointeur s'y attarde ou que le focus clavier y arrive.
      * On peut la survoler sans qu'elle se ferme ; Échap la ferme. C'est un aperçu : tout ce qu'elle montre doit aussi se trouver derrière le lien.
      */
@@ -4991,6 +5216,33 @@ declare namespace LocalJSX {
           * Raccourci, touches séparées par + : « Mod+K », « Shift+Alt+P ». Mod, Ctrl, Alt et Shift s'adaptent au système.
          */
         "keys"?: string;
+    }
+    /**
+     * Lien de texte, souligné, à la police et à la taille du texte autour.
+     * Un nouvel onglet (external ou target="_blank") est signalé par une icône collée au dernier mot
+     * et par « (s'ouvre dans un nouvel onglet) » dans le nom du lien.
+     * Préférer cr-button avec href pour une action isolée, et Link de Next.js pour un lien interne sans rechargement.
+     * @prop --cr-link-color - Couleur du lien (--cr-color-primary-text).
+     * @prop --cr-link-hover-color - Couleur au survol (--cr-color-text).
+     */
+    interface CrLink {
+        /**
+          * Ouvre le lien dans un nouvel onglet (target="_blank"), signalé à l'œil et au lecteur d'écran.
+          * @default false
+         */
+        "external"?: boolean;
+        /**
+          * Adresse du lien. Sans href, le texte reste du texte : ni lien, ni focalisable.
+         */
+        "href"?: string;
+        /**
+          * Nom accessible quand le lien n'a pas de texte.
+         */
+        "label"?: string;
+        /**
+          * Cible du lien ; _blank l'ouvre dans un nouvel onglet, signalé comme avec external.
+         */
+        "target"?: string;
     }
     /**
      * Indicateur de chargement de durée inconnue. Sa taille suit la taille du texte (font-size).
@@ -6142,6 +6394,21 @@ declare namespace LocalJSX {
         "values"?: string[];
     }
     /**
+     * Paragraphe à la police, la taille et l'interlignage du thème.
+     */
+    interface CrText {
+        /**
+          * Ton secondaire, plus discret (--cr-color-text-muted).
+          * @default false
+         */
+        "muted"?: boolean;
+        /**
+          * Taille du texte : s (12 px), m (14 px) ou l (16 px).
+          * @default 'm'
+         */
+        "size"?: TextSize;
+    }
+    /**
      * Zone de texte sur plusieurs lignes qui grandit d'une ligne à la fois, avec un léger rebond.
      */
     interface CrTextarea {
@@ -6492,6 +6759,12 @@ declare namespace LocalJSX {
         "code": string;
         "label": string;
     }
+    interface CrCollapsibleAttributes {
+        "label": string;
+        "open": boolean;
+        "disabled": boolean;
+        "headingLevel": number;
+    }
     interface CrCommandPaletteAttributes {
         "open": boolean;
         "label": string;
@@ -6540,6 +6813,9 @@ declare namespace LocalJSX {
         "alert": boolean;
         "description": string;
         "closeOnBackdrop": boolean;
+    }
+    interface CrDividerAttributes {
+        "orientation": DividerOrientation;
     }
     interface CrDrawerAttributes {
         "open": boolean;
@@ -6610,6 +6886,10 @@ declare namespace LocalJSX {
         "stackBelow": number;
         "storageKey": string;
     }
+    interface CrHeadingAttributes {
+        "level": number;
+        "size": number;
+    }
     interface CrHoverCardAttributes {
         "openDelay": number;
     }
@@ -6651,6 +6931,12 @@ declare namespace LocalJSX {
     }
     interface CrKbdAttributes {
         "keys": string;
+    }
+    interface CrLinkAttributes {
+        "href": string;
+        "target": string;
+        "external": boolean;
+        "label": string;
     }
     interface CrLoaderAttributes {
         "variant": 'spinner' | 'bounce' | 'search';
@@ -6873,6 +7159,10 @@ declare namespace LocalJSX {
         "label": string;
         "placeholder": string;
     }
+    interface CrTextAttributes {
+        "size": TextSize;
+        "muted": boolean;
+    }
     interface CrTextareaAttributes {
         "name": string;
         "hint": string;
@@ -6939,11 +7229,13 @@ declare namespace LocalJSX {
         "cr-chart": Omit<CrChart, keyof CrChartAttributes> & { [K in keyof CrChart & keyof CrChartAttributes]?: CrChart[K] } & { [K in keyof CrChart & keyof CrChartAttributes as `attr:${K}`]?: CrChartAttributes[K] } & { [K in keyof CrChart & keyof CrChartAttributes as `prop:${K}`]?: CrChart[K] } & OneOf<"label", CrChart["label"], CrChartAttributes["label"]>;
         "cr-checkbox": Omit<CrCheckbox, keyof CrCheckboxAttributes> & { [K in keyof CrCheckbox & keyof CrCheckboxAttributes]?: CrCheckbox[K] } & { [K in keyof CrCheckbox & keyof CrCheckboxAttributes as `attr:${K}`]?: CrCheckboxAttributes[K] } & { [K in keyof CrCheckbox & keyof CrCheckboxAttributes as `prop:${K}`]?: CrCheckbox[K] } & OneOf<"label", CrCheckbox["label"], CrCheckboxAttributes["label"]>;
         "cr-code-block": Omit<CrCodeBlock, keyof CrCodeBlockAttributes> & { [K in keyof CrCodeBlock & keyof CrCodeBlockAttributes]?: CrCodeBlock[K] } & { [K in keyof CrCodeBlock & keyof CrCodeBlockAttributes as `attr:${K}`]?: CrCodeBlockAttributes[K] } & { [K in keyof CrCodeBlock & keyof CrCodeBlockAttributes as `prop:${K}`]?: CrCodeBlock[K] } & OneOf<"code", CrCodeBlock["code"], CrCodeBlockAttributes["code"]>;
+        "cr-collapsible": Omit<CrCollapsible, keyof CrCollapsibleAttributes> & { [K in keyof CrCollapsible & keyof CrCollapsibleAttributes]?: CrCollapsible[K] } & { [K in keyof CrCollapsible & keyof CrCollapsibleAttributes as `attr:${K}`]?: CrCollapsibleAttributes[K] } & { [K in keyof CrCollapsible & keyof CrCollapsibleAttributes as `prop:${K}`]?: CrCollapsible[K] } & OneOf<"label", CrCollapsible["label"], CrCollapsibleAttributes["label"]>;
         "cr-command-palette": Omit<CrCommandPalette, keyof CrCommandPaletteAttributes> & { [K in keyof CrCommandPalette & keyof CrCommandPaletteAttributes]?: CrCommandPalette[K] } & { [K in keyof CrCommandPalette & keyof CrCommandPaletteAttributes as `attr:${K}`]?: CrCommandPaletteAttributes[K] } & { [K in keyof CrCommandPalette & keyof CrCommandPaletteAttributes as `prop:${K}`]?: CrCommandPalette[K] } & OneOf<"label", CrCommandPalette["label"], CrCommandPaletteAttributes["label"]>;
         "cr-confirm": Omit<CrConfirm, keyof CrConfirmAttributes> & { [K in keyof CrConfirm & keyof CrConfirmAttributes]?: CrConfirm[K] } & { [K in keyof CrConfirm & keyof CrConfirmAttributes as `attr:${K}`]?: CrConfirmAttributes[K] } & { [K in keyof CrConfirm & keyof CrConfirmAttributes as `prop:${K}`]?: CrConfirm[K] } & OneOf<"question", CrConfirm["question"], CrConfirmAttributes["question"]>;
         "cr-date-picker": Omit<CrDatePicker, keyof CrDatePickerAttributes> & { [K in keyof CrDatePicker & keyof CrDatePickerAttributes]?: CrDatePicker[K] } & { [K in keyof CrDatePicker & keyof CrDatePickerAttributes as `attr:${K}`]?: CrDatePickerAttributes[K] } & { [K in keyof CrDatePicker & keyof CrDatePickerAttributes as `prop:${K}`]?: CrDatePicker[K] } & OneOf<"label", CrDatePicker["label"], CrDatePickerAttributes["label"]>;
         "cr-date-range": Omit<CrDateRange, keyof CrDateRangeAttributes> & { [K in keyof CrDateRange & keyof CrDateRangeAttributes]?: CrDateRange[K] } & { [K in keyof CrDateRange & keyof CrDateRangeAttributes as `attr:${K}`]?: CrDateRangeAttributes[K] } & { [K in keyof CrDateRange & keyof CrDateRangeAttributes as `prop:${K}`]?: CrDateRange[K] } & OneOf<"label", CrDateRange["label"], CrDateRangeAttributes["label"]>;
         "cr-dialog": Omit<CrDialog, keyof CrDialogAttributes> & { [K in keyof CrDialog & keyof CrDialogAttributes]?: CrDialog[K] } & { [K in keyof CrDialog & keyof CrDialogAttributes as `attr:${K}`]?: CrDialogAttributes[K] } & { [K in keyof CrDialog & keyof CrDialogAttributes as `prop:${K}`]?: CrDialog[K] } & OneOf<"label", CrDialog["label"], CrDialogAttributes["label"]>;
+        "cr-divider": Omit<CrDivider, keyof CrDividerAttributes> & { [K in keyof CrDivider & keyof CrDividerAttributes]?: CrDivider[K] } & { [K in keyof CrDivider & keyof CrDividerAttributes as `attr:${K}`]?: CrDividerAttributes[K] } & { [K in keyof CrDivider & keyof CrDividerAttributes as `prop:${K}`]?: CrDivider[K] };
         "cr-drawer": Omit<CrDrawer, keyof CrDrawerAttributes> & { [K in keyof CrDrawer & keyof CrDrawerAttributes]?: CrDrawer[K] } & { [K in keyof CrDrawer & keyof CrDrawerAttributes as `attr:${K}`]?: CrDrawerAttributes[K] } & { [K in keyof CrDrawer & keyof CrDrawerAttributes as `prop:${K}`]?: CrDrawer[K] } & OneOf<"label", CrDrawer["label"], CrDrawerAttributes["label"]>;
         "cr-empty-state": Omit<CrEmptyState, keyof CrEmptyStateAttributes> & { [K in keyof CrEmptyState & keyof CrEmptyStateAttributes]?: CrEmptyState[K] } & { [K in keyof CrEmptyState & keyof CrEmptyStateAttributes as `attr:${K}`]?: CrEmptyStateAttributes[K] } & { [K in keyof CrEmptyState & keyof CrEmptyStateAttributes as `prop:${K}`]?: CrEmptyState[K] } & OneOf<"heading", CrEmptyState["heading"], CrEmptyStateAttributes["heading"]>;
         "cr-error-summary": CrErrorSummary;
@@ -6952,11 +7244,13 @@ declare namespace LocalJSX {
         "cr-file-upload": Omit<CrFileUpload, keyof CrFileUploadAttributes> & { [K in keyof CrFileUpload & keyof CrFileUploadAttributes]?: CrFileUpload[K] } & { [K in keyof CrFileUpload & keyof CrFileUploadAttributes as `attr:${K}`]?: CrFileUploadAttributes[K] } & { [K in keyof CrFileUpload & keyof CrFileUploadAttributes as `prop:${K}`]?: CrFileUpload[K] } & OneOf<"label", CrFileUpload["label"], CrFileUploadAttributes["label"]>;
         "cr-grid-item": Omit<CrGridItem, keyof CrGridItemAttributes> & { [K in keyof CrGridItem & keyof CrGridItemAttributes]?: CrGridItem[K] } & { [K in keyof CrGridItem & keyof CrGridItemAttributes as `attr:${K}`]?: CrGridItemAttributes[K] } & { [K in keyof CrGridItem & keyof CrGridItemAttributes as `prop:${K}`]?: CrGridItem[K] } & OneOf<"label", CrGridItem["label"], CrGridItemAttributes["label"]>;
         "cr-grid-layout": Omit<CrGridLayout, keyof CrGridLayoutAttributes> & { [K in keyof CrGridLayout & keyof CrGridLayoutAttributes]?: CrGridLayout[K] } & { [K in keyof CrGridLayout & keyof CrGridLayoutAttributes as `attr:${K}`]?: CrGridLayoutAttributes[K] } & { [K in keyof CrGridLayout & keyof CrGridLayoutAttributes as `prop:${K}`]?: CrGridLayout[K] };
+        "cr-heading": Omit<CrHeading, keyof CrHeadingAttributes> & { [K in keyof CrHeading & keyof CrHeadingAttributes]?: CrHeading[K] } & { [K in keyof CrHeading & keyof CrHeadingAttributes as `attr:${K}`]?: CrHeadingAttributes[K] } & { [K in keyof CrHeading & keyof CrHeadingAttributes as `prop:${K}`]?: CrHeading[K] };
         "cr-hover-card": Omit<CrHoverCard, keyof CrHoverCardAttributes> & { [K in keyof CrHoverCard & keyof CrHoverCardAttributes]?: CrHoverCard[K] } & { [K in keyof CrHoverCard & keyof CrHoverCardAttributes as `attr:${K}`]?: CrHoverCardAttributes[K] } & { [K in keyof CrHoverCard & keyof CrHoverCardAttributes as `prop:${K}`]?: CrHoverCard[K] };
         "cr-icon-button": Omit<CrIconButton, keyof CrIconButtonAttributes> & { [K in keyof CrIconButton & keyof CrIconButtonAttributes]?: CrIconButton[K] } & { [K in keyof CrIconButton & keyof CrIconButtonAttributes as `attr:${K}`]?: CrIconButtonAttributes[K] } & { [K in keyof CrIconButton & keyof CrIconButtonAttributes as `prop:${K}`]?: CrIconButton[K] } & OneOf<"label", CrIconButton["label"], CrIconButtonAttributes["label"]>;
         "cr-image": Omit<CrImage, keyof CrImageAttributes> & { [K in keyof CrImage & keyof CrImageAttributes]?: CrImage[K] } & { [K in keyof CrImage & keyof CrImageAttributes as `attr:${K}`]?: CrImageAttributes[K] } & { [K in keyof CrImage & keyof CrImageAttributes as `prop:${K}`]?: CrImage[K] } & OneOf<"src", CrImage["src"], CrImageAttributes["src"]> & OneOf<"alt", CrImage["alt"], CrImageAttributes["alt"]>;
         "cr-input": Omit<CrInput, keyof CrInputAttributes> & { [K in keyof CrInput & keyof CrInputAttributes]?: CrInput[K] } & { [K in keyof CrInput & keyof CrInputAttributes as `attr:${K}`]?: CrInputAttributes[K] } & { [K in keyof CrInput & keyof CrInputAttributes as `prop:${K}`]?: CrInput[K] } & OneOf<"label", CrInput["label"], CrInputAttributes["label"]>;
         "cr-kbd": Omit<CrKbd, keyof CrKbdAttributes> & { [K in keyof CrKbd & keyof CrKbdAttributes]?: CrKbd[K] } & { [K in keyof CrKbd & keyof CrKbdAttributes as `attr:${K}`]?: CrKbdAttributes[K] } & { [K in keyof CrKbd & keyof CrKbdAttributes as `prop:${K}`]?: CrKbd[K] };
+        "cr-link": Omit<CrLink, keyof CrLinkAttributes> & { [K in keyof CrLink & keyof CrLinkAttributes]?: CrLink[K] } & { [K in keyof CrLink & keyof CrLinkAttributes as `attr:${K}`]?: CrLinkAttributes[K] } & { [K in keyof CrLink & keyof CrLinkAttributes as `prop:${K}`]?: CrLink[K] };
         "cr-loader": Omit<CrLoader, keyof CrLoaderAttributes> & { [K in keyof CrLoader & keyof CrLoaderAttributes]?: CrLoader[K] } & { [K in keyof CrLoader & keyof CrLoaderAttributes as `attr:${K}`]?: CrLoaderAttributes[K] } & { [K in keyof CrLoader & keyof CrLoaderAttributes as `prop:${K}`]?: CrLoader[K] };
         "cr-menu": Omit<CrMenu, keyof CrMenuAttributes> & { [K in keyof CrMenu & keyof CrMenuAttributes]?: CrMenu[K] } & { [K in keyof CrMenu & keyof CrMenuAttributes as `attr:${K}`]?: CrMenuAttributes[K] } & { [K in keyof CrMenu & keyof CrMenuAttributes as `prop:${K}`]?: CrMenu[K] } & OneOf<"label", CrMenu["label"], CrMenuAttributes["label"]>;
         "cr-number": Omit<CrNumber, keyof CrNumberAttributes> & { [K in keyof CrNumber & keyof CrNumberAttributes]?: CrNumber[K] } & { [K in keyof CrNumber & keyof CrNumberAttributes as `attr:${K}`]?: CrNumberAttributes[K] } & { [K in keyof CrNumber & keyof CrNumberAttributes as `prop:${K}`]?: CrNumber[K] };
@@ -6983,6 +7277,7 @@ declare namespace LocalJSX {
         "cr-tab-panel": Omit<CrTabPanel, keyof CrTabPanelAttributes> & { [K in keyof CrTabPanel & keyof CrTabPanelAttributes]?: CrTabPanel[K] } & { [K in keyof CrTabPanel & keyof CrTabPanelAttributes as `attr:${K}`]?: CrTabPanelAttributes[K] } & { [K in keyof CrTabPanel & keyof CrTabPanelAttributes as `prop:${K}`]?: CrTabPanel[K] } & OneOf<"label", CrTabPanel["label"], CrTabPanelAttributes["label"]>;
         "cr-table": Omit<CrTable, keyof CrTableAttributes> & { [K in keyof CrTable & keyof CrTableAttributes]?: CrTable[K] } & { [K in keyof CrTable & keyof CrTableAttributes as `attr:${K}`]?: CrTableAttributes[K] } & { [K in keyof CrTable & keyof CrTableAttributes as `prop:${K}`]?: CrTable[K] } & OneOf<"label", CrTable["label"], CrTableAttributes["label"]>;
         "cr-tag-input": Omit<CrTagInput, keyof CrTagInputAttributes> & { [K in keyof CrTagInput & keyof CrTagInputAttributes]?: CrTagInput[K] } & { [K in keyof CrTagInput & keyof CrTagInputAttributes as `attr:${K}`]?: CrTagInputAttributes[K] } & { [K in keyof CrTagInput & keyof CrTagInputAttributes as `prop:${K}`]?: CrTagInput[K] } & OneOf<"label", CrTagInput["label"], CrTagInputAttributes["label"]>;
+        "cr-text": Omit<CrText, keyof CrTextAttributes> & { [K in keyof CrText & keyof CrTextAttributes]?: CrText[K] } & { [K in keyof CrText & keyof CrTextAttributes as `attr:${K}`]?: CrTextAttributes[K] } & { [K in keyof CrText & keyof CrTextAttributes as `prop:${K}`]?: CrText[K] };
         "cr-textarea": Omit<CrTextarea, keyof CrTextareaAttributes> & { [K in keyof CrTextarea & keyof CrTextareaAttributes]?: CrTextarea[K] } & { [K in keyof CrTextarea & keyof CrTextareaAttributes as `attr:${K}`]?: CrTextareaAttributes[K] } & { [K in keyof CrTextarea & keyof CrTextareaAttributes as `prop:${K}`]?: CrTextarea[K] } & OneOf<"label", CrTextarea["label"], CrTextareaAttributes["label"]>;
         "cr-theme-toggle": Omit<CrThemeToggle, keyof CrThemeToggleAttributes> & { [K in keyof CrThemeToggle & keyof CrThemeToggleAttributes]?: CrThemeToggle[K] } & { [K in keyof CrThemeToggle & keyof CrThemeToggleAttributes as `attr:${K}`]?: CrThemeToggleAttributes[K] } & { [K in keyof CrThemeToggle & keyof CrThemeToggleAttributes as `prop:${K}`]?: CrThemeToggle[K] };
         "cr-time-picker": Omit<CrTimePicker, keyof CrTimePickerAttributes> & { [K in keyof CrTimePicker & keyof CrTimePickerAttributes]?: CrTimePicker[K] } & { [K in keyof CrTimePicker & keyof CrTimePickerAttributes as `attr:${K}`]?: CrTimePickerAttributes[K] } & { [K in keyof CrTimePicker & keyof CrTimePickerAttributes as `prop:${K}`]?: CrTimePicker[K] } & OneOf<"label", CrTimePicker["label"], CrTimePickerAttributes["label"]>;
@@ -7074,6 +7369,11 @@ declare module "@stencil/core" {
              */
             "cr-code-block": LocalJSX.IntrinsicElements["cr-code-block"] & JSXBase.HTMLAttributes<HTMLCrCodeBlockElement>;
             /**
+             * Bloc repliable seul (« Options avancées », « Détail de la commande »), avec l'aspect, l'animation et les noms
+             * de la section d'accordéon. Pour plusieurs sections liées, préférer cr-accordion.
+             */
+            "cr-collapsible": LocalJSX.IntrinsicElements["cr-collapsible"] & JSXBase.HTMLAttributes<HTMLCrCollapsibleElement>;
+            /**
              * Palette de commandes : une fenêtre modale avec un champ qui filtre une liste de commandes (motif combobox).
              * Les commandes sont des éléments option enfants ; data-group les range sous un titre de groupe.
              * Ctrl+K (⌘K sur Mac) l'ouvre de n'importe où dans la page. Haut et Bas parcourent les commandes, Entrée choisit, Échap ferme.
@@ -7101,6 +7401,12 @@ declare module "@stencil/core" {
              * Fenêtre modale, basée sur l'élément dialog natif.
              */
             "cr-dialog": LocalJSX.IntrinsicElements["cr-dialog"] & JSXBase.HTMLAttributes<HTMLCrDialogElement>;
+            /**
+             * Séparateur entre deux zones, horizontal ou vertical, annoncé comme tel et jamais focalisable.
+             * @prop --cr-divider-color - Couleur du trait (--cr-color-border).
+             * @prop --cr-divider-spacing - Marge de part et d'autre du trait (--cr-spacing-lg en horizontal, --cr-spacing-sm en vertical).
+             */
+            "cr-divider": LocalJSX.IntrinsicElements["cr-divider"] & JSXBase.HTMLAttributes<HTMLCrDividerElement>;
             /**
              * Panneau latéral, basé sur l'élément dialog natif. En variante floating, il se détache des bords de l'écran ;
              * avec movable, on le déplace en glissant son en-tête, ou au clavier avec les flèches sur sa poignée ;
@@ -7147,6 +7453,10 @@ declare module "@stencil/core" {
              */
             "cr-grid-layout": LocalJSX.IntrinsicElements["cr-grid-layout"] & JSXBase.HTMLAttributes<HTMLCrGridLayoutElement>;
             /**
+             * Titre de niveau level (h1 à h6), dont la taille visible se règle à part avec size.
+             */
+            "cr-heading": LocalJSX.IntrinsicElements["cr-heading"] & JSXBase.HTMLAttributes<HTMLCrHeadingElement>;
+            /**
              * Carte au survol : aperçu d'un lien (profil, page, produit) qui s'ouvre quand le pointeur s'y attarde ou que le focus clavier y arrive.
              * On peut la survoler sans qu'elle se ferme ; Échap la ferme. C'est un aperçu : tout ce qu'elle montre doit aussi se trouver derrière le lien.
              */
@@ -7169,6 +7479,15 @@ declare module "@stencil/core" {
              * Avec keys, Mod devient ⌘ sur Mac et Ctrl ailleurs ; les symboles Mac sont lus en toutes lettres par les lecteurs d'écran.
              */
             "cr-kbd": LocalJSX.IntrinsicElements["cr-kbd"] & JSXBase.HTMLAttributes<HTMLCrKbdElement>;
+            /**
+             * Lien de texte, souligné, à la police et à la taille du texte autour.
+             * Un nouvel onglet (external ou target="_blank") est signalé par une icône collée au dernier mot
+             * et par « (s'ouvre dans un nouvel onglet) » dans le nom du lien.
+             * Préférer cr-button avec href pour une action isolée, et Link de Next.js pour un lien interne sans rechargement.
+             * @prop --cr-link-color - Couleur du lien (--cr-color-primary-text).
+             * @prop --cr-link-hover-color - Couleur au survol (--cr-color-text).
+             */
+            "cr-link": LocalJSX.IntrinsicElements["cr-link"] & JSXBase.HTMLAttributes<HTMLCrLinkElement>;
             /**
              * Indicateur de chargement de durée inconnue. Sa taille suit la taille du texte (font-size).
              */
@@ -7301,6 +7620,10 @@ declare module "@stencil/core" {
              * Saisie d'étiquettes : chaque mot validé (Entrée ou virgule) devient une pastille, retirable avec ×.
              */
             "cr-tag-input": LocalJSX.IntrinsicElements["cr-tag-input"] & JSXBase.HTMLAttributes<HTMLCrTagInputElement>;
+            /**
+             * Paragraphe à la police, la taille et l'interlignage du thème.
+             */
+            "cr-text": LocalJSX.IntrinsicElements["cr-text"] & JSXBase.HTMLAttributes<HTMLCrTextElement>;
             /**
              * Zone de texte sur plusieurs lignes qui grandit d'une ligne à la fois, avec un léger rebond.
              */

@@ -1,4 +1,4 @@
-import { CrButton, CrTooltip } from '@cristal-ui/react';
+import { CrButton, CrLink, CrTooltip } from '@cristal-ui/react';
 
 export default function TooltipBasic() {
   return (
@@ -7,7 +7,7 @@ export default function TooltipBasic() {
         <CrButton variant="outline">Copy link</CrButton>
       </CrTooltip>
       <CrTooltip text="From the delivery date" placement="bottom">
-        <a href="#accessibility">30-day returns</a>
+        <CrLink href="#accessibility">30-day returns</CrLink>
       </CrTooltip>
     </>
   );
