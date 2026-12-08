@@ -2,6 +2,7 @@
 export const en = {
   locale: 'en-US',
   close: 'Close',
+  newTab: '(opens in a new tab)',
   pauseAnimation: 'Pause the animation',
   darkTheme: 'Dark theme',
   required: 'This field is required.',

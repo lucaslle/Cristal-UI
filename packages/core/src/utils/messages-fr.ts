@@ -4,6 +4,7 @@ import type { Messages } from './messages-en';
 export const fr: Messages = {
   locale: 'fr-FR',
   close: 'Fermer',
+  newTab: "(s'ouvre dans un nouvel onglet)",
   pauseAnimation: "Mettre en pause l'animation",
   darkTheme: 'Thème sombre',
   required: 'Ce champ est obligatoire.',
