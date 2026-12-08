@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { getMDXComponents } from '@/components/mdx';
 import { ApiReference } from '@/components/api-reference';
 import { TokenTable } from '@/components/token-table';
+import { Changelog } from '@/components/changelog';
 import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { sectionOf, splitTags } from '@/lib/section';
@@ -41,6 +42,7 @@ export default async function Page(props: PageProps<'/[lang]/docs/[[...slug]]'>)
             a: ({ href, ...props }) => <RelativeLink {...props} href={href?.startsWith('/docs') ? `/${params.lang}${href}` : href} />,
             ApiReference: (props) => <ApiReference {...props} lang={params.lang} />,
             TokenTable: (props) => <TokenTable {...props} lang={params.lang} />,
+            Changelog: () => <Changelog lang={params.lang} />,
           })}
         />
       </DocsBody>
