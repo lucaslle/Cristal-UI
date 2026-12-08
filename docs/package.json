@@ -2,8 +2,8 @@
   "name": "docs",
   "private": true,
   "scripts": {
-    "build": "node scripts/sizes.mjs && next build",
-    "dev": "next dev"
+    "build": "node scripts/sizes.mjs && node scripts/changelog.mjs && next build",
+    "dev": "node scripts/changelog.mjs && next dev"
   },
   "dependencies": {
     "@cristal-ui/react": "workspace:*",

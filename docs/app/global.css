@@ -338,3 +338,42 @@ html > body[data-scroll-locked] {
     transform: none;
   }
 }
+
+/* Page « Nouveautés » */
+.changelog cr-select {
+  max-width: 320px;
+}
+.changelog-summary {
+  color: var(--color-fd-muted-foreground);
+}
+.changelog-version + .changelog-version {
+  margin-top: 2.5rem;
+}
+#nd-page .changelog-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: var(--color-fd-muted-foreground);
+}
+.changelog-change + .changelog-change {
+  margin-top: 1rem;
+}
+.changelog-action {
+  margin-top: 0.5rem;
+  padding-inline-start: 0.75rem;
+  border-inline-start: 3px solid var(--color-fd-primary);
+}
+.changelog-action > p:first-of-type,
+.changelog-action > div:first-of-type > p:first-of-type {
+  display: inline;
+  margin-inline-start: 0.25rem;
+}
+#nd-page .changelog-original {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  font-style: italic;
+  color: var(--color-fd-muted-foreground);
+}

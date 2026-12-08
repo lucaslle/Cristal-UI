@@ -3,6 +3,7 @@
 '@cristal-ui/react': patch
 ---
 
+<!-- fr -->
 Champs de formulaire : réinitialisation et restauration fiables.
 
 - La recherche revient à sa valeur de départ quand le formulaire est réinitialisé, et se désactive avec son groupe de champs (`fieldset disabled`).
@@ -10,6 +11,7 @@ Champs de formulaire : réinitialisation et restauration fiables.
 - La valeur de départ suit la même règle sur les 16 champs : la dernière valeur posée par la page, jamais une saisie. La réinitialisation y revient, efface les erreurs automatiques et les indications de saisie, et n'émet aucun événement ; le code à usage unique revient à sa valeur de départ au lieu de se vider.
 - Au retour par l'historique, 13 champs retrouvent la valeur saisie, comme des champs natifs. La carte bancaire, le code à usage unique, le mot de passe et les fichiers ne sont jamais confiés au navigateur. En React, un champ qui reçoit `value` ou `checked` suit la page.
 
+<!-- en -->
 Form fields: reliable reset and restore.
 
 - The search field goes back to its default value when the form is reset, and is disabled with its field group (`fieldset disabled`).

@@ -601,3 +601,36 @@ Une prise de poids voulue se valide en relevant le seuil à la main dans `size-l
 ### Taille des fichiers
 
 Un fichier source écrit à la main fait moins de 200 lignes. `pnpm check:lines` le vérifie, en CI aussi ; les fichiers générés et le playground sont ignorés.
+
+### Changesets
+
+Toute modification d'un paquet publié (`@cristal-ui/core`, `@cristal-ui/react`, `@cristal-ui/tokens`) s'accompagne d'un changeset, créé avec `pnpm changeset` : `patch` pour une correction, `minor` pour un ajout, `major` pour une rupture. Son texte alimente les journaux de modifications et la page « Nouveautés » de la doc, qui n'affiche que la langue du lecteur. Il s'écrit donc en français puis en anglais, chaque langue ouverte par son marqueur :
+
+```md
+---
+'@cristal-ui/core': minor
+'@cristal-ui/react': minor
+---
+
+<!-- fr -->
+Navigation d'application.
+
+- `cr-sidebar` : barre latérale de rubriques, panneau modal sous 768 px.
+- `cr-avatar` dessine ses initiales en contenu généré.
+
+> **À faire :** si vos tests lisent les initiales dans `textContent` de `cr-avatar`, lisez son nom accessible à la place.
+
+<!-- en -->
+Application navigation.
+
+- `cr-sidebar`: a sidebar of sections, a modal panel below 768 px.
+- `cr-avatar` draws its initials as generated content.
+
+> **To do:** if your tests read the initials from the `textContent` of `cr-avatar`, read its accessible name instead.
+```
+
+- **Consigne d'action** : quand une application doit changer quelque chose en mettant à jour, une citation `> **À faire :**` à la fin du texte français et `> **To do:**` à la fin du texte anglais. Le changement passe alors en tête de la page « Nouveautés », sous « À faire en mettant à jour ».
+- **Version majeure** : la consigne est obligatoire, dans les deux langues ; c'est la note de migration.
+- Le reste est du Markdown libre : code, listes et liens se retrouvent tels quels sur la page.
+
+`pnpm check:changesets` vérifie chaque changeset en attente, en CI aussi : il nomme le fichier et la langue ou la consigne qui manque.

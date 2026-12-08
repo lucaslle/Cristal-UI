@@ -10,7 +10,9 @@
     "changeset": "changeset",
     "release": "pnpm build && changeset publish",
     "test": "pnpm --filter @cristal-ui/core test",
-    "check:lines": "node scripts/check-lines.mjs"
+    "check:lines": "node scripts/check-lines.mjs",
+    "check:changesets": "node scripts/check-changesets.mjs",
+    "test:scripts": "node --test scripts/*.test.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",
