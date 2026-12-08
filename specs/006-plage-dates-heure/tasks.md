@@ -157,7 +157,7 @@ Règles pour toutes les tâches :
 - [X] T021 [P] Doc : pages docs/content/docs/composants/plage-de-dates et selecteur-d-heure (.fr.mdx et .mdx, après « Sélecteur de date » dans meta.json et meta.fr.json), avec démos (docs/demos/ et en/) et `ApiReference` ; page « Formulaires » (formulaires.fr.mdx et .mdx) : 18 champs, et les deux nouveaux dans la liste ; commentaire de `fieldProps` (« 18 champs »).
 - [X] T022 [P] Vérifier `pnpm check:lines`, `pnpm --filter @cristal-ui/core sizes`, et relire le diff : aucun nom d'employeur ni mention d'outil.
 - [X] T023 Dérouler quickstart.md de bout en bout, une suite lourde à la fois : Vitest, captures, toute la suite e2e ; build de la doc, pages vérifiées en français et en anglais.
-- [ ] T024 [P] Passer la ligne 006 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
+- [X] T024 [P] Passer la ligne 006 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
 
 ---
 
