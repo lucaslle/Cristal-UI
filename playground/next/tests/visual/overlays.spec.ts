@@ -19,6 +19,8 @@ const opener = async (page: Page, id: string) => {
 const overlays: Record<string, (page: Page) => Promise<Locator>> = {
   'cr-select': async (page) => (await (await centered(page, 'cr-select--m')).getByRole('combobox').click(), frame(page, 'cr-select--m').locator('[part~="control"], [part~="listbox"]')),
   'cr-date-picker': async (page) => (await (await centered(page, 'cr-date-picker--m')).getByRole('button', { name: /date/ }).click(), frame(page, 'cr-date-picker--m').locator('[part~="calendar"]')),
+  'cr-date-range': async (page) => (await (await centered(page, 'cr-date-range--m')).getByRole('button', { name: 'Choisir une période' }).click(), frame(page, 'cr-date-range--m').locator('[part~="calendar"]')),
+  'cr-time-picker': async (page) => (await (await centered(page, 'cr-time-picker--m')).getByRole('combobox').press('ArrowDown'), frame(page, 'cr-time-picker--m').locator('[part~="control"], [part~="listbox"]')),
   'cr-menu': async (page) => (await (await centered(page, 'cr-menu')).getByRole('button', { name: 'Actions' }).click(), frame(page, 'cr-menu').locator('[part~="trigger"], [part~="menu"]')),
   'cr-popover': async (page) => (await (await centered(page, 'cr-popover')).getByRole('button', { name: 'Partager' }).click(), frame(page, 'cr-popover').locator('[part~="trigger"], [part~="panel"]')),
   'cr-tooltip': async (page) => (await (await centered(page, 'cr-tooltip')).getByRole('button').hover(), frame(page, 'cr-tooltip').locator('cr-button, [part~="tooltip"]')),

@@ -80,6 +80,15 @@ export const en = {
   previousMonth: 'Previous month',
   nextMonth: 'Next month',
   firstDay: 0,
+  range: { from: 'from', to: 'to', choose: 'Choose a period', start: 'start of the period', end: 'end of the period', startMissing: 'Enter the start date.', endMissing: 'Enter the end date.', order: 'The end date must follow the start date.', presets: 'Shortcuts' },
+  presets: { today: 'Today', 'last-7-days': 'Last 7 days', 'last-30-days': 'Last 30 days', 'this-month': 'This month', 'last-month': 'Last month' } as Record<string, string>,
+  time: {
+    hint: 'Format: HH:MM AM/PM',
+    format: 'Enter a valid time as HH:MM AM/PM.',
+    range: (from: string, to: string) => (from && to ? `Choose a time between ${from} and ${to}.` : from ? `Choose a time on or after ${from}.` : `Choose a time on or before ${to}.`),
+    choose: 'Choose a time',
+    list: 'Suggested times',
+  },
 
   ratingStar: (count: number, max: number) => `${count} ${count === 1 ? 'star' : 'stars'} out of ${max}`,
   ratingImage: (label: string, value: number, max: number) => `${label}: ${value} out of ${max}`,

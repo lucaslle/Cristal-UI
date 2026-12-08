@@ -1,0 +1,34 @@
+---
+title: Time picker
+description: "A time typed freely or picked in a list of times. Tag cr-time-picker, React component CrTimePicker."
+---
+
+import TimePickerBasic from '@/demos/en/time-picker-basic';
+
+## Example
+
+`cr-time-picker` shows the time in the page language format: 12-hour in English (`2:30 PM`), 24-hour in French (`14:30`). Typing is free (`2:30 pm`, `14:30`, `1430`, `14h30`) and the time is formatted again when the person leaves the field.
+
+The list of suggested times opens with the down arrow or the button next to the field, between `min` and `max`, every `step` minutes (30 by default). The time closest to the typed one is highlighted. A typed time outside the list (2:10 PM) stays accepted: the list only suggests.
+
+<Preview>
+  <TimePickerBasic />
+</Preview>
+
+<include>../../../demos/en/time-picker-basic.tsx</include>
+
+## In a form
+
+`value`, `min` and `max` use `HH:MM` on 24 hours, whatever the language; the form receives the time in this format, under the field `name`. An impossible time (`25:10`), a time out of range, or a missing one with `required` blocks submitting with a message that says what to fix.
+
+## Accessibility
+
+- The field follows the APG combobox pattern, with a list and no autocompletion: down arrow (or Alt+down arrow) opens the list, arrows, Home and End move in it, Enter picks, Escape closes; the focus stays in the field.
+- The expected format is shown under the label and linked to the field: typing stays always possible.
+- The chosen time is checked in the list, not only coloured.
+
+The settings shared by all fields are described in [Forms](/docs/formulaires).
+
+## API
+
+<ApiReference tag="cr-time-picker" />

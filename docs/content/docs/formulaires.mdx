@@ -1,6 +1,6 @@
 ---
 title: Forms
-description: The settings shared by the 16 form fields, written the same way everywhere.
+description: The settings shared by the 18 form fields, written the same way everywhere.
 ---
 
 import FieldsSizes from '@/demos/en/fields-sizes';
@@ -11,12 +11,12 @@ import ErrorSummaryBasic from '@/demos/en/error-summary-basic';
 
 ## Shared settings
 
-The 16 fields take the same settings:
+The 18 fields take the same settings:
 
 - [text field](/docs/composants/champ-texte), [text area](/docs/composants/zone-de-texte), [select](/docs/composants/liste-deroulante), [search](/docs/composants/recherche);
 - [checkbox](/docs/composants/case-a-cocher), [switch](/docs/composants/interrupteur), [radio buttons](/docs/composants/boutons-radio), [segmented control](/docs/composants/controle-segmente);
 - [slider](/docs/composants/curseur), [rating](/docs/composants/notation), [quantity](/docs/composants/quantite), [one-time code](/docs/composants/code);
-- [date picker](/docs/composants/selecteur-de-date), [file upload](/docs/composants/depot-de-fichiers), [tags](/docs/composants/etiquettes), [card](/docs/composants/carte-bancaire).
+- [date picker](/docs/composants/selecteur-de-date), [date range](/docs/composants/plage-de-dates), [time picker](/docs/composants/selecteur-d-heure), [file upload](/docs/composants/depot-de-fichiers), [tags](/docs/composants/etiquettes), [card](/docs/composants/carte-bancaire).
 
 For a native control or one from another library, a group of fields or the list of errors on submit: [wrapping another control](#wrapping-another-control), [field group](#field-group), [error summary](#error-summary).
 
@@ -114,7 +114,7 @@ Hide decorative content from screen readers (`aria-hidden`); a button in a slot 
 
 ## Wrapping another control
 
-`cr-field` gives a native control (`input type="color"`, `select`, checkbox…) or a control from another library the label, hint, error and required mark of the 16 fields, with the same properties, the same look and the same styling parts. The label becomes the control's name, and the hint and error its description: you write no link yourself.
+`cr-field` gives a native control (`input type="color"`, `select`, checkbox…) or a control from another library the label, hint, error and required mark of the 18 fields, with the same properties, the same look and the same styling parts. The label becomes the control's name, and the hint and error its description: you write no link yourself.
 
 <Preview>
   <FieldGeneric />
@@ -184,7 +184,7 @@ In React, a field that receives `value` (or `checked`) follows the page: the val
 
 Restoring does not apply to the instant back navigation, where the browser keeps the whole page in memory, nor to the internal navigation of a single-page application.
 
-**Field group.** The 16 fields are disabled with the `fieldset` that contains them, and enabled again with it.
+**Field group.** The 18 fields are disabled with the `fieldset` that contains them, and enabled again with it.
 
 ## CrField API
 

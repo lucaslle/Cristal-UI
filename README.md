@@ -577,7 +577,7 @@ Le site de documentation (`docs/`) est publié sur GitHub Pages à chaque fusion
 
 ### Captures d'écran
 
-Chaque composant de la page `/captures` du playground est comparé à une image de référence, en thème clair et sombre ; les 16 champs le sont en tailles `s`, `m` et `l`, et les composants qui s'ouvrent le sont ouverts. Le rendu du texte dépend de la machine : les références ne sont produites et comparées que dans le conteneur Playwright, le même qu'en CI. Il faut Docker, sur Linux ou WSL.
+Chaque composant de la page `/captures` du playground est comparé à une image de référence, en thème clair et sombre ; les 18 champs le sont en tailles `s`, `m` et `l`, et les composants qui s'ouvrent le sont ouverts. Le rendu du texte dépend de la machine : les références ne sont produites et comparées que dans le conteneur Playwright, le même qu'en CI. Il faut Docker, sur Linux ou WSL.
 
 ```bash
 pnpm build

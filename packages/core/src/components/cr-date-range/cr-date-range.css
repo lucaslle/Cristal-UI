@@ -1,0 +1,107 @@
+/* Deux dates côte à côte : la boîte est plus large que celle du sélecteur de date, et le tiret a sa place entre elles. */
+.box {
+  max-width: 400px;
+}
+
+.box .affixed {
+  gap: var(--cr-spacing-xs);
+}
+
+/* Avec les raccourcis, le calendrier s'élargit pour garder le mois entier (au-dessus sur un écran étroit, plus bas). */
+.calendar:has(.with-presets) {
+  max-width: min(560px, calc(100vw - 2 * var(--cr-spacing-sm)));
+}
+
+/* Sans largeur propre (elles grandissent dans la boîte) : le champ rétrécit sur un écran étroit au lieu de déborder. */
+.box .control {
+  width: 0;
+  text-align: center;
+}
+
+.dash {
+  flex: none;
+  align-self: center;
+  color: var(--cr-color-text-muted);
+}
+
+/* « du » et « au » : lus avec le libellé, jamais affichés. */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Raccourcis à côté du mois ; au-dessus sur un écran étroit, en ligne, sans défilement horizontal. */
+.with-presets {
+  display: flex;
+  gap: var(--cr-spacing-sm);
+}
+
+.presets {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  margin: 0;
+  padding: 0 var(--cr-spacing-sm) 0 0;
+  border-inline-end: 1px solid var(--cr-color-border);
+  list-style: none;
+}
+
+.preset {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cr-spacing-sm);
+  width: 100%;
+  min-height: var(--cr-control-s);
+  padding: 0 var(--cr-spacing-sm);
+  font: inherit;
+  text-align: start;
+  white-space: nowrap;
+  color: var(--cr-color-text);
+  background: none;
+  border: 0;
+  border-radius: var(--cr-radius-m);
+  cursor: pointer;
+}
+
+.preset:hover:not([aria-disabled='true']) {
+  background: var(--cr-color-primary-subtle);
+}
+
+.preset[aria-pressed='true'] {
+  font-weight: var(--cr-font-weight-bold);
+  color: var(--cr-color-primary-text);
+}
+
+.preset[aria-disabled='true'] {
+  color: var(--cr-color-on-disabled);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.preset:focus-visible {
+  outline: 2px solid var(--cr-color-focus);
+  outline-offset: -2px;
+}
+
+@media (max-width: 480px) {
+  .with-presets {
+    flex-direction: column;
+  }
+
+  .presets {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0 0 var(--cr-spacing-sm);
+    border-inline-end: 0;
+    border-block-end: 1px solid var(--cr-color-border);
+  }
+
+  .presets li {
+    flex: none;
+  }
+}

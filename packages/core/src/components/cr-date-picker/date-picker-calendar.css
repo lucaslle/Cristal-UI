@@ -96,6 +96,21 @@ td {
   }
 }
 
+/* Période (cr-date-range) : début et fin restent des pastilles pleines et grasses ; les jours compris sont une bande claire,
+   et l'aperçu au survol un contour pointillé. Sans data-mark (cr-date-picker), rien ne change. */
+.day[data-mark~='inside'] {
+  font-weight: inherit;
+  color: var(--cr-color-text);
+  background: var(--cr-color-primary-subtle);
+  border-radius: 0;
+  animation: none;
+}
+
+.day[data-mark~='preview'] {
+  outline: 1px dashed var(--cr-color-primary);
+  outline-offset: -3px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .calendar[data-state],
   .grid[data-direction],

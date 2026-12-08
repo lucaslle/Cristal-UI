@@ -1,0 +1,34 @@
+---
+title: Sélecteur d'heure
+description: "Une heure tapée librement ou choisie dans une liste d'horaires. Balise cr-time-picker, composant React CrTimePicker."
+---
+
+import TimePickerBasic from '@/demos/time-picker-basic';
+
+## Exemple
+
+`cr-time-picker` affiche l'heure dans le format de la langue de la page : sur 24 heures en français (`14:30`), sur 12 heures en anglais (`2:30 PM`). La saisie est libre (`14h30`, `1430`, `14`, `2:30 pm`) et remise au format en quittant le champ.
+
+La liste des horaires proposés s'ouvre avec la flèche bas ou le bouton voisin, entre `min` et `max`, tous les `step` minutes (30 par défaut). L'horaire le plus proche de l'heure tapée y est mis en avant. Une heure tapée hors de la liste (14:10) reste acceptée : la liste ne fait que proposer.
+
+<Preview>
+  <TimePickerBasic />
+</Preview>
+
+<include>../../../demos/time-picker-basic.tsx</include>
+
+## Dans un formulaire
+
+`value`, `min` et `max` s'écrivent `HH:MM` sur 24 heures, quelle que soit la langue ; le formulaire reçoit l'heure sous ce format, sous le `name` du champ. Une heure impossible (`25:10`), hors de l'intervalle, ou absente avec `required` bloque l'envoi avec un message qui dit quoi corriger.
+
+## Accessibilité
+
+- Le champ suit le motif combobox de l'APG, avec une liste et sans complétion automatique : flèche bas (ou Alt+flèche bas) ouvre la liste, les flèches, Début et Fin la parcourent, Entrée choisit, Échap ferme ; le focus reste dans le champ.
+- Le format attendu est rappelé sous le libellé et relié au champ : la saisie au clavier reste toujours possible.
+- L'horaire choisi est coché dans la liste, pas seulement coloré.
+
+Les réglages communs à tous les champs sont décrits dans [Formulaires](/docs/formulaires).
+
+## API
+
+<ApiReference tag="cr-time-picker" />

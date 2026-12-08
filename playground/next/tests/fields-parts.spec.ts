@@ -9,7 +9,7 @@ const MARK = 'rgb(1, 2, 3)';
 // La recherche et le contrôle segmenté n'ont pas de libellé visible : leur nom est porté par aria-label.
 const withoutLabel: FieldTag[] = ['cr-search', 'cr-segmented'];
 
-test('four rules on ::part(label | control | hint | error) style the matching zones of the 16 fields', async ({ page }) => {
+test('four rules on ::part(label | control | hint | error) style the matching zones of the 18 fields', async ({ page }) => {
   await page.addStyleTag({
     content: ['label', 'control', 'hint', 'error'].map((name) => `[data-testid="fields-form"] *::part(${name}) { outline: 3px solid ${MARK}; }`).join('\n'),
   });

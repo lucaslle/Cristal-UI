@@ -3,7 +3,7 @@ import { byField, restore } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { CalendarPanel } from '../../utils/calendar-view';
 import { addMonths, clampDate, dateForKey, datePattern, dateProblem, formatDate, formatLong, fromIso, monthDirection, parseDate, toIso, today } from '../../utils/date';
-import { DateBox, calendarPopup } from '../../utils/date-field';
+import { DateBox, calendarPopup, settle } from '../../utils/date-field';
 import { FieldHeader, describedBy } from '../../utils/field';
 import { t } from '../../utils/i18n';
 import type { Popup } from '../../utils/popup';
@@ -125,7 +125,7 @@ export class CrDatePicker extends Mixin(fieldProps) {
 
   private onChange = () => {
     this.touched = true;
-    this.text = formatDate(this.locale(), parseDate(this.locale(), this.text)) || this.text;
+    this.text = settle(this.input, formatDate(this.locale(), parseDate(this.locale(), this.text)) || this.text);
     if (this.valueBeforeTyping !== undefined && this.valueBeforeTyping !== this.value) this.crChange.emit(this.value);
     this.valueBeforeTyping = undefined;
   };

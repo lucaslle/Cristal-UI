@@ -1,5 +1,6 @@
 import { h } from '@stencil/core';
 import { formatLong, inRange, monthEnd, monthStart, monthWeeks, sameDay, today, weekDays } from './date';
+import { dayMark, type Period } from './date-range';
 import type { Messages } from './i18n';
 import { iconChevronLeft, iconChevronRight } from '../icons/paths';
 
@@ -16,6 +17,11 @@ export interface CalendarProps {
   onMonth: (step: 1 | -1) => void;
   onPick: (date: Date) => void;
   onGridKeyDown: (event: KeyboardEvent) => void;
+  /** Période (cr-date-range) : début, fin et jours compris sélectionnés et marqués ; sans elle, le jour choisi seul. */
+  range?: Period;
+  /** Jour survolé, pour prévisualiser la fin quand seul le début est posé. */
+  hover?: Date;
+  onHover?: (date?: Date) => void;
 }
 
 const NavIcon = ({ d }: { d: string }) => (
@@ -25,7 +31,7 @@ const NavIcon = ({ d }: { d: string }) => (
 );
 
 /** Calendrier du motif Date Picker Dialog de l'APG : mois annoncé, mois précédent et suivant, grille de jours. */
-const Calendar = ({ focused, selected, min, max, locale, m, direction, onMonth, onPick, onGridKeyDown }: CalendarProps) => {
+const Calendar = ({ focused, selected, min, max, locale, m, direction, onMonth, onPick, onGridKeyDown, range, hover, onHover }: CalendarProps) => {
   const now = today();
   const short = new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: 'UTC' });
   const long = new Intl.DateTimeFormat(locale, { weekday: 'long', timeZone: 'UTC' });
@@ -45,7 +51,7 @@ const Calendar = ({ focused, selected, min, max, locale, m, direction, onMonth, 
       {nav(1, !!max && monthEnd(focused) >= max, m.nextMonth, iconChevronRight.join(''))}
     </div>,
     <div class="days">
-      <table key={month} class="grid" role="grid" aria-labelledby="month" data-direction={direction} onKeyDown={onGridKeyDown}>
+      <table key={month} class="grid" role="grid" aria-labelledby="month" aria-multiselectable={range ? 'true' : undefined} data-direction={direction} onKeyDown={onGridKeyDown} onPointerLeave={() => onHover?.()}>
         <thead>
           <tr>
             {weekDays(m.firstDay).map((day) => (
@@ -58,25 +64,30 @@ const Calendar = ({ focused, selected, min, max, locale, m, direction, onMonth, 
         <tbody>
           {monthWeeks(focused, m.firstDay).map((week) => (
             <tr>
-              {week.map((day) =>
-                day ? (
-                  <td role="gridcell" aria-selected={sameDay(day, selected) ? 'true' : undefined}>
+              {week.map((day) => {
+                if (!day) return <td role="gridcell" />;
+                const mark = range ? dayMark(day, range.start, range.end, hover) : undefined;
+                // Seuls le début, la fin et les jours compris sont choisis ; l'aperçu au survol ne l'est pas.
+                const chosen = range ? !!mark && !mark.startsWith('preview') : sameDay(day, selected);
+                const ends = chosen ? [mark?.includes('start') && m.range.start, mark?.includes('end') && m.range.end].filter(Boolean) : [];
+                return (
+                  <td role="gridcell" aria-selected={chosen ? 'true' : undefined}>
                     <button
                       type="button"
                       class="day"
-                      aria-label={formatLong(locale, day)}
+                      data-mark={mark}
+                      aria-label={[formatLong(locale, day), ...ends].join(', ')}
                       aria-current={sameDay(day, now) ? 'date' : undefined}
                       tabIndex={sameDay(day, focused) ? 0 : -1}
                       disabled={!inRange(day, min, max)}
                       onClick={() => onPick(day)}
+                      onPointerEnter={() => onHover?.(day)}
                     >
                       {day.getUTCDate()}
                     </button>
                   </td>
-                ) : (
-                  <td role="gridcell" />
-                ),
-              )}
+                );
+              })}
             </tr>
           ))}
         </tbody>
@@ -88,7 +99,7 @@ const Calendar = ({ focused, selected, min, max, locale, m, direction, onMonth, 
 /** Dialogue modal : Tab tourne entre mois précédent, mois suivant et le jour focalisable, sans sortir du calendrier. */
 const trapTab = (panel: HTMLElement, event: KeyboardEvent) => {
   event.preventDefault();
-  const stops = Array.from(panel.querySelectorAll<HTMLElement>('.nav, .day[tabindex="0"]'));
+  const stops = Array.from(panel.querySelectorAll<HTMLElement>('.preset, .nav, .day[tabindex="0"]'));
   const index = stops.indexOf((panel.getRootNode() as ShadowRoot).activeElement as HTMLElement);
   stops[(index + (event.shiftKey ? -1 : 1) + stops.length) % stops.length].focus();
 };
@@ -98,10 +109,13 @@ interface PanelProps extends CalendarProps {
   /** Bouton qui ouvre le calendrier : il gère lui-même son clic, le focus qui y va ne ferme pas le calendrier. */
   toggle?: HTMLElement;
   onClose: () => void;
+  /** Nom du dialogue (« Choisir une date » par défaut). */
+  label?: string;
 }
 
 /** Dialogue modal du calendrier : Tab y reste, Échap le ferme, un focus parti ailleurs (le champ de saisie) aussi. */
-export const CalendarPanel = ({ panelRef, toggle, onClose, ...calendar }: PanelProps) => {
+/** Les enfants (raccourcis de période) se placent à côté du mois, dans le parcours de Tab. */
+export const CalendarPanel = ({ panelRef, toggle, onClose, label, ...calendar }: PanelProps, children: unknown[]) => {
   let panel: HTMLElement;
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.key === 'Tab') trapTab(panel, event);
@@ -123,11 +137,20 @@ export const CalendarPanel = ({ panelRef, toggle, onClose, ...calendar }: PanelP
       popover="manual"
       role="dialog"
       aria-modal="true"
-      aria-label={calendar.m.dateChoose}
+      aria-label={label ?? calendar.m.dateChoose}
       onKeyDown={onKeyDown}
       onFocusout={onFocusout}
     >
-      <Calendar {...calendar} />
+      {children.length ? (
+        <div class="with-presets">
+          {children}
+          <div class="month-view">
+            <Calendar {...calendar} />
+          </div>
+        </div>
+      ) : (
+        <Calendar {...calendar} />
+      )}
     </div>
   );
 };
