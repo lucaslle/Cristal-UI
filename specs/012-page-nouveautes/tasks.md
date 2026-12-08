@@ -192,7 +192,7 @@ Règles pour toutes les tâches :
   Attendu : aucune violation (SC-006).
 - [X] T021 [P] Vérifier `pnpm check:lines`, `pnpm test:scripts`, `pnpm check:changesets`, `pnpm --filter docs build` ; relire le diff : aucun nom d'employeur ni mention d'outil.
 - [X] T022 Dérouler quickstart.md de bout en bout, y compris l'étape 3 dans un clone superficiel (avertissement sans échec).
-- [ ] T023 [P] Passer la ligne 012 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
+- [X] T023 [P] Passer la ligne 012 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
 
 ---
 
