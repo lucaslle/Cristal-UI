@@ -3,6 +3,7 @@
 '@cristal-ui/react': minor
 ---
 
+<!-- fr -->
 Plage de dates et sélecteur d'heure.
 
 - `cr-date-range` : une période (`start`, `end` en ISO), tapée dans le format de la langue ou choisie au calendrier (premier jour, puis dernier), avec des raccourcis prêts à l'emploi (`presets`) ou propres (`<option value="début/fin">`) ; envoyée sous `name-start` et `name-end`.
@@ -10,6 +11,7 @@ Plage de dates et sélecteur d'heure.
 - Les deux champs suivent les réglages communs des champs, la réinitialisation et la restauration.
 - `cr-date-picker` : une date retapée autrement (« 01.03.2025 » après « 01/03/2025 ») puis quittée aussitôt est bien remise au format.
 
+<!-- en -->
 Date range and time picker.
 
 - `cr-date-range`: a period (`start`, `end` in ISO), typed in the language format or picked in the calendar (first day, then last), with ready-made (`presets`) or custom (`<option value="start/end">`) shortcuts; sent as `name-start` and `name-end`.

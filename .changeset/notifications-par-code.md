@@ -3,6 +3,7 @@
 '@cristal-ui/react': minor
 ---
 
+<!-- fr -->
 Notifications et confirmation appelables depuis le code.
 
 - `toast({ heading, message, variant, duration, action })` affiche une notification en un appel, sans zone à poser ni état à tenir, et renvoie `{ close(), closed }`. Trois au plus sont visibles ; les erreurs et les notifications avec action restent jusqu'à leur fermeture.
@@ -11,6 +12,7 @@ Notifications et confirmation appelables depuis le code.
 - `cr-dialog` : propriétés `alert` (annoncée comme une demande de confirmation) et `description`.
 - `cr-toaster` : repère « Notifications », et passe au-dessus d'une modale ouverte.
 
+<!-- en -->
 Notifications and confirmation callable from code.
 
 - `toast({ heading, message, variant, duration, action })` shows a notification in one call, with no region to place and no state to keep, and returns `{ close(), closed }`. At most three are visible; errors and notifications with an action stay until they are closed.

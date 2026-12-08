@@ -50,7 +50,7 @@ python3 -m http.server 3200 -d docs/out
 Ouvrir `http://localhost:3200/fr/docs/nouveautes` :
 
 - « Nouveautés » apparaît dans « Démarrer », après « Formulaires » ; « What's new » dans « Getting started » sur `/en/`.
-- 0.1.1 (correctif) puis 0.1.0 (mineure), chacune datée ; 0.1.1 n'a que « Corrections », 0.1.0 que « Nouveautés ».
+- 0.1.1 (correctif) puis 0.1.0 (mineure), chacune datée ; 0.1.1 n'a que « Corrections » (1) ; 0.1.0 a « Nouveautés » (51) et « Corrections » (2).
 - Sur la page française, chaque changement est en anglais, avec « (en anglais) ».
 - `cr-accordion` dans le premier changement de 0.1.0 mène à `/fr/docs/composants/accordeon`.
 - Code en ligne et listes rendus (par exemple `--cr-font-mono`).

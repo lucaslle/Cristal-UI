@@ -3,6 +3,7 @@
 '@cristal-ui/react': patch
 ---
 
+<!-- fr -->
 Icônes des composants tirées du jeu d'icônes.
 
 - Les chevrons, croix et coches des composants viennent du jeu d'icônes : même dessin, dessiné à un seul endroit, sans poids de plus.
@@ -18,6 +19,9 @@ Icônes des composants tirées du jeu d'icônes.
   - fil d'Ariane : le séparateur est le chevron du jeu, à la place d'un angle de bordures ;
   - tiroir et tuile de grille : la poignée du jeu, points un peu plus gros, identique dans les deux.
 
+> **À faire :** si vos tests comparent des captures d'écran, régénérez celles des composants cités ci-dessus.
+
+<!-- en -->
 Component icons taken from the icon set.
 
 - The chevrons, crosses and checkmarks of the components come from the icon set: same drawing, drawn in one place, no extra weight.
@@ -32,3 +36,5 @@ Component icons taken from the icon set.
   - alert: the set's pictograms, slightly smaller circle, redrawn signs; they still draw themselves, outline then sign;
   - breadcrumb: the separator is the set's chevron, instead of a bordered corner;
   - drawer and grid tile: the set's handle, slightly bigger dots, identical in both.
+
+> **To do:** if your tests compare screenshots, update those of the components listed above.

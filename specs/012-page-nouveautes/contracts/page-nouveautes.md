@@ -19,7 +19,8 @@ Pour chaque version, de la plus récente à la plus ancienne :
 - Une version choisie affiche une seule liste par rubrique, « À faire en mettant à jour » d'abord, avec les changements des versions strictement plus récentes ; chaque changement porte sa version.
 - Rubrique « À faire » vide : le texte « Aucune action requise. » / « No action needed. » la remplace.
 - Choisir une version change l'adresse sans recharger la page ; ouvrir l'adresse redonne le même choix.
-- Version inconnue, mal formée ou la dernière : toutes les versions, et le message « La version 9.9.9 n'existe pas : toutes les versions sont affichées. » / « Version 9.9.9 does not exist: all versions are shown. »
+- Version inconnue ou mal formée : toutes les versions, et le message « La version 9.9.9 n'existe pas : toutes les versions sont affichées. » / « Version 9.9.9 does not exist: all versions are shown. »
+- La dernière version : toutes les versions, et « 0.1.1 est la dernière version : toutes les versions sont affichées. » / « 0.1.1 is the latest version: all versions are shown. »
 - Chaque changement de vue est annoncé par une zone `role="status"` : « 12 changements depuis 0.1.0, dont 2 à faire. » / « 12 changes since 0.1.0, 2 needing action. »
 
 ## Langue et liens

@@ -23,7 +23,9 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check:lines
+      - run: pnpm check:changesets
       - run: pnpm test
+      - run: pnpm test:scripts
       - run: pnpm build
       - name: Poids des composants
         env:
