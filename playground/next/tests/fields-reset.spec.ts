@@ -92,7 +92,12 @@ const pageValues: Partial<Record<FieldTag, [string, unknown]>> = {
 };
 /** Modifications qui changent forcément la valeur posée par la page. */
 const changes: Partial<Record<FieldTag, (page: Page) => Promise<unknown>>> = {
-  'cr-otp': (page) => field(page, 'cr-otp').getByRole('textbox').fill('1234'),
+  // Effacer le dernier chiffre : fill sélectionne tout puis tape, mais le champ ramène le curseur au bout à chaque sélection, d'où une saisie ajoutée puis tronquée selon l'ordre d'arrivée.
+  'cr-otp': async (page) => {
+    const box = field(page, 'cr-otp').getByRole('textbox');
+    await box.press('End');
+    await box.press('Backspace');
+  },
   'cr-segmented': (page) => field(page, 'cr-segmented').getByRole('radio', { name: 'PDF' }).click(),
 };
 const nameOf = (page: Page, tag: FieldTag) => field(page, tag).evaluate((el) => el.getAttribute('name')!);
