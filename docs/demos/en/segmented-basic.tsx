@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CrBox, CrSegmented } from '@cristal-ui/react';
+import { CrBox, CrSegmented, CrText } from '@cristal-ui/react';
 
 const variants = ['thumb', 'clip', 'underline', 'outline'] as const;
 
@@ -18,7 +18,7 @@ export default function SegmentedBasic() {
           <option value="year">Year</option>
         </CrSegmented>
       ))}
-      <p>Chosen period: {period}</p>
+      <CrText>Chosen period: {period}</CrText>
     </CrBox>
   );
 }

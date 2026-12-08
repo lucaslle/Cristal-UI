@@ -34,6 +34,7 @@
     "pagination",
     "etapes",
     "accordeon",
+    "bloc-repliable",
     "chargement",
     "---Data---",
     "tableau",
@@ -56,10 +57,13 @@
     "---Content---",
     "bloc-de-code",
     "touche",
+    "lien",
+    "titres-et-textes",
     "icones",
     "---Layout---",
     "boite",
     "carte",
+    "separateur",
     "fond-anime",
     "meteo"
   ]

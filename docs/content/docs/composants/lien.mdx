@@ -1,0 +1,36 @@
+---
+title: Link
+description: A text link, underlined, that announces a new tab. Tag cr-link, React component CrLink.
+---
+
+import LinkBasic from '@/demos/en/link-basic';
+
+## Example
+
+`cr-link` is a link inside a sentence: it takes the font and size of the text around it, and is underlined so that it does not rely on colour alone.
+
+With `external`, or `target="_blank"`, the link opens in a new tab: an icon follows its last word, on the same line, and its name ends with "(opens in a new tab)".
+
+<Preview>
+  <LinkBasic />
+</Preview>
+
+<include>../../../demos/en/link-basic.tsx</include>
+
+## When to use it
+
+- For a link in running text, `cr-link`. For an action on its own ("Download", "Sign in"), `cr-button` with `href`.
+- In a Next.js application, internal links that should not reload the page keep `Link` from Next.js; `cr-link` reloads the page.
+- Without `href`, the text stays plain text: no link, out of the tab order.
+- A link without text (an icon only) needs `label`, its accessible name; without either, a warning appears in the console.
+
+## Accessibility
+
+- A real `a` element: Enter, Ctrl+click and the context menu work as for any link.
+- The focus outline follows every line of a link that wraps.
+- The new tab is said in the link name, in the language of the page.
+- Colours: `--cr-link-color` and `--cr-link-hover-color`.
+
+## API
+
+<ApiReference tag="cr-link" />

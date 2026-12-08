@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CrOtp } from '@cristal-ui/react';
+import { CrOtp, CrText } from '@cristal-ui/react';
 
 export default function OtpBasic() {
   const [code, setCode] = useState('');
@@ -9,7 +9,7 @@ export default function OtpBasic() {
   return (
     <>
       <CrOtp label="Code reçu par SMS" name="code" hint="6 chiffres" onCrComplete={(event) => setCode(event.detail)} />
-      <p role="status">{code && `Code complet : ${code}`}</p>
+      <CrText role="status">{code && `Code complet : ${code}`}</CrText>
     </>
   );
 }

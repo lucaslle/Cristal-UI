@@ -1,0 +1,30 @@
+---
+title: Bloc repliable
+description: Un bloc seul qui s'ouvre et se ferme. Balise cr-collapsible, composant React CrCollapsible.
+---
+
+import CollapsibleBasic from '@/demos/collapsible-basic';
+
+## Exemple
+
+`cr-collapsible` est un bloc « Options avancées » ou « Détail de la commande », sans accordéon autour. Il a l'aspect, l'animation et les noms d'une section d'[accordéon](/docs/composants/accordeon) : `label`, `open`, `disabled`, le slot `meta` à droite de l'en-tête et `onCrToggle` (`event.detail` vaut `true` à l'ouverture). `headingLevel` règle le niveau de son en-tête, 3 par défaut.
+
+<Preview column>
+  <CollapsibleBasic />
+</Preview>
+
+<include>../../../demos/collapsible-basic.tsx</include>
+
+## Quand l'utiliser
+
+Pour un bloc seul, `cr-collapsible`. Pour plusieurs sections liées, où ouvrir l'une peut fermer les autres, l'[accordéon](/docs/composants/accordeon). Placé dans un accordéon, le bloc reste indépendant.
+
+## Accessibilité
+
+- L'en-tête est un titre de niveau `headingLevel` qui contient un bouton `aria-expanded`.
+- Fermé, le contenu est caché à tous : ni visible, ni annoncé, ni focalisable.
+- Un bloc ouvert au chargement l'est dès son premier rendu, sans animation ; rien ne bouge avec « réduire les animations ».
+
+## API
+
+<ApiReference tag="cr-collapsible" />

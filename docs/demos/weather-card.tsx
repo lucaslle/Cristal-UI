@@ -2,7 +2,7 @@
 
 import type { CSSProperties } from 'react';
 import { useState } from 'react';
-import { CrBackground, CrBox, CrSegmented, CrWeather } from '@cristal-ui/react';
+import { CrBackground, CrBox, CrHeading, CrSegmented, CrText, CrWeather } from '@cristal-ui/react';
 
 const conditions = [
   ['rain', 'Pluie fine'],
@@ -43,10 +43,10 @@ export default function WeatherCard() {
       </CrSegmented>
       <CrBackground variant="aurora" style={backdrop}>
         <CrWeather condition={condition} style={{ width: 'min(100%, 320px)', padding: '24px 24px 52px' }}>
-          <h3 style={{ margin: 0, fontSize: 20 }}>Lyon</h3>
-          <p style={{ margin: '2px 0 0' }}>Jeudi 12 novembre</p>
-          <p style={{ margin: '16px 0 0', fontSize: 64, lineHeight: 1, fontWeight: 300 }}>14°</p>
-          <p style={{ margin: '4px 0 20px', fontSize: 18 }}>{label}</p>
+          <CrHeading level={3}>Lyon</CrHeading>
+          <CrText>Jeudi 12 novembre</CrText>
+          <CrText size="l"><strong>14°</strong></CrText>
+          <CrText size="l">{label}</CrText>
           <dl style={{ display: 'flex', gap: 32, margin: 0 }}>
             <div>
               <dt>Humidité</dt>

@@ -1,0 +1,34 @@
+---
+title: Titres et textes
+description: Un titre dont le niveau et la taille se règlent à part, et un paragraphe. Balises cr-heading et cr-text, composants React CrHeading et CrText.
+---
+
+import HeadingTextBasic from '@/demos/heading-text-basic';
+
+## Exemple
+
+`cr-heading` est un vrai titre `h1` à `h6` : `level` (1 à 6, 2 par défaut) donne sa place dans le plan de la page, `size` (1 à 6) sa taille visible, qui suit le niveau sans valeur. Un titre de niveau 3 peut avoir l'air d'un niveau 5 sans casser le plan.
+
+`cr-text` est un paragraphe à la police, la taille et l'interlignage du thème : `size` `s`, `m` (par défaut) ou `l`, et `muted` pour un texte secondaire.
+
+<Preview>
+  <HeadingTextBasic />
+</Preview>
+
+<include>../../../demos/heading-text-basic.tsx</include>
+
+## Tailles
+
+Les six tailles de titre sont des tokens, `--cr-font-size-heading-1` à `--cr-font-size-heading-6` : 32, 24, 20, 18, 16 et 14 px.
+
+## Accessibilité
+
+- Les lecteurs d'écran annoncent le niveau `level`, quelle que soit la taille `size`.
+- `muted` garde un contraste de 4,5:1 dans les deux thèmes.
+- Le texte reste dans la page : sélection, traduction et recherche du navigateur marchent, et il s'affiche avant le chargement des composants.
+
+## API
+
+<ApiReference tag="cr-heading" />
+
+<ApiReference tag="cr-text" />

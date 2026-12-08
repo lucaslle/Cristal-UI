@@ -1,0 +1,31 @@
+---
+title: Séparateur
+description: Un trait horizontal ou vertical entre deux zones. Balise cr-divider, composant React CrDivider.
+---
+
+import DividerBasic from '@/demos/divider-basic';
+
+## Exemple
+
+`cr-divider` sépare deux blocs par un trait horizontal sur toute la largeur ou, avec `orientation="vertical"`, deux éléments d'une ligne par un trait sur toute la hauteur de la ligne.
+
+<Preview>
+  <DividerBasic />
+</Preview>
+
+<include>../../../demos/divider-basic.tsx</include>
+
+## Variables
+
+- `--cr-divider-color` : couleur du trait (`--cr-color-border`).
+- `--cr-divider-spacing` : espace de part et d'autre (16 px en horizontal, 8 px en vertical).
+
+## Accessibilité
+
+- `role="separator"`, et `aria-orientation="vertical"` pour un séparateur vertical.
+- Jamais focalisable : Tab passe directement à l'élément suivant.
+- Un séparateur vertical dans un conteneur sans hauteur fait au moins une ligne de texte.
+
+## API
+
+<ApiReference tag="cr-divider" />

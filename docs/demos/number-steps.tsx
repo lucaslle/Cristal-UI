@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CrBox, CrNumber, CrProgress, CrSegmented } from '@cristal-ui/react';
+import { CrBox, CrNumber, CrProgress, CrSegmented, CrText } from '@cristal-ui/react';
 
 const animations = [
   ['roll', 'Compteur'],
@@ -43,10 +43,10 @@ export default function NumberSteps() {
             </option>
           ))}
         </CrSegmented>
-        <p style={{ margin: '24px 0 0', color: 'var(--cr-color-text-muted)' }}>Pas du jour</p>
-        <p style={{ margin: '0 0 16px' }}>
-          <CrNumber value={steps} animation={animations[animation][0]} style={{ fontSize: 56, fontWeight: 800, lineHeight: 1.1 }} /> pas
-        </p>
+        <CrText muted style={{ margin: '24px 0 0' }}>Pas du jour</CrText>
+        <CrText size="l">
+          <strong><CrNumber value={steps} animation={animations[animation][0]} /> pas</strong>
+        </CrText>
         <CrProgress label="Objectif de 10 000 pas" value={Math.min(100, (steps / GOAL) * 100)} />
       </div>
     </CrBox>

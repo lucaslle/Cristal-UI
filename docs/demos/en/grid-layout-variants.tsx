@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CrGridItem, CrGridLayout, CrSegmented } from '@cristal-ui/react';
+import { CrGridItem, CrGridLayout, CrSegmented, CrText } from '@cristal-ui/react';
 
 const variants = ['card', 'elevated', 'soft', 'outline', 'glass'] as const;
 const handles = ['corner', 'knob', 'edges'] as const;
@@ -34,13 +34,19 @@ export default function GridLayoutVariants() {
       <div style={{ padding: 16, borderRadius: 16, background: variant === 'glass' ? backdrop : undefined }}>
         <CrGridLayout label="Indicators" columns={6} rowHeight={70}>
           <CrGridItem {...item} id="v-ventes" label="Sales" x={0} y={0} w={2} h={2}>
-            <strong style={{ fontSize: 26 }}>48 920 €</strong>
+            <CrText size="l">
+              <strong>48 920 €</strong>
+            </CrText>
           </CrGridItem>
           <CrGridItem {...item} id="v-clients" label="New customers" x={2} y={0} w={2} h={2}>
-            <strong style={{ fontSize: 26 }}>312</strong>
+            <CrText size="l">
+              <strong>312</strong>
+            </CrText>
           </CrGridItem>
           <CrGridItem {...item} id="v-panier" label="Average basket" x={4} y={0} w={2} h={2}>
-            <strong style={{ fontSize: 26 }}>64 €</strong>
+            <CrText size="l">
+              <strong>64 €</strong>
+            </CrText>
           </CrGridItem>
           <CrGridItem {...item} id="v-notes" label="Notes" x={0} y={2} w={4} h={2} minW={2}>
             Drag the corner or the edges to resize the card.

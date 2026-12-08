@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CrBox, CrButton, CrOtp, CrSegmented } from '@cristal-ui/react';
+import { CrBox, CrButton, CrHeading, CrOtp, CrSegmented, CrText } from '@cristal-ui/react';
 
 const animations = [
   ['pop', 'Pop'],
@@ -34,17 +34,17 @@ export default function OtpAnimations() {
         }}
       >
         <div>
-          <h3 style={{ margin: 0 }}>Enter the code we sent</h3>
-          <p style={{ margin: '4px 0 0', color: 'var(--cr-color-text-muted)' }}>We sent it to •• •• •• 42.</p>
+          <CrHeading level={3}>Enter the code we sent</CrHeading>
+          <CrText muted>We sent it to •• •• •• 42.</CrText>
         </div>
         {/* key: switching animation starts again from an empty code, to see it from the first digit. */}
         <CrOtp key={animation} label="Verification code" name="code" required animation={animations[animation][0]} onCrInput={() => setVerified('')} />
         <CrButton type="submit" fullWidth>
           Verify
         </CrButton>
-        <p role="status" style={{ margin: 0 }}>
+        <CrText role="status">
           {verified && `Code ${verified} verified.`}
-        </p>
+        </CrText>
       </form>
     </CrBox>
   );

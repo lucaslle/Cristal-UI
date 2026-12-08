@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CrBox, CrButton, CrQuantity } from '@cristal-ui/react';
+import { CrBox, CrButton, CrQuantity, CrText } from '@cristal-ui/react';
 
 export default function QuantityForm() {
   const [sent, setSent] = useState('');
@@ -21,9 +21,9 @@ export default function QuantityForm() {
           Cancel
         </CrButton>
       </CrBox>
-      <p role="status" style={{ margin: 0 }}>
+      <CrText role="status">
         {sent}
-      </p>
+      </CrText>
     </form>
   );
 }

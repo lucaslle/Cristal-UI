@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CrButton, CrDialog } from '@cristal-ui/react';
+import { CrButton, CrDialog, CrText } from '@cristal-ui/react';
 
 export default function DialogConfirm() {
   const [open, setOpen] = useState(false);
@@ -13,7 +13,7 @@ export default function DialogConfirm() {
       <span role="status">{status}</span>
 
       <CrDialog label="Delete this product?" open={open} onCrClose={() => setOpen(false)}>
-        <p>This action cannot be undone.</p>
+        <CrText>This action cannot be undone.</CrText>
         <CrButton slot="footer" variant="secondary" onClick={() => setOpen(false)}>
           Cancel
         </CrButton>

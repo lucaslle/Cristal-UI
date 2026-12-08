@@ -1,4 +1,4 @@
-import { CrAccordion, CrAccordionItem } from '@cristal-ui/react';
+import { CrAccordion, CrAccordionItem, CrText } from '@cristal-ui/react';
 
 const trails = [
   { label: 'Peaks', from: '#4c1d95', to: '#f59e0b', text: '12 hikes' },
@@ -12,7 +12,7 @@ export default function AccordionPanels() {
     <CrAccordion variant="panels" style={{ width: '100%' }}>
       {trails.map((trail) => (
         <CrAccordionItem key={trail.label} label={trail.label}>
-          <p style={{ margin: '0 0 8px' }}>{trail.text}</p>
+          <CrText>{trail.text}</CrText>
           <div style={{ height: 150, borderRadius: 8, background: `linear-gradient(160deg, ${trail.from}, ${trail.to})` }} />
         </CrAccordionItem>
       ))}

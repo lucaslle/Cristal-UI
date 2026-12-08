@@ -2,7 +2,7 @@
 
 import type { ComponentType } from 'react';
 import * as cristal from '@cristal-ui/react';
-import type { CrIconProps } from '@cristal-ui/react';
+import { CrText, type CrIconProps } from '@cristal-ui/react';
 
 const icons = Object.entries(cristal).filter(([name]) => name.startsWith('CrIcon') && name !== 'CrIconButton') as [string, ComponentType<CrIconProps>][];
 const tag = (name: string) => `cr-icon${name.slice('CrIcon'.length).replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`;
@@ -13,8 +13,11 @@ export default function IconsGallery() {
       {icons.map(([name, Icon]) => (
         <li key={name} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, padding: '16px 8px', textAlign: 'center' }}>
           <Icon />
-          <code style={{ fontSize: 12 }}>{name}</code>
-          <code style={{ fontSize: 11, opacity: 0.7 }}>{tag(name)}</code>
+          <CrText size="s">
+            <code>{name}</code>
+            <br />
+            <code style={{ opacity: 0.7 }}>{tag(name)}</code>
+          </CrText>
         </li>
       ))}
     </ul>

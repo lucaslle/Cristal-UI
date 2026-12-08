@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CrBox, CrButton, CrSparkline } from '@cristal-ui/react';
+import { CrBox, CrButton, CrSparkline, CrText } from '@cristal-ui/react';
 
 const random = () => Array.from({ length: 8 }, () => Math.round(20 + Math.random() * 80));
 
@@ -10,9 +10,9 @@ export default function SparklineBasic() {
 
   return (
     <CrBox display="flex" direction="column" gap="lg" align="start">
-      <p>
+      <CrText>
         Ventes du mois <CrSparkline label="Ventes du mois" values={[120, 135, 128, 160, 152, 190]} />
-      </p>
+      </CrText>
       <CrSparkline label="Visites par jour" variant="area" values={visits} style={{ width: 240, height: 64 }} />
       <CrButton size="s" variant="secondary" onClick={() => setVisits(random())}>
         Nouvelles données

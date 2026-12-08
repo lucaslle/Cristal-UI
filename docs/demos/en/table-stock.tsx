@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CrButton, CrTable } from '@cristal-ui/react';
+import { CrButton, CrTable, CrText } from '@cristal-ui/react';
 
 const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 
@@ -41,9 +41,9 @@ export default function TableStock() {
           </CrButton>
         ))}
       </CrTable>
-      <p>
+      <CrText>
         {selected.length} {selected.length === 1 ? 'row' : 'rows'} checked · last action: {last}
-      </p>
+      </CrText>
     </div>
   );
 }

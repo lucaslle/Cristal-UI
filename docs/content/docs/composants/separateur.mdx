@@ -1,0 +1,31 @@
+---
+title: Divider
+description: A horizontal or vertical line between two areas. Tag cr-divider, React component CrDivider.
+---
+
+import DividerBasic from '@/demos/en/divider-basic';
+
+## Example
+
+`cr-divider` separates two blocks with a horizontal line across the whole width, or, with `orientation="vertical"`, two items of a row with a line across the whole height of the row.
+
+<Preview>
+  <DividerBasic />
+</Preview>
+
+<include>../../../demos/en/divider-basic.tsx</include>
+
+## Variables
+
+- `--cr-divider-color`: colour of the line (`--cr-color-border`).
+- `--cr-divider-spacing`: space on each side (16 px horizontal, 8 px vertical).
+
+## Accessibility
+
+- `role="separator"`, and `aria-orientation="vertical"` for a vertical divider.
+- Never focusable: Tab goes straight to the next item.
+- A vertical divider in a container without a height is at least one line of text high.
+
+## API
+
+<ApiReference tag="cr-divider" />
