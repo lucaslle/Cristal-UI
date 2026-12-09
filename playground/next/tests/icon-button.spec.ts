@@ -40,7 +40,8 @@ test('tooltip shows the label on keyboard focus and hides with Escape', async ({
   await expect(tip).toHaveText('Gras');
   await page.keyboard.press('Escape');
   await expect(tip).toBeHidden();
-  await page.keyboard.press('Tab');
+  // Dans une barre d'outils (spec 015), on passe d'un bouton à l'autre aux flèches.
+  await page.keyboard.press('ArrowRight');
   await expect(tooltip(page, 'Italique')).toBeVisible();
 });
 

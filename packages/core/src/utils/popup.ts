@@ -1,10 +1,10 @@
-import { followAnchor } from './listbox';
+import { Anchor, followAnchor } from './listbox';
 
 export type PopupAnimation = 'fade' | 'anchor-pop' | 'turn-over' | 'card-deal' | 'drum-roll' | 'outline-trace' | 'tile-build';
 
 interface PopupOptions {
   popup: HTMLElement;
-  anchor: HTMLElement;
+  anchor: Anchor;
   host: HTMLElement;
   onOpen: () => void;
   onClose: () => void;
@@ -15,7 +15,7 @@ export const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: r
 const settle = (popup: HTMLElement) =>
   Promise.all(popup.getAnimations({ subtree: true }).map((animation) => animation.finished.catch(() => undefined)));
 
-const flyTo = (item: HTMLElement, anchor: HTMLElement) => {
+const flyTo = (item: HTMLElement, anchor: Anchor) => {
   const from = item.getBoundingClientRect();
   const to = anchor.getBoundingClientRect();
   const x = to.left + to.width / 2 - (from.left + from.width / 2);

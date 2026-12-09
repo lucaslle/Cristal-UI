@@ -16,13 +16,13 @@ import { FieldSize } from "./utils/field-props";
 import { ErrorAnimation } from "./utils/field";
 import { CardValue } from "./components/cr-card-input/cr-card-input";
 import { ChartSeries, ChartType } from "./utils/chart-scale";
+import { PopupAnimation } from "./utils/popup";
 import { DateRangeValue } from "./utils/date-range";
 import { DividerOrientation } from "./components/cr-divider/cr-divider";
 import { GridLayoutItem } from "./utils/grid-keys";
 import { IconButtonVariant, TooltipPlacement } from "./components/cr-icon-button/cr-icon-button";
 import { ButtonSize as ButtonSize1, ButtonType as ButtonType1 } from "./components/cr-button/cr-button";
 import { InputType } from "./components/cr-input/cr-input";
-import { PopupAnimation } from "./utils/popup";
 import { NumberAnimation } from "./utils/number-views";
 import { QuantityAnimation } from "./utils/quantity";
 import { StepperVariant } from "./utils/stepper";
@@ -32,6 +32,7 @@ import { TextSize } from "./components/cr-text/cr-text";
 import { Theme, ThemeToggleVariant } from "./components/cr-theme-toggle/cr-theme-toggle";
 import { ThemeTransition } from "./utils/theme-transitions";
 import { ThemeToggleIcon } from "./utils/theme-toggle-views";
+import { ToolbarOrientation } from "./utils/toolbar";
 import { TooltipPlacement as TooltipPlacement1 } from "./components/cr-icon-button/cr-icon-button";
 import { WeatherCondition } from "./utils/weather-engine";
 export { AccordionAnimation, AccordionVariant } from "./utils/accordion";
@@ -45,13 +46,13 @@ export { FieldSize } from "./utils/field-props";
 export { ErrorAnimation } from "./utils/field";
 export { CardValue } from "./components/cr-card-input/cr-card-input";
 export { ChartSeries, ChartType } from "./utils/chart-scale";
+export { PopupAnimation } from "./utils/popup";
 export { DateRangeValue } from "./utils/date-range";
 export { DividerOrientation } from "./components/cr-divider/cr-divider";
 export { GridLayoutItem } from "./utils/grid-keys";
 export { IconButtonVariant, TooltipPlacement } from "./components/cr-icon-button/cr-icon-button";
 export { ButtonSize as ButtonSize1, ButtonType as ButtonType1 } from "./components/cr-button/cr-button";
 export { InputType } from "./components/cr-input/cr-input";
-export { PopupAnimation } from "./utils/popup";
 export { NumberAnimation } from "./utils/number-views";
 export { QuantityAnimation } from "./utils/quantity";
 export { StepperVariant } from "./utils/stepper";
@@ -61,6 +62,7 @@ export { TextSize } from "./components/cr-text/cr-text";
 export { Theme, ThemeToggleVariant } from "./components/cr-theme-toggle/cr-theme-toggle";
 export { ThemeTransition } from "./utils/theme-transitions";
 export { ThemeToggleIcon } from "./utils/theme-toggle-views";
+export { ToolbarOrientation } from "./utils/toolbar";
 export { TooltipPlacement as TooltipPlacement1 } from "./components/cr-icon-button/cr-icon-button";
 export { WeatherCondition } from "./utils/weather-engine";
 export namespace Components {
@@ -592,6 +594,23 @@ export namespace Components {
           * Question posée à la place du bouton, courte et précise : « Supprimer ce fichier ? » (obligatoire).
          */
         "question": string;
+    }
+    /**
+     * Menu contextuel : le menu de Cristal sur une zone, ouvert au clic droit (au pointeur), à la touche Menu
+     * et à Maj+F10 (contre l'élément focalisé), et à l'appui long au doigt. Le menu du navigateur reste dans les champs.
+     * Les actions sont des éléments option enfants directs, comme pour cr-menu. Rendez-les aussi atteignables
+     * par un bouton ou un menu visible.
+     */
+    interface CrContextMenu {
+        /**
+          * Animation d'ouverture et de fermeture du menu.
+          * @default 'fade'
+         */
+        "animation": PopupAnimation;
+        /**
+          * Nom du menu, annoncé par les lecteurs d'écran (« Actions de la commande »).
+         */
+        "label": string;
     }
     /**
      * Champ de date : saisie au clavier dans le format de la langue (JJ/MM/AAAA en français, MM/DD/YYYY en anglais),
@@ -2470,6 +2489,23 @@ export namespace Components {
         "raise": () => Promise<void>;
     }
     /**
+     * Barre d'outils : un seul arrêt de Tab pour ses contrôles, que les flèches parcourent (modèle APG « Toolbar »).
+     * En revenant dans la barre, le focus retrouve le dernier contrôle focalisé. Un contrôle qui utilise lui-même
+     * les flèches de l'axe (champ, contrôle segmenté) les garde : placez-le en dernier.
+     * @prop --cr-toolbar-gap - Écart entre les contrôles (--cr-spacing-xs).
+     */
+    interface CrToolbar {
+        /**
+          * Nom de la barre, annoncé par les lecteurs d'écran (« Mise en forme »).
+         */
+        "label": string;
+        /**
+          * Sens de la barre : les flèches droite et gauche en horizontal, bas et haut en vertical.
+          * @default 'horizontal'
+         */
+        "orientation": ToolbarOrientation;
+    }
+    /**
      * Infobulle : court texte d'aide affiché au survol et au focus clavier de l'élément qu'elle entoure.
      * Le texte décrit aussi cet élément pour les lecteurs d'écran. Échap la masque ; on peut la survoler sans qu'elle disparaisse.
      */
@@ -2550,6 +2586,10 @@ export interface CrCommandPaletteCustomEvent<T> extends CustomEvent<T> {
 export interface CrConfirmCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCrConfirmElement;
+}
+export interface CrContextMenuCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCrContextMenuElement;
 }
 export interface CrDatePickerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -2928,6 +2968,29 @@ declare global {
     var HTMLCrConfirmElement: {
         prototype: HTMLCrConfirmElement;
         new (): HTMLCrConfirmElement;
+    };
+    interface HTMLCrContextMenuElementEventMap {
+        "crSelect": { value: string; origin: HTMLElement };
+    }
+    /**
+     * Menu contextuel : le menu de Cristal sur une zone, ouvert au clic droit (au pointeur), à la touche Menu
+     * et à Maj+F10 (contre l'élément focalisé), et à l'appui long au doigt. Le menu du navigateur reste dans les champs.
+     * Les actions sont des éléments option enfants directs, comme pour cr-menu. Rendez-les aussi atteignables
+     * par un bouton ou un menu visible.
+     */
+    interface HTMLCrContextMenuElement extends Components.CrContextMenu, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCrContextMenuElementEventMap>(type: K, listener: (this: HTMLCrContextMenuElement, ev: CrContextMenuCustomEvent<HTMLCrContextMenuElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCrContextMenuElementEventMap>(type: K, listener: (this: HTMLCrContextMenuElement, ev: CrContextMenuCustomEvent<HTMLCrContextMenuElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCrContextMenuElement: {
+        prototype: HTMLCrContextMenuElement;
+        new (): HTMLCrContextMenuElement;
     };
     interface HTMLCrDatePickerElementEventMap {
         "crChange": string;
@@ -3774,6 +3837,18 @@ declare global {
         new (): HTMLCrToasterElement;
     };
     /**
+     * Barre d'outils : un seul arrêt de Tab pour ses contrôles, que les flèches parcourent (modèle APG « Toolbar »).
+     * En revenant dans la barre, le focus retrouve le dernier contrôle focalisé. Un contrôle qui utilise lui-même
+     * les flèches de l'axe (champ, contrôle segmenté) les garde : placez-le en dernier.
+     * @prop --cr-toolbar-gap - Écart entre les contrôles (--cr-spacing-xs).
+     */
+    interface HTMLCrToolbarElement extends Components.CrToolbar, HTMLStencilElement {
+    }
+    var HTMLCrToolbarElement: {
+        prototype: HTMLCrToolbarElement;
+        new (): HTMLCrToolbarElement;
+    };
+    /**
      * Infobulle : court texte d'aide affiché au survol et au focus clavier de l'élément qu'elle entoure.
      * Le texte décrit aussi cet élément pour les lecteurs d'écran. Échap la masque ; on peut la survoler sans qu'elle disparaisse.
      */
@@ -3825,6 +3900,7 @@ declare global {
         "cr-collapsible": HTMLCrCollapsibleElement;
         "cr-command-palette": HTMLCrCommandPaletteElement;
         "cr-confirm": HTMLCrConfirmElement;
+        "cr-context-menu": HTMLCrContextMenuElement;
         "cr-date-picker": HTMLCrDatePickerElement;
         "cr-date-range": HTMLCrDateRangeElement;
         "cr-dialog": HTMLCrDialogElement;
@@ -3875,6 +3951,7 @@ declare global {
         "cr-theme-toggle": HTMLCrThemeToggleElement;
         "cr-time-picker": HTMLCrTimePickerElement;
         "cr-toaster": HTMLCrToasterElement;
+        "cr-toolbar": HTMLCrToolbarElement;
         "cr-tooltip": HTMLCrTooltipElement;
         "cr-topbar": HTMLCrTopbarElement;
         "cr-weather": HTMLCrWeatherElement;
@@ -4467,6 +4544,27 @@ declare namespace LocalJSX {
           * Question posée à la place du bouton, courte et précise : « Supprimer ce fichier ? » (obligatoire).
          */
         "question": string;
+    }
+    /**
+     * Menu contextuel : le menu de Cristal sur une zone, ouvert au clic droit (au pointeur), à la touche Menu
+     * et à Maj+F10 (contre l'élément focalisé), et à l'appui long au doigt. Le menu du navigateur reste dans les champs.
+     * Les actions sont des éléments option enfants directs, comme pour cr-menu. Rendez-les aussi atteignables
+     * par un bouton ou un menu visible.
+     */
+    interface CrContextMenu {
+        /**
+          * Animation d'ouverture et de fermeture du menu.
+          * @default 'fade'
+         */
+        "animation"?: PopupAnimation;
+        /**
+          * Nom du menu, annoncé par les lecteurs d'écran (« Actions de la commande »).
+         */
+        "label": string;
+        /**
+          * Émis quand une action est choisie ; detail : sa valeur et l'élément sur lequel le menu a été ouvert.
+         */
+        "onCrSelect"?: (event: CrContextMenuCustomEvent<{ value: string; origin: HTMLElement }>) => void;
     }
     /**
      * Champ de date : saisie au clavier dans le format de la langue (JJ/MM/AAAA en français, MM/DD/YYYY en anglais),
@@ -6601,6 +6699,23 @@ declare namespace LocalJSX {
     interface CrToaster {
     }
     /**
+     * Barre d'outils : un seul arrêt de Tab pour ses contrôles, que les flèches parcourent (modèle APG « Toolbar »).
+     * En revenant dans la barre, le focus retrouve le dernier contrôle focalisé. Un contrôle qui utilise lui-même
+     * les flèches de l'axe (champ, contrôle segmenté) les garde : placez-le en dernier.
+     * @prop --cr-toolbar-gap - Écart entre les contrôles (--cr-spacing-xs).
+     */
+    interface CrToolbar {
+        /**
+          * Nom de la barre, annoncé par les lecteurs d'écran (« Mise en forme »).
+         */
+        "label": string;
+        /**
+          * Sens de la barre : les flèches droite et gauche en horizontal, bas et haut en vertical.
+          * @default 'horizontal'
+         */
+        "orientation"?: ToolbarOrientation;
+    }
+    /**
      * Infobulle : court texte d'aide affiché au survol et au focus clavier de l'élément qu'elle entoure.
      * Le texte décrit aussi cet élément pour les lecteurs d'écran. Échap la masque ; on peut la survoler sans qu'elle disparaisse.
      */
@@ -6775,6 +6890,10 @@ declare namespace LocalJSX {
         "question": string;
         "confirmLabel": string;
         "cancelLabel": string;
+    }
+    interface CrContextMenuAttributes {
+        "label": string;
+        "animation": PopupAnimation;
     }
     interface CrDatePickerAttributes {
         "name": string;
@@ -7199,6 +7318,10 @@ declare namespace LocalJSX {
         "max": string;
         "step": number;
     }
+    interface CrToolbarAttributes {
+        "label": string;
+        "orientation": ToolbarOrientation;
+    }
     interface CrTooltipAttributes {
         "text": string;
         "placement": TooltipPlacement;
@@ -7232,6 +7355,7 @@ declare namespace LocalJSX {
         "cr-collapsible": Omit<CrCollapsible, keyof CrCollapsibleAttributes> & { [K in keyof CrCollapsible & keyof CrCollapsibleAttributes]?: CrCollapsible[K] } & { [K in keyof CrCollapsible & keyof CrCollapsibleAttributes as `attr:${K}`]?: CrCollapsibleAttributes[K] } & { [K in keyof CrCollapsible & keyof CrCollapsibleAttributes as `prop:${K}`]?: CrCollapsible[K] } & OneOf<"label", CrCollapsible["label"], CrCollapsibleAttributes["label"]>;
         "cr-command-palette": Omit<CrCommandPalette, keyof CrCommandPaletteAttributes> & { [K in keyof CrCommandPalette & keyof CrCommandPaletteAttributes]?: CrCommandPalette[K] } & { [K in keyof CrCommandPalette & keyof CrCommandPaletteAttributes as `attr:${K}`]?: CrCommandPaletteAttributes[K] } & { [K in keyof CrCommandPalette & keyof CrCommandPaletteAttributes as `prop:${K}`]?: CrCommandPalette[K] } & OneOf<"label", CrCommandPalette["label"], CrCommandPaletteAttributes["label"]>;
         "cr-confirm": Omit<CrConfirm, keyof CrConfirmAttributes> & { [K in keyof CrConfirm & keyof CrConfirmAttributes]?: CrConfirm[K] } & { [K in keyof CrConfirm & keyof CrConfirmAttributes as `attr:${K}`]?: CrConfirmAttributes[K] } & { [K in keyof CrConfirm & keyof CrConfirmAttributes as `prop:${K}`]?: CrConfirm[K] } & OneOf<"question", CrConfirm["question"], CrConfirmAttributes["question"]>;
+        "cr-context-menu": Omit<CrContextMenu, keyof CrContextMenuAttributes> & { [K in keyof CrContextMenu & keyof CrContextMenuAttributes]?: CrContextMenu[K] } & { [K in keyof CrContextMenu & keyof CrContextMenuAttributes as `attr:${K}`]?: CrContextMenuAttributes[K] } & { [K in keyof CrContextMenu & keyof CrContextMenuAttributes as `prop:${K}`]?: CrContextMenu[K] } & OneOf<"label", CrContextMenu["label"], CrContextMenuAttributes["label"]>;
         "cr-date-picker": Omit<CrDatePicker, keyof CrDatePickerAttributes> & { [K in keyof CrDatePicker & keyof CrDatePickerAttributes]?: CrDatePicker[K] } & { [K in keyof CrDatePicker & keyof CrDatePickerAttributes as `attr:${K}`]?: CrDatePickerAttributes[K] } & { [K in keyof CrDatePicker & keyof CrDatePickerAttributes as `prop:${K}`]?: CrDatePicker[K] } & OneOf<"label", CrDatePicker["label"], CrDatePickerAttributes["label"]>;
         "cr-date-range": Omit<CrDateRange, keyof CrDateRangeAttributes> & { [K in keyof CrDateRange & keyof CrDateRangeAttributes]?: CrDateRange[K] } & { [K in keyof CrDateRange & keyof CrDateRangeAttributes as `attr:${K}`]?: CrDateRangeAttributes[K] } & { [K in keyof CrDateRange & keyof CrDateRangeAttributes as `prop:${K}`]?: CrDateRange[K] } & OneOf<"label", CrDateRange["label"], CrDateRangeAttributes["label"]>;
         "cr-dialog": Omit<CrDialog, keyof CrDialogAttributes> & { [K in keyof CrDialog & keyof CrDialogAttributes]?: CrDialog[K] } & { [K in keyof CrDialog & keyof CrDialogAttributes as `attr:${K}`]?: CrDialogAttributes[K] } & { [K in keyof CrDialog & keyof CrDialogAttributes as `prop:${K}`]?: CrDialog[K] } & OneOf<"label", CrDialog["label"], CrDialogAttributes["label"]>;
@@ -7282,6 +7406,7 @@ declare namespace LocalJSX {
         "cr-theme-toggle": Omit<CrThemeToggle, keyof CrThemeToggleAttributes> & { [K in keyof CrThemeToggle & keyof CrThemeToggleAttributes]?: CrThemeToggle[K] } & { [K in keyof CrThemeToggle & keyof CrThemeToggleAttributes as `attr:${K}`]?: CrThemeToggleAttributes[K] } & { [K in keyof CrThemeToggle & keyof CrThemeToggleAttributes as `prop:${K}`]?: CrThemeToggle[K] };
         "cr-time-picker": Omit<CrTimePicker, keyof CrTimePickerAttributes> & { [K in keyof CrTimePicker & keyof CrTimePickerAttributes]?: CrTimePicker[K] } & { [K in keyof CrTimePicker & keyof CrTimePickerAttributes as `attr:${K}`]?: CrTimePickerAttributes[K] } & { [K in keyof CrTimePicker & keyof CrTimePickerAttributes as `prop:${K}`]?: CrTimePicker[K] } & OneOf<"label", CrTimePicker["label"], CrTimePickerAttributes["label"]>;
         "cr-toaster": CrToaster;
+        "cr-toolbar": Omit<CrToolbar, keyof CrToolbarAttributes> & { [K in keyof CrToolbar & keyof CrToolbarAttributes]?: CrToolbar[K] } & { [K in keyof CrToolbar & keyof CrToolbarAttributes as `attr:${K}`]?: CrToolbarAttributes[K] } & { [K in keyof CrToolbar & keyof CrToolbarAttributes as `prop:${K}`]?: CrToolbar[K] } & OneOf<"label", CrToolbar["label"], CrToolbarAttributes["label"]>;
         "cr-tooltip": Omit<CrTooltip, keyof CrTooltipAttributes> & { [K in keyof CrTooltip & keyof CrTooltipAttributes]?: CrTooltip[K] } & { [K in keyof CrTooltip & keyof CrTooltipAttributes as `attr:${K}`]?: CrTooltipAttributes[K] } & { [K in keyof CrTooltip & keyof CrTooltipAttributes as `prop:${K}`]?: CrTooltip[K] } & OneOf<"text", CrTooltip["text"], CrTooltipAttributes["text"]>;
         "cr-topbar": Omit<CrTopbar, keyof CrTopbarAttributes> & { [K in keyof CrTopbar & keyof CrTopbarAttributes]?: CrTopbar[K] } & { [K in keyof CrTopbar & keyof CrTopbarAttributes as `attr:${K}`]?: CrTopbarAttributes[K] } & { [K in keyof CrTopbar & keyof CrTopbarAttributes as `prop:${K}`]?: CrTopbar[K] };
         "cr-weather": Omit<CrWeather, keyof CrWeatherAttributes> & { [K in keyof CrWeather & keyof CrWeatherAttributes]?: CrWeather[K] } & { [K in keyof CrWeather & keyof CrWeatherAttributes as `attr:${K}`]?: CrWeatherAttributes[K] } & { [K in keyof CrWeather & keyof CrWeatherAttributes as `prop:${K}`]?: CrWeather[K] };
@@ -7386,6 +7511,13 @@ declare module "@stencil/core" {
              * Le focus va sur Annuler ; Échap, Annuler ou un focus qui part ailleurs rendent le bouton d'origine.
              */
             "cr-confirm": LocalJSX.IntrinsicElements["cr-confirm"] & JSXBase.HTMLAttributes<HTMLCrConfirmElement>;
+            /**
+             * Menu contextuel : le menu de Cristal sur une zone, ouvert au clic droit (au pointeur), à la touche Menu
+             * et à Maj+F10 (contre l'élément focalisé), et à l'appui long au doigt. Le menu du navigateur reste dans les champs.
+             * Les actions sont des éléments option enfants directs, comme pour cr-menu. Rendez-les aussi atteignables
+             * par un bouton ou un menu visible.
+             */
+            "cr-context-menu": LocalJSX.IntrinsicElements["cr-context-menu"] & JSXBase.HTMLAttributes<HTMLCrContextMenuElement>;
             /**
              * Champ de date : saisie au clavier dans le format de la langue (JJ/MM/AAAA en français, MM/DD/YYYY en anglais),
              * ou choix dans un calendrier ouvert par le bouton voisin. Le calendrier suit le motif Date Picker Dialog de l'APG ;
@@ -7647,6 +7779,13 @@ declare module "@stencil/core" {
              * La fonction toast() la crée au besoin.
              */
             "cr-toaster": LocalJSX.IntrinsicElements["cr-toaster"] & JSXBase.HTMLAttributes<HTMLCrToasterElement>;
+            /**
+             * Barre d'outils : un seul arrêt de Tab pour ses contrôles, que les flèches parcourent (modèle APG « Toolbar »).
+             * En revenant dans la barre, le focus retrouve le dernier contrôle focalisé. Un contrôle qui utilise lui-même
+             * les flèches de l'axe (champ, contrôle segmenté) les garde : placez-le en dernier.
+             * @prop --cr-toolbar-gap - Écart entre les contrôles (--cr-spacing-xs).
+             */
+            "cr-toolbar": LocalJSX.IntrinsicElements["cr-toolbar"] & JSXBase.HTMLAttributes<HTMLCrToolbarElement>;
             /**
              * Infobulle : court texte d'aide affiché au survol et au focus clavier de l'élément qu'elle entoure.
              * Le texte décrit aussi cet élément pour les lecteurs d'écran. Échap la masque ; on peut la survoler sans qu'elle disparaisse.

@@ -27,6 +27,7 @@ const overlays: Record<string, (page: Page) => Promise<Locator>> = {
   'cr-hover-card': async (page) => (await (await centered(page, 'cr-hover-card')).getByRole('link').hover(), frame(page, 'cr-hover-card').locator('a, [part~="card"]')),
   'cr-confirm': async (page) => (await (await centered(page, 'cr-confirm')).getByRole('button', { name: 'Supprimer' }).click(), frame(page, 'cr-confirm').locator('[part~="question"], [part~="cancel"], [part~="confirm"]')),
   'cr-search': async (page) => (await (await centered(page, 'cr-search--m')).getByRole('searchbox').click(), frame(page, 'cr-search--m').locator('[part~="control"], [part~="chip"]')),
+  'cr-context-menu': async (page) => (await (await centered(page, 'cr-context-menu')).getByText('Commande 1042').click({ button: 'right', position: { x: 40, y: 8 } }), frame(page, 'cr-context-menu').locator('cr-text, [part~="menu"]')),
   'cr-dialog': async (page) => (await opener(page, 'open-dialog'), page.locator('cr-dialog [part~="dialog"]')),
   'cr-drawer': async (page) => (await opener(page, 'open-drawer'), page.locator('cr-drawer [part~="dialog"]')),
   'cr-command-palette': async (page) => (await opener(page, 'open-palette'), page.locator('cr-command-palette [part~="dialog"]')),

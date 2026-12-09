@@ -1,6 +1,6 @@
 'use client';
 
-import { CrCardInput, CrIconButton, CrStep, CrStepper, CrTagInput } from '@cristal-ui/react';
+import { CrCardInput, CrIconButton, CrStep, CrStepper, CrTagInput, CrToolbar } from '@cristal-ui/react';
 import { Bold, Heart, Italic, Underline } from 'lucide-react';
 import { copyOf } from './copy';
 import { Crystal, CrystalLight } from './crystal';
@@ -28,16 +28,18 @@ export function HeroStage({ lang }: { lang: string }) {
           </CrStepper>
         </div>
         <div className="flex min-w-0 flex-col gap-4 border-t pt-6 sm:col-span-2">
-          <div role="toolbar" aria-label={s.formatting} className="flex items-center gap-1">
-            <CrIconButton label={s.bold} size="s" toggle pressed>
-              <Bold aria-hidden="true" />
-            </CrIconButton>
-            <CrIconButton label={s.italic} size="s" toggle>
-              <Italic aria-hidden="true" />
-            </CrIconButton>
-            <CrIconButton label={s.underline} size="s" toggle>
-              <Underline aria-hidden="true" />
-            </CrIconButton>
+          <div className="flex items-center gap-1">
+            <CrToolbar label={s.formatting}>
+              <CrIconButton label={s.bold} size="s" toggle pressed>
+                <Bold aria-hidden="true" />
+              </CrIconButton>
+              <CrIconButton label={s.italic} size="s" toggle>
+                <Italic aria-hidden="true" />
+              </CrIconButton>
+              <CrIconButton label={s.underline} size="s" toggle>
+                <Underline aria-hidden="true" />
+              </CrIconButton>
+            </CrToolbar>
             <span className="ml-auto">
               <CrIconButton label={s.like} variant="secondary" shape="round" size="s" toggle badge={128}>
                 <Heart aria-hidden="true" />

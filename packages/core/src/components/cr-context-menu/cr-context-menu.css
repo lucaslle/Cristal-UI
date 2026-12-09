@@ -1,0 +1,13 @@
+:host {
+  display: block;
+  font-family: inherit;
+  -webkit-touch-callout: none;
+}
+
+::slotted(option) {
+  display: none;
+}
+
+[part='menu'] {
+  font-family: var(--cr-font-family);
+}

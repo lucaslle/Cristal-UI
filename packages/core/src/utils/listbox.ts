@@ -52,7 +52,10 @@ export const matchIndex = (options: ListOption[], query: string, from: number) =
   return ordered.find((index) => !options[index].disabled && normalize(options[index].label).startsWith(wanted)) ?? -1;
 };
 
-export const placeBelowOrAbove = (popup: HTMLElement, anchor: HTMLElement) => {
+/** Ce que le placement lit de l'ancre : un élément, ou un point (rectangle vide). */
+export type Anchor = Pick<Element, 'getBoundingClientRect'>;
+
+export const placeBelowOrAbove = (popup: HTMLElement, anchor: Anchor) => {
   const rect = anchor.getBoundingClientRect();
   const gap = 4;
   popup.style.minWidth = `${rect.width}px`;
@@ -71,7 +74,7 @@ export const keyMove = (key: string, options: ListOption[], active: number): num
     End: () => edgeIndex(options, 'last'),
   })[key]?.();
 
-export const followAnchor = (popup: HTMLElement, anchor: HTMLElement) => {
+export const followAnchor = (popup: HTMLElement, anchor: Anchor) => {
   const place = () => placeBelowOrAbove(popup, anchor);
   place();
   window.addEventListener('scroll', place, true);
@@ -82,8 +85,8 @@ export const followAnchor = (popup: HTMLElement, anchor: HTMLElement) => {
   };
 };
 
-export const readOptions = (host: HTMLElement): ListOption[] =>
-  Array.from(host.querySelectorAll('option')).map((option) => ({
+export const readOptions = (host: HTMLElement, selector = 'option'): ListOption[] =>
+  Array.from(host.querySelectorAll<HTMLOptionElement>(selector)).map((option) => ({
     value: option.value,
     label: option.textContent?.trim() ?? '',
     disabled: option.disabled,

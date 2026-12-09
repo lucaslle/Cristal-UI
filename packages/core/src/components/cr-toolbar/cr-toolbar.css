@@ -1,0 +1,12 @@
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cr-toolbar-gap, var(--cr-spacing-xs));
+  align-items: center;
+}
+
+:host([orientation='vertical']) {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+}
