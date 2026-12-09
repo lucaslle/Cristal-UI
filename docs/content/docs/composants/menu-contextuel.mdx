@@ -1,0 +1,52 @@
+---
+title: Context menu
+description: The Cristal menu opened on an area by right click, the Menu key, Shift+F10 or a long press. Tag cr-context-menu, React component CrContextMenu.
+---
+
+import ContextMenuBasic from '@/demos/en/context-menu-basic';
+
+## Example
+
+`cr-context-menu` wraps an area: a list, a table, a file grid. Its actions are `<option>` children, written as for the [menu](/docs/composants/menu). The menu opens:
+
+- on a right click, at the pointer, instead of the browser menu;
+- with the Menu key or Shift+F10, against the focused element;
+- on a long press of half a second on a touch screen, under the finger.
+
+`onCrSelect` gives the value of the chosen action and the element the menu was opened on (`event.detail.origin`), so one menu serves a whole list. The focus then goes back to that element.
+
+<Preview column>
+  <ContextMenuBasic />
+</Preview>
+
+<include>../../../demos/en/context-menu-basic.tsx</include>
+
+## Keyboard
+
+Once open, the context menu answers like the [menu](/docs/composants/menu):
+
+| Key | Effect |
+|---|---|
+| Menu, Shift+F10 | opens the menu against the focused element |
+| Down / up arrow | next / previous action, unavailable ones skipped |
+| Home, End | first, last action |
+| Letters | next action starting with them |
+| Enter, Space | picks the action, the focus goes back to the element |
+| Escape | closes, the focus goes back to the element |
+| Tab | closes, the focus moves on |
+
+A click elsewhere or a page scroll closes it without a choice. In a text field of the area, the browser menu stays (copy, paste, spell checker). With two nested areas, only the closest one opens its menu.
+
+<Callout>
+  A context menu is hidden: few people think of a right click, and a long press is unknown to many. Make its actions reachable another way too, with a button or a visible menu.
+</Callout>
+
+## Accessibility
+
+- The menu is the one of `cr-menu`: `role="menu"` named by `label`, actions `role="menuitem"`, unavailable actions announced.
+- The area needs focusable elements (rows with `tabIndex={0}`, buttons, links) for the keyboard to open the menu; without any, a warning appears in the console.
+- The long press is cancelled when the finger moves: scrolling never opens the menu.
+
+## API
+
+<ApiReference tag="cr-context-menu" />

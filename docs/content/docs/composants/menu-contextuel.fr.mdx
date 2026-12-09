@@ -1,0 +1,52 @@
+---
+title: Menu contextuel
+description: Le menu de Cristal ouvert sur une zone au clic droit, à la touche Menu, à Maj+F10 ou à l'appui long. Balise cr-context-menu, composant React CrContextMenu.
+---
+
+import ContextMenuBasic from '@/demos/context-menu-basic';
+
+## Exemple
+
+`cr-context-menu` entoure une zone : une liste, un tableau, une grille de fichiers. Ses actions sont des éléments `<option>` enfants, écrits comme pour le [menu](/docs/composants/menu). Le menu s'ouvre :
+
+- au clic droit, à l'endroit du pointeur, à la place du menu du navigateur ;
+- à la touche Menu ou à Maj+F10, contre l'élément focalisé ;
+- à l'appui long d'une demi-seconde sur écran tactile, sous le doigt.
+
+`onCrSelect` donne la valeur de l'action choisie et l'élément sur lequel le menu a été ouvert (`event.detail.origin`) : un seul menu sert toute une liste. Le focus revient ensuite à cet élément.
+
+<Preview column>
+  <ContextMenuBasic />
+</Preview>
+
+<include>../../../demos/context-menu-basic.tsx</include>
+
+## Clavier
+
+Une fois ouvert, le menu contextuel répond comme le [menu](/docs/composants/menu) :
+
+| Touche | Effet |
+|---|---|
+| Menu, Maj+F10 | ouvre le menu contre l'élément focalisé |
+| Flèche bas / haut | action suivante / précédente, actions indisponibles sautées |
+| Début, Fin | première, dernière action |
+| Lettres | action suivante qui commence par elles |
+| Entrée, Espace | choisit l'action, le focus revient à l'élément |
+| Échap | ferme, le focus revient à l'élément |
+| Tab | ferme, le focus continue |
+
+Un clic ailleurs ou un défilement de la page le ferme sans choix. Dans un champ de saisie de la zone, le menu du navigateur reste (copier, coller, correcteur). Avec deux zones imbriquées, seule la plus proche ouvre son menu.
+
+<Callout>
+  Un menu contextuel est caché : peu de gens pensent au clic droit, et l'appui long est inconnu de beaucoup. Rendez aussi ses actions atteignables autrement, par un bouton ou un menu visible.
+</Callout>
+
+## Accessibilité
+
+- Le menu est celui de `cr-menu` : `role="menu"` nommé par `label`, actions `role="menuitem"`, actions indisponibles annoncées.
+- La zone a besoin d'éléments focalisables (lignes avec `tabIndex={0}`, boutons, liens) pour que le clavier ouvre le menu ; sans eux, un avertissement s'affiche en console.
+- L'appui long est annulé quand le doigt bouge : un défilement n'ouvre jamais le menu.
+
+## API
+
+<ApiReference tag="cr-context-menu" />

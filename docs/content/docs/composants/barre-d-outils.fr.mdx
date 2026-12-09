@@ -1,0 +1,40 @@
+---
+title: Barre d'outils
+description: Un groupe de contrôles qui forme un seul arrêt de Tab, parcouru aux flèches. Balise cr-toolbar, composant React CrToolbar.
+---
+
+import ToolbarBasic from '@/demos/toolbar-basic';
+
+## Exemple
+
+`cr-toolbar` regroupe des boutons, des boutons-icônes, des menus et des listes au-dessus d'un éditeur ou d'un tableau. Son `label` la nomme pour les lecteurs d'écran. Toute la barre forme un seul arrêt de Tab : les flèches passent d'un contrôle à l'autre, et en revenant dans la barre on retrouve le dernier contrôle focalisé.
+
+<Preview>
+  <ToolbarBasic />
+</Preview>
+
+<include>../../../demos/toolbar-basic.tsx</include>
+
+Les contrôles désactivés sont sautés, et un séparateur vertical (`CrDivider orientation="vertical"`) sépare les groupes sans être un arrêt. Avec `orientation="vertical"`, les flèches haut et bas remplacent droite et gauche. Une barre plus large que son conteneur passe à la ligne, dans le même ordre.
+
+## Clavier
+
+| Touche | Effet |
+|---|---|
+| Tab, Maj+Tab | sort de la barre ; en y revenant, le focus retrouve le dernier contrôle focalisé |
+| Flèche droite / gauche (horizontale) | contrôle suivant / précédent, en bouclant aux extrémités |
+| Flèche bas / haut (verticale) | contrôle suivant / précédent, en bouclant aux extrémités |
+| Début, Fin | premier, dernier contrôle |
+| Entrée, Espace | active le contrôle |
+
+Un contrôle qui utilise lui-même les flèches de l'axe les garde : un champ de texte, un curseur, un contrôle segmenté. On en sort par Tab. Placez-le en dernier dans la barre. Un menu ouvert garde aussi ses flèches.
+
+## Accessibilité
+
+- `role="toolbar"`, son nom (`label`, obligatoire) et son orientation (`aria-orientation`).
+- Un seul arrêt de Tab au lieu d'un par contrôle : traverser une barre de 7 contrôles demande 2 appuis sur Tab au lieu de 8.
+- Les contrôles ajoutés, retirés ou désactivés pendant l'affichage sont pris en compte.
+
+## API
+
+<ApiReference tag="cr-toolbar" />

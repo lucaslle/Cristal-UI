@@ -1,0 +1,40 @@
+---
+title: Toolbar
+description: A group of controls that is a single Tab stop, walked with the arrow keys. Tag cr-toolbar, React component CrToolbar.
+---
+
+import ToolbarBasic from '@/demos/en/toolbar-basic';
+
+## Example
+
+`cr-toolbar` groups buttons, icon buttons, menus and lists above an editor or a table. Its `label` names it for screen readers. The whole toolbar is a single Tab stop: arrow keys move from one control to the next, and coming back to the toolbar focuses the last focused control.
+
+<Preview>
+  <ToolbarBasic />
+</Preview>
+
+<include>../../../demos/en/toolbar-basic.tsx</include>
+
+Disabled controls are skipped, and a vertical divider (`CrDivider orientation="vertical"`) splits the groups without being a stop. With `orientation="vertical"`, the up and down arrows replace right and left. A toolbar wider than its container wraps, in the same order.
+
+## Keyboard
+
+| Key | Effect |
+|---|---|
+| Tab, Shift+Tab | leaves the toolbar; coming back focuses the last focused control |
+| Right / left arrow (horizontal) | next / previous control, looping at the ends |
+| Down / up arrow (vertical) | next / previous control, looping at the ends |
+| Home, End | first, last control |
+| Enter, Space | activates the control |
+
+A control that uses the arrows of the axis itself keeps them: a text field, a slider, a segmented control. Tab leaves it. Place it last in the toolbar. An open menu keeps its arrows too.
+
+## Accessibility
+
+- `role="toolbar"`, its name (`label`, required) and its orientation (`aria-orientation`).
+- One Tab stop instead of one per control: crossing a toolbar of 7 controls takes 2 presses of Tab instead of 8.
+- Controls added, removed or disabled while it is shown are taken into account.
+
+## API
+
+<ApiReference tag="cr-toolbar" />
