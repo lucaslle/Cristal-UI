@@ -233,7 +233,7 @@ Règles pour toutes les tâches :
   - captures (images d'avant inchangées) ;
   - toute la suite e2e ;
   - build de la doc, pages vérifiées en français et en anglais.
-- [ ] T027 [P] Passer la ligne 014 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
+- [x] T027 [P] Passer la ligne 014 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
 
 ---
 
