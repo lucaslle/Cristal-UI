@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CrIconButton } from '@cristal-ui/react';
+import { CrIconButton, CrToolbar } from '@cristal-ui/react';
 
 const Icon = ({ d }: { d: string }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -23,7 +23,7 @@ export function IconButtonDemo() {
   const [unread, setUnread] = useState(3);
   return (
     <>
-      <div role="toolbar" aria-label="Mise en forme" style={row}>
+      <CrToolbar label="Mise en forme" style={row}>
         <CrIconButton label="Gras" toggle>
           <Icon d={bold} />
         </CrIconButton>
@@ -34,7 +34,7 @@ export function IconButtonDemo() {
           <Icon d={heart} />
         </CrIconButton>
         <span data-testid="liked">{liked ? 'Favori' : 'Pas favori'}</span>
-      </div>
+      </CrToolbar>
       <div style={row}>
         <CrIconButton label="Notifications" variant="secondary" badge={unread || undefined} tooltipPlacement="bottom" onClick={() => setUnread((n) => n + 1)}>
           <Icon d={bell} />

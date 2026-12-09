@@ -1,8 +1,8 @@
 import { AttachInternals, Build, Component, Element, Event, EventEmitter, Prop, State, h } from '@stencil/core';
-import { ListOption, edgeIndex, keyMove, matchIndex, readOptions, revealInList, watchOptions } from '../../utils/listbox';
+import { ListOption, edgeIndex, readOptions, revealInList, watchOptions } from '../../utils/listbox';
+import { menuKey } from '../../utils/menu-keys';
+import { MenuPanel } from '../../utils/menu-view';
 import { Popup, PopupAnimation, createPopup } from '../../utils/popup';
-import { PopupPanel } from '../../utils/popup-view';
-import { nextTyped } from '../../utils/selection';
 import { setStates } from '../../utils/states';
 import { iconChevronDown } from '../../icons/paths';
 
@@ -108,22 +108,19 @@ export class CrMenu {
   };
 
   private onMenuKeyDown = (event: KeyboardEvent) => {
-    const move = keyMove(event.key, this.items, this.active);
-    if (move !== undefined) {
-      event.preventDefault();
-      this.focusItem(move);
-    } else if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      this.activate(this.active);
-    } else if (event.key === 'Escape') {
-      event.preventDefault();
+    const action = menuKey(event.key, event, this.items, this.active, this.typed);
+    if (!action) return;
+    if (action.kind === 'type') {
+      this.typed = action.typed;
+      return this.focusItem(action.index);
+    }
+    if (action.kind === 'tab') return this.close(false);
+    event.preventDefault();
+    if (action.kind === 'move') this.focusItem(action.index);
+    else if (action.kind === 'pick') this.activate(this.active);
+    else {
       event.stopPropagation();
       this.close(true);
-    } else if (event.key === 'Tab') {
-      this.close(false);
-    } else if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
-      this.typed = nextTyped(this.typed, event.key);
-      this.focusItem(matchIndex(this.items, this.typed.text, this.typed.text.length > 1 ? this.active - 1 : this.active));
     }
   };
 
@@ -151,26 +148,17 @@ export class CrMenu {
           <path d={iconChevronDown.join('')} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
         </svg>
       </button>,
-      <PopupPanel panelRef={(el) => (this.panel = el)} part="menu" animation={this.animation}>
-        <div class="list" id="menu" role="menu" aria-labelledby="trigger" onKeyDown={this.onMenuKeyDown}>
-          {this.items.map((item, index) => (
-            <div
-              id={`item-${index}`}
-              class="item"
-              part="item"
-              role="menuitem"
-              tabindex="-1"
-              style={{ '--i': `${index}` }}
-              aria-disabled={item.disabled ? 'true' : undefined}
-              data-active={this.open && index === this.active ? '' : undefined}
-              onMouseMove={() => !item.disabled && index !== this.active && this.focusItem(index)}
-              onClick={() => this.activate(index)}
-            >
-              {item.label}
-            </div>
-          ))}
-        </div>
-      </PopupPanel>,
+      <MenuPanel
+        items={this.items}
+        active={this.active}
+        open={this.open}
+        animation={this.animation}
+        labelledBy="trigger"
+        panelRef={(el) => (this.panel = el)}
+        onKeyDown={this.onMenuKeyDown}
+        onHover={(index) => this.focusItem(index)}
+        onPick={(index) => this.activate(index)}
+      />,
     ];
   }
 }
