@@ -37,7 +37,7 @@ export class CrConfirm {
     if (this.asking && !this.el.shadowRoot?.activeElement) this.cancel?.focus();
   }
 
-  private trigger = () => this.el.querySelector<HTMLElement>(':scope > *');
+  private trigger = () => this.el.firstElementChild as HTMLElement | null;
 
   private ask = (event: MouseEvent) => {
     if (this.asking || this.trigger()?.hasAttribute('disabled')) return;

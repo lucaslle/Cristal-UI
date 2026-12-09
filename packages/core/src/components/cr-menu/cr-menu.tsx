@@ -5,6 +5,7 @@ import { MenuPanel } from '../../utils/menu-view';
 import { Popup, PopupAnimation, createPopup } from '../../utils/popup';
 import { setStates } from '../../utils/states';
 import { iconChevronDown } from '../../icons/paths';
+import { inSlot } from '../../utils/children';
 
 /**
  * Menu d'actions. Les actions sont des éléments option enfants.
@@ -57,7 +58,7 @@ export class CrMenu {
   componentWillLoad() {
     this.items = readOptions(this.el);
     // Dans le bouton, l'avatar répéterait le nom (et ses initiales) : le bouton est déjà nommé par label.
-    this.el.querySelectorAll(':scope > cr-avatar[slot="trigger"]').forEach((avatar) => avatar.setAttribute('aria-hidden', 'true'));
+    inSlot(this.el, 'trigger').filter((child) => child.localName === 'cr-avatar').forEach((avatar) => avatar.setAttribute('aria-hidden', 'true'));
   }
 
   componentDidRender() {
@@ -126,7 +127,7 @@ export class CrMenu {
 
   render() {
     // shortcut: lu au rendu, un déclencheur ajouté après coup n'est pris qu'au rendu suivant.
-    const custom = !!this.el.querySelector(':scope > [slot="trigger"]');
+    const custom = inSlot(this.el, 'trigger').length > 0;
     return [
       <button
         ref={(el) => (this.trigger = el)}

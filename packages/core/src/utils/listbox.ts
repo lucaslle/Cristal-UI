@@ -85,8 +85,9 @@ export const followAnchor = (popup: HTMLElement, anchor: Anchor) => {
   };
 };
 
-export const readOptions = (host: HTMLElement, selector = 'option'): ListOption[] =>
-  Array.from(host.querySelectorAll<HTMLOptionElement>(selector)).map((option) => ({
+/** Les options de host ; direct : seulement ses enfants directs (sans `:scope`, inconnu du rendu serveur). */
+export const readOptions = (host: HTMLElement, direct = false): ListOption[] =>
+  (direct ? Array.from(host.children).filter((child): child is HTMLOptionElement => child.localName === 'option') : Array.from(host.querySelectorAll('option'))).map((option) => ({
     value: option.value,
     label: option.textContent?.trim() ?? '',
     disabled: option.disabled,
