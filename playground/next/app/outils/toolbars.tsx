@@ -78,6 +78,7 @@ export function Toolbars() {
           <CrButton variant="secondary">Barré</CrButton>
         </CrToolbar>
       </div>
+      {/* @ts-expect-error label manquant exprès : la barre doit avertir en console. */}
       <CrToolbar data-testid="toolbar-unnamed">
         <CrButton variant="secondary">Sans nom</CrButton>
       </CrToolbar>
