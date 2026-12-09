@@ -18,7 +18,7 @@ le plan et les tâches (`speckit-plan`, `speckit-tasks`) se font au moment de d�
 | 10 | [006](006-plage-dates-heure/spec.md) | Plage de dates et sélecteur d'heure | 001, 002 | Livrée |
 | 11 | [012](012-page-nouveautes/spec.md) | Page « Nouveautés » dans la doc | | Livrée |
 | 12 | [014](014-composants-texte-structure/spec.md) | Lien, séparateur, texte, bloc repliable | 007 (souple) | Livrée |
-| 13 | [015](015-barre-outils-menu-contextuel/spec.md) | Barre d'outils et menu contextuel | 014 (souple) | Plan |
+| 13 | [015](015-barre-outils-menu-contextuel/spec.md) | Barre d'outils et menu contextuel | 014 (souple) | Tâches |
 | 14 | [016](016-composants-donnees/spec.md) | Arborescence, frise, chiffre clé, liste libellés-valeurs | | Spec |
 | 15 | [010](010-lecture-droite-gauche/spec.md) | Lecture de droite à gauche | 007, 008 | Spec |
 | 16 | [017](017-composants-avances/spec.md) | Carrousel, couleur, panneaux redimensionnables, éditeur riche | 001, 011, 015, PR #52 | Spec |
