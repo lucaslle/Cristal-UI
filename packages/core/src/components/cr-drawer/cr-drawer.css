@@ -146,61 +146,6 @@
   flex: 1;
 }
 
-/* Coin de redimensionnement, en bas du côté de la page : à gauche d'un panneau placé à droite, et inversement. */
-.resize {
-  position: absolute;
-  bottom: 2px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  color: var(--cr-color-text-muted);
-  background: transparent;
-  border: none;
-  border-radius: var(--cr-radius-m);
-  touch-action: none;
-}
-
-.resize.at-start {
-  inset-inline-start: 2px;
-  cursor: nesw-resize;
-}
-
-.resize.at-start svg,
-.resize.at-end:dir(rtl) svg {
-  transform: scaleX(-1);
-}
-
-.resize.at-end {
-  inset-inline-end: 2px;
-  cursor: nwse-resize;
-}
-
-/* En droite à gauche, le coin de début est en bas à droite : le dessin et le curseur suivent le côté réel. */
-.resize.at-start:dir(rtl) svg {
-  transform: none;
-}
-
-.resize.at-start:dir(rtl) {
-  cursor: nwse-resize;
-}
-
-.resize.at-end:dir(rtl) {
-  cursor: nesw-resize;
-}
-
-.resize:hover {
-  color: var(--cr-color-text);
-  background: var(--cr-color-disabled);
-}
-
-.resize:focus-visible {
-  outline: 2px solid var(--cr-color-focus);
-  outline-offset: -2px;
-}
-
 @media (forced-colors: active) {
   :host([variant='floating']) .drawer {
     border: 1px solid CanvasText;

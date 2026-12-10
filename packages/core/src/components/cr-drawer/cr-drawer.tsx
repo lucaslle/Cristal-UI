@@ -22,7 +22,7 @@ import { isRtl } from '../../utils/dir';
  */
 @Component({
   tag: 'cr-drawer',
-  styleUrls: ['../../global/overlay.css', 'cr-drawer-vars.css', 'cr-drawer.css'],
+  styleUrls: ['../../global/overlay.css', 'cr-drawer-vars.css', 'cr-drawer.css', 'drawer-resize.css'],
   shadow: true,
 })
 export class CrDrawer {

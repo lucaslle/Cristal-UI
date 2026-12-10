@@ -135,8 +135,7 @@ export class CrSegmented extends Mixin(fieldProps) {
     const index = enabled.findIndex((option) => option.value === this.selected());
     // Une barre d'onglets horizontale ne répond qu'aux flèches gauche et droite.
     const vertical = this.tabs() ? {} : { ArrowDown: index + 1, ArrowUp: index - 1 };
-    const moves: Record<string, number> = { ArrowRight: index + 1, ArrowLeft: index - 1, ...vertical, Home: 0, End: enabled.length - 1 };
-    const target = moves[logicalKey(event.key, this.el)];
+    const target = ({ ArrowRight: index + 1, ArrowLeft: index - 1, ...vertical, Home: 0, End: enabled.length - 1 } as Record<string, number>)[logicalKey(event.key, this.el)];
     if (target === undefined || !enabled.length) return;
     event.preventDefault();
     this.focusChecked = true;

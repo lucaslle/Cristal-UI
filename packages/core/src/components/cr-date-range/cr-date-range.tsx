@@ -11,7 +11,6 @@ import { FieldHeader, describedBy } from '../../utils/field';
 import { t } from '../../utils/i18n';
 import type { Popup } from '../../utils/popup';
 import { handleInvalid, setFieldValidity } from '../../utils/validation';
-import { logicalKey } from '../../utils/dir';
 
 /**
  * Plage de dates : début et fin tapés dans le format de la langue (comme cr-date-picker), ou choisis au calendrier,
@@ -153,7 +152,7 @@ export class CrDateRange extends Mixin(fieldProps) {
   private onGridKeyDown = (event: KeyboardEvent) => {
     // Entrée et Espace choisissent le jour focalisé de l'état, même si le rendu qui déplace le focus n'a pas encore eu lieu.
     if (event.key === 'Enter' || event.key === ' ') return event.preventDefault(), this.pick(this.focused);
-    const target = dateForKey(logicalKey(event.key, this.el), this.focused, event.shiftKey, t(this.el).firstDay);
+    const target = dateForKey(event.key, this.focused, event.shiftKey, t(this.el).firstDay, this.el);
     if (!target) return;
     event.preventDefault();
     this.move(target);

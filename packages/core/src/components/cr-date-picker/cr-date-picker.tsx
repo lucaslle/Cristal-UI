@@ -8,7 +8,6 @@ import { FieldHeader, describedBy } from '../../utils/field';
 import { t } from '../../utils/i18n';
 import type { Popup } from '../../utils/popup';
 import { handleInvalid, setFieldValidity } from '../../utils/validation';
-import { logicalKey } from '../../utils/dir';
 
 /**
  * Champ de date : saisie au clavier dans le format de la langue (JJ/MM/AAAA en français, MM/DD/YYYY en anglais),
@@ -157,7 +156,7 @@ export class CrDatePicker extends Mixin(fieldProps) {
   };
 
   private onGridKeyDown = (event: KeyboardEvent) => {
-    const target = dateForKey(logicalKey(event.key, this.el), this.focused, event.shiftKey, t(this.el).firstDay);
+    const target = dateForKey(event.key, this.focused, event.shiftKey, t(this.el).firstDay, this.el);
     if (!target) return;
     event.preventDefault();
     this.move(target);
