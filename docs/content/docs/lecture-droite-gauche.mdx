@@ -1,0 +1,98 @@
+---
+title: Right-to-left reading
+description: "One dir attribute on a container and the components mirror: layout, keyboard, icons, panels and motion."
+---
+
+import ReadingDirection from '@/demos/en/reading-direction';
+
+## One attribute, nothing else
+
+Set `dir="rtl"` on `<html>` or on any container: each component follows the direction of its nearest ancestor carrying `dir`, across shadow DOMs. A container can go back to left to right with `dir="ltr"`. No per-component setting, no React provider.
+
+<Preview>
+  <ReadingDirection />
+</Preview>
+
+<include>../../demos/en/reading-direction.tsx</include>
+
+```html
+<html dir="rtl" lang="ar">
+  …
+  <section dir="ltr">…</section>
+</html>
+```
+
+The mirror is right from the server HTML, without script. Changing `dir` on the fly updates the style at once, and the keyboard at the next key. Without `dir="rtl"`, nothing changes.
+
+## What mirrors
+
+Alignments, margins, side borders, icons placed before and after the text, pinned table columns, scrollbars, resize handles and motion: an entry "from the start" comes in from the right. Lists, menus, popovers, hover cards and calendars align on the right edge of their trigger, always fully on screen; the `start` tooltip moves to the right.
+
+## Keyboard
+
+The left and right arrows follow the reading direction where they mean "previous" and "next": the left arrow moves forward in right to left. Up, down, Home, End and the page keys never change.
+
+| Component | Left / right arrows |
+|---|---|
+| Segmented control, tabs, radio buttons, accordion, toolbar | follow the reading direction |
+| Rating | the left arrow raises the rating |
+| Calendar (date, range) | the left arrow goes to the next day |
+| Tree | the left arrow opens a branch or goes to the first child |
+| Table headers | move and resize: the arrow towards the end of the reading direction widens |
+| Text field suggestion | the arrow towards the end of the text accepts the suggestion |
+| Chart | unchanged: the time axis stays left to right |
+| Draggable drawer and grid | unchanged: the left arrow goes to the left of the screen |
+
+## Icons
+
+Only the icons that show a reading direction are flipped.
+
+| Icon | In right to left |
+|---|---|
+| Pagination and calendar chevrons | flipped |
+| Breadcrumb separator | flipped |
+| Sidebar collapse chevron | flipped |
+| Chevron of a closed tree branch | flipped; once open, it points down |
+| Back arrow of the open search | flipped |
+| Down chevron of lists, menus and accordions, up and down arrows | unchanged |
+| All the others: magnifier, check, cross, star… | unchanged |
+
+### Your arrows
+
+`CrIconArrowLeft` and `CrIconArrowRight` do not flip on their own: an arrow can mean "next" as well as "towards the left of the screen". When it means "next" or "previous", flip it yourself:
+
+```css
+.next-arrow:dir(rtl) {
+  scale: -1 1;
+}
+```
+
+```tsx
+<CrButton>
+  Continue <CrIconArrowRight className="next-arrow" />
+</CrButton>
+```
+
+## Exceptions
+
+These parts stay left to right, whatever the page direction:
+
+- **Chart and sparkline**: the time axis.
+- **Numbers**: digits, sign, percent and unit of `cr-number`, the stat, the progress bar, table amounts and timeline dates keep the order of the French or English format (€1,240.50, +3.7%).
+- **Inputs**: dates, times, card numbers, one-time codes and quantities are typed left to right; date, time and card are aligned to the right, the quantity stays centered.
+- **Keyboard shortcuts**: a `cr-kbd` combination reads Ctrl + K.
+- **Drawn face of the bank card** and **code block**.
+- **Draggable drawer**: placed in screen pixels.
+
+In your own content, protect a number mixed with text with `<bdi>` or `dir="ltr"`: `<bdi>€48,920</bdi>`.
+
+## Browsers
+
+The mirror relies on the `:dir()` pseudo-class: Chrome and Edge 120, Firefox 49, Safari 16.4 and later.
+
+## What does not change
+
+- Built-in texts stay in French and English; a page in Arabic or Hebrew gets English.
+- Digits stay Latin, the calendar Gregorian.
+- No Arabic or Hebrew font is shipped: your theme's font applies.
+- Screen readers read in DOM order, which does not change: only the display mirrors.

@@ -1,5 +1,7 @@
-/* Taille, graisse et couleur viennent du texte autour ; les chiffres ont tous la même largeur, rien ne bouge en largeur. */
+/* Taille, graisse et couleur viennent du texte autour ; les chiffres ont tous la même largeur, rien ne bouge en largeur.
+   Le nombre, avec son signe et son unité, se lit de gauche à droite même dans une page de droite à gauche. */
 :host {
+  direction: ltr;
   position: relative;
   display: inline-flex;
   font-variant-numeric: tabular-nums;
@@ -8,7 +10,6 @@
 
 .digits {
   /* Sens du mouvement : en hausse, le nouveau chiffre arrive par le bas et l'ancien part vers le haut. */
-  direction: ltr;
   --enter: 110%;
   --leave: -110%;
   display: inline-flex;

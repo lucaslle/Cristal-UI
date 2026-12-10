@@ -12,7 +12,9 @@ const KEEP_INSIDE = [
   'svg', // dessin d'une icône : seule sa boîte se met en miroir ; les icônes directionnelles sont vérifiées à part
   'cr-chart', // l'axe du temps reste de gauche à droite
   'cr-sparkline',
-  '[part="digits"]', // chiffres animés de cr-number, toujours de gauche à droite
+  'cr-number', // un nombre avec son signe et son unité, toujours de gauche à droite
+  '.combo', // une combinaison de touches de cr-kbd (Ctrl + K), de gauche à droite
+  '[part="value"]', // montant de cr-stat (48 230 €) et pourcentage de cr-progress, de gauche à droite
   '.otp', // cases du code à usage unique, remplies de gauche à droite
   'pre', // bloc de code, lu de gauche à droite
 ];

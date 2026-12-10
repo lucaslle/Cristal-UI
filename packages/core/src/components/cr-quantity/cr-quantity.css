@@ -166,8 +166,7 @@
   }
 }
 
-/* En droite à gauche, la saisie reste de gauche à droite, calée à droite. */
+/* En droite à gauche, la quantité reste de gauche à droite (-2), toujours centrée. */
 :host(:dir(rtl)) input {
   direction: ltr;
-  text-align: end;
 }

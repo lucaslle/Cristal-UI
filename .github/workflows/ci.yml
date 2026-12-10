@@ -23,6 +23,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check:lines
+      - run: pnpm check:rtl
       - run: pnpm check:changesets
       - run: pnpm test
       - run: pnpm test:scripts

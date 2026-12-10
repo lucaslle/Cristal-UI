@@ -1,0 +1,98 @@
+---
+title: Lecture de droite à gauche
+description: "Un attribut dir sur un conteneur, et les composants se mettent en miroir : mise en page, clavier, icônes, panneaux et animations."
+---
+
+import ReadingDirection from '@/demos/reading-direction';
+
+## Un attribut, rien d'autre
+
+Posez `dir="rtl"` sur `<html>` ou sur n'importe quel conteneur : chaque composant suit le sens de son plus proche ancêtre qui porte `dir`, à travers les shadow DOM. Un conteneur peut revenir de gauche à droite avec `dir="ltr"`. Aucun réglage par composant, aucun fournisseur React.
+
+<Preview>
+  <ReadingDirection />
+</Preview>
+
+<include>../../demos/reading-direction.tsx</include>
+
+```html
+<html dir="rtl" lang="ar">
+  …
+  <section dir="ltr">…</section>
+</html>
+```
+
+Le miroir est juste dès le HTML du serveur, sans script. Changer `dir` en cours de route met le style à jour tout de suite, et le clavier à la touche suivante. Sans `dir="rtl"`, rien ne change.
+
+## Ce qui se met en miroir
+
+Alignements, marges, bordures latérales, icônes placées avant et après le texte, colonnes épinglées du tableau, barres de défilement, poignées de redimensionnement et animations : une entrée « depuis le début » arrive par la droite. Les listes, menus, fenêtres contextuelles, cartes au survol et calendriers s'alignent sur le bord droit de leur déclencheur, toujours entiers dans l'écran ; l'infobulle `start` passe à droite.
+
+## Clavier
+
+Les flèches gauche et droite suivent le sens de lecture là où elles veulent dire « précédent » et « suivant » : la flèche gauche avance en droite à gauche. Haut, bas, Début, Fin et les pages ne changent jamais.
+
+| Composant | Flèches gauche / droite |
+|---|---|
+| Contrôle segmenté, onglets, boutons radio, accordéon, barre d'outils | suivent le sens de lecture |
+| Notation | la flèche gauche augmente la note |
+| Calendrier (date, plage) | la flèche gauche va au jour suivant |
+| Arborescence | la flèche gauche ouvre une branche ou va au premier enfant |
+| En-têtes du tableau | déplacer et redimensionner : la flèche vers la fin du sens de lecture agrandit |
+| Suggestion du champ texte | la flèche vers la fin du texte accepte la suggestion |
+| Graphique | inchangées : l'axe du temps reste de gauche à droite |
+| Tiroir et grille déplaçables | inchangées : la flèche gauche va vers la gauche de l'écran |
+
+## Icônes
+
+Seules les icônes qui montrent un sens de lecture sont retournées.
+
+| Icône | En droite à gauche |
+|---|---|
+| Chevrons de la pagination et du calendrier | retournés |
+| Séparateur du fil d'Ariane | retourné |
+| Chevron de repli de la barre latérale | retourné |
+| Chevron d'une branche fermée de l'arborescence | retourné ; une fois ouverte, il pointe vers le bas |
+| Flèche de retour de la recherche ouverte | retournée |
+| Chevron bas des listes, menus et accordéons, flèches haut et bas | inchangés |
+| Toutes les autres : loupe, coche, croix, étoile… | inchangées |
+
+### Vos flèches
+
+`CrIconArrowLeft` et `CrIconArrowRight` ne se retournent pas seules : une flèche peut vouloir dire « suivant » comme « vers la gauche de l'écran ». Quand elle veut dire « suivant » ou « précédent », retournez-la vous-même :
+
+```css
+.next-arrow:dir(rtl) {
+  scale: -1 1;
+}
+```
+
+```tsx
+<CrButton>
+  Continuer <CrIconArrowRight className="next-arrow" />
+</CrButton>
+```
+
+## Exceptions
+
+Ces parties restent de gauche à droite, quel que soit le sens de la page :
+
+- **Graphique et mini-graphique** : l'axe du temps.
+- **Nombres** : chiffres, signe, pourcentage et unité de `cr-number`, du chiffre clé, de la barre de progression, des montants du tableau et des dates de la frise gardent l'ordre du format français ou anglais (1 240,50 €, +3,7 %).
+- **Saisies** : dates, heures, numéros de carte, codes à usage unique et quantités se tapent de gauche à droite ; la date, l'heure et la carte sont calées à droite, la quantité reste centrée.
+- **Raccourcis clavier** : une combinaison de `cr-kbd` se lit Ctrl + K.
+- **Face dessinée de la carte bancaire** et **bloc de code**.
+- **Tiroir déplaçable** : placé en pixels d'écran.
+
+Dans votre propre contenu, un nombre mêlé à du texte se protège avec `<bdi>` ou `dir="ltr"` : `<bdi>48 920 €</bdi>`.
+
+## Navigateurs
+
+Le miroir repose sur la pseudo-classe `:dir()` : Chrome et Edge 120, Firefox 49, Safari 16.4 et suivants.
+
+## Ce qui ne change pas
+
+- Les textes intégrés restent en français et en anglais ; une page en arabe ou en hébreu reçoit l'anglais.
+- Les chiffres restent latins, le calendrier grégorien.
+- Aucune police propre à l'arabe ou à l'hébreu n'est fournie : celle de votre thème s'applique.
+- Les lecteurs d'écran lisent dans l'ordre du DOM, qui ne change pas : seul l'affichage se met en miroir.

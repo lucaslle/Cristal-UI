@@ -53,6 +53,8 @@
 /* La date garde son ordre (1 décembre 2026) dans une page de droite à gauche. */
 .date {
   unicode-bidi: plaintext;
+  /* Collée au début de la ligne, comme le texte autour, et non selon son propre sens. */
+  align-self: start;
   font-size: var(--cr-font-size-s);
   color: var(--cr-color-text-muted);
 }

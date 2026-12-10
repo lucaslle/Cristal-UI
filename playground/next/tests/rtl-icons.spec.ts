@@ -21,7 +21,8 @@ test('the calendar chevrons are flipped', async ({ page }) => {
   await rtl(page, '/');
   await page.locator('cr-date-picker[name="delivery"]').getByRole('button', { name: /date/ }).click();
   const dialog = page.getByRole('dialog', { name: 'Choisir une date' });
-  expect(await scales(dialog.locator('.nav [data-dir-icon]'))).toEqual(['-1 1', '-1 1']);
+  // Le calendrier se dessine après l'ouverture : on attend ses deux chevrons.
+  await expect.poll(() => scales(dialog.locator('.nav [data-dir-icon]'))).toEqual(['-1 1', '-1 1']);
 });
 
 test('the open search arrow points to the right, the closed magnifier is not flipped', async ({ page }) => {

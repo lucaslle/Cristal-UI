@@ -129,3 +129,8 @@
   direction: ltr;
   text-align: end;
 }
+
+/* Le champ passé de gauche à droite garde la place de l'icône de carte, à droite. */
+:host(:dir(rtl)) .number .control {
+  padding-inline: var(--cr-field-padding, var(--cr-spacing-sm)) 40px;
+}

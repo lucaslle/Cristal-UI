@@ -1,5 +1,6 @@
 <!--
 Rapport de synchronisation
+- Version : 1.0.0 → 1.1.0 : règle de lecture de droite à gauche ajoutée aux contraintes techniques (spec 010).
 - Version : (modèle) → 1.0.0, première ratification.
 - Principes : I. Accessible par défaut, II. Web Components d'abord, III. Petit et lisible,
   IV. Personnalisable par les tokens, V. Testé à chaque niveau, VI. Bilingue, VII. Publication maîtrisée.
@@ -62,6 +63,7 @@ Cristal est une bibliothèque de composants web accessibles (préfixe `cr-`), é
 
 - Monorepo pnpm : `packages/core` (Stencil 4), `packages/react`, `packages/tokens` (style-dictionary), `docs` (Next.js et Fumadocs), `playground/next` (tests e2e).
 - Le code, les noms et les commentaires techniques suivent le style des fichiers voisins ; la documentation, les commits et les PR sont rédigés en français.
+- Chaque composant fonctionne de droite à gauche : propriétés logiques (`inline-start`, `inline-end`) plutôt que `left` et `right`, flèches gauche et droite passées par `logicalKey`, icônes directionnelles marquées `data-dir-icon`. Une exception (axe du temps, nombre, saisie de chiffres) est nommée dans `scripts/check-rtl.mjs` ou `rtl-mirror.spec.ts` avec sa raison ; `pnpm check:rtl` le vérifie en CI.
 
 ## Flux de travail
 
@@ -74,4 +76,4 @@ Cristal est une bibliothèque de composants web accessibles (préfixe `cr-`), é
 - Cette constitution prime sur les habitudes ; un plan qui s'en écarte le justifie dans sa section « Constitution Check ».
 - Elle se modifie par une PR qui met à jour la version : majeure si un principe est retiré ou redéfini, mineure si un principe ou une section est ajouté, correctif pour une reformulation.
 
-**Version** : 1.0.0 | **Ratifiée** : 2026-12-03 | **Dernière modification** : 2026-12-03
+**Version** : 1.1.0 | **Ratifiée** : 2026-12-03 | **Dernière modification** : 2026-12-10

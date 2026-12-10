@@ -30,13 +30,13 @@
 /* Le rail se remplit jusqu'à la pastille. */
 .input::-webkit-slider-runnable-track {
   height: 6px;
-  background: linear-gradient(to right, var(--fill) calc(var(--ratio) * 100%), var(--cr-color-border) 0);
+  background: linear-gradient(calc(90deg * var(--_dir)), var(--fill) calc(var(--ratio) * 100%), var(--cr-color-border) 0);
   border-radius: var(--cr-radius-pill);
 }
 
 .input::-moz-range-track {
   height: 6px;
-  background: linear-gradient(to right, var(--fill) calc(var(--ratio) * 100%), var(--cr-color-border) 0);
+  background: linear-gradient(calc(90deg * var(--_dir)), var(--fill) calc(var(--ratio) * 100%), var(--cr-color-border) 0);
   border-radius: var(--cr-radius-pill);
 }
 

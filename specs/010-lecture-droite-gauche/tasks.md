@@ -177,20 +177,20 @@ Règles pour toutes les tâches :
 
 ## Phase 8: Polish & Cross-Cutting Concerns
 
-- [ ] T032 Créer playground/next/tests/rtl-a11y.spec.ts : axe sans violation sur `/captures?dir=rtl` dans les deux thèmes, et sur un menu, une liste et un calendrier ouverts (SC-004).
-- [ ] T033 Créer playground/next/tests/visual/rtl.spec.ts : une référence `<cadre>--rtl.png` par cadre, thème clair. Générer avec `--update-snapshots=missing`, puis relire chaque image à l'œil.
-- [ ] T034 [P] Doc : page « Lecture de droite à gauche » (docs/content/docs/lecture-droite-gauche.mdx et .fr.mdx), dans meta.json et meta.fr.json après `densite` (FR-017) :
+- [x] T032 Créer playground/next/tests/rtl-a11y.spec.ts : axe sans violation sur `/captures?dir=rtl` dans les deux thèmes, et sur un menu, une liste et un calendrier ouverts (SC-004).
+- [x] T033 Créer playground/next/tests/visual/rtl.spec.ts : une référence `<cadre>--rtl.png` par cadre, thème clair. Générer avec `--update-snapshots=missing`, puis relire chaque image à l'œil.
+- [x] T034 [P] Doc : page « Lecture de droite à gauche » (docs/content/docs/lecture-droite-gauche.mdx et .fr.mdx), dans meta.json et meta.fr.json après `densite` (FR-017) :
   - une démo en droite à gauche (formulaire, onglets, pagination, menu), en français et en anglais ;
   - le tableau des touches, celui des icônes, la liste des exceptions ;
   - la règle pour `iconArrowLeft` et `iconArrowRight` dans une application ;
   - les navigateurs (`:dir()`), et ce qui ne change pas (textes, chiffres, calendrier).
-- [ ] T035 [P] Constitution : la règle de droite à gauche dans les contraintes techniques, version 1.1.0 (FR-019). `pnpm check:rtl` ajouté à .github/workflows/ci.yml après `check:lines`.
-- [ ] T036 Vérifier :
+- [x] T035 [P] Constitution : la règle de droite à gauche dans les contraintes techniques, version 1.1.0 (FR-019). `pnpm check:rtl` ajouté à .github/workflows/ci.yml après `check:lines`.
+- [x] T036 Vérifier :
   - `pnpm check:lines`, `pnpm check:rtl`, `pnpm check:changesets` ;
   - `node packages/core/scripts/sizes.mjs`, **sans** `--update`. Pour `cr-date-picker`, seuil relevé seulement s'il est dépassé, avec la mesure dans la PR (R13) ;
   - `npx tsc --noEmit -p playground/next` ;
   - le diff : aucun nom d'employeur, aucune mention d'outil ; aucun test existant modifié hors `capture.ts`.
-- [ ] T037 Dérouler quickstart.md de bout en bout, une suite lourde à la fois :
+- [x] T037 Dérouler quickstart.md de bout en bout, une suite lourde à la fois :
   - Vitest ;
   - captures existantes sans mise à jour, puis les références `--rtl` ;
   - toute la suite e2e ;
@@ -198,6 +198,22 @@ Règles pour toutes les tâches :
 - [ ] T038 [P] Passer la ligne 010 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
 
 ---
+
+## Écarts constatés pendant l'implémentation
+
+- **Taille du chantier.** `check:rtl` a trouvé 126 déclarations dans 55 fichiers de style, et non 104 dans 41 : il compte aussi les transitions et `will-change` qui nomment `left` ou `right`. En droite à gauche, une transition nommée `left` ne joue pas quand `inset-inline-start` devient `right` : les transitions portent les noms logiques (`inset-inline-start`, `margin-inline-start`).
+- **Éléments en ligne.** `rtl-mirror.spec.ts` ne mesure pas les éléments `display: inline` : leur boîte suit le texte, pas le miroir.
+- **Nombres.** `unicode-bidi: isolate` seul ne garde pas l'ordre d'un nombre dans une page de droite à gauche. Les nombres prennent `unicode-bidi: plaintext` (montants du tableau, évolution du chiffre clé, dates de la frise) ou `direction: ltr` (tout `cr-number`, montant du chiffre clé, pourcentage de la progression, combinaison de `cr-kbd`, intérieur de `cr-chart`). Les chiffres de la pagination, seuls, n'en ont pas besoin.
+- **Relecture des références `--rtl` (T033).** Elle a corrigé : la quantité, centrée comme en gauche à droite ; la place de l'icône dans le numéro de carte ; le remplissage du curseur, du côté du début ; la date de la frise, calée au début de la ligne ; « Ctrl + K » et « 48 230 € » dans leur ordre. Les montants écrits par l'application (liste de description, grille) restent à isoler par elle : la doc donne `<bdi>`.
+- **Tableau.** La case masquée du choix de densité prend `margin: 0` ; l'indicateur de dépôt d'une colonne se décale par `translate` au lieu d'une marge.
+- **Tiroir.** Le bord de la poignée suit des classes `at-start` et `at-end` ; ses styles de redimensionnement passent dans `drawer-resize.css`, pour tenir sous 200 lignes.
+- **Infobulle de la barre latérale.** Les fenêtres posées à côté d'un élément (infobulle, groupe replié) se placent par `afterEnd()` en `inset-inline-start`.
+- **Animations.** Les images clés `cr-wipe-in` et `cr-wipe-out` se mettent en miroir avec `--_dir`.
+- **Calendrier et grille.** `dateForKey()` reçoit l'élément pour échanger les flèches ; `columnStep()` donne un pas de colonne signé, négatif en droite à gauche.
+- **Taille.** `cr-date-picker` passe à 29 700 octets (mesure : environ 29 576, +280 octets pour le sens de lecture) (R13).
+- **Accessibilité.** L'audit des panneaux ouverts sur `/` se limite au panneau : la page porte une violation `target-size` déjà présente en gauche à droite, sur son bouton d'envoi.
+- **Test instable.** `sidebar-mobile.spec.ts:51` échoue une fois sur trois, sur `main` comme sur la branche : la vérification de `:modal` n'attend pas. Laissé tel quel.
+- **Icônes.** `global/dir-icon.css` reste un fichier à part, comme prévu, ajouté aux seuls composants qui retournent une icône.
 
 ## Dependencies & Execution Order
 

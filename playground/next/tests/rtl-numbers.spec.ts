@@ -51,11 +51,12 @@ test('display: numbers, amounts, signs, units and dates read the same right to l
   expect(await read(page, 'rtl')).toEqual(ltr);
 });
 
-test('input: date, time, card and quantity are typed left to right, aligned to the right', async ({ page }) => {
+test('input: date, time and card are typed left to right, aligned to the right; quantity stays centered', async ({ page }) => {
   await page.goto('/captures?dir=rtl');
-  for (const name of ['cr-date-picker--m', 'cr-time-picker--m', 'cr-card-input--m', 'cr-quantity--m']) {
+  const aligns = { 'cr-date-picker--m': 'end', 'cr-time-picker--m': 'end', 'cr-card-input--m': 'end', 'cr-quantity--m': 'center' };
+  for (const [name, align] of Object.entries(aligns)) {
     const input = frame(page, name).locator(name === 'cr-card-input--m' ? 'input[inputmode="numeric"]' : 'input').first();
-    expect(await input.evaluate((el) => [getComputedStyle(el).direction, getComputedStyle(el).textAlign]), name).toEqual(['ltr', 'end']);
+    expect(await input.evaluate((el) => [getComputedStyle(el).direction, getComputedStyle(el).textAlign]), name).toEqual(['ltr', align]);
   }
 });
 
