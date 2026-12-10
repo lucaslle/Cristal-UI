@@ -1,0 +1,37 @@
+---
+title: Description list
+description: Label and value pairs, in two columns or stacked depending on the container. Tags cr-description-list and cr-description-item, React components CrDescriptionList and CrDescriptionItem.
+---
+
+import DescriptionListOrder from '@/demos/en/description-list-order';
+
+## Example
+
+Each `cr-description-item` holds a pair: its `label` and its value, its content. A value can hold text or any Cristal component: a badge, a link, an avatar.
+
+<Preview column>
+  <DescriptionListOrder />
+</Preview>
+
+<include>../../../demos/en/description-list-order.tsx</include>
+
+## Layout
+
+The list shows two columns, labels then values, when its container is wider than 30rem; below that, each label goes above its value. It is the width of the container that counts, not the screen's: the list behaves the same in a card, a drawer or a full page. The 30rem threshold is fixed. A long label wraps without pushing the values out.
+
+## Empty value
+
+A `cr-description-item` with no content shows a dash, which screen readers read as "not provided" (or "non renseigné" in a French page).
+
+## Accessibility
+
+- A real description list (`<dl>`): screen readers announce each value after its label.
+- No horizontal scrolling, even at 375 pixels wide.
+
+## API
+
+<ApiReference tag="cr-description-list" />
+
+## API of CrDescriptionItem
+
+<ApiReference tag="cr-description-item" />

@@ -6,6 +6,7 @@ import { Fields } from './fields';
 import { Navigation } from './navigation';
 import { Text } from './text';
 import { Tools } from './tools';
+import { DataDisplay } from './data-display';
 import { TimeFields } from './time-fields';
 
 export const metadata = { title: 'Cristal — captures' };
@@ -21,6 +22,7 @@ export default function CapturesPage() {
       <Navigation />
       <TimeFields />
       <Text />
+      <DataDisplay />
       <Tools />
       <Hydrated />
     </main>

@@ -53,7 +53,8 @@ for (const theme of ['light', 'dark']) {
     test('radius tokens at 0 leave no rounded corner, except round shapes and drawing details', async ({ page }) => {
       await setRoot(page, '--cr-radius-s: 0px; --cr-radius-m: 0px; --cr-radius-l: 0px; --cr-radius-pill: 0px;');
       const rounded = async () =>
-        unique((await computed(page, 'borderRadius')).filter(({ where, value }) => !roundOrDetail(value) && !ownRadius.some((own) => where.startsWith(own))));
+        // Une valeur vide : élément hors de l'arbre rendu (cr-tree-item, lu par cr-tree sans slot), donc sans coin.
+        unique((await computed(page, 'borderRadius')).filter(({ where, value }) => value && !roundOrDetail(value) && !ownRadius.some((own) => where.startsWith(own))));
       await expect.poll(rounded).toEqual([]);
     });
 

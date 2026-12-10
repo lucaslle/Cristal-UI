@@ -1,0 +1,49 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--cr-spacing-xs);
+  margin: 0;
+}
+
+dt {
+  color: var(--cr-description-list-term-color, var(--cr-color-text-muted));
+  overflow-wrap: anywhere;
+}
+
+dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Empilée : un espace plus grand entre deux paires qu'entre un libellé et sa valeur. */
+dd + dt {
+  margin-top: var(--cr-description-list-gap, var(--cr-spacing-sm));
+}
+
+/* Seuil fixe : une requête de conteneur ne lit pas de variable CSS. */
+@container (min-width: 30rem) {
+  dl {
+    grid-template-columns: fit-content(40%) minmax(0, 1fr);
+    column-gap: var(--cr-spacing-lg);
+    row-gap: var(--cr-description-list-gap, var(--cr-spacing-sm));
+  }
+
+  dd + dt {
+    margin-top: 0;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

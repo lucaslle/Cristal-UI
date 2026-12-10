@@ -1,0 +1,55 @@
+---
+title: Arborescence
+description: Des éléments imbriqués à déplier, parcourus au clavier, avec une sélection simple ou multiple. Balises cr-tree et cr-tree-item, composants React CrTree et CrTreeItem.
+---
+
+import TreeCategories from '@/demos/tree-categories';
+
+## Exemple
+
+Les nœuds sont des `cr-tree-item` imbriqués, chacun avec son `label` et sa `value`. `expanded` ouvre une branche dès le premier rendu, rendu serveur compris ; `disabled` rend un nœud, et tout ce qu'il contient, impossible à sélectionner.
+
+<Preview column>
+  <TreeCategories />
+</Preview>
+
+<include>../../../demos/tree-categories.tsx</include>
+
+## Sélection
+
+- `selection="single"` (par défaut) : un seul nœud sélectionné. `value` est une chaîne.
+- `selection="multiple"` : des cases à cocher. Cocher une branche coche ses descendants actifs ; une branche cochée en partie s'affiche et s'annonce partiellement cochée. `value` est un tableau, avec les branches dont toutes les feuilles actives sont cochées.
+
+`onCrChange` donne la ou les valeurs à chaque choix de la personne. Changer `value` depuis votre code n'envoie aucun signal.
+
+## Clavier
+
+L'arbre forme un seul arrêt de Tab ; les flèches le parcourent.
+
+| Touche | Effet |
+|---|---|
+| Tab, Maj+Tab | entre dans l'arbre (nœud sélectionné, sinon le premier) ou en sort |
+| Flèche bas / haut | nœud visible suivant / précédent |
+| Flèche droite | ouvre la branche fermée ; sur une branche ouverte, va à son premier enfant |
+| Flèche gauche | ferme la branche ouverte ; sinon, va au parent |
+| Début, Fin | premier, dernier nœud visible |
+| Lettres | prochain nœud visible dont le libellé commence par elles |
+| `*` | ouvre toutes les branches sœurs du nœud |
+| Entrée, Espace | sélectionne (simple) ou coche et décoche (multiple) |
+
+Les nœuds désactivés sont atteints aux flèches, pour que la personne sache qu'ils existent, mais jamais sélectionnés.
+
+## Accessibilité
+
+- Le modèle « Tree View » des ARIA Authoring Practices : chaque nœud annonce son libellé, son niveau, sa position parmi ses frères, son état ouvert ou fermé et son état de sélection.
+- Le libellé est obligatoire ; sans lui, un avertissement s'affiche en console.
+- Un arbre vide affiche « Aucun élément ».
+- Seuls les nœuds visibles sont dessinés : un arbre de 500 nœuds ouvre une branche en moins de 100 ms.
+
+## API
+
+<ApiReference tag="cr-tree" />
+
+## API de CrTreeItem
+
+<ApiReference tag="cr-tree-item" />

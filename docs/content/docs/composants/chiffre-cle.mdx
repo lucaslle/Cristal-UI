@@ -1,0 +1,44 @@
+---
+title: Key figure
+description: A label, a value, a change and a line in one card, read without relying on color. Tag cr-stat, React component CrStat.
+---
+
+import StatDashboard from '@/demos/en/stat-dashboard';
+
+## Example
+
+`cr-stat` assembles the [card](/docs/composants/carte), the [animated number](/docs/composants/nombre-anime) and the [sparkline](/docs/composants/mini-graphique): the label, the value in large type, its change and its line, in this order. A row of cards keeps its values aligned, with or without a change or a line.
+
+<Preview column>
+  <StatDashboard />
+</Preview>
+
+<include>../../../demos/en/stat-dashboard.tsx</include>
+
+## Value and unit
+
+`value` is formatted in the page language and animated on each change, like the animated number (`animation`, `decimals`). `unit` comes after the value, with a non-breaking space. A currency written before the value ("$48,230") is not covered.
+
+## Change
+
+`change` is the percentage, which your application computes (12 for +12%). `period` says what it is compared to ("compared to last month").
+
+- The change shows an arrow, a sign and a color: success when it rises, alert when it falls.
+- `inverse` says a rise is bad news (returns, delays): the colors swap, never the sign nor the arrow.
+- At 0, "0%" has no arrow and a neutral color.
+- Screen readers hear a sentence: "up 12% compared to last month", "steady".
+
+## Loading and error
+
+- `loading` replaces the value, the change and the line with skeletons of the same height: the card does not move when the data arrives.
+- `error` shows its message instead ("Figures unavailable. Reload the page."): say what to do.
+
+## Accessibility
+
+- The label is required: it names the card and the line. Without it, a warning appears in the console.
+- The change never relies on color alone: arrow, sign and a sentence for screen readers.
+- During loading, the card is `aria-busy` and says "Loading…".
+
+## API
+
+<ApiReference tag="cr-stat" />

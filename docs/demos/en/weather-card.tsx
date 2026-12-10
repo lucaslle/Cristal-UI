@@ -2,7 +2,7 @@
 
 import type { CSSProperties } from 'react';
 import { useState } from 'react';
-import { CrBackground, CrBox, CrHeading, CrSegmented, CrText, CrWeather } from '@cristal-ui/react';
+import { CrBackground, CrBox, CrDescriptionItem, CrDescriptionList, CrHeading, CrSegmented, CrText, CrWeather } from '@cristal-ui/react';
 
 const conditions = [
   ['rain', 'Light rain'],
@@ -26,8 +26,6 @@ const backdrop = {
   borderRadius: 'var(--cr-radius-l)',
 } as CSSProperties;
 
-const detail = { margin: 0, fontWeight: 600 };
-
 export default function WeatherCard() {
   const [index, setIndex] = useState(0);
   const [condition, label] = conditions[index];
@@ -47,16 +45,10 @@ export default function WeatherCard() {
           <CrText>Thursday, November 12</CrText>
           <CrText size="l"><strong>14°</strong></CrText>
           <CrText size="l">{label}</CrText>
-          <dl style={{ display: 'flex', gap: 32, margin: 0 }}>
-            <div>
-              <dt>Humidity</dt>
-              <dd style={detail}>82%</dd>
-            </div>
-            <div>
-              <dt>Wind</dt>
-              <dd style={detail}>12 km/h</dd>
-            </div>
-          </dl>
+          <CrDescriptionList>
+            <CrDescriptionItem label="Humidity">82%</CrDescriptionItem>
+            <CrDescriptionItem label="Wind">12 km/h</CrDescriptionItem>
+          </CrDescriptionList>
         </CrWeather>
       </CrBackground>
     </CrBox>

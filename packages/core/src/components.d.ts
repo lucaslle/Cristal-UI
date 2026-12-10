@@ -32,6 +32,7 @@ import { TextSize } from "./components/cr-text/cr-text";
 import { Theme, ThemeToggleVariant } from "./components/cr-theme-toggle/cr-theme-toggle";
 import { ThemeTransition } from "./utils/theme-transitions";
 import { ThemeToggleIcon } from "./utils/theme-toggle-views";
+import { TimelineStatus } from "./components/cr-timeline-item/cr-timeline-item";
 import { ToolbarOrientation } from "./utils/toolbar";
 import { TooltipPlacement as TooltipPlacement1 } from "./components/cr-icon-button/cr-icon-button";
 import { WeatherCondition } from "./utils/weather-engine";
@@ -62,6 +63,7 @@ export { TextSize } from "./components/cr-text/cr-text";
 export { Theme, ThemeToggleVariant } from "./components/cr-theme-toggle/cr-theme-toggle";
 export { ThemeTransition } from "./utils/theme-transitions";
 export { ThemeToggleIcon } from "./utils/theme-toggle-views";
+export { TimelineStatus } from "./components/cr-timeline-item/cr-timeline-item";
 export { ToolbarOrientation } from "./utils/toolbar";
 export { TooltipPlacement as TooltipPlacement1 } from "./components/cr-icon-button/cr-icon-button";
 export { WeatherCondition } from "./utils/weather-engine";
@@ -739,6 +741,24 @@ export namespace Components {
           * @default ''
          */
         "start": string;
+    }
+    /**
+     * Une paire de la liste libellés/valeurs : son libellé (rendu par cr-description-list) et sa valeur, son contenu.
+     * Sans contenu, la liste affiche un tiret, annoncé « non renseigné ».
+     */
+    interface CrDescriptionItem {
+        /**
+          * Le libellé de la paire (« Client »).
+         */
+        "label": string;
+    }
+    /**
+     * Liste libellés/valeurs : une vraie liste de descriptions (`<dl>`), chaque valeur rattachée à son libellé.
+     * Deux colonnes quand son conteneur dépasse 30rem, chaque libellé au-dessus de sa valeur en dessous.
+     * @prop --cr-description-list-gap: Espace entre les paires (défaut : var(--cr-spacing-sm)).
+     * @prop --cr-description-list-term-color: Couleur des libellés (défaut : var(--cr-color-text-muted)).
+     */
+    interface CrDescriptionList {
     }
     /**
      * Fenêtre modale, basée sur l'élément dialog natif.
@@ -2085,6 +2105,65 @@ export namespace Components {
         "variant": 'line' | 'area';
     }
     /**
+     * Chiffre clé : un libellé, une valeur en grand (le nombre animé de Cristal), une évolution et une courbe (le mini-graphique), dans une carte.
+     * L'évolution se lit sans la couleur : flèche, signe, et une phrase pour les lecteurs d'écran (« en hausse de 12 % par rapport au mois dernier »).
+     * @prop --cr-stat-value-size: Taille de la valeur (défaut : var(--cr-font-size-heading-2)).
+     * @prop --cr-stat-gap: Espace entre les lignes de la carte (défaut : var(--cr-spacing-xs)).
+     * @prop --cr-stat-sparkline-height: Hauteur de la courbe (défaut : 32px).
+     */
+    interface CrStat {
+        /**
+          * Animation de la valeur, celle du nombre animé : roll (par défaut), flap, blur, stagger, decode ou count.
+          * @default 'roll'
+         */
+        "animation": NumberAnimation;
+        /**
+          * Évolution en pour cent (12 pour +12 %). Absente : pas de zone d'évolution.
+         */
+        "change"?: number;
+        /**
+          * Nombre de décimales affichées.
+          * @default 0
+         */
+        "decimals": number;
+        /**
+          * Message affiché à la place de la valeur, de l'évolution et de la courbe (« Chiffres indisponibles. Rechargez la page. »).
+         */
+        "error"?: string;
+        /**
+          * La hausse est défavorable (retours, délais) : les couleurs s'inversent, pas le signe ni la flèche.
+          * @default false
+         */
+        "inverse": boolean;
+        /**
+          * Ce que mesure la carte (« Chiffre d'affaires ») ; nomme aussi la courbe (obligatoire).
+         */
+        "label": string;
+        /**
+          * Données en cours de chargement : la carte garde sa taille finale.
+          * @default false
+         */
+        "loading": boolean;
+        /**
+          * Période de comparaison, affichée et lue après l'évolution (« par rapport au mois dernier »).
+         */
+        "period"?: string;
+        /**
+          * Unité affichée après la valeur (« € », « jours »).
+         */
+        "unit"?: string;
+        /**
+          * La valeur, formatée dans la langue de la page et animée à chaque changement.
+          * @default 0
+         */
+        "value": number;
+        /**
+          * Série de la courbe (en JavaScript ou en React : un tableau de nombres). Vide : pas de courbe.
+          * @default []
+         */
+        "values": number[];
+    }
+    /**
      * Étape d'un cr-stepper. Son contenu n'est affiché que pendant l'étape.
      */
     interface CrStep {
@@ -2477,6 +2556,40 @@ export namespace Components {
         "value": string;
     }
     /**
+     * Frise chronologique : une liste ordonnée d'événements (`<ol>`), dans l'ordre écrit, reliés par une ligne.
+     * @prop --cr-timeline-line-color: Couleur de la ligne (défaut : var(--cr-color-border)).
+     * @prop --cr-timeline-gap: Espace entre deux événements (défaut : var(--cr-spacing-lg)).
+     */
+    interface CrTimeline {
+        /**
+          * Nom de la liste pour les lecteurs d'écran (« Historique de la commande »), facultatif.
+         */
+        "label"?: string;
+    }
+    /**
+     * Un événement de la frise chronologique : sa date, son titre, son état et son texte.
+     * L'état se voit par une icône et une couleur, et il est annoncé en texte (« Erreur : »).
+     */
+    interface CrTimelineItem {
+        /**
+          * Date de l'événement, au format ISO (2026-12-03 ou 2026-12-03T09:12) : lisible par les machines, et formatée dans la langue de la page.
+         */
+        "date"?: string;
+        /**
+          * Texte affiché à la place de la date formatée (« Hier ») ; la date ISO reste lisible par les machines.
+         */
+        "dateText"?: string;
+        /**
+          * Titre de l'événement (« Commande passée »).
+         */
+        "heading": string;
+        /**
+          * État : neutral (par défaut), info, success, warning ou danger (affiché « Erreur »).
+          * @default 'neutral'
+         */
+        "status": TimelineStatus;
+    }
+    /**
      * Zone fixe en bas à droite de l'écran qui empile les cr-alert en notifications, la plus récente en bas.
      * C'est un repère « Notifications » : on l'atteint au clavier ou au lecteur d'écran pour activer une action.
      * Elle s'affiche dans la couche supérieure du navigateur, au-dessus d'une modale ouverte avant elle.
@@ -2534,6 +2647,51 @@ export namespace Components {
           * Identifiant de la cr-sidebar qu'ouvre le bouton « Menu ». Sans lui, pas de bouton.
          */
         "sidebar"?: string;
+    }
+    /**
+     * Arborescence : des éléments imbriqués à déplier, selon le modèle « Tree View » des ARIA Authoring Practices.
+     * Les nœuds sont des cr-tree-item imbriqués ; l'arbre est un seul arrêt de Tab, parcouru aux flèches.
+     * Sélection simple, ou multiple par cases à cocher (une branche cochée coche ses descendants actifs).
+     * @prop --cr-tree-indent: Retrait par niveau (défaut : var(--cr-spacing-lg)).
+     * @prop --cr-tree-item-height: Hauteur d'un nœud (défaut : var(--cr-control-s)).
+     */
+    interface CrTree {
+        /**
+          * Nom de l'arbre pour les lecteurs d'écran (« Catégories ») ; obligatoire.
+         */
+        "label": string;
+        /**
+          * single (un nœud sélectionné, par défaut) ou multiple (cases à cocher).
+          * @default 'single'
+         */
+        "selection": 'single' | 'multiple';
+        /**
+          * Valeur sélectionnée (single) ou valeurs cochées (multiple, un tableau). Changée par le code : aucun signal.
+         */
+        "value"?: string | string[];
+    }
+    /**
+     * Un nœud de l'arborescence : des données lues par cr-tree, qui dessine l'arbre. Les nœuds enfants s'écrivent dedans.
+     */
+    interface CrTreeItem {
+        /**
+          * Visible et atteint aux flèches, mais jamais sélectionné ni coché.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Branche ouverte ; posé par cr-tree quand la personne l'ouvre ou la ferme.
+          * @default false
+         */
+        "expanded": boolean;
+        /**
+          * Le libellé du nœud.
+         */
+        "label": string;
+        /**
+          * La valeur donnée par crChange de cr-tree.
+         */
+        "value": string;
     }
     /**
      * Carte de verre dépoli dont le temps qu'il fait se voit sur le verre : gouttes qui perlent et coulent, buée, givre, chaleur, vent.
@@ -2702,6 +2860,10 @@ export interface CrThemeToggleCustomEvent<T> extends CustomEvent<T> {
 export interface CrTimePickerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCrTimePickerElement;
+}
+export interface CrTreeCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCrTreeElement;
 }
 declare global {
     /**
@@ -3036,6 +3198,28 @@ declare global {
     var HTMLCrDateRangeElement: {
         prototype: HTMLCrDateRangeElement;
         new (): HTMLCrDateRangeElement;
+    };
+    /**
+     * Une paire de la liste libellés/valeurs : son libellé (rendu par cr-description-list) et sa valeur, son contenu.
+     * Sans contenu, la liste affiche un tiret, annoncé « non renseigné ».
+     */
+    interface HTMLCrDescriptionItemElement extends Components.CrDescriptionItem, HTMLStencilElement {
+    }
+    var HTMLCrDescriptionItemElement: {
+        prototype: HTMLCrDescriptionItemElement;
+        new (): HTMLCrDescriptionItemElement;
+    };
+    /**
+     * Liste libellés/valeurs : une vraie liste de descriptions (`<dl>`), chaque valeur rattachée à son libellé.
+     * Deux colonnes quand son conteneur dépasse 30rem, chaque libellé au-dessus de sa valeur en dessous.
+     * @prop --cr-description-list-gap: Espace entre les paires (défaut : var(--cr-spacing-sm)).
+     * @prop --cr-description-list-term-color: Couleur des libellés (défaut : var(--cr-color-text-muted)).
+     */
+    interface HTMLCrDescriptionListElement extends Components.CrDescriptionList, HTMLStencilElement {
+    }
+    var HTMLCrDescriptionListElement: {
+        prototype: HTMLCrDescriptionListElement;
+        new (): HTMLCrDescriptionListElement;
     };
     interface HTMLCrDialogElementEventMap {
         "crClose": void;
@@ -3643,6 +3827,19 @@ declare global {
         new (): HTMLCrSparklineElement;
     };
     /**
+     * Chiffre clé : un libellé, une valeur en grand (le nombre animé de Cristal), une évolution et une courbe (le mini-graphique), dans une carte.
+     * L'évolution se lit sans la couleur : flèche, signe, et une phrase pour les lecteurs d'écran (« en hausse de 12 % par rapport au mois dernier »).
+     * @prop --cr-stat-value-size: Taille de la valeur (défaut : var(--cr-font-size-heading-2)).
+     * @prop --cr-stat-gap: Espace entre les lignes de la carte (défaut : var(--cr-spacing-xs)).
+     * @prop --cr-stat-sparkline-height: Hauteur de la courbe (défaut : 32px).
+     */
+    interface HTMLCrStatElement extends Components.CrStat, HTMLStencilElement {
+    }
+    var HTMLCrStatElement: {
+        prototype: HTMLCrStatElement;
+        new (): HTMLCrStatElement;
+    };
+    /**
      * Étape d'un cr-stepper. Son contenu n'est affiché que pendant l'étape.
      */
     interface HTMLCrStepElement extends Components.CrStep, HTMLStencilElement {
@@ -3825,6 +4022,27 @@ declare global {
         new (): HTMLCrTimePickerElement;
     };
     /**
+     * Frise chronologique : une liste ordonnée d'événements (`<ol>`), dans l'ordre écrit, reliés par une ligne.
+     * @prop --cr-timeline-line-color: Couleur de la ligne (défaut : var(--cr-color-border)).
+     * @prop --cr-timeline-gap: Espace entre deux événements (défaut : var(--cr-spacing-lg)).
+     */
+    interface HTMLCrTimelineElement extends Components.CrTimeline, HTMLStencilElement {
+    }
+    var HTMLCrTimelineElement: {
+        prototype: HTMLCrTimelineElement;
+        new (): HTMLCrTimelineElement;
+    };
+    /**
+     * Un événement de la frise chronologique : sa date, son titre, son état et son texte.
+     * L'état se voit par une icône et une couleur, et il est annoncé en texte (« Erreur : »).
+     */
+    interface HTMLCrTimelineItemElement extends Components.CrTimelineItem, HTMLStencilElement {
+    }
+    var HTMLCrTimelineItemElement: {
+        prototype: HTMLCrTimelineItemElement;
+        new (): HTMLCrTimelineItemElement;
+    };
+    /**
      * Zone fixe en bas à droite de l'écran qui empile les cr-alert en notifications, la plus récente en bas.
      * C'est un repère « Notifications » : on l'atteint au clavier ou au lecteur d'écran pour activer une action.
      * Elle s'affiche dans la couche supérieure du navigateur, au-dessus d'une modale ouverte avant elle.
@@ -3869,6 +4087,39 @@ declare global {
         prototype: HTMLCrTopbarElement;
         new (): HTMLCrTopbarElement;
     };
+    interface HTMLCrTreeElementEventMap {
+        "crChange": string | string[];
+    }
+    /**
+     * Arborescence : des éléments imbriqués à déplier, selon le modèle « Tree View » des ARIA Authoring Practices.
+     * Les nœuds sont des cr-tree-item imbriqués ; l'arbre est un seul arrêt de Tab, parcouru aux flèches.
+     * Sélection simple, ou multiple par cases à cocher (une branche cochée coche ses descendants actifs).
+     * @prop --cr-tree-indent: Retrait par niveau (défaut : var(--cr-spacing-lg)).
+     * @prop --cr-tree-item-height: Hauteur d'un nœud (défaut : var(--cr-control-s)).
+     */
+    interface HTMLCrTreeElement extends Components.CrTree, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCrTreeElementEventMap>(type: K, listener: (this: HTMLCrTreeElement, ev: CrTreeCustomEvent<HTMLCrTreeElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCrTreeElementEventMap>(type: K, listener: (this: HTMLCrTreeElement, ev: CrTreeCustomEvent<HTMLCrTreeElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCrTreeElement: {
+        prototype: HTMLCrTreeElement;
+        new (): HTMLCrTreeElement;
+    };
+    /**
+     * Un nœud de l'arborescence : des données lues par cr-tree, qui dessine l'arbre. Les nœuds enfants s'écrivent dedans.
+     */
+    interface HTMLCrTreeItemElement extends Components.CrTreeItem, HTMLStencilElement {
+    }
+    var HTMLCrTreeItemElement: {
+        prototype: HTMLCrTreeItemElement;
+        new (): HTMLCrTreeItemElement;
+    };
     /**
      * Carte de verre dépoli dont le temps qu'il fait se voit sur le verre : gouttes qui perlent et coulent, buée, givre, chaleur, vent.
      * Le contenu (ville, température, détails) est celui de l'application, dans la page, lisible et cliquable ; l'effet est décoratif,
@@ -3903,6 +4154,8 @@ declare global {
         "cr-context-menu": HTMLCrContextMenuElement;
         "cr-date-picker": HTMLCrDatePickerElement;
         "cr-date-range": HTMLCrDateRangeElement;
+        "cr-description-item": HTMLCrDescriptionItemElement;
+        "cr-description-list": HTMLCrDescriptionListElement;
         "cr-dialog": HTMLCrDialogElement;
         "cr-divider": HTMLCrDividerElement;
         "cr-drawer": HTMLCrDrawerElement;
@@ -3940,6 +4193,7 @@ declare global {
         "cr-skip-link": HTMLCrSkipLinkElement;
         "cr-slider": HTMLCrSliderElement;
         "cr-sparkline": HTMLCrSparklineElement;
+        "cr-stat": HTMLCrStatElement;
         "cr-step": HTMLCrStepElement;
         "cr-stepper": HTMLCrStepperElement;
         "cr-switch": HTMLCrSwitchElement;
@@ -3950,10 +4204,14 @@ declare global {
         "cr-textarea": HTMLCrTextareaElement;
         "cr-theme-toggle": HTMLCrThemeToggleElement;
         "cr-time-picker": HTMLCrTimePickerElement;
+        "cr-timeline": HTMLCrTimelineElement;
+        "cr-timeline-item": HTMLCrTimelineItemElement;
         "cr-toaster": HTMLCrToasterElement;
         "cr-toolbar": HTMLCrToolbarElement;
         "cr-tooltip": HTMLCrTooltipElement;
         "cr-topbar": HTMLCrTopbarElement;
+        "cr-tree": HTMLCrTreeElement;
+        "cr-tree-item": HTMLCrTreeItemElement;
         "cr-weather": HTMLCrWeatherElement;
     }
 }
@@ -4717,6 +4975,24 @@ declare namespace LocalJSX {
           * @default ''
          */
         "start"?: string;
+    }
+    /**
+     * Une paire de la liste libellés/valeurs : son libellé (rendu par cr-description-list) et sa valeur, son contenu.
+     * Sans contenu, la liste affiche un tiret, annoncé « non renseigné ».
+     */
+    interface CrDescriptionItem {
+        /**
+          * Le libellé de la paire (« Client »).
+         */
+        "label": string;
+    }
+    /**
+     * Liste libellés/valeurs : une vraie liste de descriptions (`<dl>`), chaque valeur rattachée à son libellé.
+     * Deux colonnes quand son conteneur dépasse 30rem, chaque libellé au-dessus de sa valeur en dessous.
+     * @prop --cr-description-list-gap: Espace entre les paires (défaut : var(--cr-spacing-sm)).
+     * @prop --cr-description-list-term-color: Couleur des libellés (défaut : var(--cr-color-text-muted)).
+     */
+    interface CrDescriptionList {
     }
     /**
      * Fenêtre modale, basée sur l'élément dialog natif.
@@ -6235,6 +6511,65 @@ declare namespace LocalJSX {
         "variant"?: 'line' | 'area';
     }
     /**
+     * Chiffre clé : un libellé, une valeur en grand (le nombre animé de Cristal), une évolution et une courbe (le mini-graphique), dans une carte.
+     * L'évolution se lit sans la couleur : flèche, signe, et une phrase pour les lecteurs d'écran (« en hausse de 12 % par rapport au mois dernier »).
+     * @prop --cr-stat-value-size: Taille de la valeur (défaut : var(--cr-font-size-heading-2)).
+     * @prop --cr-stat-gap: Espace entre les lignes de la carte (défaut : var(--cr-spacing-xs)).
+     * @prop --cr-stat-sparkline-height: Hauteur de la courbe (défaut : 32px).
+     */
+    interface CrStat {
+        /**
+          * Animation de la valeur, celle du nombre animé : roll (par défaut), flap, blur, stagger, decode ou count.
+          * @default 'roll'
+         */
+        "animation"?: NumberAnimation;
+        /**
+          * Évolution en pour cent (12 pour +12 %). Absente : pas de zone d'évolution.
+         */
+        "change"?: number;
+        /**
+          * Nombre de décimales affichées.
+          * @default 0
+         */
+        "decimals"?: number;
+        /**
+          * Message affiché à la place de la valeur, de l'évolution et de la courbe (« Chiffres indisponibles. Rechargez la page. »).
+         */
+        "error"?: string;
+        /**
+          * La hausse est défavorable (retours, délais) : les couleurs s'inversent, pas le signe ni la flèche.
+          * @default false
+         */
+        "inverse"?: boolean;
+        /**
+          * Ce que mesure la carte (« Chiffre d'affaires ») ; nomme aussi la courbe (obligatoire).
+         */
+        "label": string;
+        /**
+          * Données en cours de chargement : la carte garde sa taille finale.
+          * @default false
+         */
+        "loading"?: boolean;
+        /**
+          * Période de comparaison, affichée et lue après l'évolution (« par rapport au mois dernier »).
+         */
+        "period"?: string;
+        /**
+          * Unité affichée après la valeur (« € », « jours »).
+         */
+        "unit"?: string;
+        /**
+          * La valeur, formatée dans la langue de la page et animée à chaque changement.
+          * @default 0
+         */
+        "value"?: number;
+        /**
+          * Série de la courbe (en JavaScript ou en React : un tableau de nombres). Vide : pas de courbe.
+          * @default []
+         */
+        "values"?: number[];
+    }
+    /**
      * Étape d'un cr-stepper. Son contenu n'est affiché que pendant l'étape.
      */
     interface CrStep {
@@ -6691,6 +7026,40 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
+     * Frise chronologique : une liste ordonnée d'événements (`<ol>`), dans l'ordre écrit, reliés par une ligne.
+     * @prop --cr-timeline-line-color: Couleur de la ligne (défaut : var(--cr-color-border)).
+     * @prop --cr-timeline-gap: Espace entre deux événements (défaut : var(--cr-spacing-lg)).
+     */
+    interface CrTimeline {
+        /**
+          * Nom de la liste pour les lecteurs d'écran (« Historique de la commande »), facultatif.
+         */
+        "label"?: string;
+    }
+    /**
+     * Un événement de la frise chronologique : sa date, son titre, son état et son texte.
+     * L'état se voit par une icône et une couleur, et il est annoncé en texte (« Erreur : »).
+     */
+    interface CrTimelineItem {
+        /**
+          * Date de l'événement, au format ISO (2026-12-03 ou 2026-12-03T09:12) : lisible par les machines, et formatée dans la langue de la page.
+         */
+        "date"?: string;
+        /**
+          * Texte affiché à la place de la date formatée (« Hier ») ; la date ISO reste lisible par les machines.
+         */
+        "dateText"?: string;
+        /**
+          * Titre de l'événement (« Commande passée »).
+         */
+        "heading": string;
+        /**
+          * État : neutral (par défaut), info, success, warning ou danger (affiché « Erreur »).
+          * @default 'neutral'
+         */
+        "status"?: TimelineStatus;
+    }
+    /**
      * Zone fixe en bas à droite de l'écran qui empile les cr-alert en notifications, la plus récente en bas.
      * C'est un repère « Notifications » : on l'atteint au clavier ou au lecteur d'écran pour activer une action.
      * Elle s'affiche dans la couche supérieure du navigateur, au-dessus d'une modale ouverte avant elle.
@@ -6744,6 +7113,55 @@ declare namespace LocalJSX {
           * Identifiant de la cr-sidebar qu'ouvre le bouton « Menu ». Sans lui, pas de bouton.
          */
         "sidebar"?: string;
+    }
+    /**
+     * Arborescence : des éléments imbriqués à déplier, selon le modèle « Tree View » des ARIA Authoring Practices.
+     * Les nœuds sont des cr-tree-item imbriqués ; l'arbre est un seul arrêt de Tab, parcouru aux flèches.
+     * Sélection simple, ou multiple par cases à cocher (une branche cochée coche ses descendants actifs).
+     * @prop --cr-tree-indent: Retrait par niveau (défaut : var(--cr-spacing-lg)).
+     * @prop --cr-tree-item-height: Hauteur d'un nœud (défaut : var(--cr-control-s)).
+     */
+    interface CrTree {
+        /**
+          * Nom de l'arbre pour les lecteurs d'écran (« Catégories ») ; obligatoire.
+         */
+        "label": string;
+        /**
+          * Choix de la personne : la valeur sélectionnée (single) ou toutes les valeurs cochées (multiple).
+         */
+        "onCrChange"?: (event: CrTreeCustomEvent<string | string[]>) => void;
+        /**
+          * single (un nœud sélectionné, par défaut) ou multiple (cases à cocher).
+          * @default 'single'
+         */
+        "selection"?: 'single' | 'multiple';
+        /**
+          * Valeur sélectionnée (single) ou valeurs cochées (multiple, un tableau). Changée par le code : aucun signal.
+         */
+        "value"?: string | string[];
+    }
+    /**
+     * Un nœud de l'arborescence : des données lues par cr-tree, qui dessine l'arbre. Les nœuds enfants s'écrivent dedans.
+     */
+    interface CrTreeItem {
+        /**
+          * Visible et atteint aux flèches, mais jamais sélectionné ni coché.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Branche ouverte ; posé par cr-tree quand la personne l'ouvre ou la ferme.
+          * @default false
+         */
+        "expanded"?: boolean;
+        /**
+          * Le libellé du nœud.
+         */
+        "label": string;
+        /**
+          * La valeur donnée par crChange de cr-tree.
+         */
+        "value": string;
     }
     /**
      * Carte de verre dépoli dont le temps qu'il fait se voit sur le verre : gouttes qui perlent et coulent, buée, givre, chaleur, vent.
@@ -6924,6 +7342,9 @@ declare namespace LocalJSX {
         "min": string;
         "max": string;
         "presets": string;
+    }
+    interface CrDescriptionItemAttributes {
+        "label": string;
     }
     interface CrDialogAttributes {
         "open": boolean;
@@ -7232,6 +7653,18 @@ declare namespace LocalJSX {
         "label": string;
         "variant": 'line' | 'area';
     }
+    interface CrStatAttributes {
+        "label": string;
+        "value": number;
+        "decimals": number;
+        "unit": string;
+        "animation": NumberAnimation;
+        "change": number;
+        "period": string;
+        "inverse": boolean;
+        "loading": boolean;
+        "error": string;
+    }
     interface CrStepAttributes {
         "label": string;
     }
@@ -7318,6 +7751,15 @@ declare namespace LocalJSX {
         "max": string;
         "step": number;
     }
+    interface CrTimelineAttributes {
+        "label": string;
+    }
+    interface CrTimelineItemAttributes {
+        "date": string;
+        "dateText": string;
+        "heading": string;
+        "status": TimelineStatus;
+    }
     interface CrToolbarAttributes {
         "label": string;
         "orientation": ToolbarOrientation;
@@ -7329,6 +7771,17 @@ declare namespace LocalJSX {
     interface CrTopbarAttributes {
         "sidebar": string;
         "menuLabel": string;
+    }
+    interface CrTreeAttributes {
+        "label": string;
+        "selection": 'single' | 'multiple';
+        "value": string | string[];
+    }
+    interface CrTreeItemAttributes {
+        "label": string;
+        "value": string;
+        "expanded": boolean;
+        "disabled": boolean;
     }
     interface CrWeatherAttributes {
         "condition": WeatherCondition;
@@ -7358,6 +7811,8 @@ declare namespace LocalJSX {
         "cr-context-menu": Omit<CrContextMenu, keyof CrContextMenuAttributes> & { [K in keyof CrContextMenu & keyof CrContextMenuAttributes]?: CrContextMenu[K] } & { [K in keyof CrContextMenu & keyof CrContextMenuAttributes as `attr:${K}`]?: CrContextMenuAttributes[K] } & { [K in keyof CrContextMenu & keyof CrContextMenuAttributes as `prop:${K}`]?: CrContextMenu[K] } & OneOf<"label", CrContextMenu["label"], CrContextMenuAttributes["label"]>;
         "cr-date-picker": Omit<CrDatePicker, keyof CrDatePickerAttributes> & { [K in keyof CrDatePicker & keyof CrDatePickerAttributes]?: CrDatePicker[K] } & { [K in keyof CrDatePicker & keyof CrDatePickerAttributes as `attr:${K}`]?: CrDatePickerAttributes[K] } & { [K in keyof CrDatePicker & keyof CrDatePickerAttributes as `prop:${K}`]?: CrDatePicker[K] } & OneOf<"label", CrDatePicker["label"], CrDatePickerAttributes["label"]>;
         "cr-date-range": Omit<CrDateRange, keyof CrDateRangeAttributes> & { [K in keyof CrDateRange & keyof CrDateRangeAttributes]?: CrDateRange[K] } & { [K in keyof CrDateRange & keyof CrDateRangeAttributes as `attr:${K}`]?: CrDateRangeAttributes[K] } & { [K in keyof CrDateRange & keyof CrDateRangeAttributes as `prop:${K}`]?: CrDateRange[K] } & OneOf<"label", CrDateRange["label"], CrDateRangeAttributes["label"]>;
+        "cr-description-item": Omit<CrDescriptionItem, keyof CrDescriptionItemAttributes> & { [K in keyof CrDescriptionItem & keyof CrDescriptionItemAttributes]?: CrDescriptionItem[K] } & { [K in keyof CrDescriptionItem & keyof CrDescriptionItemAttributes as `attr:${K}`]?: CrDescriptionItemAttributes[K] } & { [K in keyof CrDescriptionItem & keyof CrDescriptionItemAttributes as `prop:${K}`]?: CrDescriptionItem[K] } & OneOf<"label", CrDescriptionItem["label"], CrDescriptionItemAttributes["label"]>;
+        "cr-description-list": CrDescriptionList;
         "cr-dialog": Omit<CrDialog, keyof CrDialogAttributes> & { [K in keyof CrDialog & keyof CrDialogAttributes]?: CrDialog[K] } & { [K in keyof CrDialog & keyof CrDialogAttributes as `attr:${K}`]?: CrDialogAttributes[K] } & { [K in keyof CrDialog & keyof CrDialogAttributes as `prop:${K}`]?: CrDialog[K] } & OneOf<"label", CrDialog["label"], CrDialogAttributes["label"]>;
         "cr-divider": Omit<CrDivider, keyof CrDividerAttributes> & { [K in keyof CrDivider & keyof CrDividerAttributes]?: CrDivider[K] } & { [K in keyof CrDivider & keyof CrDividerAttributes as `attr:${K}`]?: CrDividerAttributes[K] } & { [K in keyof CrDivider & keyof CrDividerAttributes as `prop:${K}`]?: CrDivider[K] };
         "cr-drawer": Omit<CrDrawer, keyof CrDrawerAttributes> & { [K in keyof CrDrawer & keyof CrDrawerAttributes]?: CrDrawer[K] } & { [K in keyof CrDrawer & keyof CrDrawerAttributes as `attr:${K}`]?: CrDrawerAttributes[K] } & { [K in keyof CrDrawer & keyof CrDrawerAttributes as `prop:${K}`]?: CrDrawer[K] } & OneOf<"label", CrDrawer["label"], CrDrawerAttributes["label"]>;
@@ -7395,6 +7850,7 @@ declare namespace LocalJSX {
         "cr-skip-link": Omit<CrSkipLink, keyof CrSkipLinkAttributes> & { [K in keyof CrSkipLink & keyof CrSkipLinkAttributes]?: CrSkipLink[K] } & { [K in keyof CrSkipLink & keyof CrSkipLinkAttributes as `attr:${K}`]?: CrSkipLinkAttributes[K] } & { [K in keyof CrSkipLink & keyof CrSkipLinkAttributes as `prop:${K}`]?: CrSkipLink[K] };
         "cr-slider": Omit<CrSlider, keyof CrSliderAttributes> & { [K in keyof CrSlider & keyof CrSliderAttributes]?: CrSlider[K] } & { [K in keyof CrSlider & keyof CrSliderAttributes as `attr:${K}`]?: CrSliderAttributes[K] } & { [K in keyof CrSlider & keyof CrSliderAttributes as `prop:${K}`]?: CrSlider[K] } & OneOf<"label", CrSlider["label"], CrSliderAttributes["label"]>;
         "cr-sparkline": Omit<CrSparkline, keyof CrSparklineAttributes> & { [K in keyof CrSparkline & keyof CrSparklineAttributes]?: CrSparkline[K] } & { [K in keyof CrSparkline & keyof CrSparklineAttributes as `attr:${K}`]?: CrSparklineAttributes[K] } & { [K in keyof CrSparkline & keyof CrSparklineAttributes as `prop:${K}`]?: CrSparkline[K] } & OneOf<"label", CrSparkline["label"], CrSparklineAttributes["label"]>;
+        "cr-stat": Omit<CrStat, keyof CrStatAttributes> & { [K in keyof CrStat & keyof CrStatAttributes]?: CrStat[K] } & { [K in keyof CrStat & keyof CrStatAttributes as `attr:${K}`]?: CrStatAttributes[K] } & { [K in keyof CrStat & keyof CrStatAttributes as `prop:${K}`]?: CrStat[K] } & OneOf<"label", CrStat["label"], CrStatAttributes["label"]>;
         "cr-step": Omit<CrStep, keyof CrStepAttributes> & { [K in keyof CrStep & keyof CrStepAttributes]?: CrStep[K] } & { [K in keyof CrStep & keyof CrStepAttributes as `attr:${K}`]?: CrStepAttributes[K] } & { [K in keyof CrStep & keyof CrStepAttributes as `prop:${K}`]?: CrStep[K] } & OneOf<"label", CrStep["label"], CrStepAttributes["label"]>;
         "cr-stepper": Omit<CrStepper, keyof CrStepperAttributes> & { [K in keyof CrStepper & keyof CrStepperAttributes]?: CrStepper[K] } & { [K in keyof CrStepper & keyof CrStepperAttributes as `attr:${K}`]?: CrStepperAttributes[K] } & { [K in keyof CrStepper & keyof CrStepperAttributes as `prop:${K}`]?: CrStepper[K] };
         "cr-switch": Omit<CrSwitch, keyof CrSwitchAttributes> & { [K in keyof CrSwitch & keyof CrSwitchAttributes]?: CrSwitch[K] } & { [K in keyof CrSwitch & keyof CrSwitchAttributes as `attr:${K}`]?: CrSwitchAttributes[K] } & { [K in keyof CrSwitch & keyof CrSwitchAttributes as `prop:${K}`]?: CrSwitch[K] } & OneOf<"label", CrSwitch["label"], CrSwitchAttributes["label"]>;
@@ -7405,10 +7861,14 @@ declare namespace LocalJSX {
         "cr-textarea": Omit<CrTextarea, keyof CrTextareaAttributes> & { [K in keyof CrTextarea & keyof CrTextareaAttributes]?: CrTextarea[K] } & { [K in keyof CrTextarea & keyof CrTextareaAttributes as `attr:${K}`]?: CrTextareaAttributes[K] } & { [K in keyof CrTextarea & keyof CrTextareaAttributes as `prop:${K}`]?: CrTextarea[K] } & OneOf<"label", CrTextarea["label"], CrTextareaAttributes["label"]>;
         "cr-theme-toggle": Omit<CrThemeToggle, keyof CrThemeToggleAttributes> & { [K in keyof CrThemeToggle & keyof CrThemeToggleAttributes]?: CrThemeToggle[K] } & { [K in keyof CrThemeToggle & keyof CrThemeToggleAttributes as `attr:${K}`]?: CrThemeToggleAttributes[K] } & { [K in keyof CrThemeToggle & keyof CrThemeToggleAttributes as `prop:${K}`]?: CrThemeToggle[K] };
         "cr-time-picker": Omit<CrTimePicker, keyof CrTimePickerAttributes> & { [K in keyof CrTimePicker & keyof CrTimePickerAttributes]?: CrTimePicker[K] } & { [K in keyof CrTimePicker & keyof CrTimePickerAttributes as `attr:${K}`]?: CrTimePickerAttributes[K] } & { [K in keyof CrTimePicker & keyof CrTimePickerAttributes as `prop:${K}`]?: CrTimePicker[K] } & OneOf<"label", CrTimePicker["label"], CrTimePickerAttributes["label"]>;
+        "cr-timeline": Omit<CrTimeline, keyof CrTimelineAttributes> & { [K in keyof CrTimeline & keyof CrTimelineAttributes]?: CrTimeline[K] } & { [K in keyof CrTimeline & keyof CrTimelineAttributes as `attr:${K}`]?: CrTimelineAttributes[K] } & { [K in keyof CrTimeline & keyof CrTimelineAttributes as `prop:${K}`]?: CrTimeline[K] };
+        "cr-timeline-item": Omit<CrTimelineItem, keyof CrTimelineItemAttributes> & { [K in keyof CrTimelineItem & keyof CrTimelineItemAttributes]?: CrTimelineItem[K] } & { [K in keyof CrTimelineItem & keyof CrTimelineItemAttributes as `attr:${K}`]?: CrTimelineItemAttributes[K] } & { [K in keyof CrTimelineItem & keyof CrTimelineItemAttributes as `prop:${K}`]?: CrTimelineItem[K] } & OneOf<"heading", CrTimelineItem["heading"], CrTimelineItemAttributes["heading"]>;
         "cr-toaster": CrToaster;
         "cr-toolbar": Omit<CrToolbar, keyof CrToolbarAttributes> & { [K in keyof CrToolbar & keyof CrToolbarAttributes]?: CrToolbar[K] } & { [K in keyof CrToolbar & keyof CrToolbarAttributes as `attr:${K}`]?: CrToolbarAttributes[K] } & { [K in keyof CrToolbar & keyof CrToolbarAttributes as `prop:${K}`]?: CrToolbar[K] } & OneOf<"label", CrToolbar["label"], CrToolbarAttributes["label"]>;
         "cr-tooltip": Omit<CrTooltip, keyof CrTooltipAttributes> & { [K in keyof CrTooltip & keyof CrTooltipAttributes]?: CrTooltip[K] } & { [K in keyof CrTooltip & keyof CrTooltipAttributes as `attr:${K}`]?: CrTooltipAttributes[K] } & { [K in keyof CrTooltip & keyof CrTooltipAttributes as `prop:${K}`]?: CrTooltip[K] } & OneOf<"text", CrTooltip["text"], CrTooltipAttributes["text"]>;
         "cr-topbar": Omit<CrTopbar, keyof CrTopbarAttributes> & { [K in keyof CrTopbar & keyof CrTopbarAttributes]?: CrTopbar[K] } & { [K in keyof CrTopbar & keyof CrTopbarAttributes as `attr:${K}`]?: CrTopbarAttributes[K] } & { [K in keyof CrTopbar & keyof CrTopbarAttributes as `prop:${K}`]?: CrTopbar[K] };
+        "cr-tree": Omit<CrTree, keyof CrTreeAttributes> & { [K in keyof CrTree & keyof CrTreeAttributes]?: CrTree[K] } & { [K in keyof CrTree & keyof CrTreeAttributes as `attr:${K}`]?: CrTreeAttributes[K] } & { [K in keyof CrTree & keyof CrTreeAttributes as `prop:${K}`]?: CrTree[K] } & OneOf<"label", CrTree["label"], CrTreeAttributes["label"]>;
+        "cr-tree-item": Omit<CrTreeItem, keyof CrTreeItemAttributes> & { [K in keyof CrTreeItem & keyof CrTreeItemAttributes]?: CrTreeItem[K] } & { [K in keyof CrTreeItem & keyof CrTreeItemAttributes as `attr:${K}`]?: CrTreeItemAttributes[K] } & { [K in keyof CrTreeItem & keyof CrTreeItemAttributes as `prop:${K}`]?: CrTreeItem[K] } & OneOf<"label", CrTreeItem["label"], CrTreeItemAttributes["label"]> & OneOf<"value", CrTreeItem["value"], CrTreeItemAttributes["value"]>;
         "cr-weather": Omit<CrWeather, keyof CrWeatherAttributes> & { [K in keyof CrWeather & keyof CrWeatherAttributes]?: CrWeather[K] } & { [K in keyof CrWeather & keyof CrWeatherAttributes as `attr:${K}`]?: CrWeatherAttributes[K] } & { [K in keyof CrWeather & keyof CrWeatherAttributes as `prop:${K}`]?: CrWeather[K] };
     }
 }
@@ -7529,6 +7989,18 @@ declare module "@stencil/core" {
              * le premier jour puis le dernier, ou d'un raccourci (« 7 derniers jours »…). Envoie name-start et name-end (dates ISO) avec le formulaire.
              */
             "cr-date-range": LocalJSX.IntrinsicElements["cr-date-range"] & JSXBase.HTMLAttributes<HTMLCrDateRangeElement>;
+            /**
+             * Une paire de la liste libellés/valeurs : son libellé (rendu par cr-description-list) et sa valeur, son contenu.
+             * Sans contenu, la liste affiche un tiret, annoncé « non renseigné ».
+             */
+            "cr-description-item": LocalJSX.IntrinsicElements["cr-description-item"] & JSXBase.HTMLAttributes<HTMLCrDescriptionItemElement>;
+            /**
+             * Liste libellés/valeurs : une vraie liste de descriptions (`<dl>`), chaque valeur rattachée à son libellé.
+             * Deux colonnes quand son conteneur dépasse 30rem, chaque libellé au-dessus de sa valeur en dessous.
+             * @prop --cr-description-list-gap: Espace entre les paires (défaut : var(--cr-spacing-sm)).
+             * @prop --cr-description-list-term-color: Couleur des libellés (défaut : var(--cr-color-text-muted)).
+             */
+            "cr-description-list": LocalJSX.IntrinsicElements["cr-description-list"] & JSXBase.HTMLAttributes<HTMLCrDescriptionListElement>;
             /**
              * Fenêtre modale, basée sur l'élément dialog natif.
              */
@@ -7726,6 +8198,14 @@ declare module "@stencil/core" {
              */
             "cr-sparkline": LocalJSX.IntrinsicElements["cr-sparkline"] & JSXBase.HTMLAttributes<HTMLCrSparklineElement>;
             /**
+             * Chiffre clé : un libellé, une valeur en grand (le nombre animé de Cristal), une évolution et une courbe (le mini-graphique), dans une carte.
+             * L'évolution se lit sans la couleur : flèche, signe, et une phrase pour les lecteurs d'écran (« en hausse de 12 % par rapport au mois dernier »).
+             * @prop --cr-stat-value-size: Taille de la valeur (défaut : var(--cr-font-size-heading-2)).
+             * @prop --cr-stat-gap: Espace entre les lignes de la carte (défaut : var(--cr-spacing-xs)).
+             * @prop --cr-stat-sparkline-height: Hauteur de la courbe (défaut : 32px).
+             */
+            "cr-stat": LocalJSX.IntrinsicElements["cr-stat"] & JSXBase.HTMLAttributes<HTMLCrStatElement>;
+            /**
              * Étape d'un cr-stepper. Son contenu n'est affiché que pendant l'étape.
              */
             "cr-step": LocalJSX.IntrinsicElements["cr-step"] & JSXBase.HTMLAttributes<HTMLCrStepElement>;
@@ -7773,6 +8253,17 @@ declare module "@stencil/core" {
              */
             "cr-time-picker": LocalJSX.IntrinsicElements["cr-time-picker"] & JSXBase.HTMLAttributes<HTMLCrTimePickerElement>;
             /**
+             * Frise chronologique : une liste ordonnée d'événements (`<ol>`), dans l'ordre écrit, reliés par une ligne.
+             * @prop --cr-timeline-line-color: Couleur de la ligne (défaut : var(--cr-color-border)).
+             * @prop --cr-timeline-gap: Espace entre deux événements (défaut : var(--cr-spacing-lg)).
+             */
+            "cr-timeline": LocalJSX.IntrinsicElements["cr-timeline"] & JSXBase.HTMLAttributes<HTMLCrTimelineElement>;
+            /**
+             * Un événement de la frise chronologique : sa date, son titre, son état et son texte.
+             * L'état se voit par une icône et une couleur, et il est annoncé en texte (« Erreur : »).
+             */
+            "cr-timeline-item": LocalJSX.IntrinsicElements["cr-timeline-item"] & JSXBase.HTMLAttributes<HTMLCrTimelineItemElement>;
+            /**
              * Zone fixe en bas à droite de l'écran qui empile les cr-alert en notifications, la plus récente en bas.
              * C'est un repère « Notifications » : on l'atteint au clavier ou au lecteur d'écran pour activer une action.
              * Elle s'affiche dans la couche supérieure du navigateur, au-dessus d'une modale ouverte avant elle.
@@ -7797,6 +8288,18 @@ declare module "@stencil/core" {
              * Elle publie sa hauteur dans --cr-topbar-offset, sur la racine : la barre latérale se place dessous.
              */
             "cr-topbar": LocalJSX.IntrinsicElements["cr-topbar"] & JSXBase.HTMLAttributes<HTMLCrTopbarElement>;
+            /**
+             * Arborescence : des éléments imbriqués à déplier, selon le modèle « Tree View » des ARIA Authoring Practices.
+             * Les nœuds sont des cr-tree-item imbriqués ; l'arbre est un seul arrêt de Tab, parcouru aux flèches.
+             * Sélection simple, ou multiple par cases à cocher (une branche cochée coche ses descendants actifs).
+             * @prop --cr-tree-indent: Retrait par niveau (défaut : var(--cr-spacing-lg)).
+             * @prop --cr-tree-item-height: Hauteur d'un nœud (défaut : var(--cr-control-s)).
+             */
+            "cr-tree": LocalJSX.IntrinsicElements["cr-tree"] & JSXBase.HTMLAttributes<HTMLCrTreeElement>;
+            /**
+             * Un nœud de l'arborescence : des données lues par cr-tree, qui dessine l'arbre. Les nœuds enfants s'écrivent dedans.
+             */
+            "cr-tree-item": LocalJSX.IntrinsicElements["cr-tree-item"] & JSXBase.HTMLAttributes<HTMLCrTreeItemElement>;
             /**
              * Carte de verre dépoli dont le temps qu'il fait se voit sur le verre : gouttes qui perlent et coulent, buée, givre, chaleur, vent.
              * Le contenu (ville, température, détails) est celui de l'application, dans la page, lisible et cliquable ; l'effet est décoratif,

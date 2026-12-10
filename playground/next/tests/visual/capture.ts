@@ -13,6 +13,9 @@ export const PARTS: Record<string, string> = {
   'cr-step': 'cr-stepper',
   'cr-tab-panel': 'cr-segmented',
   'cr-sidebar-group': 'cr-sidebar',
+  'cr-description-item': 'cr-description-list',
+  'cr-tree-item': 'cr-tree',
+  'cr-timeline-item': 'cr-timeline',
 };
 
 /** Sans état fermé visible : capturés seulement ouverts, dans overlays.spec.ts. */

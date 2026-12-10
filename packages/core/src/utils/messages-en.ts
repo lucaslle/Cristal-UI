@@ -1,3 +1,4 @@
+
 /** Built-in texts in English (default language). The French version must have the same keys. */
 export const en = {
   locale: 'en-US',

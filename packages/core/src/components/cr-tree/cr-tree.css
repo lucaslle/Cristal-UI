@@ -1,0 +1,102 @@
+:host {
+  display: block;
+  font-family: var(--cr-font-family);
+  font-size: var(--cr-font-size-m);
+  color: var(--cr-color-text);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--cr-spacing-xs);
+  box-sizing: border-box;
+  min-height: var(--cr-tree-item-height, var(--cr-control-s));
+  padding: 0 var(--cr-spacing-sm) 0 calc(var(--level) * var(--cr-tree-indent, var(--cr-spacing-lg)) + var(--cr-spacing-xs));
+  border-radius: var(--cr-radius-m);
+  cursor: pointer;
+  user-select: none;
+}
+
+.item:hover {
+  background: var(--cr-color-primary-subtle);
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--cr-color-focus);
+  outline-offset: -2px;
+}
+
+.item[aria-selected='true'] {
+  font-weight: var(--cr-font-weight-bold);
+  color: var(--cr-color-primary-text);
+  background: var(--cr-color-primary-subtle);
+}
+
+.item[aria-disabled='true'] {
+  color: var(--cr-color-on-disabled);
+  cursor: not-allowed;
+}
+
+.toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.25em;
+  height: 1.25em;
+}
+
+.chevron {
+  width: 1em;
+  height: 1em;
+  transition: transform var(--cr-duration-fast, 120ms) ease-out;
+}
+
+.item[aria-expanded='true'] .chevron {
+  transform: rotate(90deg);
+}
+
+.box {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 1em;
+  height: 1em;
+  color: var(--cr-color-on-primary);
+  border: 1px solid var(--cr-color-text-muted);
+  border-radius: var(--cr-radius-s);
+}
+
+.item[aria-checked='true'] .box,
+.item[aria-checked='mixed'] .box {
+  background: var(--cr-color-primary-indicator);
+  border-color: var(--cr-color-primary-indicator);
+}
+
+.item[aria-disabled='true'] .box {
+  border-color: var(--cr-color-on-disabled);
+}
+
+.check {
+  width: 0.75em;
+  height: 0.75em;
+  stroke-width: 3;
+}
+
+.label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.empty {
+  margin: 0;
+  color: var(--cr-color-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
+  }
+}

@@ -1,0 +1,55 @@
+---
+title: Tree view
+description: Nested items to expand, walked with the keyboard, with single or multiple selection. Tags cr-tree and cr-tree-item, React components CrTree and CrTreeItem.
+---
+
+import TreeCategories from '@/demos/en/tree-categories';
+
+## Example
+
+The nodes are nested `cr-tree-item` elements, each with its `label` and its `value`. `expanded` opens a branch from the first render, server render included; `disabled` makes a node, and everything it contains, impossible to select.
+
+<Preview column>
+  <TreeCategories />
+</Preview>
+
+<include>../../../demos/en/tree-categories.tsx</include>
+
+## Selection
+
+- `selection="single"` (the default): one selected node. `value` is a string.
+- `selection="multiple"`: checkboxes. Checking a branch checks its enabled descendants; a branch partly checked shows and announces a partial state. `value` is an array, with the branches whose enabled leaves are all checked.
+
+`onCrChange` gives the value or values each time the person chooses. Setting `value` from your code sends no signal.
+
+## Keyboard
+
+The tree is a single Tab stop; arrow keys walk it.
+
+| Key | Effect |
+|---|---|
+| Tab, Shift+Tab | enters the tree (selected node, otherwise the first) or leaves it |
+| Down / up arrow | next / previous visible node |
+| Right arrow | opens a closed branch; on an open branch, goes to its first child |
+| Left arrow | closes an open branch; otherwise, goes to the parent |
+| Home, End | first, last visible node |
+| Letters | next visible node whose label starts with them |
+| `*` | opens all sibling branches of the node |
+| Enter, Space | selects (single) or checks and unchecks (multiple) |
+
+Disabled nodes are reached with the arrows, so that people know they exist, but never selected.
+
+## Accessibility
+
+- The "Tree View" pattern of the ARIA Authoring Practices: each node announces its label, its level, its position among its siblings, whether it is open and whether it is selected.
+- The label is required; without it, a warning appears in the console.
+- An empty tree says "No items".
+- Only visible nodes are drawn: a tree of 500 nodes opens a branch in under 100 ms.
+
+## API
+
+<ApiReference tag="cr-tree" />
+
+## API of CrTreeItem
+
+<ApiReference tag="cr-tree-item" />
