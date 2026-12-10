@@ -1,0 +1,96 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+cr-card {
+  height: 100%;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cr-stat-gap, var(--cr-spacing-xs));
+  min-width: 0;
+}
+
+p {
+  margin: 0;
+}
+
+.label {
+  font-size: var(--cr-font-size-s);
+  color: var(--cr-color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+/* Hauteurs fixées en em : le squelette du chargement occupe exactement la place de la valeur et de l'évolution. */
+.value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  min-height: 1.2em;
+  font-size: var(--cr-stat-value-size, var(--cr-font-size-heading-2));
+  font-weight: var(--cr-font-weight-bold);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.change {
+  display: flex;
+  align-items: center;
+  min-height: 1.5em;
+  font-size: var(--cr-font-size-s);
+  line-height: 1.5;
+  color: var(--cr-color-text-muted);
+}
+
+.shown {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cr-spacing-xs);
+}
+
+.arrow {
+  width: 1em;
+  height: 1em;
+}
+
+/* Couleur du texte des pastilles : succès ou danger, éclaircie ou foncée pour tenir le contraste dans les deux thèmes. */
+.change[data-mood='good'] strong,
+.change[data-mood='good'] .arrow {
+  color: oklch(from var(--cr-color-success) clamp(var(--cr-text-lightness-min), l, var(--cr-text-lightness-max)) c h);
+}
+
+.change[data-mood='bad'] strong,
+.change[data-mood='bad'] .arrow {
+  color: oklch(from var(--cr-color-danger) clamp(var(--cr-text-lightness-min), l, var(--cr-text-lightness-max)) c h);
+}
+
+.sparkline {
+  display: block;
+  width: 100%;
+  height: var(--cr-stat-sparkline-height, 32px);
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: var(--cr-spacing-xs);
+  min-height: 1.2em;
+  color: oklch(from var(--cr-color-danger) clamp(var(--cr-text-lightness-min), l, var(--cr-text-lightness-max)) c h);
+}
+
+.error .icon {
+  flex: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
