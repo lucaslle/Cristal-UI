@@ -1,3 +1,4 @@
+import { dataFr } from './messages-data-fr';
 import type { Messages } from './messages-en';
 
 /** Textes intégrés en français, choisis quand le composant ou un parent porte lang="fr". */
@@ -193,4 +194,5 @@ export const fr: Messages = {
   sidebarExpand: 'Déplier la navigation',
   menu: 'Menu',
   skipToContent: 'Aller au contenu',
+  ...dataFr,
 };

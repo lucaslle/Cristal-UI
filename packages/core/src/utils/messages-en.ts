@@ -1,3 +1,5 @@
+import { dataEn } from './messages-data-en';
+
 /** Built-in texts in English (default language). The French version must have the same keys. */
 export const en = {
   locale: 'en-US',
@@ -190,6 +192,7 @@ export const en = {
   sidebarExpand: 'Expand navigation',
   menu: 'Menu',
   skipToContent: 'Skip to content',
+  ...dataEn,
 };
 
 export type Messages = typeof en;

@@ -6,6 +6,8 @@ import {
   iconChevronRight,
   iconArrowLeft,
   iconArrowRight,
+  iconArrowUp,
+  iconArrowDown,
   iconClose,
   iconCheck,
   iconPlus,
@@ -87,6 +89,8 @@ export const CrIconChevronLeft = /* @__PURE__ */ icon('CrIconChevronLeft', iconC
 export const CrIconChevronRight = /* @__PURE__ */ icon('CrIconChevronRight', iconChevronRight);
 export const CrIconArrowLeft = /* @__PURE__ */ icon('CrIconArrowLeft', iconArrowLeft);
 export const CrIconArrowRight = /* @__PURE__ */ icon('CrIconArrowRight', iconArrowRight);
+export const CrIconArrowUp = /* @__PURE__ */ icon('CrIconArrowUp', iconArrowUp);
+export const CrIconArrowDown = /* @__PURE__ */ icon('CrIconArrowDown', iconArrowDown);
 export const CrIconClose = /* @__PURE__ */ icon('CrIconClose', iconClose);
 export const CrIconCheck = /* @__PURE__ */ icon('CrIconCheck', iconCheck);
 export const CrIconPlus = /* @__PURE__ */ icon('CrIconPlus', iconPlus);
