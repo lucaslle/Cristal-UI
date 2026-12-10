@@ -141,12 +141,12 @@ Règles pour toutes les tâches :
 
 ## Phase 5: User Story 3 - Des icônes qui pointent dans le bon sens (Priority: P3)
 
-- [ ] T023 [US3] Créer playground/next/tests/rtl-icons.spec.ts, en droite à gauche :
+- [x] T023 [US3] Créer playground/next/tests/rtl-icons.spec.ts, en droite à gauche :
   - les chevrons de la pagination, du calendrier, du fil d'Ariane, de la barre latérale et d'une branche fermée de l'arbre sont retournés ;
   - la flèche de la recherche ouverte pointe vers la droite, la loupe fermée n'est pas retournée ;
   - chevrons vers le bas, tri, tendance et flèches du chiffre clé inchangés.
-- [ ] T024 [US3] Créer packages/core/src/global/dir-icon.css (`:dir(rtl) [data-dir-icon] { scale: -1 1 }`). Poser `data-dir-icon` et ajouter le fichier aux `styleUrls` de cr-pagination (utils/pagination.tsx), du calendrier (utils/calendar-view.tsx), de cr-breadcrumb, cr-sidebar et cr-tree (utils/tree-view.tsx).
-- [ ] T025 [US3] Recherche : retourner l'icône dans son état ouvert seulement (search-arrow.css), la loupe jamais. Faire passer T023.
+- [x] T024 [US3] Créer packages/core/src/global/dir-icon.css (`:dir(rtl) [data-dir-icon] { scale: -1 1 }`). Poser `data-dir-icon` et ajouter le fichier aux `styleUrls` de cr-pagination (utils/pagination.tsx), du calendrier (utils/calendar-view.tsx), de cr-breadcrumb, cr-sidebar et cr-tree (utils/tree-view.tsx).
+- [x] T025 [US3] Recherche : retourner l'icône dans son état ouvert seulement (search-arrow.css), la loupe jamais. Faire passer T023.
 
 ---
 

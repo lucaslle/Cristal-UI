@@ -20,7 +20,7 @@ import { logicalKey } from '../../utils/dir';
  */
 @Component({
   tag: 'cr-tree',
-  styleUrl: 'cr-tree.css',
+  styleUrls: ['../../global/dir-icon.css', 'cr-tree.css'],
   shadow: true,
 })
 export class CrTree {

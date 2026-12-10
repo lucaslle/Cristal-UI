@@ -3,7 +3,7 @@ import { iconCheck, iconChevronRight, iconMinus } from '../icons/paths';
 import { positionOf, type TreeNode } from './tree';
 
 const Icon = ({ paths, part }: { paths: string[]; part: string }) => (
-  <svg class={part} part={part} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <svg class={part} part={part} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-dir-icon={part === 'chevron' ? '' : undefined}>
     {paths.map((d) => (
       <path d={d} />
     ))}

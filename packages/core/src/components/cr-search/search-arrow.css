@@ -17,6 +17,7 @@
 }
 
 .head {
+  transform-origin: 12px 12px;
   opacity: 0;
   stroke-dasharray: 1 2;
   stroke-dashoffset: 1;
@@ -29,6 +30,11 @@
 
 [data-open] .shaft {
   transform: none;
+}
+
+/* La pointe, invisible sur la loupe, pointe vers la fin de la ligne : la tige est symétrique. */
+:host(:dir(rtl)) .head {
+  scale: -1 1;
 }
 
 [data-open] .head {

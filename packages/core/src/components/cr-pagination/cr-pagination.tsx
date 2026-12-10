@@ -15,7 +15,7 @@ import { Chevron, pageHref, pageRange } from '../../utils/pagination';
  */
 @Component({
   tag: 'cr-pagination',
-  styleUrl: 'cr-pagination.css',
+  styleUrls: ['../../global/dir-icon.css', 'cr-pagination.css'],
   shadow: true,
 })
 export class CrPagination {
