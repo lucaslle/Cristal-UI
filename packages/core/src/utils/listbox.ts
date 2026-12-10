@@ -1,3 +1,5 @@
+import { isRtl } from './dir';
+
 export interface ListOption {
   value: string;
   label: string;
@@ -62,7 +64,9 @@ export const placeBelowOrAbove = (popup: HTMLElement, anchor: Anchor) => {
   const height = popup.offsetHeight;
   const fitsBelow = rect.bottom + gap + height <= window.innerHeight || rect.top < height + gap;
   popup.dataset.placement = fitsBelow ? 'below' : 'above';
-  popup.style.left = `${Math.max(gap, Math.min(rect.left, window.innerWidth - popup.offsetWidth - gap))}px`;
+  // Aligné sur le début du déclencheur : son bord droit en droite à gauche (un point pour le menu contextuel).
+  const x = isRtl(popup) ? rect.right - popup.offsetWidth : rect.left;
+  popup.style.left = `${Math.max(gap, Math.min(x, window.innerWidth - popup.offsetWidth - gap))}px`;
   popup.style.top = `${fitsBelow ? rect.bottom + gap : rect.top - gap - height}px`;
 };
 

@@ -88,14 +88,15 @@
     stroke-dashoffset: 0;
   }
 }
+/* Dévoilé depuis le début de la ligne, effacé vers sa fin : de droite à gauche avec --_dir = -1. */
 @keyframes cr-wipe-in {
   from {
-    clip-path: inset(0 100% 0 0);
+    clip-path: inset(0 max(0%, 100% * var(--_dir)) 0 max(0%, -100% * var(--_dir)));
   }
 }
 @keyframes cr-wipe-out {
   to {
-    clip-path: inset(0 0 0 100%);
+    clip-path: inset(0 max(0%, -100% * var(--_dir)) 0 max(0%, 100% * var(--_dir)));
   }
 }
 @keyframes cr-tile-in {

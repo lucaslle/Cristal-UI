@@ -152,13 +152,13 @@ Règles pour toutes les tâches :
 
 ## Phase 6: User Story 4 - Menus et infobulles du bon côté (Priority: P4)
 
-- [ ] T026 [US4] Créer playground/next/tests/rtl-panels.spec.ts, en droite à gauche :
+- [x] T026 [US4] Créer playground/next/tests/rtl-panels.spec.ts, en droite à gauche :
   - liste déroulante, menu, fenêtre contextuelle, carte au survol et calendrier alignés sur le bord droit du déclencheur ;
   - près du bord gauche de l'écran, décalés pour rester visibles ;
   - menu contextuel ouvert au pointeur : il s'étend à gauche du point ;
   - infobulle `start` à droite du déclencheur, `end` à gauche.
-- [ ] T027 [US4] `placeBelowOrAbove` (utils/listbox.ts) : aligner sur `rect.right` quand le panneau est de droite à gauche, avec le même rappel dans l'écran. Le menu contextuel en profite, son ancre étant un point.
-- [ ] T028 [US4] global/tooltip.css : `start` et `end` en `inset-inline-*`, `top` et `bottom` centrés avec le signe `--_dir`. Faire passer T026.
+- [x] T027 [US4] `placeBelowOrAbove` (utils/listbox.ts) : aligner sur `rect.right` quand le panneau est de droite à gauche, avec le même rappel dans l'écran. Le menu contextuel en profite, son ancre étant un point.
+- [x] T028 [US4] global/tooltip.css : `start` et `end` en `inset-inline-*`, `top` et `bottom` centrés avec le signe `--_dir`. Faire passer T026.
 
 ---
 

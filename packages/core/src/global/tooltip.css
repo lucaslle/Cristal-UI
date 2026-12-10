@@ -39,30 +39,30 @@
 
 .tooltip[data-placement='top'] {
   bottom: calc(100% + var(--gap));
-  left: 50%;
-  translate: -50% 0;
+  inset-inline-start: 50%;
+  translate: calc(-50% * var(--_dir)) 0;
   transform-origin: 50% 100%;
 }
 
 .tooltip[data-placement='bottom'] {
   top: calc(100% + var(--gap));
-  left: 50%;
-  translate: -50% 0;
+  inset-inline-start: 50%;
+  translate: calc(-50% * var(--_dir)) 0;
   transform-origin: 50% 0;
 }
 
 .tooltip[data-placement='start'] {
-  right: calc(100% + var(--gap));
+  inset-inline-end: calc(100% + var(--gap));
   top: 50%;
   translate: 0 -50%;
-  transform-origin: 100% 50%;
+  transform-origin: calc(50% + 50% * var(--_dir)) 50%;
 }
 
 .tooltip[data-placement='end'] {
-  left: calc(100% + var(--gap));
+  inset-inline-start: calc(100% + var(--gap));
   top: 50%;
   translate: 0 -50%;
-  transform-origin: 0 50%;
+  transform-origin: calc(50% - 50% * var(--_dir)) 50%;
 }
 
 @media (prefers-reduced-motion: reduce) {
