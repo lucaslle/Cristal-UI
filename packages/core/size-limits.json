@@ -73,5 +73,12 @@
   "cr-link": 19300,
   "cr-text": 12400,
   "cr-context-menu": 20400,
-  "cr-toolbar": 13300
+  "cr-toolbar": 13300,
+  "cr-description-item": 12200,
+  "cr-description-list": 19200,
+  "cr-stat": 28900,
+  "cr-timeline-item": 20600,
+  "cr-timeline": 19000,
+  "cr-tree-item": 12100,
+  "cr-tree": 24000
 }

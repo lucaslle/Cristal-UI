@@ -1,0 +1,40 @@
+---
+title: Timeline
+description: An ordered list of dated events, each with a heading, a text and a status. Tags cr-timeline and cr-timeline-item, React components CrTimeline and CrTimelineItem.
+---
+
+import TimelineOrder from '@/demos/en/timeline-order';
+
+## Example
+
+Each `cr-timeline-item` is an event: its `date`, its `heading`, its `status` and its text, its content. The events stay in the order you write them, linked by a line.
+
+<Preview column>
+  <TimelineOrder />
+</Preview>
+
+<include>../../../demos/en/timeline-order.tsx</include>
+
+## Dates
+
+- `date` takes an ISO date: `2026-12-03`, or `2026-12-03T09:12` with a time. It is formatted in the page language ("December 3, 2026") and stays machine-readable (`<time datetime>`).
+- A date alone does not change day with the time zone.
+- `dateText` replaces the shown date ("Yesterday"); `date` stays the machine date.
+
+## Statuses
+
+`status` takes the variants of the [alert](/docs/composants/alerte): `info`, `success`, `warning` and `danger`, plus `neutral` (the default, a plain dot). Each status shows an icon and a color, and is read as text: "Error: Delivery failed".
+
+## Accessibility
+
+- An ordered list (`<ol>`): screen readers announce the number of events and read each one with its date, its status, its heading and its text.
+- `label` names the list ("Order history").
+- An empty timeline says "No events".
+
+## API
+
+<ApiReference tag="cr-timeline" />
+
+## API of CrTimelineItem
+
+<ApiReference tag="cr-timeline-item" />

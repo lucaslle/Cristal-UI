@@ -1,0 +1,40 @@
+---
+title: Frise chronologique
+description: Une liste ordonnée d'événements datés, chacun avec un titre, un texte et un état. Balises cr-timeline et cr-timeline-item, composants React CrTimeline et CrTimelineItem.
+---
+
+import TimelineOrder from '@/demos/timeline-order';
+
+## Exemple
+
+Chaque `cr-timeline-item` est un événement : sa `date`, son titre (`heading`), son état (`status`) et son texte, son contenu. Les événements restent dans l'ordre où vous les écrivez, reliés par une ligne.
+
+<Preview column>
+  <TimelineOrder />
+</Preview>
+
+<include>../../../demos/timeline-order.tsx</include>
+
+## Dates
+
+- `date` prend une date ISO : `2026-12-03`, ou `2026-12-03T09:12` avec une heure. Elle est formatée dans la langue de la page (« 3 décembre 2026 ») et reste lisible par les machines (`<time datetime>`).
+- Une date seule ne change pas de jour selon le fuseau horaire.
+- `dateText` remplace la date affichée (« Hier ») ; `date` reste la date des machines.
+
+## États
+
+`status` reprend les variantes de l'[alerte](/docs/composants/alerte) : `info`, `success`, `warning` et `danger`, plus `neutral` (par défaut, un simple point). Chaque état se voit par une icône et une couleur, et il est annoncé en texte : « Erreur : Livraison échouée ».
+
+## Accessibilité
+
+- Une liste ordonnée (`<ol>`) : les lecteurs d'écran annoncent le nombre d'événements et lisent chacun avec sa date, son état, son titre et son texte.
+- `label` nomme la liste (« Historique de la commande »).
+- Une frise vide affiche « Aucun événement ».
+
+## API
+
+<ApiReference tag="cr-timeline" />
+
+## API de CrTimelineItem
+
+<ApiReference tag="cr-timeline-item" />

@@ -1,0 +1,37 @@
+---
+title: Liste libellés-valeurs
+description: Des paires libellé et valeur, en deux colonnes ou empilées selon le conteneur. Balises cr-description-list et cr-description-item, composants React CrDescriptionList et CrDescriptionItem.
+---
+
+import DescriptionListOrder from '@/demos/description-list-order';
+
+## Exemple
+
+Chaque `cr-description-item` porte une paire : son `label` et sa valeur, son contenu. Une valeur peut contenir du texte ou n'importe quel composant de Cristal : une pastille, un lien, un avatar.
+
+<Preview column>
+  <DescriptionListOrder />
+</Preview>
+
+<include>../../../demos/description-list-order.tsx</include>
+
+## Disposition
+
+La liste affiche deux colonnes, libellés puis valeurs, quand son conteneur dépasse 30rem ; en dessous, chaque libellé passe au-dessus de sa valeur. C'est la largeur du conteneur qui compte, pas celle de l'écran : la liste se comporte de la même façon dans une carte, un drawer ou une page entière. Le seuil de 30rem est fixe. Un libellé long passe à la ligne sans pousser les valeurs hors du conteneur.
+
+## Valeur absente
+
+Un `cr-description-item` sans contenu affiche un tiret, que les lecteurs d'écran lisent « non renseigné » (ou « not provided » dans une page en anglais).
+
+## Accessibilité
+
+- Une vraie liste de descriptions (`<dl>`) : les lecteurs d'écran annoncent chaque valeur après son libellé.
+- Aucun défilement horizontal, même à 375 pixels de large.
+
+## API
+
+<ApiReference tag="cr-description-list" />
+
+## API de CrDescriptionItem
+
+<ApiReference tag="cr-description-item" />

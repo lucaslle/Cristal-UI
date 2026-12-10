@@ -48,13 +48,13 @@ Règles pour toutes les tâches :
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-- [ ] T001 [P] Créer les quatre changesets `minor` (`@cristal-ui/core`, `@cristal-ui/react`) au format bilingue : .changeset/chiffre-cle.md, liste-libelles-valeurs.md, arborescence.md, frise-chronologique.md.
-- [ ] T002 [P] Créer packages/core/src/utils/messages-data-en.ts et messages-data-fr.ts (research R11), étalés dans `en` et `fr` :
+- [x] T001 [P] Créer les quatre changesets `minor` (`@cristal-ui/core`, `@cristal-ui/react`) au format bilingue : .changeset/chiffre-cle.md, liste-libelles-valeurs.md, arborescence.md, frise-chronologique.md.
+- [x] T002 [P] Créer packages/core/src/utils/messages-data-en.ts et messages-data-fr.ts (research R11), étalés dans `en` et `fr` :
   - `notProvided`, `treeEmpty`, `timelineEmpty` ;
   - `changeUp(percent, period?)`, `changeDown(percent, period?)`, `changeSteady(period?)`.
 
   `Messages` reste `typeof en`. Build sans erreur.
-- [ ] T003 [P] Ajouter `iconArrowUp` et `iconArrowDown` à packages/core/src/icons/paths.ts, dans le style des flèches gauche et droite.
+- [x] T003 [P] Ajouter `iconArrowUp` et `iconArrowDown` à packages/core/src/icons/paths.ts, dans le style des flèches gauche et droite.
 
 ---
 
@@ -62,8 +62,8 @@ Règles pour toutes les tâches :
 
 **⚠️ CRITICAL** : la page `/donnees` et `slotItems` servent à plusieurs histoires.
 
-- [ ] T004 Créer packages/core/src/utils/slot-items.ts : `slotItems(host, tag)` renvoie les enfants directs du nom de balise donné (`el.children`, sans `:scope`) et leur donne `slot="item-i"`, comme `cr-breadcrumb`.
-- [ ] T005 Créer playground/next/app/donnees/page.tsx, qui importe une section par composant. Chaque section est ajoutée par son histoire, avec des `data-testid` ; la page commence vide de sections.
+- [x] T004 Créer packages/core/src/utils/slot-items.ts : `slotItems(host, tag)` renvoie les enfants directs du nom de balise donné (`el.children`, sans `:scope`) et leur donne `slot="item-i"`, comme `cr-breadcrumb`.
+- [x] T005 Créer playground/next/app/donnees/page.tsx, qui importe une section par composant. Chaque section est ajoutée par son histoire, avec des `data-testid` ; la page commence vide de sections.
 
 ---
 
@@ -73,7 +73,7 @@ Règles pour toutes les tâches :
 
 **Independent Test** : une rangée de 4 cartes (hausse favorable, hausse défavorable, stable, sans courbe), plus une carte en chargement et une en erreur.
 
-- [ ] T006 [P] [US1] Créer packages/core/test/stat.test.ts :
+- [x] T006 [P] [US1] Créer packages/core/test/stat.test.ts :
   - `changeTone(change, inverse)` : `up`/`good`, `up`/`bad` avec `inverse`, `down`/`bad`, `down`/`good` avec `inverse`, `steady`/`neutral` pour 0 ;
   - `changeText(change, period, locale)` :
     - « +12 % » et « en hausse de 12 % par rapport au mois dernier » en `fr-FR` ;
@@ -81,8 +81,8 @@ Règles pour toutes les tâches :
     - « −3,5 % » et « en baisse de 3,5 % » ;
     - « 0 % » et « stable » ;
     - période absente : la phrase s'arrête au pourcentage.
-- [ ] T007 [US1] Créer packages/core/src/utils/stat.ts (data-model.md) ; faire passer T006.
-- [ ] T008 [US1] Créer playground/next/app/donnees/stats.tsx :
+- [x] T007 [US1] Créer packages/core/src/utils/stat.ts (data-model.md) ; faire passer T006.
+- [x] T008 [US1] Créer playground/next/app/donnees/stats.tsx :
   - **Rangée** `stats` de 4 cartes :
     - « Chiffre d'affaires » : 48230 €, +12 %, avec courbe ;
     - « Retours » : +12 %, `inverse` ;
@@ -91,7 +91,7 @@ Règles pour toutes les tâches :
   - **Bouton** `stat-bump`, qui change la valeur de la première carte.
   - **Cartes d'état** : `stat-loading` (avec un bouton `stat-ready` qui la passe à prête) et `stat-error`.
   - **Carte anglaise** : `stat-en`, en `lang="en"`.
-- [ ] T009 [US1] Créer playground/next/tests/stat.spec.ts sur `/donnees` :
+- [x] T009 [US1] Créer playground/next/tests/stat.spec.ts sur `/donnees` :
   - **Ordre** : libellé, valeur, évolution, courbe ; les valeurs des 4 cartes sont à la même hauteur (à 1 px près).
   - **Évolution** :
     - flèche et signe dans les 3 cartes qui en ont, couleurs succès et alerte opposées entre la 1ʳᵉ et la 2ᵉ ;
@@ -103,10 +103,10 @@ Règles pour toutes les tâches :
   - **Erreur** : le message remplace valeur, évolution et courbe.
   - **Valeur longue** : pas de débordement de la carte à 375 px.
   - **Avertissement** : sans `label`, un avertissement s'affiche en console.
-- [ ] T010 [US1] Créer packages/core/src/components/cr-stat/ (tsx, css), selon data-model.md et research R3, R9, R10 ; faire passer T009.
+- [x] T010 [US1] Créer packages/core/src/components/cr-stat/ (tsx, css), selon data-model.md et research R3, R9, R10 ; faire passer T009.
   - Couleurs de l'évolution calculées comme le texte des pastilles (`--cr-text-lightness-min/max`).
   - Zones (parts) `card`, `label`, `value`, `change`, `sparkline`.
-- [ ] T011 [US1] Ajouter `CrStat` à components.ts. Puis :
+- [x] T011 [US1] Ajouter `CrStat` à components.ts. Puis :
   - un cadre `cr-stat` (carte complète et carte `inverse`) dans playground/next/app/captures/data.tsx, ajouté à la fin de captures/page.tsx ;
   - `--update-snapshots=missing`, images relues ;
   - un seuil de poids (`sizes.mjs --update`).
@@ -121,13 +121,13 @@ Règles pour toutes les tâches :
 
 **Independent Test** : une fiche de 6 paires, dont une valeur vide et une pastille, dans un conteneur de 1200 px puis de 375 px.
 
-- [ ] T012 [US2] Créer playground/next/app/donnees/descriptions.tsx :
+- [x] T012 [US2] Créer playground/next/app/donnees/descriptions.tsx :
   - **Fiche** `descriptions` de 6 paires dans un conteneur `descriptions-box` dont la largeur se règle par un bouton (1200 px ou 375 px) :
     - Client, Date, Statut (avec une `CrBadge`), Total ;
     - Note interne, vide ;
     - un libellé très long.
   - **Fiche anglaise** : `descriptions-en`.
-- [ ] T013 [US2] Créer playground/next/tests/description-list.spec.ts :
+- [x] T013 [US2] Créer playground/next/tests/description-list.spec.ts :
   - **Conteneur à 1200 px** : libellés en colonne, valeurs alignées ligne à ligne.
   - **Conteneur à 375 px** : chaque libellé au-dessus de sa valeur, `scrollWidth` égal à `clientWidth` (SC-004).
   - **Arbre d'accessibilité** : une liste de descriptions, 6 termes, chaque valeur après son libellé.
@@ -135,11 +135,11 @@ Règles pour toutes les tâches :
   - **Pastille** : même aspect que hors de la liste (taille et couleur calculées).
   - **Libellé long** : il passe à la ligne sans pousser les valeurs hors du conteneur.
   - **Paire ajoutée par le code** : elle apparaît à sa place.
-- [ ] T014 [US2] Créer packages/core/src/components/cr-description-list/ et cr-description-item/, selon data-model.md et research R4, R12 ; faire passer T013.
-- [ ] T015 [US2] Ajouter `CrDescriptionList` et `CrDescriptionItem` à components.ts. Puis :
+- [x] T014 [US2] Créer packages/core/src/components/cr-description-list/ et cr-description-item/, selon data-model.md et research R4, R12 ; faire passer T013.
+- [x] T015 [US2] Ajouter `CrDescriptionList` et `CrDescriptionItem` à components.ts. Puis :
   - un cadre de capture, à la fin de data.tsx ;
   - les seuils de poids.
-- [ ] T016 [US2] Passer docs/demos/weather-card.tsx et docs/demos/en/weather-card.tsx à `CrDescriptionList` (SC-006), sans style en ligne pour la liste ; aspect vérifié dans la doc construite.
+- [x] T016 [US2] Passer docs/demos/weather-card.tsx et docs/demos/en/weather-card.tsx à `CrDescriptionList` (SC-006), sans style en ligne pour la liste ; aspect vérifié dans la doc construite.
 
 **Checkpoint** : la liste libellés/valeurs est livrable seule.
 
@@ -151,7 +151,7 @@ Règles pour toutes les tâches :
 
 **Independent Test** : un arbre de 3 niveaux et 15 nœuds, avec une branche désactivée, en sélection simple puis multiple.
 
-- [ ] T017 [P] [US3] Créer packages/core/test/tree.test.ts, sur un arbre de 3 niveaux :
+- [x] T017 [P] [US3] Créer packages/core/test/tree.test.ts, sur un arbre de 3 niveaux :
   - **`visibleNodes`** : niveaux, positions et tailles de fratrie.
   - **`treeKey`** :
     - flèches bas et haut, Début, Fin ;
@@ -164,15 +164,15 @@ Règles pour toutes les tâches :
     - une branche cochée coche ses descendants actifs, mais pas le désactivé ;
     - parent `mixed` puis `true` ;
     - décocher une feuille rend le parent `mixed`.
-- [ ] T018 [US3] Créer packages/core/src/utils/tree.ts (`readTree`, `visibleNodes`, `treeKey`, `treeCheck`, `checkState`) ; faire passer T017.
-- [ ] T019 [US3] Créer playground/next/app/donnees/trees.tsx :
+- [x] T018 [US3] Créer packages/core/src/utils/tree.ts (`readTree`, `visibleNodes`, `treeKey`, `treeCheck`, `checkState`) ; faire passer T017.
+- [x] T019 [US3] Créer playground/next/app/donnees/trees.tsx :
   - **Arbre simple** `tree` « Catégories » de 15 nœuds sur 3 niveaux, « Informatique » ouverte, une branche désactivée.
   - **Champs** `tree-before` et `tree-after`, autour de l'arbre simple.
   - **Sorties** : `tree-value` (dernier `crChange`), plus le bouton `tree-set`, qui change `value` par le code.
   - **Arbre multiple** `tree-multiple`.
   - **Arbre vide** `tree-empty`.
   - **Gros arbre** `tree-large` : 500 nœuds générés, dont une branche de 100 enfants.
-- [ ] T020 [US3] Créer playground/next/tests/tree.spec.ts :
+- [x] T020 [US3] Créer playground/next/tests/tree.spec.ts :
   - **Entrée et sortie** : Tab depuis `tree-before` arrive sur le premier nœud ; Tab encore va à `tree-after`. Avec une sélection, Tab arrive sur le nœud sélectionné.
   - **Touches** : chaque ligne du tableau des touches (contracts/composants-donnees.md).
   - **Clavier seul** : atteindre et sélectionner « Portables » (niveau 3), `tree-value` affiche sa valeur (SC-003).
@@ -184,7 +184,7 @@ Règles pour toutes les tâches :
   - **Sélection par le code** : `tree-set` change la sélection sans changer `tree-value`.
   - **Arbre vide** : « Aucun élément ».
   - **Avertissement** : sans `label`, un avertissement s'affiche en console.
-- [ ] T021 [US3] Créer playground/next/tests/tree-select.spec.ts :
+- [x] T021 [US3] Créer playground/next/tests/tree-select.spec.ts :
   - **Multiple** :
     - Espace sur « Ordinateurs » coche ses enfants actifs, pas le désactivé ;
     - « Informatique » passe à `aria-checked="mixed"` ;
@@ -193,8 +193,8 @@ Règles pour toutes les tâches :
   - **Clic** : sélectionne ou coche ; un clic sur le chevron ouvre sans sélectionner.
   - **500 nœuds** : ouvrir la branche de 100 enfants prend moins de 100 ms entre la touche et l'image suivante (mesure dans la page, `performance.now()`).
   - **Rendu serveur**, `test.use({ javaScriptEnabled: false })` comme dans segmented.spec.ts, sur une section rendue par `@cristal-ui/react/ssr` comme la page `/` : les nœuds des branches `expanded` sont dans le HTML.
-- [ ] T022 [US3] Créer packages/core/src/components/cr-tree/ (tsx, vue en tsx séparé si besoin, css) et cr-tree-item/ (données seules, `expanded` et `disabled` reflétés), selon data-model.md et research R5 à R7 ; faire passer T020 et T021.
-- [ ] T023 [US3] Ajouter `CrTree` et `CrTreeItem` à components.ts. Puis :
+- [x] T022 [US3] Créer packages/core/src/components/cr-tree/ (tsx, vue en tsx séparé si besoin, css) et cr-tree-item/ (données seules, `expanded` et `disabled` reflétés), selon data-model.md et research R5 à R7 ; faire passer T020 et T021.
+- [x] T023 [US3] Ajouter `CrTree` et `CrTreeItem` à components.ts. Puis :
   - un cadre de capture (arbre multiple avec une branche `mixed`) ;
   - les seuils de poids.
 
@@ -208,19 +208,19 @@ Règles pour toutes les tâches :
 
 **Independent Test** : une frise de 5 événements avec dates, textes et états (dont un en erreur), en français et en anglais.
 
-- [ ] T024 [P] [US4] Créer packages/core/test/timeline.test.ts pour `formatEventDate(date, locale)` :
+- [x] T024 [P] [US4] Créer packages/core/test/timeline.test.ts pour `formatEventDate(date, locale)` :
   - `2026-12-03` donne « 3 décembre 2026 » et « December 3, 2026 », y compris avec `TZ=America/New_York` (fixé par `process.env.TZ` avant le calcul, ou par `timeZone` en paramètre testable) ;
   - une date avec heure donne la date et l'heure ;
   - une chaîne illisible est rendue telle quelle.
-- [ ] T025 [US4] Créer packages/core/src/utils/timeline.ts ; faire passer T024.
-- [ ] T026 [US4] Créer playground/next/app/donnees/timelines.tsx :
+- [x] T025 [US4] Créer packages/core/src/utils/timeline.ts ; faire passer T024.
+- [x] T026 [US4] Créer playground/next/app/donnees/timelines.tsx :
   - **Frise** `timeline` de 5 événements :
     - commande passée, paiement accepté (`success`), expédiée (`info`) ;
     - livraison échouée (`danger`, avec texte) ;
     - un événement avec `dateText` « Hier ».
   - **Frise anglaise** : `timeline-en`.
   - **Frise vide** : `timeline-empty`.
-- [ ] T027 [US4] Créer playground/next/tests/timeline.spec.ts :
+- [x] T027 [US4] Créer playground/next/tests/timeline.spec.ts :
   - **Structure** : une liste ordonnée de 5 éléments, dans l'ordre écrit.
   - **Dates** :
     - `datetime` égal à la date fournie ; affichage en français et en anglais ;
@@ -229,8 +229,8 @@ Règles pour toutes les tâches :
   - **États** : icône et couleur pour l'erreur, « Erreur : » et « Error: » lus ; `neutral` sans préfixe.
   - **Frise vide** : « Aucun événement ».
   - **Texte avec un lien** : le lien garde son comportement.
-- [ ] T028 [US4] Créer packages/core/src/components/cr-timeline/ et cr-timeline-item/, selon data-model.md et research R4, R8 ; faire passer T027.
-- [ ] T029 [US4] Ajouter `CrTimeline` et `CrTimelineItem` à components.ts. Puis :
+- [x] T028 [US4] Créer packages/core/src/components/cr-timeline/ et cr-timeline-item/, selon data-model.md et research R4, R8 ; faire passer T027.
+- [x] T029 [US4] Ajouter `CrTimeline` et `CrTimelineItem` à components.ts. Puis :
   - un cadre de capture ;
   - les seuils de poids.
 
@@ -240,27 +240,44 @@ Règles pour toutes les tâches :
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T030 Créer playground/next/tests/data-a11y.spec.ts : axe sans violation sur `/donnees` dans les deux thèmes (FR-022, SC-005), avec :
+- [x] T030 Créer playground/next/tests/data-a11y.spec.ts : axe sans violation sur `/donnees` dans les deux thèmes (FR-022, SC-005), avec :
   - les cartes prêtes, en chargement et en erreur ;
   - la liste large et étroite ;
   - l'arbre simple avec un nœud focalisé, l'arbre multiple avec une branche `mixed` ;
   - la frise.
-- [ ] T031 [P] Doc : pages docs/content/docs/composants/chiffre-cle, liste-libelles-valeurs, arborescence et frise-chronologique (.mdx et .fr.mdx), dans les rubriques de meta.json et meta.fr.json (FR-020).
+- [x] T031 [P] Doc : pages docs/content/docs/composants/chiffre-cle, liste-libelles-valeurs, arborescence et frise-chronologique (.mdx et .fr.mdx), dans les rubriques de meta.json et meta.fr.json (FR-020).
   - Démos dans docs/demos/ et docs/demos/en/, et `ApiReference` de chaque balise.
   - **Chiffre clé** : `inverse`, chargement, erreur, et la devise placée avant la valeur, non couverte.
   - **Liste** : le seuil de 30rem du conteneur.
   - **Arbre** : un tableau des touches, et la sélection multiple.
   - **Frise** : `date` et `dateText`.
-- [ ] T032 [P] Vérifier :
+- [x] T032 [P] Vérifier :
   - `pnpm check:lines`, `node packages/core/scripts/sizes.mjs`, `pnpm check:changesets` ;
   - `npx tsc --noEmit -p playground/next` ;
   - le diff : aucun nom d'employeur, aucune mention d'outil.
-- [ ] T033 Dérouler quickstart.md de bout en bout, une suite lourde à la fois :
+- [x] T033 Dérouler quickstart.md de bout en bout, une suite lourde à la fois :
   - Vitest ;
   - captures (images d'avant inchangées) ;
   - toute la suite e2e ;
   - build de la doc, pages vérifiées en français et en anglais.
 - [ ] T034 [P] Passer la ligne 016 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
+
+## Écarts constatés pendant l'implémentation
+
+- **Ordre test puis code** : les tests de logique pure (T006, T017, T024) ont échoué avant leur module. Les tests e2e ont été écrits avec leur composant, puis passés.
+- **Jeu d'icônes public** : `iconArrowUp` et `iconArrowDown` (T003) sont aussi exportées en React (`CrIconArrowUp`, `CrIconArrowDown`). La page Icônes passe de 40 à 42.
+- **Cadres de capture** : dans playground/next/app/captures/data-display.tsx (`DataDisplay`) et non data.tsx, qui existait déjà pour le tableau.
+  - Placés avant `<Tools />` : le menu contextuel ouvert reste en bas de page, et s'ouvre toujours vers le haut.
+  - La page est en `flex-wrap` : tout cadre ajouté déplace les voisins visibles autour du menu. Ses deux références `cr-context-menu--ouvert` ont été régénérées, le menu lui-même inchangé.
+  - `cr-description-item`, `cr-tree-item` et `cr-timeline-item` rejoignent `PARTS` (tests/visual/capture.ts) : dessinés dans le cadre de leur parent.
+- **Liste en largeur étroite** : le bouton du playground bascule le conteneur entre 100 % et 375 px, au lieu de 1200 px et 375 px.
+- **Carte météo** (T016) : les détails passent à la liste, empilés, libellés en couleur atténuée. Nouveau rendu non relu à l'œil dans la doc.
+- **Arbre** :
+  - une branche désactivée désactive tout ce qu'elle contient ;
+  - entrée au Tab : le nœud sélectionné visible, sinon le dernier actif, sinon le premier ; dans l'arbre, l'arrêt suit le nœud actif ;
+  - les lignes sont dessinées dans utils/tree-view.tsx (limite de 200 lignes).
+- **tokens-shapes.spec.ts** : les `cr-tree-item` n'ont aucun style calculé (lus sans slot), leur valeur vide est ignorée.
+- **Doc** : build passé (220 pages), pages non relues à l'œil en français et en anglais.
 
 ---
 

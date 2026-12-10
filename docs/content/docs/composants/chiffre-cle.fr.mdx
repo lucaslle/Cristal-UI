@@ -1,0 +1,44 @@
+---
+title: Chiffre clé
+description: Un libellé, une valeur, une évolution et une courbe dans une carte, lisibles sans la couleur. Balise cr-stat, composant React CrStat.
+---
+
+import StatDashboard from '@/demos/stat-dashboard';
+
+## Exemple
+
+`cr-stat` assemble la [carte](/docs/composants/carte), le [nombre animé](/docs/composants/nombre-anime) et le [mini-graphique](/docs/composants/mini-graphique) : le libellé, la valeur en grand, son évolution et sa courbe, dans cet ordre. Une rangée de cartes garde ses valeurs alignées, avec ou sans évolution ni courbe.
+
+<Preview column>
+  <StatDashboard />
+</Preview>
+
+<include>../../../demos/stat-dashboard.tsx</include>
+
+## Valeur et unité
+
+`value` est formatée dans la langue de la page et s'anime à chaque changement, comme le nombre animé (`animation`, `decimals`). `unit` s'affiche après la valeur, avec une espace insécable. Une devise placée avant la valeur (« $48,230 ») n'est pas prise en charge.
+
+## Évolution
+
+`change` est le pourcentage, que votre application calcule (12 pour +12 %). `period` dit à quoi on compare (« par rapport au mois dernier »).
+
+- L'évolution montre une flèche, un signe et une couleur : succès à la hausse, alerte à la baisse.
+- `inverse` dit que la hausse est défavorable (retours, délais) : les couleurs s'inversent, jamais le signe ni la flèche.
+- À 0, « 0 % » n'a pas de flèche et prend une couleur neutre.
+- Les lecteurs d'écran entendent une phrase : « en hausse de 12 % par rapport au mois dernier », « stable ».
+
+## Chargement et erreur
+
+- `loading` remplace la valeur, l'évolution et la courbe par des squelettes de même hauteur : la carte ne bouge pas à l'arrivée des données.
+- `error` affiche son message à la place (« Chiffres indisponibles. Rechargez la page. ») : dites quoi faire.
+
+## Accessibilité
+
+- Le libellé est obligatoire : il nomme la carte et la courbe. Sans lui, un avertissement s'affiche en console.
+- L'évolution ne repose jamais sur la seule couleur : flèche, signe, et une phrase pour les lecteurs d'écran.
+- Pendant le chargement, la carte est `aria-busy` et annonce « Chargement… ».
+
+## API
+
+<ApiReference tag="cr-stat" />
