@@ -1,4 +1,5 @@
 import { h } from '@stencil/core';
+import { isRtl } from './dir';
 import type { Messages } from './i18n';
 import { Magnifier } from './illustrations';
 import { iconClock } from '../icons/paths';
@@ -61,9 +62,11 @@ export const flyTo = (text: HTMLElement, input: HTMLInputElement) => {
     ghost.remove();
     input.style.color = '';
   };
-  const dx = to.left + parseFloat(getComputedStyle(input).paddingLeft) - from.left;
+  const field = getComputedStyle(input);
+  const scale = parseFloat(field.fontSize) / parseFloat(getComputedStyle(text).fontSize);
+  // Le texte se pose au début du champ : à droite en droite à gauche (le fantôme grandit depuis sa gauche).
+  const dx = isRtl(input) ? to.right - parseFloat(field.paddingRight) - from.width * scale - from.left : to.left + parseFloat(field.paddingLeft) - from.left;
   const dy = to.top + (to.height - from.height) / 2 - from.top;
-  const scale = parseFloat(getComputedStyle(input).fontSize) / parseFloat(getComputedStyle(text).fontSize);
   ghost
     .animate([{ transform: 'none' }, { transform: `translate(${dx}px, ${dy}px) scale(${scale})` }], { duration: 380, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' })
     .finished.then(land, land);

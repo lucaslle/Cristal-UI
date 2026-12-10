@@ -18,7 +18,7 @@ const Separator = () => (
  */
 @Component({
   tag: 'cr-breadcrumb',
-  styleUrl: 'cr-breadcrumb.css',
+  styleUrls: ['../../global/dir.css', 'cr-breadcrumb.css'],
   shadow: true,
 })
 export class CrBreadcrumb {

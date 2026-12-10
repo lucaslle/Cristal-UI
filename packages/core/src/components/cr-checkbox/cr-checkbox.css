@@ -38,5 +38,5 @@
 
 .hint,
 .error {
-  padding-left: calc(20px + var(--cr-spacing-sm));
+  padding-inline-start: calc(20px + var(--cr-spacing-sm));
 }

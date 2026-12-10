@@ -25,7 +25,7 @@ const pageTheme = (): Theme => {
  */
 @Component({
   tag: 'cr-theme-toggle',
-  styleUrls: ['cr-theme-toggle.css', 'theme-toggle-switch.css', 'theme-toggle-icons.css', 'theme-toggle-icons-3d.css'],
+  styleUrls: ['../../global/dir.css', 'cr-theme-toggle.css', 'theme-toggle-switch.css', 'theme-toggle-icons.css', 'theme-toggle-icons-3d.css'],
   shadow: { delegatesFocus: true },
 })
 export class CrThemeToggle {

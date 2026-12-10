@@ -29,7 +29,7 @@ import { handleInvalid, setFieldValidity } from '../../utils/validation';
  */
 @Component({
   tag: 'cr-date-range',
-  styleUrls: ['../../global/field.css', '../../global/field-box.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/popup.css', '../../global/popup-animations.css', '../../global/popup-keyframes.css', '../../global/field-error.css', '../../global/field-error-motion.css', '../cr-date-picker/cr-date-picker.css', '../cr-date-picker/date-picker-calendar.css', 'cr-date-range.css'],
+  styleUrls: ['../../global/dir.css', '../../global/field.css', '../../global/field-box.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/popup.css', '../../global/popup-animations.css', '../../global/popup-keyframes.css', '../../global/field-error.css', '../../global/field-error-motion.css', '../cr-date-picker/cr-date-picker.css', '../cr-date-picker/date-picker-calendar.css', 'cr-date-range.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })

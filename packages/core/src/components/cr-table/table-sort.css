@@ -23,7 +23,7 @@ th.sortable:hover .sort,
 /* Cases de sélection, collées à gauche. */
 .select {
   position: sticky;
-  left: 0;
+  inset-inline-start: 0;
   z-index: 1;
   padding-inline: 0;
   text-align: center;
@@ -78,7 +78,7 @@ tr.clickable {
   border-radius: 2px;
 }
 
-/* Colonnes fixées : collées à gauche, avec une ombre dès que le tableau défile. */
+/* Colonnes fixées : collées au début de la ligne, avec une ombre vers la fin dès que le tableau défile. */
 td.pinned {
   position: sticky;
   z-index: 1;
@@ -93,5 +93,5 @@ th.pinned {
 }
 
 .scrolled .pinned-last {
-  box-shadow: 6px 0 8px -6px color-mix(in oklab, var(--cr-color-text) 35%, transparent);
+  box-shadow: calc(6px * var(--_dir)) 0 8px -6px color-mix(in oklab, var(--cr-color-text) 35%, transparent);
 }

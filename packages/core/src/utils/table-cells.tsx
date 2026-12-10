@@ -8,7 +8,7 @@ export const SELECT_WIDTH = 48;
 export const cellProps = (column: ColumnState, meta: TableColumn | undefined, offsets: Map<string, number>, lastPinned?: string) => ({
   'data-key': column.key,
   class: { pinned: column.pinned, 'pinned-last': column.key === lastPinned, end: meta?.align === 'end' },
-  style: column.pinned ? { left: `${offsets.get(column.key)}px` } : {},
+  style: column.pinned ? { insetInlineStart: `${offsets.get(column.key)}px` } : {},
 });
 
 export const textOf = (row: Record<string, unknown>, meta?: TableColumn) => (meta?.format ? meta.format(row[meta.key], row) : String(row[meta?.key ?? ''] ?? ''));

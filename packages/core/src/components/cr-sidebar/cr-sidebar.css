@@ -62,7 +62,8 @@ dialog:modal .close {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: var(--cr-spacing-sm) var(--cr-spacing-sm) 0 auto;
+  margin-block: var(--cr-spacing-sm) 0;
+  margin-inline: auto var(--cr-spacing-sm);
   width: var(--cr-control-m);
   height: var(--cr-control-m);
   padding: 0;
@@ -80,7 +81,7 @@ dialog:modal .close {
 
 @keyframes cr-sidebar-in {
   from {
-    transform: translateX(-100%);
+    transform: translateX(calc(-100% * var(--_dir)));
   }
 }
 
@@ -123,7 +124,7 @@ dialog:modal .collapse {
   display: none;
 }
 
-/* Infobulle de la barre repliée : un popover placé par le code à droite de la rubrique. */
+/* Infobulle de la barre repliée : un popover placé par le code après la rubrique, dans le sens de lecture. */
 .tip {
   position: fixed;
   inset: auto;

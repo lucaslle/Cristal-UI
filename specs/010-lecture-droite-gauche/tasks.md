@@ -43,24 +43,24 @@ Règles pour toutes les tâches :
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-- [ ] T001 [P] Créer le changeset `minor` de `@cristal-ui/core` au format bilingue : .changeset/lecture-droite-gauche.md.
-- [ ] T002 [P] Créer scripts/check-rtl.mjs et le script `check:rtl` du package.json racine, sur le modèle de check-lines.mjs (R11) :
+- [x] T001 [P] Créer le changeset `minor` de `@cristal-ui/core` au format bilingue : .changeset/lecture-droite-gauche.md.
+- [x] T002 [P] Créer scripts/check-rtl.mjs et le script `check:rtl` du package.json racine, sur le modèle de check-lines.mjs (R11) :
   - il liste toute propriété physique gauche ou droite (`left`, `right`, `margin-left`…, `text-align: left|right`, coins physiques) dans `packages/core/src/**/*.css` ;
   - il compte aussi les raccourcis `margin`, `padding`, `inset` et `border-width` à quatre valeurs dont la gauche et la droite diffèrent (retrait de cr-tree, champ de cr-search) ;
   - il passe les exceptions de data-model.md, chacune avec sa raison affichée ;
   - attendu au départ : au moins 104 déclarations dans 41 fichiers, plus les raccourcis.
-- [ ] T003 [P] `/captures?dir=rtl` : playground/next/app/captures/page.tsx lit `searchParams` côté serveur et pose `dir` sur `<main>`. Ajouter à `open(page, theme, dir = 'ltr')` de tests/visual/capture.ts le paramètre facultatif, qui ouvre l'URL avec `?dir=rtl`.
+- [x] T003 [P] `/captures?dir=rtl` : playground/next/app/captures/page.tsx lit `searchParams` côté serveur et pose `dir` sur `<main>`. Ajouter à `open(page, theme, dir = 'ltr')` de tests/visual/capture.ts le paramètre facultatif, qui ouvre l'URL avec `?dir=rtl`.
 
 ---
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
-- [ ] T004 [P] Créer packages/core/test/dir.test.ts avec un `getComputedStyle` simulé :
+- [x] T004 [P] Créer packages/core/test/dir.test.ts avec un `getComputedStyle` simulé :
   - `isRtl` vrai pour `direction: rtl`, faux sinon ;
   - `logicalKey` échange `ArrowLeft` et `ArrowRight` en droite à gauche, et laisse toute autre touche, y compris haut, bas, Début, Fin et les pages (FR-008) ;
   - en gauche à droite, toute touche inchangée.
-- [ ] T005 Créer packages/core/src/utils/dir.ts (`isRtl`, `logicalKey`, data-model.md) ; faire passer T004.
-- [ ] T006 Créer playground/next/tests/rtl-mirror.spec.ts (R10, data-model.md « Vérification géométrique ») :
+- [x] T005 Créer packages/core/src/utils/dir.ts (`isRtl`, `logicalKey`, data-model.md) ; faire passer T004.
+- [x] T006 Créer playground/next/tests/rtl-mirror.spec.ts (R10, data-model.md « Vérification géométrique ») :
   - pour chaque cadre, les boîtes des éléments de ses shadow DOM en gauche à droite puis avec `?dir=rtl`, comparées au miroir à 1 px près ;
   - les exceptions nommées de data-model.md ;
   - un écart rapporte le cadre, l'élément et son chemin ;
@@ -78,29 +78,29 @@ Règles pour toutes les tâches :
 
 ### Tests for User Story 1
 
-- [ ] T007 [US1] Créer playground/next/tests/rtl-layout.spec.ts, en droite à gauche (scénarios US1) :
+- [x] T007 [US1] Créer playground/next/tests/rtl-layout.spec.ts, en droite à gauche (scénarios US1) :
   - **champ avec icône avant** : l'icône à droite, la valeur alignée à droite, le message d'erreur commence à droite ;
   - **interrupteur** : la pastille part de la droite et va vers la gauche ;
   - **tableau** : la première colonne et les colonnes épinglées au début à droite ; le défilement horizontal part de la droite, et l'ombre de défilement apparaît quand on défile ;
   - **rendu serveur** : `/captures?dir=rtl` sans JavaScript, l'icône du champ déjà à droite.
-- [ ] T008 [US1] Créer playground/next/tests/rtl-motion.spec.ts : en droite à gauche, l'onglet suivant, le mois suivant, une notification et le tiroir entrent par la droite, lus par la position de l'élément au début de l'animation.
+- [x] T008 [US1] Créer playground/next/tests/rtl-motion.spec.ts : en droite à gauche, l'onglet suivant, le mois suivant, une notification et le tiroir entrent par la droite, lus par la position de l'élément au début de l'animation.
 
 ### Implementation for User Story 1
 
-- [ ] T009 [P] [US1] Styles partagés en propriétés logiques : global/field.css, field-error.css, field-error-motion.css (signe `--_dir`), popup.css, overlay.css. Les fichiers de l'infobulle viennent en US4.
-- [ ] T010 [P] [US1] Champs : cr-textarea, cr-select, cr-date-range, cr-tag-input, cr-search (hors flèche, US3), cr-checkbox, cr-switch, cr-slider, cr-quantity (et ses keyframes), cr-card-input (card-editor.css compris ; la face dessinée de la carte, card-digits.css, reste de gauche à droite), date-picker-calendar.css, cr-segmented (segmented-clip.css), theme-toggle-switch.css.
-- [ ] T011 [P] [US1] Affichage : cr-alert, cr-avatar, cr-avatar-group, cr-background, cr-button, cr-icon-button, cr-divider, cr-loader, cr-progress, cr-progress-steps, cr-step, cr-stepper (stepper-line.css), cr-number (flap.css), cr-timeline, cr-tree (retrait par niveau), cr-error-summary, cr-command-palette, cr-pagination.
-- [ ] T012 [P] [US1] Tableau : table-resize.css, table-sort.css, table-tools.css. Dans cr-table.tsx, l'ombre de défilement lit `Math.abs(scrollLeft)`, car `scrollLeft` est négatif en droite à gauche. Les colonnes épinglées passent en `inset-inline-start`.
-- [ ] T013 [P] [US1] Fenêtres et dispositions :
+- [x] T009 [P] [US1] Styles partagés en propriétés logiques : global/field.css, field-error.css, field-error-motion.css (signe `--_dir`), popup.css, overlay.css. Les fichiers de l'infobulle viennent en US4.
+- [x] T010 [P] [US1] Champs : cr-textarea, cr-select, cr-date-range, cr-tag-input, cr-search (hors flèche, US3), cr-checkbox, cr-switch, cr-slider, cr-quantity (et ses keyframes), cr-card-input (card-editor.css compris ; la face dessinée de la carte, card-digits.css, reste de gauche à droite), date-picker-calendar.css, cr-segmented (segmented-clip.css), theme-toggle-switch.css.
+- [x] T011 [P] [US1] Affichage : cr-alert, cr-avatar, cr-avatar-group, cr-background, cr-button, cr-icon-button, cr-divider, cr-loader, cr-progress, cr-progress-steps, cr-step, cr-stepper (stepper-line.css), cr-number (flap.css), cr-timeline, cr-tree (retrait par niveau), cr-error-summary, cr-command-palette, cr-pagination.
+- [x] T012 [P] [US1] Tableau : table-resize.css, table-sort.css, table-tools.css. Dans cr-table.tsx, l'ombre de défilement lit `Math.abs(scrollLeft)`, car `scrollLeft` est négatif en droite à gauche. Les colonnes épinglées passent en `inset-inline-start`.
+- [x] T013 [P] [US1] Fenêtres et dispositions :
   - cr-drawer : ses règles `:dir(rtl)` remplacées par des propriétés logiques ;
   - cr-menu, cr-toaster, popup-keyframes.css, cr-confirm, cr-sidebar ;
   - cr-grid-item (resize et variants).
-- [ ] T014 [US1] Signe `--_dir` dans les mouvements restants : cr-breadcrumb, cr-file-upload, cr-otp (motion), search-arrow.css (hors flèche, US3), les icônes du bouton de thème. cr-chart est une exception.
-- [ ] T015 [US1] Passer en revue les scripts qui lisent des positions, et corriger ceux qui supposent la gauche :
+- [x] T014 [US1] Signe `--_dir` dans les mouvements restants : cr-breadcrumb, cr-file-upload, cr-otp (motion), search-arrow.css (hors flèche, US3), les icônes du bouton de thème. cr-chart est une exception.
+- [x] T015 [US1] Passer en revue les scripts qui lisent des positions, et corriger ceux qui supposent la gauche :
   - cr-background, cr-card-input, cr-pagination, cr-radio-group, cr-sidebar-group, cr-stepper, cr-theme-toggle, cr-weather ;
   - utils/segmented-segments.ts, sidebar-tooltip.ts, alert.tsx, overlay.tsx, search-views.tsx, popup.ts.
   - Les placements de panneaux viennent en US4, les pointeurs en US2.
-- [ ] T016 [US1] Faire passer T006, T007 et T008. Après chaque tâche T009 à T015, captures existantes sans mise à jour.
+- [x] T016 [US1] Faire passer T006, T007 et T008. Après chaque tâche T009 à T015, captures existantes sans mise à jour.
 
 **Checkpoint** : la mise en page est en miroir et livrable seule.
 

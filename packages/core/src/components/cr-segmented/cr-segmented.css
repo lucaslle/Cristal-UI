@@ -87,7 +87,7 @@
   position: absolute;
   top: var(--cr-spacing-xs);
   bottom: var(--cr-spacing-xs);
-  left: 0;
+  inset-inline-start: 0;
   width: 0;
   background: var(--cr-color-surface);
   border-radius: var(--cr-radius-pill);

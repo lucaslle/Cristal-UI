@@ -11,7 +11,7 @@ import { setStates } from '../../utils/states';
  */
 @Component({
   tag: 'cr-hover-card',
-  styleUrls: ['../../global/popup.css', '../../global/popup-animations.css', '../../global/popup-keyframes.css', 'cr-hover-card.css'],
+  styleUrls: ['../../global/dir.css', '../../global/popup.css', '../../global/popup-animations.css', '../../global/popup-keyframes.css', 'cr-hover-card.css'],
   shadow: true,
 })
 export class CrHoverCard {

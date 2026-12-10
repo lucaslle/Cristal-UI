@@ -15,7 +15,8 @@
   justify-content: flex-end;
   gap: var(--cr-spacing-sm);
   min-height: var(--cr-control-s);
-  padding: 0 var(--cr-spacing-xs) 0 var(--cr-spacing-lg);
+  padding-block: 0;
+  padding-inline: var(--cr-spacing-lg) var(--cr-spacing-xs);
   border-bottom: 1px solid var(--cr-color-border);
 }
 

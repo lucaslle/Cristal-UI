@@ -23,9 +23,9 @@ li:not(:last-child)::before {
   position: absolute;
   top: 24px;
   bottom: 0;
-  left: 11px;
+  inset-inline-start: 11px;
   content: '';
-  border-left: 2px solid var(--cr-timeline-line-color, var(--cr-color-border));
+  border-inline-start: 2px solid var(--cr-timeline-line-color, var(--cr-color-border));
 }
 
 .empty {

@@ -12,7 +12,7 @@ import { t } from '../../utils/i18n';
  */
 @Component({
   tag: 'cr-confirm',
-  styleUrl: 'cr-confirm.css',
+  styleUrls: ['../../global/dir.css', 'cr-confirm.css'],
   shadow: true,
 })
 export class CrConfirm {

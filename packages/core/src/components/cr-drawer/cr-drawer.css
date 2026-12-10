@@ -164,7 +164,7 @@
 }
 
 .resize.at-left {
-  left: 2px;
+  inset-inline-start: 2px;
   cursor: nesw-resize;
 }
 
@@ -173,7 +173,7 @@
 }
 
 .resize.at-right {
-  right: 2px;
+  inset-inline-end: 2px;
   cursor: nwse-resize;
 }
 

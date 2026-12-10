@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { Hydrated } from '../hydrated';
 import { Actions } from './actions';
 import { Data } from './data';
@@ -11,10 +12,24 @@ import { TimeFields } from './time-fields';
 
 export const metadata = { title: 'Cristal — captures' };
 
-/** Chaque composant dans son état par défaut, figé, pour les comparaisons d'images (tests/visual). */
-export default function CapturesPage() {
+type Params = Promise<{ dir?: string }>;
+
+/**
+ * Chaque composant dans son état par défaut, figé, pour les comparaisons d'images (tests/visual).
+ * ?dir=rtl pose le sens de lecture dès le rendu serveur (spec 010).
+ */
+export default function CapturesPage({ searchParams }: { searchParams: Params }) {
   return (
-    <main style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: 8 }}>
+    <Suspense>
+      <Captures params={searchParams} />
+    </Suspense>
+  );
+}
+
+async function Captures({ params }: { params: Params }) {
+  const { dir } = await params;
+  return (
+    <main dir={dir === 'rtl' ? 'rtl' : undefined} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: 8 }}>
       <Fields />
       <Display />
       <Data />

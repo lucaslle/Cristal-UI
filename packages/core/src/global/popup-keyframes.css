@@ -38,13 +38,13 @@
 @keyframes cr-deal-in {
   from {
     opacity: 0;
-    transform: translate(-24px, -16px) rotate(-10deg) scale(0.9);
+    transform: translate(calc(-24px * var(--_dir)), -16px) rotate(calc(-10deg * var(--_dir))) scale(0.9);
   }
 }
 @keyframes cr-deal-out {
   to {
     opacity: 0;
-    transform: translate(16px, -8px) rotate(8deg) scale(0.9);
+    transform: translate(calc(16px * var(--_dir)), -8px) rotate(calc(8deg * var(--_dir))) scale(0.9);
   }
 }
 @keyframes cr-drum-in {

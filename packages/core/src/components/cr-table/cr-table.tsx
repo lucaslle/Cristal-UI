@@ -28,7 +28,7 @@ import { containerDensity, effectiveDensity, savedChoice } from '../../utils/tab
  */
 @Component({
   tag: 'cr-table',
-  styleUrls: ['../../global/popup.css', '../../global/popup-animations.css', '../../global/popup-keyframes.css', 'cr-table.css', 'table-sort.css', 'table-resize.css', 'table-tools.css', 'table-variants.css'],
+  styleUrls: ['../../global/dir.css', '../../global/popup.css', '../../global/popup-animations.css', '../../global/popup-keyframes.css', 'cr-table.css', 'table-sort.css', 'table-resize.css', 'table-tools.css', 'table-variants.css'],
   shadow: true,
 })
 export class CrTable {
@@ -154,7 +154,7 @@ export class CrTable {
           onDensity={(density) => ((this.density = density), (this.message = m.densityMessage(m.densityRows[density])), cols.changed())}
           onReset={cols.reset}
         />
-        <div class={{ scroll: true, scrolled: this.scrolled }} onScroll={(event) => (this.scrolled = (event.target as HTMLElement).scrollLeft > 0)}>
+        <div class={{ scroll: true, scrolled: this.scrolled }} onScroll={(event) => (this.scrolled = Math.abs((event.target as HTMLElement).scrollLeft) > 0)}>
           <table part="table" ref={(el) => (cols.table = el)} aria-labelledby="title" aria-rowcount={this.rows.length + 1} style={{ width: `${visible.reduce((sum, c) => sum + c.width, this.selectable ? SELECT_WIDTH : 0)}px` }}>
             <colgroup>
               {this.selectable && <col style={{ width: `${SELECT_WIDTH}px` }} />}

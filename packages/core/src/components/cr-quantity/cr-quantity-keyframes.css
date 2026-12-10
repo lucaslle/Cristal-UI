@@ -13,13 +13,13 @@
 
 @keyframes cr-q-nudge {
   35% {
-    transform: translateX(calc(var(--side) * 4px));
+    transform: translateX(calc(var(--side) * var(--_dir) * 4px));
   }
 }
 
 @keyframes cr-q-slide-in {
   from {
-    transform: translateX(calc(var(--side) * 100%));
+    transform: translateX(calc(var(--side) * var(--_dir) * 100%));
   }
 }
 
@@ -29,7 +29,7 @@
   }
   to {
     visibility: visible;
-    transform: translateX(calc(var(--side) * -100%));
+    transform: translateX(calc(var(--side) * var(--_dir) * -100%));
   }
 }
 
@@ -66,37 +66,37 @@
 
 @keyframes cr-q-stretch-right {
   25% {
-    right: -14px;
+    inset-inline-end: -14px;
   }
   55% {
-    right: 4px;
+    inset-inline-end: 4px;
   }
   78% {
-    right: -2px;
+    inset-inline-end: -2px;
   }
 }
 
 @keyframes cr-q-stretch-left {
   25% {
-    left: -14px;
+    inset-inline-start: -14px;
   }
   55% {
-    left: 4px;
+    inset-inline-start: 4px;
   }
   78% {
-    left: -2px;
+    inset-inline-start: -2px;
   }
 }
 
 @keyframes cr-q-reach {
   25% {
-    transform: translateX(calc(var(--side) * 12px));
+    transform: translateX(calc(var(--side) * var(--_dir) * 12px));
   }
   55% {
-    transform: translateX(calc(var(--side) * -3px));
+    transform: translateX(calc(var(--side) * var(--_dir) * -3px));
   }
   78% {
-    transform: translateX(calc(var(--side) * 1px));
+    transform: translateX(calc(var(--side) * var(--_dir) * 1px));
   }
 }
 

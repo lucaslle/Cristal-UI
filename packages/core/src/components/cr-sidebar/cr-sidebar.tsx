@@ -21,7 +21,7 @@ import { COLLAPSED, NARROW } from './sidebar-rules';
  */
 @Component({
   tag: 'cr-sidebar',
-  styleUrls: ['../../global/nav-link.css', 'cr-sidebar-vars.css', 'cr-sidebar.css'],
+  styleUrls: ['../../global/dir.css', '../../global/nav-link.css', 'cr-sidebar-vars.css', 'cr-sidebar.css'],
   shadow: true,
 })
 export class CrSidebar {

@@ -1,3 +1,5 @@
+import { afterEnd } from './dir';
+
 type Group = HTMLElement & { label: string; open: boolean };
 
 /**
@@ -13,12 +15,12 @@ export const tooltipTarget = (event: Event) => {
   return group && header && !group.open ? { anchor: header, text: group.label } : undefined;
 };
 
-/** Affiche l'infobulle (un popover, au-dessus de tout) à droite de la rubrique, centrée sur elle. */
+/** Affiche l'infobulle (un popover, au-dessus de tout) après la rubrique dans le sens de lecture, centrée sur elle. */
 export const showTooltip = (tip: HTMLElement, anchor: HTMLElement, text: string) => {
   tip.textContent = text;
   if (!tip.matches(':popover-open')) tip.showPopover();
   const box = anchor.getBoundingClientRect();
-  tip.style.left = `${box.right + 8}px`;
+  tip.style.insetInlineStart = afterEnd(box, tip, 8);
   tip.style.top = `${box.top + box.height / 2}px`;
 };
 

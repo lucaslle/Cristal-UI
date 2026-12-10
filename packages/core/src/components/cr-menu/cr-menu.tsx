@@ -17,7 +17,7 @@ import { inSlot } from '../../utils/children';
  */
 @Component({
   tag: 'cr-menu',
-  styleUrls: ['../../global/popup.css', '../../global/popup-animations.css', '../../global/popup-keyframes.css', 'cr-menu.css'],
+  styleUrls: ['../../global/dir.css', '../../global/popup.css', '../../global/popup-animations.css', '../../global/popup-keyframes.css', 'cr-menu.css'],
   shadow: { delegatesFocus: true },
 })
 export class CrMenu {

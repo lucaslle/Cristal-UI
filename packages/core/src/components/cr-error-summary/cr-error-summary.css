@@ -11,7 +11,7 @@
   color: var(--cr-color-text);
   background: color-mix(in oklab, var(--cr-color-danger) 7%, var(--cr-color-surface));
   border: 1px solid var(--cr-color-danger);
-  border-left-width: 4px;
+  border-inline-start-width: 4px;
   border-radius: var(--cr-radius-l);
 }
 
@@ -31,7 +31,7 @@
   display: grid;
   gap: var(--cr-spacing-xs);
   margin: 0;
-  padding-left: var(--cr-spacing-lg);
+  padding-inline-start: var(--cr-spacing-lg);
 }
 
 a {

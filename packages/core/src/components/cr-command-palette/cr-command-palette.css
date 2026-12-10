@@ -116,8 +116,8 @@ input::placeholder {
 .thumb {
   position: absolute;
   top: 0;
-  right: var(--cr-spacing-sm);
-  left: var(--cr-spacing-sm);
+  inset-inline-end: var(--cr-spacing-sm);
+  inset-inline-start: var(--cr-spacing-sm);
   background: var(--cr-color-primary-subtle);
   border-radius: var(--cr-radius-m);
   box-shadow: inset 3px 0 0 var(--cr-color-primary-text);

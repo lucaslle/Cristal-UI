@@ -10,7 +10,7 @@ import { iconCheck } from '../../icons/paths';
  */
 @Component({
   tag: 'cr-step',
-  styleUrl: 'cr-step.css',
+  styleUrls: ['../../global/dir.css', 'cr-step.css'],
   shadow: true,
 })
 export class CrStep {

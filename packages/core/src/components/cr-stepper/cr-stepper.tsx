@@ -12,7 +12,7 @@ import { BlocksView, GaugeView, LineView, NumberView, PathView } from '../../uti
  */
 @Component({
   tag: 'cr-stepper',
-  styleUrls: ['cr-stepper.css', 'stepper-line.css', 'stepper-number.css', 'shapes.css', 'shapes-blocks.css', 'shapes-gauge.css'],
+  styleUrls: ['../../global/dir.css', 'cr-stepper.css', 'stepper-line.css', 'stepper-number.css', 'shapes.css', 'shapes-blocks.css', 'shapes-gauge.css'],
   shadow: true,
 })
 export class CrStepper {
@@ -82,7 +82,7 @@ export class CrStepper {
       const from = ballPosition(this.hop.from, count);
       const to = ballPosition(this.hop.to, count);
       const top = `${Math.max(parseFloat(from.bottom), parseFloat(to.bottom)) + 12}%`;
-      this.ball.animate([from, { left: `calc((${from.left} + ${to.left}) / 2)`, bottom: top }, to], { duration: 520, easing: EASE });
+      this.ball.animate([from, { insetInlineStart: `calc((${from.insetInlineStart} + ${to.insetInlineStart}) / 2)`, bottom: top }, to], { duration: 520, easing: EASE });
     }
     this.hop = undefined;
     const focus = this.focusState;

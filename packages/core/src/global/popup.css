@@ -22,11 +22,11 @@
   border: 1px solid var(--cr-popup-border, var(--cr-color-border));
   border-radius: var(--cr-popup-radius, var(--cr-radius-m));
   box-shadow: var(--cr-shadow-m);
-  transform-origin: top left;
+  transform-origin: calc(50% - 50% * var(--_dir)) top;
 }
 
 .popup[data-placement='above'] {
-  transform-origin: bottom left;
+  transform-origin: calc(50% - 50% * var(--_dir)) bottom;
 }
 
 .list {
@@ -48,7 +48,7 @@
   padding: 0 var(--cr-spacing-sm);
   font: inherit;
   color: inherit;
-  text-align: left;
+  text-align: start;
   background: transparent;
   border: none;
   border-radius: var(--cr-radius-m);

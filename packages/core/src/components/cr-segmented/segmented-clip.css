@@ -90,7 +90,7 @@
 
 @keyframes cr-segmented-in {
   from {
-    transform: translateX(var(--cr-segmented-from, var(--cr-spacing-xl)));
+    transform: translateX(calc(var(--cr-segmented-from, var(--cr-spacing-xl)) * var(--_dir)));
   }
 }
 

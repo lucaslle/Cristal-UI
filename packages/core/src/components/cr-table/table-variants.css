@@ -37,12 +37,18 @@
 
 :host([data-variant='cards']) td:first-child {
   border-inline-start: 1px solid var(--cr-color-disabled);
-  border-radius: var(--cr-radius-m) 0 0 var(--cr-radius-m);
+  border-start-start-radius: var(--cr-radius-m);
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+  border-end-start-radius: var(--cr-radius-m);
 }
 
 :host([data-variant='cards']) td:last-child {
   border-inline-end: 1px solid var(--cr-color-disabled);
-  border-radius: 0 var(--cr-radius-m) var(--cr-radius-m) 0;
+  border-start-start-radius: 0;
+  border-start-end-radius: var(--cr-radius-m);
+  border-end-end-radius: var(--cr-radius-m);
+  border-end-start-radius: 0;
 }
 
 :host([data-variant='cards']) tr:last-child td {

@@ -27,13 +27,13 @@ export type Theme = 'light' | 'dark';
  * La page des captures, figée : heure fixe, tirages aléatoires toujours les mêmes (météo, fonds), thème posé,
  * polices chargées (page.goto attend l'hydratation).
  */
-export const open = async (page: Page, theme: Theme) => {
+export const open = async (page: Page, theme: Theme, dir: 'ltr' | 'rtl' = 'ltr') => {
   await page.clock.setFixedTime(new Date('2026-06-15T10:00:00'));
   await page.addInitScript(() => {
     let seed = 42;
     Math.random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   });
-  await page.goto('/captures');
+  await page.goto(dir === 'rtl' ? '/captures?dir=rtl' : '/captures');
   if (theme === 'dark') await page.evaluate(() => (document.documentElement.dataset.theme = 'dark'));
   await page.evaluate(() => document.fonts.ready);
   // Le récapitulatif des erreurs prend le focus après son affichage, ce qui fait défiler la page : on attend qu'il l'ait.

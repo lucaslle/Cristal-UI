@@ -1,6 +1,6 @@
 :host {
   position: fixed;
-  right: var(--cr-spacing-lg);
+  inset-inline-end: var(--cr-spacing-lg);
   bottom: var(--cr-spacing-lg);
   z-index: var(--cr-z-toast);
   display: flex;
@@ -10,7 +10,8 @@
 
 /* En popover, la zone garde sa place en bas à droite : on retire l'aspect que le navigateur donne aux popovers. */
 :host([popover]) {
-  inset: auto var(--cr-spacing-lg) var(--cr-spacing-lg) auto;
+  inset-block: auto var(--cr-spacing-lg);
+  inset-inline: auto var(--cr-spacing-lg);
   margin: 0;
   padding: 0;
   border: 0;
