@@ -8,6 +8,7 @@
 
 .digits {
   /* Sens du mouvement : en hausse, le nouveau chiffre arrive par le bas et l'ancien part vers le haut. */
+  direction: ltr;
   --enter: 110%;
   --leave: -110%;
   display: inline-flex;

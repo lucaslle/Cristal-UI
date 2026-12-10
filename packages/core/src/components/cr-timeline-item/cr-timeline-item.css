@@ -50,7 +50,9 @@
   padding-top: 2px;
 }
 
+/* La date garde son ordre (1 décembre 2026) dans une page de droite à gauche. */
 .date {
+  unicode-bidi: plaintext;
   font-size: var(--cr-font-size-s);
   color: var(--cr-color-text-muted);
 }

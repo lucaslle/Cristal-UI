@@ -5,3 +5,9 @@
 .list {
   font-variant-numeric: tabular-nums;
 }
+
+/* En droite à gauche, la saisie reste de gauche à droite, calée à droite. */
+:host(:dir(rtl)) input {
+  direction: ltr;
+  text-align: end;
+}

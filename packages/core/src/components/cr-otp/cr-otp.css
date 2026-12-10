@@ -4,7 +4,9 @@
   --error-end: -32px;
 }
 
+/* Les cases du code se remplissent de gauche à droite. */
 .otp {
+  direction: ltr;
   position: relative;
   display: flex;
   gap: var(--cr-spacing-sm);

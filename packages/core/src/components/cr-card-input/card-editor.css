@@ -123,3 +123,9 @@
   margin-top: 2cqw;
   text-align: end;
 }
+
+/* En droite à gauche, la saisie reste de gauche à droite, calée à droite. */
+:host(:dir(rtl)) input[inputmode='numeric'] {
+  direction: ltr;
+  text-align: end;
+}

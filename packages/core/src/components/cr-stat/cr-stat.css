@@ -36,6 +36,11 @@ p {
   overflow-wrap: anywhere;
 }
 
+/* L'évolution garde son signe et son unité à leur place (+3,7 %) dans une page de droite à gauche. */
+.change strong {
+  unicode-bidi: plaintext;
+}
+
 .change {
   display: flex;
   align-items: center;

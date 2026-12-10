@@ -5,6 +5,8 @@
 }
 
 .value {
+  /* 45 % reste dans cet ordre dans une page de droite à gauche. */
+  unicode-bidi: plaintext;
   margin-bottom: var(--cr-spacing-sm);
   font-size: 3rem;
   font-weight: var(--cr-font-weight-bold);

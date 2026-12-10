@@ -73,7 +73,9 @@ pre:focus-visible {
   }
 }
 
+/* Le code se lit toujours de gauche à droite, même dans une page de droite à gauche. */
 pre {
+  direction: ltr;
   margin: 0;
   padding: var(--cr-spacing-lg);
   overflow-x: auto;

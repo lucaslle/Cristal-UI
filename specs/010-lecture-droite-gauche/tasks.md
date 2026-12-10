@@ -164,14 +164,14 @@ Règles pour toutes les tâches :
 
 ## Phase 7: User Story 5 - Nombres, dates et codes lisibles (Priority: P5)
 
-- [ ] T029 [US5] Créer playground/next/tests/rtl-numbers.spec.ts, en droite à gauche :
+- [x] T029 [US5] Créer playground/next/tests/rtl-numbers.spec.ts, en droite à gauche :
   - **affichage** : les chiffres du nombre animé de gauche à droite, un pourcentage négatif du chiffre clé, un montant avec unité, la quantité, les nombres de la pagination et les étiquettes du graphique, chacun dans l'ordre ;
   - **saisie** : la date, la carte et la quantité se saisissent de gauche à droite, et le code se remplit de gauche à droite ;
   - **calendrier** : le premier jour de la semaine est à droite.
-- [ ] T030 [US5] Isolation (R8) :
+- [x] T030 [US5] Isolation (R8) :
   - `direction: ltr` sur les chiffres de cr-number et sur le bloc de code (cr-code-block), le code se lisant toujours de gauche à droite ;
   - `unicode-bidi: isolate` sur l'évolution du chiffre clé, la date de la frise, la valeur de la progression, les numéros de la pagination, la quantité et les étiquettes du graphique.
-- [ ] T031 [US5] Saisies (R9) : `direction: ltr` et `text-align: end` en droite à gauche pour le sélecteur de date, la plage, le sélecteur d'heure, la carte bancaire, la quantité. Cases du code de gauche à droite. Faire passer T029.
+- [x] T031 [US5] Saisies (R9) : `direction: ltr` et `text-align: end` en droite à gauche pour le sélecteur de date, la plage, le sélecteur d'heure, la carte bancaire, la quantité. Cases du code de gauche à droite. Faire passer T029.
 
 ---
 

@@ -2,7 +2,9 @@
  * Variables réglables.
  * @prop --cr-chart-height: Hauteur du dessin (défaut : 240px ; dans un conteneur plus haut, il prend la place libre).
  */
+/* Le graphique garde son axe du temps et ses étiquettes de gauche à droite (exception de la lecture de droite à gauche). */
 :host {
+  direction: ltr;
   display: flex;
   flex-direction: column;
   font-family: var(--cr-font-family);
