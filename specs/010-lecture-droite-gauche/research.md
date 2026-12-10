@@ -66,7 +66,8 @@ La spec a été écrite avant les specs 014 à 016. Recompté sur `main` :
 
 - **Décision** : les icônes qui disent « avant / après » portent `data-dir-icon`. Une règle partagée, `global/dir-icon.css`, les retourne (`scale: -1 1`) sous `:dir(rtl)`. Elle est ajoutée aux `styleUrls` des composants concernés.
   - **Retournées** : chevrons gauche et droite de la pagination et du calendrier, séparateur du fil d'Ariane, chevron de repli de la barre latérale, chevron d'une branche fermée de l'arborescence.
-  - **Flèche de retour de la recherche** (US3, scénario 2) : aucun composant n'en affiche aujourd'hui. `iconArrowLeft` et `iconArrowRight` existent dans le jeu public, sans usage interne. Le scénario reste sans objet ; une application qui les utilise les retourne elle-même, et la doc le montre.
+  - **Flèche de retour de la recherche** (US3, scénario 2) : la loupe ouverte devient une flèche vers la gauche, dessinée dans `utils/search-views.tsx` et animée par `search-arrow.css`. Seul l'état ouvert est retourné : la loupe, non directionnelle, ne l'est jamais.
+  - **Jeu public** : `iconArrowLeft` et `iconArrowRight` n'ont pas d'autre usage interne. Une application qui les affiche les retourne elle-même, et la doc donne la règle.
   - **Jamais retournées** : chevrons vers le bas, flèches de tri et de tendance, flèches haut et bas du chiffre clé, et toutes les icônes non directionnelles (FR-011).
 - **Pourquoi** : le jeu d'icônes public ne change pas. Le retournement se voit dès le rendu serveur.
 - **Écarté** : des icônes « début / fin » nouvelles, qui doubleraient les chevrons du jeu public.

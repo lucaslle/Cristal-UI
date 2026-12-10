@@ -33,7 +33,7 @@ Aucune dépendance nouvelle.
 **Storage**: aucun.
 
 **Testing** :
-- **Vitest** : `utils/dir.ts`, et un test du placement de `placeBelowOrAbove` en droite à gauche.
+- **Vitest** : `utils/dir.ts`, avec un `getComputedStyle` simulé (Vitest tourne sans DOM). Le placement des panneaux se vérifie en e2e.
 - **Playwright e2e** :
   - `rtl-mirror.spec.ts`, la géométrie de chaque cadre de `/captures`, en gauche à droite puis avec `?dir=rtl` (R10) ;
   - `rtl-keys.spec.ts`, et au besoin un second fichier pour rester sous 200 lignes : un test par composant du tableau des touches (SC-003) ;
@@ -61,7 +61,7 @@ Aucune dépendance nouvelle.
 **Scale/Scope** :
 - 104 déclarations physiques dans 41 fichiers de style, et 21 fichiers de mouvement ;
 - 12 gestionnaires de flèches ;
-- 5 emplacements d'icônes directionnelles ;
+- 6 emplacements d'icônes directionnelles, dont la flèche de retour de la recherche ;
 - 1 placement de panneau et 1 style d'infobulle ;
 - 3 calculs au pointeur (colonne, grille, tiroir).
 

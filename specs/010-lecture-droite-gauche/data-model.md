@@ -47,7 +47,8 @@ Haut, bas, Début, Fin, Page précédente et Page suivante ne changent jamais (F
 | Chevron droit | séparateur du fil d'Ariane | retournée |
 | Chevron gauche / droite | repli de la barre latérale | retournée |
 | Chevron droit | branche fermée de l'arborescence (tourné de 90° une fois ouverte) | retournée ; une fois ouverte, elle pointe vers le bas, comme en gauche à droite |
-| Flèche gauche / droite | jeu public, sans usage interne | à retourner par l'application ; la doc donne la règle |
+| Flèche de retour (loupe ouverte) | recherche | retournée, dans l'état ouvert seulement |
+| Flèche gauche / droite | jeu public, sans autre usage interne | à retourner par l'application ; la doc donne la règle |
 | Chevron bas | liste, menu, accordéon, bloc repliable, groupe de la barre latérale | inchangée |
 | Flèches haut / bas | chiffre clé, tri, tendance du nombre animé | inchangées |
 | Toutes les autres | loupe, coche, croix, étoile… | inchangées |
@@ -74,6 +75,8 @@ Elles sont listées à la fois dans `scripts/check-rtl.mjs` (styles) et dans `rt
 | Chiffres de `cr-number` | un nombre se lit de gauche à droite |
 | Saisies de date, d'heure, de carte, de code, de quantité | la saisie reste de gauche à droite (R9) |
 | Cases du code à usage unique | elles se remplissent de gauche à droite |
+| Face dessinée de la carte bancaire | c'est une vraie carte, qui se lit de gauche à droite |
+| Bloc de code | le code se lit toujours de gauche à droite |
 | Tiroir déplaçable | placé en pixels d'écran |
 
 ## Vérification géométrique (R10)
