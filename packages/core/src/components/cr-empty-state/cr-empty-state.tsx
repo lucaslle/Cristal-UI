@@ -1,5 +1,6 @@
 import { Component, Element, Prop, h } from '@stencil/core';
 import { illustrations } from '../../utils/illustrations';
+import { inSlot } from '../../utils/children';
 
 /**
  * État vide : ce qui s'affiche quand une liste, une recherche ou une page n'a rien à montrer, avec de quoi en sortir.
@@ -39,7 +40,7 @@ export class CrEmptyState {
         <div class="description" part="description">
           <slot />
         </div>
-        {this.el.querySelector(':scope > [slot="actions"]') && (
+        {inSlot(this.el, 'actions').length > 0 && (
           <div class="actions" part="actions">
             <slot name="actions" />
           </div>

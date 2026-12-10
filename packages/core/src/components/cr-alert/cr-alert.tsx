@@ -2,6 +2,7 @@ import { Build, Component, Element, Event, EventEmitter, Host, Prop, State, Watc
 import { t } from '../../utils/i18n';
 import { AlertIcon, leave, swipe } from '../../utils/alert';
 import { iconClose } from '../../icons/paths';
+import { inSlot } from '../../utils/children';
 
 export type AlertCloseReason = 'timeout' | 'dismiss' | 'code';
 
@@ -112,7 +113,7 @@ export class CrAlert {
   render() {
     const m = t(this.el);
     const { toast, visible } = this;
-    const action = this.el.querySelector(':scope > [slot="action"]')?.textContent?.trim();
+    const action = inSlot(this.el, 'action')[0]?.textContent?.trim();
     return (
       <Host hidden={!toast && !visible} data-toast={toast ? '' : undefined} data-enter={this.enter ? '' : undefined}>
         <div class="clip">
