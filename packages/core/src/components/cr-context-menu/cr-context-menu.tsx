@@ -6,7 +6,7 @@ import { MenuPanel } from '../../utils/menu-view';
 import { Popup, PopupAnimation, createPopup } from '../../utils/popup';
 import { setStates } from '../../utils/states';
 
-const readActions = (host: HTMLElement) => readOptions(host, ':scope > option');
+const readActions = (host: HTMLElement) => readOptions(host, true);
 
 /**
  * Menu contextuel : le menu de Cristal sur une zone, ouvert au clic droit (au pointeur), à la touche Menu
