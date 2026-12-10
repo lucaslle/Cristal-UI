@@ -5,6 +5,7 @@ import { GridLayoutItem, describe, itemOf, keyLayout, loadItems, plain, saveItem
 import { GridItem, moveItem, placeAll, resizeItem, sameLayout, updateItem } from '../../utils/grid-layout';
 import { GridOverlay } from '../../utils/grid-overlay';
 import { setStates } from '../../utils/states';
+import { isRtl } from '../../utils/dir';
 
 /**
  * Grille déplaçable : des éléments cr-grid-item que l'utilisateur déplace (poignée ou carte entière) et redimensionne par leur coin ou leurs bords.
@@ -147,16 +148,19 @@ export class CrGridLayout {
     const origin = base.find((i) => i.id === id)!;
     const stepX = (this.grid.clientWidth + this.gap) / this.columns;
     const stepY = this.rowHeight + this.gap;
+    // En droite à gauche, la colonne 0 est à droite : un pointeur qui va vers la gauche avance dans les colonnes.
+    const sign = isRtl(this.el) ? -1 : 1;
     track(
       event,
       target,
       (dx, dy) => {
+        const cx = sign * dx;
         widget.toggleAttribute('data-lifted', true);
         const next = axis
-          ? resizeItem(base, id, Math.round(origin.w + (axis.includes('x') ? dx / stepX : 0)), Math.round(origin.h + (axis.includes('y') ? dy / stepY : 0)), this.columns)
-          : moveItem(base, id, Math.round(origin.x + dx / stepX), Math.round(origin.y + dy / stepY), this.columns);
+          ? resizeItem(base, id, Math.round(origin.w + (axis.includes('x') ? cx / stepX : 0)), Math.round(origin.h + (axis.includes('y') ? dy / stepY : 0)), this.columns)
+          : moveItem(base, id, Math.round(origin.x + cx / stepX), Math.round(origin.y + dy / stepY), this.columns);
         const placed = next.find((i) => i.id === id)!;
-        if (!axis) widget.style.translate = `${(origin.x - placed.x) * stepX + dx}px ${(origin.y - placed.y) * stepY + dy}px`;
+        if (!axis) widget.style.translate = `${sign * (origin.x - placed.x) * stepX + dx}px ${(origin.y - placed.y) * stepY + dy}px`;
         if (!sameLayout(next, this.layout)) this.apply(next, widget);
         this.ghost = placed;
       },

@@ -112,28 +112,28 @@ Règles pour toutes les tâches :
 
 **Independent Test** : `rtl-keys*.spec.ts` et `rtl-pointer.spec.ts` verts ; les tests de clavier existants inchangés.
 
-- [ ] T017 [US2] Créer playground/next/tests/rtl-keys.spec.ts, en deux fichiers si besoin (200 lignes). Un test par ligne du tableau des touches (SC-003), en droite à gauche :
+- [x] T017 [US2] Créer playground/next/tests/rtl-keys.spec.ts, en deux fichiers si besoin (200 lignes). Un test par ligne du tableau des touches (SC-003), en droite à gauche :
   - onglets et contrôle segmenté, boutons radio, notation (la flèche gauche augmente), calendrier (la flèche gauche va au jour suivant, haut et bas inchangés), accordéon ;
   - en-têtes du tableau (déplacer, élargir), barre d'outils, arborescence (la flèche gauche ouvre une branche) ;
   - suggestion du champ texte (la flèche gauche accepte) ;
   - graphique (la flèche droite avance dans le temps), tiroir déplaçable et grille déplaçable (la flèche gauche déplace vers la gauche de l'écran) ;
   - curseur natif vérifié ;
   - le sens changé page ouverte est pris à la touche suivante.
-- [ ] T018 [US2] Créer playground/next/tests/rtl-pointer.spec.ts, en droite à gauche :
+- [x] T018 [US2] Créer playground/next/tests/rtl-pointer.spec.ts, en droite à gauche :
   - glisser le bord d'une colonne vers la gauche l'élargit ;
   - un élément de la grille suit le pointeur ;
   - le coin du tiroir redimensionne du côté intérieur.
-- [ ] T019 [US2] `logicalKey` à l'entrée des gestionnaires : cr-segmented, cr-radio-group, cr-rating, cr-accordion, cr-input (suggestion).
-- [ ] T020 [US2] `logicalKey` chez les appelants de la logique pure :
+- [x] T019 [US2] `logicalKey` à l'entrée des gestionnaires : cr-segmented, cr-radio-group, cr-rating, cr-accordion, cr-input (suggestion).
+- [x] T020 [US2] `logicalKey` chez les appelants de la logique pure :
   - calendrier (utils/date.ts), dans le sélecteur de date et la plage ;
   - en-têtes du tableau (utils/table-keys.ts) ;
   - barre d'outils (utils/toolbar.ts) ;
   - arborescence (cr-tree).
-- [ ] T021 [US2] Physique en droite à gauche :
+- [x] T021 [US2] Physique en droite à gauche :
   - grille : colonne de signe inversé, au clavier (appelant de utils/grid-keys.ts) et au pointeur (utils/grid-drag.ts, grid-layout.ts) ;
   - colonne : le décalage de utils/table-pointer.ts change de signe ;
   - tiroir : le coin de redimensionnement suit le bord intérieur réel, et le `shortcut:` de cr-drawer.tsx est retiré.
-- [ ] T022 [US2] Faire passer T017 et T018.
+- [x] T022 [US2] Faire passer T017 et T018.
 
 **Checkpoint** : le clavier et le pointeur suivent le sens de lecture.
 

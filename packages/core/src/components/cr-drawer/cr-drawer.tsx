@@ -4,6 +4,7 @@ import { dragFromHeader, followPointer, keyDelta, moveBy, resetMove, resizeBy } 
 import { OverlayContent, backdropClick, releaseScroll, syncDialog } from '../../utils/overlay';
 import { setStates } from '../../utils/states';
 import { iconGrip } from '../../icons/paths';
+import { isRtl } from '../../utils/dir';
 
 /**
  * Panneau latéral, basé sur l'élément dialog natif. En variante floating, il se détache des bords de l'écran ;
@@ -65,9 +66,14 @@ export class CrDrawer {
     if (this.dialog?.open) releaseScroll();
   }
 
-  // shortcut: le coin de redimensionnement suit placement sans tenir compte du sens rtl ; à inverser si une page rtl l'utilise.
-  private get fromLeft() {
+  // Le coin de redimensionnement est sur le bord intérieur : au début de la ligne pour un tiroir posé à la fin.
+  private get atStart() {
     return this.placement === 'end';
+  }
+
+  /** Bord intérieur à gauche de l'écran : le tiroir s'élargit quand le pointeur va vers la gauche. */
+  private get fromLeft() {
+    return this.atStart !== isRtl(this.el);
   }
 
   private onHandleKeyDown = (event: KeyboardEvent) => {
@@ -123,7 +129,7 @@ export class CrDrawer {
         />
         {floating && this.resizable && (
           <button
-            class={`resize ${this.fromLeft ? 'at-left' : 'at-right'}`}
+            class={`resize ${this.atStart ? 'at-start' : 'at-end'}`}
             part="resize"
             type="button"
             aria-label={m.resizeDrawer}

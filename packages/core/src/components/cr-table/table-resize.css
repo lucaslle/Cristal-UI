@@ -44,7 +44,8 @@ th.flying {
   bottom: 0;
   z-index: 5;
   width: 3px;
-  margin-inline-start: -1px;
+  /* Placé par le code depuis la gauche (offsetLeft), quel que soit le sens : centré sur la limite. */
+  translate: -1px 0;
   background: var(--cr-color-primary-indicator);
   border-radius: 2px;
   pointer-events: none;

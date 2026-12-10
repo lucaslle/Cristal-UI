@@ -1,11 +1,13 @@
 import type { Messages } from './i18n';
 import { GridItem, moveItem, resizeItem } from './grid-layout';
+import { logicalKey } from './dir';
 
 const STEPS: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
 
 /** Flèches : déplacer d'une case ; Maj + flèches : une colonne ou une ligne de plus ou de moins. */
 export const keyLayout = (event: KeyboardEvent, layout: GridItem[], id: string, columns: number) => {
-  const step = STEPS[event.key];
+  // En droite à gauche, la colonne 0 est à droite : la flèche gauche va vers la colonne suivante.
+  const step = STEPS[logicalKey(event.key, event.target as Element)];
   const item = layout.find((i) => i.id === id);
   if (!step || !item || event.altKey || event.ctrlKey || event.metaKey) return undefined;
   const [dx, dy] = step;

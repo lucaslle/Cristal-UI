@@ -163,18 +163,32 @@
   touch-action: none;
 }
 
-.resize.at-left {
+.resize.at-start {
   inset-inline-start: 2px;
   cursor: nesw-resize;
 }
 
-.resize.at-left svg {
+.resize.at-start svg,
+.resize.at-end:dir(rtl) svg {
   transform: scaleX(-1);
 }
 
-.resize.at-right {
+.resize.at-end {
   inset-inline-end: 2px;
   cursor: nwse-resize;
+}
+
+/* En droite à gauche, le coin de début est en bas à droite : le dessin et le curseur suivent le côté réel. */
+.resize.at-start:dir(rtl) svg {
+  transform: none;
+}
+
+.resize.at-start:dir(rtl) {
+  cursor: nwse-resize;
+}
+
+.resize.at-end:dir(rtl) {
+  cursor: nesw-resize;
 }
 
 .resize:hover {

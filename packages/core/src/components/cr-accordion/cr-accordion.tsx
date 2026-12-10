@@ -2,6 +2,7 @@ import { Component, Element, Listen, Prop, State, Watch, forceUpdate, h } from '
 import { t } from '../../utils/i18n';
 import { AccordionAnimation, AccordionVariant } from '../../utils/accordion';
 import { reducedMotion } from '../../utils/popup';
+import { logicalKey } from '../../utils/dir';
 
 const MOVES: Record<string, (current: number, count: number) => number> = {
   ArrowDown: (current) => current + 1,
@@ -81,7 +82,7 @@ export class CrAccordion {
   @Listen('keydown')
   onKeyDown(event: KeyboardEvent) {
     const origin = event.composedPath()[0] as Element;
-    const move = MOVES[event.key];
+    const move = MOVES[logicalKey(event.key, this.el)];
     if (!move || origin?.getAttribute?.('part') !== 'header') return;
     const items = this.items().filter((item) => !item.disabled);
     const current = items.indexOf((origin.getRootNode() as ShadowRoot).host as HTMLCrAccordionItemElement);

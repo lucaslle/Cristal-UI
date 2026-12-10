@@ -3,6 +3,7 @@ import { tData } from '../../utils/i18n-data';
 import { setStates } from '../../utils/states';
 import { checkState, descendantsOf, readTree, treeCheck, treeKey, visibleNodes, type TreeNode, type Typed } from '../../utils/tree';
 import { TreeRow } from '../../utils/tree-view';
+import { logicalKey } from '../../utils/dir';
 
 /**
  * Arborescence : des éléments imbriqués à déplier, selon le modèle « Tree View » des ARIA Authoring Practices.
@@ -121,7 +122,7 @@ export class CrTree {
   private onKeyDown = (event: KeyboardEvent) => {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
     const visible = visibleNodes(this.nodes);
-    const action = treeKey(event.key, this.nodes, visible, this.stop(visible), this.typed);
+    const action = treeKey(logicalKey(event.key, this.el), this.nodes, visible, this.stop(visible), this.typed);
     if (!action) return;
     event.preventDefault();
     if (action.kind === 'type') this.typed = action.typed;

@@ -1,5 +1,6 @@
 import { Build, Component, Element, Host, Prop, h } from '@stencil/core';
 import { ToolbarOrientation, focusControl, isControl, isDisabled, isTyping, toolbarMove } from '../../utils/toolbar';
+import { logicalKey } from '../../utils/dir';
 
 /**
  * Barre d'outils : un seul arrêt de Tab pour ses contrôles, que les flèches parcourent (modèle APG « Toolbar »).
@@ -68,7 +69,7 @@ export class CrToolbar {
     const controls = this.controls();
     const from = controls.findIndex((el) => path.includes(el));
     if (from < 0) return;
-    const to = toolbarMove(event.key, this.orientation === 'vertical' ? 'vertical' : 'horizontal', controls.map(isDisabled), from);
+    const to = toolbarMove(logicalKey(event.key, this.el), this.orientation === 'vertical' ? 'vertical' : 'horizontal', controls.map(isDisabled), from);
     if (to === undefined) return;
     event.preventDefault();
     focusControl(controls[to]);

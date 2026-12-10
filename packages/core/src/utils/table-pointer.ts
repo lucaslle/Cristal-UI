@@ -1,4 +1,5 @@
 import { EASE } from './accordion';
+import { isRtl } from './dir';
 import { reducedMotion } from './popup';
 
 const cellsOf = (table: HTMLElement, key: string) => Array.from(table.querySelectorAll<HTMLElement>(`[data-key="${CSS.escape(key)}"]`));
@@ -21,7 +22,9 @@ const follow = (target: HTMLElement, event: PointerEvent, onMove: (e: PointerEve
 export const dragResize = (event: PointerEvent, startWidth: number, onWidth: (width: number) => void, onEnd: () => void) => {
   event.preventDefault();
   event.stopPropagation();
-  follow(event.currentTarget as HTMLElement, event, (e) => onWidth(startWidth + e.clientX - event.clientX), onEnd);
+  // En droite à gauche, la poignée est sur le bord gauche de la colonne : tirer vers la gauche l'élargit.
+  const sign = isRtl(event.currentTarget as Element) ? -1 : 1;
+  follow(event.currentTarget as HTMLElement, event, (e) => onWidth(startWidth + sign * (e.clientX - event.clientX)), onEnd);
 };
 
 interface ColumnDrag {

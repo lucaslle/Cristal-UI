@@ -6,6 +6,7 @@ import { watchAffixes } from '../../utils/affix';
 import { Ghost, StrengthMeter, completionFor } from '../../utils/input-extras';
 import { handleInvalid, kindOf, setFieldValidity, validationMessage } from '../../utils/validation';
 import { t } from '../../utils/i18n';
+import { logicalKey } from '../../utils/dir';
 
 export type InputType = 'text' | 'email' | 'password' | 'number' | 'tel' | 'url' | 'search';
 
@@ -109,7 +110,7 @@ export class CrInput extends Mixin(fieldProps) {
     const input = event.target as HTMLInputElement;
     // selectionStart vaut null pour type="email" : la position du curseur n'est alors pas connue.
     const atEnd = input.selectionStart === null || input.selectionStart === input.value.length;
-    if (event.key === 'ArrowRight' && atEnd && completionFor(this.value, this.completions)) {
+    if (logicalKey(event.key, input) === 'ArrowRight' && atEnd && completionFor(this.value, this.completions)) {
       event.preventDefault();
       this.accept();
     }

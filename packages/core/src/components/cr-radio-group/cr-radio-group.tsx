@@ -5,6 +5,7 @@ import { FieldText, RequiredMark, describedBy } from '../../utils/field';
 import { t } from '../../utils/i18n';
 import { ListOption, readOptions, watchOptions } from '../../utils/listbox';
 import { handleInvalid, setFieldValidity } from '../../utils/validation';
+import { logicalKey } from '../../utils/dir';
 
 /**
  * Choix d'une seule option dans une liste de boutons radio empilés, sous un titre visible.
@@ -123,7 +124,7 @@ export class CrRadioGroup extends Mixin(fieldProps) {
   }
 
   private onKeyDown = (event: KeyboardEvent) => {
-    const step = ({ ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 } as Record<string, number>)[event.key];
+    const step = ({ ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 } as Record<string, number>)[logicalKey(event.key, event.target as Element)];
     const enabled = this.options.filter((option) => !option.disabled);
     if (!step || !enabled.length || this.isDisabled) return;
     event.preventDefault();
