@@ -1,5 +1,6 @@
-/** Built-in texts of the data components (key figure, description list, tree, timeline), spread into `en`. */
+/** Built-in texts of the data components (key figure, description list, tree, timeline), read with tData. */
 export const dataEn = {
+  locale: 'en-US',
   notProvided: 'not provided',
   treeEmpty: 'No items',
   timelineEmpty: 'No events',

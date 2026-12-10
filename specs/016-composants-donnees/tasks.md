@@ -264,6 +264,7 @@ Règles pour toutes les tâches :
 
 ## Écarts constatés pendant l'implémentation
 
+- **Messages des composants de données** (R11) : lus par `tData(el)` (utils/i18n-data.ts) au lieu d'être étalés dans `en` et `fr`. Étalés, ils faisaient passer `cr-date-picker` 39 octets au-dessus de son seuil de poids, comme tout composant qui lit `t()`.
 - **Ordre test puis code** : les tests de logique pure (T006, T017, T024) ont échoué avant leur module. Les tests e2e ont été écrits avec leur composant, puis passés.
 - **Jeu d'icônes public** : `iconArrowUp` et `iconArrowDown` (T003) sont aussi exportées en React (`CrIconArrowUp`, `CrIconArrowDown`). La page Icônes passe de 40 à 42.
 - **Cadres de capture** : dans playground/next/app/captures/data-display.tsx (`DataDisplay`) et non data.tsx, qui existait déjà pour le tableau.

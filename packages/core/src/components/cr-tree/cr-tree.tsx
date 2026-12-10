@@ -1,5 +1,5 @@
 import { AttachInternals, Build, Component, Element, Event, EventEmitter, Host, Prop, State, h } from '@stencil/core';
-import { t } from '../../utils/i18n';
+import { tData } from '../../utils/i18n-data';
 import { setStates } from '../../utils/states';
 import { checkState, descendantsOf, readTree, treeCheck, treeKey, visibleNodes, type TreeNode, type Typed } from '../../utils/tree';
 import { TreeRow } from '../../utils/tree-view';
@@ -148,7 +148,7 @@ export class CrTree {
     if (!this.nodes.length)
       return (
         <p class="empty" part="empty">
-          {t(this.el).treeEmpty}
+          {tData(this.el).treeEmpty}
         </p>
       );
     const visible = visibleNodes(this.nodes);

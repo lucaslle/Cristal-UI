@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { changeText, changeTone } from '../src/utils/stat';
-import { en } from '../src/utils/messages-en';
-import { fr } from '../src/utils/messages-fr';
+import { dataEn as en } from '../src/utils/messages-data-en';
+import { dataFr as fr } from '../src/utils/messages-data-fr';
 
 // Les espaces de Intl (insécable, fine insécable) deviennent des espaces simples, pour des attentes lisibles.
 const plain = ({ shown, spoken }: { shown: string; spoken: string }) => ({ shown: shown.replace(/\s/g, ' '), spoken: spoken.replace(/\s/g, ' ') });

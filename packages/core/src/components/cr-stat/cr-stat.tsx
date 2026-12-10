@@ -2,6 +2,7 @@ import { AttachInternals, Component, Element, Host, Prop, h } from '@stencil/cor
 import { iconArrowDown, iconArrowUp } from '../../icons/paths';
 import { AlertIcon } from '../../utils/alert';
 import { t } from '../../utils/i18n';
+import { tData } from '../../utils/i18n-data';
 import type { NumberAnimation } from '../../utils/number-views';
 import { changeText, changeTone } from '../../utils/stat';
 import { setStates } from '../../utils/states';
@@ -68,7 +69,7 @@ export class CrStat {
   }
 
   private renderChange() {
-    const m = t(this.el);
+    const m = tData(this.el);
     const { direction, mood } = changeTone(this.change!, this.inverse);
     const { shown, spoken } = changeText(this.change!, this.period, m);
     return (

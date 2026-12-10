@@ -1,4 +1,4 @@
-import type { Messages } from './i18n';
+import type { DataMessages } from './i18n-data';
 
 export type ChangeDirection = 'up' | 'down' | 'steady';
 export type ChangeMood = 'good' | 'bad' | 'neutral';
@@ -15,7 +15,7 @@ const percent = (locale: string, signed: boolean) =>
   new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 1, signDisplay: signed ? 'exceptZero' : 'auto' } as Intl.NumberFormatOptions);
 
 /** L'évolution affichée (« +12 % ») et la phrase lue (« en hausse de 12 % par rapport au mois dernier »), change en pour cent. */
-export const changeText = (change: number, period: string | undefined, m: Messages) => {
+export const changeText = (change: number, period: string | undefined, m: DataMessages) => {
   const size = percent(m.locale, false).format(Math.abs(change) / 100);
   return {
     shown: percent(m.locale, true).format(change / 100),

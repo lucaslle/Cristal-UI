@@ -1,7 +1,8 @@
 import type { dataEn } from './messages-data-en';
 
-/** Textes intégrés des composants de données (chiffre clé, liste, arborescence, frise), étalés dans `fr`. */
+/** Textes intégrés des composants de données (chiffre clé, liste, arborescence, frise), lus par tData. */
 export const dataFr: typeof dataEn = {
+  locale: 'fr-FR',
   notProvided: 'non renseigné',
   treeEmpty: 'Aucun élément',
   timelineEmpty: 'Aucun événement',

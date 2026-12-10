@@ -1,5 +1,5 @@
 import { Build, Component, Element, Prop, State, h } from '@stencil/core';
-import { t } from '../../utils/i18n';
+import { tData } from '../../utils/i18n-data';
 import { slotItems } from '../../utils/slot-items';
 
 /**
@@ -44,7 +44,7 @@ export class CrTimeline {
     if (!this.items.length)
       return (
         <p class="empty" part="empty">
-          {t(this.el).timelineEmpty}
+          {tData(this.el).timelineEmpty}
         </p>
       );
     return (

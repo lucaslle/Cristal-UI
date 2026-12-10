@@ -1,5 +1,5 @@
 import { Build, Component, Element, State, h } from '@stencil/core';
-import { t } from '../../utils/i18n';
+import { tData } from '../../utils/i18n-data';
 import { slotItems } from '../../utils/slot-items';
 
 const isEmpty = (item: Element) => !item.children.length && !item.textContent?.trim();
@@ -43,7 +43,7 @@ export class CrDescriptionList {
   }
 
   render() {
-    const m = t(this.el);
+    const m = tData(this.el);
     return (
       <dl part="list">
         {this.items.map((item, index) => [
