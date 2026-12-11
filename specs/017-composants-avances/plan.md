@@ -125,7 +125,7 @@ packages/core/src/
 └── icons/paths.ts                                # 6 icônes
 packages/core/test/{carousel,panels,color,rich-text}.test.ts     # NOUVEAU
 packages/core/size-limits.json                    # 6 seuils
-packages/core/scripts/check-rtl.mjs               # exception : zone de nuances
+scripts/check-rtl.mjs                             # exception : zone de nuances
 packages/react/src/components.ts                  # 6 enveloppes
 
 playground/next/
