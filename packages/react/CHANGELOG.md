@@ -1,5 +1,297 @@
 # @cristal-ui/react
 
+## 0.2.0
+
+### Minor Changes
+
+- eccb60a: <!-- fr -->
+  Champs de formulaire : les 16 champs se règlent de la même façon (voir la page « Formulaires » de la doc).
+
+  - Mêmes réglages partout : `hint`, `error`, `required`, `disabled`, `readonly`, `name`, `size` et `errorAnimation`. L'aide, l'erreur et la marque obligatoire sont reliées au champ et annoncées ; un message `error` posé par le code rend maintenant le formulaire invalide.
+  - `size` (`s`, `m`, `l`) aligne un champ sur un bouton de même taille ; la variable `--cr-field-height` posée sur un conteneur règle tout un formulaire. Sans taille, l'aspect ne change pas, sauf la ligne de la case à cocher et de l'interrupteur, qui fait au moins 24 px de haut.
+  - `crInput` (modification en cours) et `crChange` (valeur validée) sur tous les champs, avec le `detail` déjà émis par chacun.
+  - Zones stylables communes `label`, `control`, `hint` et `error`.
+  - Lecture seule sur tous les champs : atteignable au clavier, valeur envoyée, hors validation.
+  - Slots `start` et `end` dans la bordure du champ texte, de la zone de texte, de la liste déroulante, du sélecteur de date et de la recherche.
+
+  `@cristal-ui/core` est désormais compilé en ES2022 : navigateurs à jour (Chrome, Edge, Firefox, Safari 16 ou plus).
+
+  > **À faire :** un message `error` posé par le code bloque maintenant l'envoi du formulaire : videz-le quand la valeur est corrigée. Vérifiez aussi que les navigateurs de vos utilisateurs comprennent l'ES2022 (Safari 16 ou plus).
+
+  <!-- en -->
+
+  Form fields: the 16 fields are set up the same way (see the "Forms" page of the docs).
+
+  - Same settings everywhere: `hint`, `error`, `required`, `disabled`, `readonly`, `name`, `size` and `errorAnimation`. The hint, the error and the required mark are linked to the field and announced; an `error` message set by code now makes the form invalid.
+  - `size` (`s`, `m`, `l`) lines a field up with a button of the same size; the `--cr-field-height` variable set on a container sizes a whole form. Without a size, nothing changes, except the row of the checkbox and the switch, which is now at least 24 px high.
+  - `crInput` (change in progress) and `crChange` (committed value) on every field, with the `detail` each one already emitted.
+  - Shared CSS parts `label`, `control`, `hint` and `error`.
+  - Read-only on every field: reachable from the keyboard, value submitted, left out of validation.
+  - `start` and `end` slots inside the border of the text field, text area, select, date picker and search.
+
+  `@cristal-ui/core` is now compiled to ES2022: up-to-date browsers (Chrome, Edge, Firefox, Safari 16 or later).
+
+  > **To do:** an `error` message set by code now blocks form submission: clear it once the value is fixed. Also check that your users' browsers support ES2022 (Safari 16 or later).
+
+- 4cae6e1: <!-- fr -->
+  Arborescence : `cr-tree` et `cr-tree-item` affichent des éléments imbriqués à déplier, selon le modèle « Tree View » des ARIA Authoring Practices : un seul arrêt de Tab, flèches, Début, Fin, lettres et `*`. Sélection simple, ou multiple par cases à cocher avec état partiel ; `crChange` donne la ou les valeurs choisies. L'arbre s'affiche dès le rendu serveur.
+
+  <!-- en -->
+
+  Tree view: `cr-tree` and `cr-tree-item` show nested items to expand, following the ARIA Authoring Practices "Tree View" pattern: a single Tab stop, arrow keys, Home, End, letters and `*`. Single selection, or multiple selection with checkboxes and a partial state; `crChange` gives the chosen value or values. The tree shows from the server render.
+
+- abeea82: <!-- fr -->
+  Barre d'outils et menu contextuel.
+
+  - `cr-toolbar` : barre d'outils nommée (`label`), horizontale ou verticale (`orientation`). Elle forme un seul arrêt de Tab ; les flèches passent d'un contrôle à l'autre, Début et Fin vont aux extrémités, les contrôles désactivés sont sautés, et l'on revient sur le dernier contrôle focalisé.
+  - `cr-context-menu` : le menu de Cristal sur une zone, ouvert au clic droit, à la touche Menu, à Maj+F10 et à l'appui long. Ses actions s'écrivent comme celles de `cr-menu` ; `crSelect` donne la valeur choisie et l'élément d'origine (`origin`), qui reprend le focus.
+
+  <!-- en -->
+
+  Toolbar and context menu.
+
+  - `cr-toolbar`: a named toolbar (`label`), horizontal or vertical (`orientation`). It is a single Tab stop; arrow keys move from one control to the next, Home and End go to the ends, disabled controls are skipped, and focus comes back to the last focused control.
+  - `cr-context-menu`: the Cristal menu on an area, opened by right click, the Menu key, Shift+F10 and a long press. Its actions are written like those of `cr-menu`; `crSelect` gives the chosen value and the element it was opened on (`origin`), which gets the focus back.
+
+- b65bb5e: <!-- fr -->
+  Carrousel : `cr-carousel` et `cr-carousel-item` montrent une diapositive à la fois, avec des boutons « précédente » et « suivante », des indicateurs (`indicators`) et le glissement au toucher (modèle APG « Carousel »). Chaque diapositive est annoncée avec son titre et sa position (« Face, 2 sur 5 ») ; seuls les liens de la diapositive affichée sont atteignables. Rien ne défile seul par défaut : `autoplay` ajoute un bouton pause en premier, s'arrête au survol, au focus et quand l'onglet est masqué, et ne démarre jamais avec « réduire les animations ».
+
+  <!-- en -->
+
+  Carousel: `cr-carousel` and `cr-carousel-item` show one slide at a time, with "previous" and "next" buttons, indicators (`indicators`) and touch swipe (APG "Carousel" pattern). Each slide is announced with its title and position ("Front, 2 of 5"); only the links of the visible slide can be reached. Nothing rotates on its own by default: `autoplay` adds a pause button first, stops on hover, on focus and while the tab is hidden, and never starts with "reduce motion".
+
+- 32f4509: <!-- fr -->
+  Champ générique, groupe de champs et récapitulatif des erreurs.
+
+  - `cr-field` habille un contrôle natif ou d'une autre bibliothèque avec le libellé, l'aide, l'erreur et la marque obligatoire des 16 champs, reliés au contrôle pour les lecteurs d'écran ; un contrôle natif suit la validation de Cristal.
+  - `cr-fieldset` regroupe des champs sous un titre annoncé, avec une aide, une erreur commune et la marque obligatoire ; désactivé, il désactive tous les champs qu'il contient.
+  - `cr-error-summary`, placé dans un formulaire, liste les erreurs à l'envoi refusé avec un lien vers chaque champ et prend le focus ; `show()` présente les erreurs renvoyées par le serveur.
+  - Les 16 champs exposent `validity` et `validationMessage` en lecture, comme les champs natifs.
+
+  <!-- en -->
+
+  Generic field, field group and error summary.
+
+  - `cr-field` wraps a native or third-party control with the label, hint, error and required mark of the 16 fields, linked to the control for screen readers; a native control follows Cristal's validation.
+  - `cr-fieldset` groups fields under an announced title, with a hint, a shared error and the required mark; when disabled, it disables every field it contains.
+  - `cr-error-summary`, placed in a form, lists the errors when a submission is refused, with a link to each field, and takes focus; `show()` presents errors returned by the server.
+  - The 16 fields expose `validity` and `validationMessage` as read-only, like native fields.
+
+- 4cae6e1: <!-- fr -->
+  Chiffre clé : `cr-stat` affiche un libellé, une valeur animée (`cr-number`) avec son unité, une évolution et une courbe (`cr-sparkline`) dans une carte. L'évolution montre une flèche, un signe et une couleur, et elle est annoncée en une phrase (« en hausse de 12 % par rapport au mois dernier ») ; `inverse` change la couleur quand la hausse est défavorable. `loading` garde la taille finale, `error` affiche un message.
+
+  <!-- en -->
+
+  Key figure: `cr-stat` shows a label, an animated value (`cr-number`) with its unit, a change and a line (`cr-sparkline`) in a card. The change shows an arrow, a sign and a color, and is announced as a sentence ("up 12% compared to last month"); `inverse` swaps the color when a rise is bad news. `loading` keeps the final size, `error` shows a message.
+
+- a20505f: <!-- fr -->
+  Composants de texte et de structure.
+
+  - `cr-link` : lien de texte, souligné, à la taille du texte autour. Avec `external` ou `target="_blank"`, il s'ouvre dans un nouvel onglet, l'icône de sortie suit son texte et son nom se termine par « (s'ouvre dans un nouvel onglet) ».
+  - `cr-heading` : titre de niveau `level` (1 à 6, 2 par défaut), avec une taille `size` (1 à 6) réglable à part.
+  - `cr-text` : paragraphe en tailles `s`, `m` et `l`, et `muted` pour un texte secondaire.
+  - `cr-collapsible` : bloc repliable seul, avec l'aspect, l'animation et les noms de `cr-accordion-item`, et un niveau de titre réglable (`headingLevel`).
+  - `cr-divider` : séparateur horizontal ou vertical (`orientation`), annoncé comme tel.
+  - Tokens : six tailles de titre, `--cr-font-size-heading-1` à `--cr-font-size-heading-6` (32, 24, 20, 18, 16 et 14 px).
+
+  <!-- en -->
+
+  Text and structure components.
+
+  - `cr-link`: a text link, underlined, at the size of the text around it. With `external` or `target="_blank"`, it opens in a new tab, the external icon follows its text and its name ends with "(opens in a new tab)".
+  - `cr-heading`: a heading of level `level` (1 to 6, 2 by default), with a `size` (1 to 6) set on its own.
+  - `cr-text`: a paragraph in sizes `s`, `m` and `l`, and `muted` for secondary text.
+  - `cr-collapsible`: a standalone collapsible block, with the look, motion and names of `cr-accordion-item`, and a settable heading level (`headingLevel`).
+  - `cr-divider`: a horizontal or vertical divider (`orientation`), announced as such.
+  - Tokens: six heading sizes, `--cr-font-size-heading-1` to `--cr-font-size-heading-6` (32, 24, 20, 18, 16 and 14 px).
+
+- 307a51d: <!-- fr -->
+  Éditeur de texte riche : `cr-rich-text` met en forme un texte avec six formats seulement (paragraphes, gras, italique, listes à puces et numérotées, liens), par une barre d'outils ou au clavier (Ctrl ou Cmd + B, I, K, et + Maj + 8 ou 7). Sa valeur est du HTML réduit à ces formats : la valeur donnée, le collage (Word, Google Docs, pages web) et le dépôt sont nettoyés, les adresses de lien hors http, https, mailto, tel et relatives sont refusées. Il suit les formulaires comme les autres champs et se rend côté serveur. Nouvelles icônes : `bold`, `italic`, `list`, `list-ordered`.
+
+  Le rendu serveur échappe maintenant les guillemets des props : `@stencil/react-output-target` passe en 1.9.0, la version 1.7.0 laissait une valeur contenant `"` sortir de son attribut.
+
+  <!-- en -->
+
+  Rich text editor: `cr-rich-text` formats text with six formats only (paragraphs, bold, italic, bulleted and numbered lists, links), from a toolbar or the keyboard (Ctrl or Cmd + B, I, K, and + Shift + 8 or 7). Its value is HTML reduced to these formats: the given value, pasting (Word, Google Docs, web pages) and dropping are cleaned, and link addresses other than http, https, mailto, tel and relative ones are refused. It joins forms like the other fields and renders on the server. New icons: `bold`, `italic`, `list`, `list-ordered`.
+
+  Server rendering now escapes quotes in props: `@stencil/react-output-target` moves to 1.9.0, since 1.7.0 let a value holding `"` break out of its attribute.
+
+- 4cae6e1: <!-- fr -->
+  Frise chronologique : `cr-timeline` et `cr-timeline-item` affichent une liste ordonnée d'événements, chacun avec sa date (formatée dans la langue de la page et lisible par les machines), son titre, son texte et un état (information, succès, avertissement, erreur) visible par une icône et une couleur, et annoncé en texte.
+
+  <!-- en -->
+
+  Timeline: `cr-timeline` and `cr-timeline-item` show an ordered list of events, each with its date (formatted in the page language and machine-readable), its heading, its text and a status (information, success, warning, error) shown by an icon and a color, and announced as text.
+
+- 45e87be: <!-- fr -->
+  Icônes : 39 icônes SVG au trait, une par composant React (`CrIconSearch`, `CrIconClose`…) et en éléments HTML (`cr-icon-search`… via `defineIcons()`). `size` en pixels ou en longueur CSS (sinon `--cr-icon-size`, 24 px par défaut), `color` (sinon la couleur du texte), `label` pour une icône porteuse de sens. Les icônes sont aussi exportées par `@cristal-ui/react/ssr`.
+
+  <!-- en -->
+
+  Icons: 39 outlined SVG icons, one React component each (`CrIconSearch`, `CrIconClose`…) and as HTML elements (`cr-icon-search`… through `defineIcons()`). `size` in pixels or as a CSS length (otherwise `--cr-icon-size`, 24 px by default), `color` (otherwise the text colour), `label` for an icon that carries meaning. The icons are also exported by `@cristal-ui/react/ssr`.
+
+- 4cae6e1: <!-- fr -->
+  Liste libellés/valeurs : `cr-description-list` et `cr-description-item` rendent une vraie liste de descriptions (`<dl>`), en deux colonnes ou empilée selon la largeur de son conteneur. Une valeur peut contenir n'importe quel composant ; une valeur vide affiche un tiret, annoncé « non renseigné ».
+
+  <!-- en -->
+
+  Description list: `cr-description-list` and `cr-description-item` render a real description list (`<dl>`), in two columns or stacked depending on the width of its container. A value can hold any component; an empty value shows a dash, announced as "not provided".
+
+- 6307bc3: <!-- fr -->
+  Navigation d'application.
+
+  - `cr-sidebar` et `cr-sidebar-group` : barre latérale de rubriques et de sous-rubriques, écrites en liens par l'application (`aria-current="page"` marque la page courante) ; panneau modal sous 768 px ; repli en icônes avec infobulles, mémorisable grâce à `crCollapse`.
+  - `cr-topbar` : barre du haut avec titre, actions, zone utilisateur et bouton « Menu » relié à la barre latérale.
+  - `cr-skip-link` : lien « Aller au contenu », visible au focus.
+  - `cr-menu` : slot `trigger` pour montrer un avatar et un nom dans le bouton.
+  - `cr-avatar` : les initiales sont dessinées en contenu généré (`::before`) et non plus en texte ; même rendu, même nom pour les lecteurs d'écran.
+
+  > **À faire :** si votre code ou vos tests lisent les initiales de `cr-avatar` dans `textContent`, lisez plutôt son nom accessible, par exemple avec `getByRole('img', { name })`.
+
+  <!-- en -->
+
+  App navigation.
+
+  - `cr-sidebar` and `cr-sidebar-group`: a sidebar of sections and sub-sections, written as links by the application (`aria-current="page"` marks the current page); a modal panel under 768 px; collapse to icons with tooltips, rememberable thanks to `crCollapse`.
+  - `cr-topbar`: a top bar with title, actions, user area and a "Menu" button linked to the sidebar.
+  - `cr-skip-link`: a "Skip to content" link, visible on focus.
+  - `cr-menu`: a `trigger` slot to show an avatar and a name in the button.
+  - `cr-avatar`: the initials are drawn as generated content (`::before`) instead of text; same look, same name for screen readers.
+
+  > **To do:** if your code or tests read the initials of `cr-avatar` from `textContent`, read its accessible name instead, for example with `getByRole('img', { name })`.
+
+- f84e887: <!-- fr -->
+  Notifications et confirmation appelables depuis le code.
+
+  - `toast({ heading, message, variant, duration, action })` affiche une notification en un appel, sans zone à poser ni état à tenir, et renvoie `{ close(), closed }`. Trois au plus sont visibles ; les erreurs et les notifications avec action restent jusqu'à leur fermeture.
+  - `ask({ question, description, confirmLabel, cancelLabel })` ouvre une modale de confirmation et répond `true` ou `false` ; le focus revient où il était.
+  - `cr-alert` : emplacement `action`, annoncé aux lecteurs d'écran, et raison de la fermeture dans le `detail` de `crClose` (`timeout`, `dismiss`, `code`).
+  - `cr-dialog` : propriétés `alert` (annoncée comme une demande de confirmation) et `description`.
+  - `cr-toaster` : repère « Notifications », et passe au-dessus d'une modale ouverte.
+
+  <!-- en -->
+
+  Notifications and confirmation callable from code.
+
+  - `toast({ heading, message, variant, duration, action })` shows a notification in one call, with no region to place and no state to keep, and returns `{ close(), closed }`. At most three are visible; errors and notifications with an action stay until they are closed.
+  - `ask({ question, description, confirmLabel, cancelLabel })` opens a confirmation dialog and answers `true` or `false`; focus goes back where it was.
+  - `cr-alert`: `action` slot, announced to screen readers, and the reason for closing in the `detail` of `crClose` (`timeout`, `dismiss`, `code`).
+  - `cr-dialog`: `alert` (announced as a confirmation request) and `description` properties.
+  - `cr-toaster`: "Notifications" landmark, and shows above an open modal.
+
+- 0b15551: <!-- fr -->
+  Panneaux redimensionnables : `cr-panel-group` partage une zone entre ses `cr-panel`, côte à côte ou l'un au-dessus de l'autre, séparés par une barre que l'on déplace à la souris, au toucher ou au clavier (modèle APG « Window Splitter » : flèches, Maj + flèches, Début, Fin). Les tailles sont en pourcentage, dans les limites `min` et `max`, posées dès le rendu serveur ; `crResize` les donne à la fin de chaque geste pour que l'application les garde. Un panneau `collapsible` se replie par Entrée sur sa barre ou par `collapsed`. Les groupes s'imbriquent.
+
+  <!-- en -->
+
+  Resizable panels: `cr-panel-group` shares an area between its `cr-panel`, side by side or one above the other, split by a bar you move with the mouse, by touch or from the keyboard (APG "Window Splitter" pattern: arrows, Shift + arrows, Home, End). Sizes are percentages, within `min` and `max`, set from the server render; `crResize` gives them at the end of each gesture so the application can keep them. A `collapsible` panel folds with Enter on its bar or through `collapsed`. Groups can be nested.
+
+- 663bae7: <!-- fr -->
+  Plage de dates et sélecteur d'heure.
+
+  - `cr-date-range` : une période (`start`, `end` en ISO), tapée dans le format de la langue ou choisie au calendrier (premier jour, puis dernier), avec des raccourcis prêts à l'emploi (`presets`) ou propres (`<option value="début/fin">`) ; envoyée sous `name-start` et `name-end`.
+  - `cr-time-picker` : une heure (HH:MM sur 24 heures), affichée en 24 h en français et en 12 h en anglais, tapée librement (« 14h30 », « 2:30 pm ») ou choisie dans une liste d'horaires bornée.
+  - Les deux champs suivent les réglages communs des champs, la réinitialisation et la restauration.
+  - `cr-date-picker` : une date retapée autrement (« 01.03.2025 » après « 01/03/2025 ») puis quittée aussitôt est bien remise au format.
+
+  <!-- en -->
+
+  Date range and time picker.
+
+  - `cr-date-range`: a period (`start`, `end` in ISO), typed in the language format or picked in the calendar (first day, then last), with ready-made (`presets`) or custom (`<option value="start/end">`) shortcuts; sent as `name-start` and `name-end`.
+  - `cr-time-picker`: a time (HH:MM, 24-hour), shown as 24-hour in French and 12-hour in English, typed freely ("14h30", "2:30 pm") or picked in a bounded list of times.
+  - Both fields follow the common field settings, reset and restore.
+  - `cr-date-picker`: a date typed again another way ("03.01.2025" after "03/01/2025") and left at once is formatted again.
+
+- 3c846d5: <!-- fr -->
+  Sélecteur de couleur : `cr-color-picker` prend une couleur hexadécimale, tapée dans le champ (`#0f766e`, `0F766E`, `#0f7`) ou choisie dans un panneau (zone de nuances au pointeur et au clavier, barre de teintes, palette `swatches`). La couleur est annoncée en mots. `contrast-with` affiche le contraste avec une couleur de référence et sa conformité au seuil AA. Le champ suit les formulaires comme les autres.
+
+  <!-- en -->
+
+  Color picker: `cr-color-picker` takes a hexadecimal color, typed in the field (`#0f766e`, `0F766E`, `#0f7`) or chosen in a panel (shade area by pointer and keyboard, hue bar, `swatches` palette). The color is announced in words. `contrast-with` shows the contrast with a reference color and whether it meets the AA threshold. The field joins forms like the others.
+
+### Patch Changes
+
+- e81a948: <!-- fr -->
+  Champs de formulaire : réinitialisation et restauration fiables.
+
+  - La recherche revient à sa valeur de départ quand le formulaire est réinitialisé, et se désactive avec son groupe de champs (`fieldset disabled`).
+  - Les 16 champs se réactivent quand leur groupe de champs est réactivé (ils restaient désactivés).
+  - La valeur de départ suit la même règle sur les 16 champs : la dernière valeur posée par la page, jamais une saisie. La réinitialisation y revient, efface les erreurs automatiques et les indications de saisie, et n'émet aucun événement ; le code à usage unique revient à sa valeur de départ au lieu de se vider.
+  - Au retour par l'historique, 13 champs retrouvent la valeur saisie, comme des champs natifs. La carte bancaire, le code à usage unique, le mot de passe et les fichiers ne sont jamais confiés au navigateur. En React, un champ qui reçoit `value` ou `checked` suit la page.
+
+  <!-- en -->
+
+  Form fields: reliable reset and restore.
+
+  - The search field goes back to its default value when the form is reset, and is disabled with its field group (`fieldset disabled`).
+  - The 16 fields are enabled again when their field group is enabled again (they used to stay disabled).
+  - The default value follows the same rule on the 16 fields: the last value set by the page, never something typed. A reset goes back to it, clears automatic errors and typing hints, and emits no event; the one-time code goes back to its default value instead of emptying.
+  - When coming back through history, 13 fields get back what was typed, like native fields. The card, the one-time code, the password and the files are never handed to the browser. In React, a field that receives `value` or `checked` follows the page.
+
+- 7f454eb: <!-- fr -->
+  Icônes des composants tirées du jeu d'icônes.
+
+  - Les chevrons, croix et coches des composants viennent du jeu d'icônes : même dessin, dessiné à un seul endroit, sans poids de plus.
+  - Nouvelle icône `grip` (`CrIconGrip`, `cr-icon-grip`) : la poignée de déplacement du tiroir et des tuiles de grille.
+  - Changements visibles, pour un seul dessin par idée :
+    - recherches récentes : l'horloge du jeu, cercle tracé en deux arcs (quelques pixels d'anticrénelage) ;
+    - palette de commandes : la loupe du jeu, décalée d'un demi-pixel ;
+    - sélecteur de date : le calendrier du jeu, cadre d'un pixel plus haut, anneaux plus écartés ;
+    - bloc de code : l'icône « copier » du jeu, feuilles un peu plus petites ;
+    - dépôt de fichiers : la flèche du jeu au-dessus d'un trait, au lieu d'un plateau ;
+    - notation : l'étoile du jeu, un peu plus petite ;
+    - alerte : les pictogrammes du jeu, cercle un peu plus petit, signes redessinés ; ils se tracent toujours, contour puis signe ;
+    - fil d'Ariane : le séparateur est le chevron du jeu, à la place d'un angle de bordures ;
+    - tiroir et tuile de grille : la poignée du jeu, points un peu plus gros, identique dans les deux.
+
+  > **À faire :** si vos tests comparent des captures d'écran, régénérez celles des composants cités ci-dessus.
+
+  <!-- en -->
+
+  Component icons taken from the icon set.
+
+  - The chevrons, crosses and checkmarks of the components come from the icon set: same drawing, drawn in one place, no extra weight.
+  - New `grip` icon (`CrIconGrip`, `cr-icon-grip`): the drag handle of the drawer and grid tiles.
+  - Visible changes, for one drawing per idea:
+    - recent searches: the set's clock, its circle drawn as two arcs (a few anti-aliasing pixels);
+    - command palette: the set's magnifier, shifted by half a pixel;
+    - date picker: the set's calendar, frame one pixel taller, rings further apart;
+    - code block: the set's copy icon, slightly smaller sheets;
+    - file upload: the set's arrow above a line, instead of a tray;
+    - rating: the set's star, slightly smaller;
+    - alert: the set's pictograms, slightly smaller circle, redrawn signs; they still draw themselves, outline then sign;
+    - breadcrumb: the separator is the set's chevron, instead of a bordered corner;
+    - drawer and grid tile: the set's handle, slightly bigger dots, identical in both.
+
+  > **To do:** if your tests compare screenshots, update those of the components listed above.
+
+- Updated dependencies [eccb60a]
+- Updated dependencies [4cae6e1]
+- Updated dependencies [abeea82]
+- Updated dependencies [b65bb5e]
+- Updated dependencies [32f4509]
+- Updated dependencies [e81a948]
+- Updated dependencies [4cae6e1]
+- Updated dependencies [a20505f]
+- Updated dependencies [307a51d]
+- Updated dependencies [4cae6e1]
+- Updated dependencies [7f454eb]
+- Updated dependencies [45e87be]
+- Updated dependencies [84d7241]
+- Updated dependencies [4cae6e1]
+- Updated dependencies [2ebd563]
+- Updated dependencies [6307bc3]
+- Updated dependencies [f84e887]
+- Updated dependencies [1e23d07]
+- Updated dependencies [0b15551]
+- Updated dependencies [663bae7]
+- Updated dependencies [a7232a7]
+- Updated dependencies [3c846d5]
+- Updated dependencies [d616235]
+- Updated dependencies [c25b8ff]
+  - @cristal-ui/core@0.2.0
+
 ## 0.1.1
 
 ### Patch Changes
