@@ -1,6 +1,6 @@
 'use client';
 
-import { CrCarousel, CrCarouselItem, CrColorPicker, CrPanel, CrPanelGroup } from '@cristal-ui/react';
+import { CrCarousel, CrCarouselItem, CrColorPicker, CrPanel, CrPanelGroup, CrRichText } from '@cristal-ui/react';
 import { Frame } from './frame';
 
 const slide = { display: 'grid', placeItems: 'center', height: 120, background: 'var(--cr-color-primary-subtle)' } as const;
@@ -43,6 +43,9 @@ export function Advanced() {
       </Frame>
       <Frame name="cr-color-picker">
         <CrColorPicker label="Couleur principale" value="#0f766e" swatches="#0f766e, #1d4ed8, #7c3aed, #be123c" contrastWith="#ffffff" />
+      </Frame>
+      <Frame name="cr-rich-text">
+        <CrRichText label="Description du produit" hint="Gras, italique, listes et liens." value={'<p>Une tasse en <strong>grès</strong>, <em>faite à la main</em>.</p><ul><li>30 cl</li><li>Lave-vaisselle</li></ul><p><a href="https://exemple.fr">Voir la tasse</a></p>'} />
       </Frame>
     </>
   );

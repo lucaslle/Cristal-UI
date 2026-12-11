@@ -104,6 +104,7 @@ export const CrCarouselItem = withAttributes(generated.CrCarouselItem, elements.
 export const CrPanelGroup = withAttributes(generated.CrPanelGroup, elements.CrPanelGroup);
 export const CrPanel = withAttributes(generated.CrPanel, elements.CrPanel);
 export const CrColorPicker = withAttributes(generated.CrColorPicker, elements.CrColorPicker);
+export const CrRichText = withAttributes(generated.CrRichText, elements.CrRichText);
 export const CrConfirm = withAttributes(generated.CrConfirm, elements.CrConfirm);
 export const CrHoverCard = withAttributes(generated.CrHoverCard, elements.CrHoverCard);
 export const CrCodeBlock = withAttributes(generated.CrCodeBlock, elements.CrCodeBlock);

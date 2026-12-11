@@ -84,7 +84,8 @@ export const ColorPanel = (p: PanelProps) => {
   };
   const onFocusout = (event: FocusEvent) => {
     const next = event.relatedTarget as Node | null;
-    if (next && !panel.contains(next) && !(panel.getRootNode() as ShadowRoot).host.contains(next)) p.onClose();
+    // Fermé une fois le focus arrivé ailleurs : fermer pendant focusout le ramènerait au bouton aperçu.
+    if (next && !panel.contains(next) && !(panel.getRootNode() as ShadowRoot).host.contains(next)) setTimeout(p.onClose);
   };
   return (
     <div ref={(el) => p.panelRef((panel = el!))} id="colors" class="popup colors" part="panel" popover="manual" role="dialog" aria-label={p.m.chooseColor} onKeyDown={onKeyDown} onFocusout={onFocusout}>

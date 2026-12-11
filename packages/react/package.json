@@ -32,7 +32,7 @@
   },
   "dependencies": {
     "@cristal-ui/core": "workspace:*",
-    "@stencil/react-output-target": "^1.7.0"
+    "@stencil/react-output-target": "^1.9.0"
   },
   "peerDependencies": {
     "react": "^18 || ^19",

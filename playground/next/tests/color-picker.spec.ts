@@ -25,6 +25,13 @@ test('the preview button opens the panel, Escape closes it and gives focus back 
   await expect(button).toBeFocused();
 });
 
+test('Tab out of the panel goes on to the next field and closes the panel', async ({ page }) => {
+  await open(page);
+  for (let i = 0; i < 8; i++) await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Enregistrer le thème' })).toBeFocused();
+  await expect(area(page)).toBeHidden();
+});
+
 test('the arrows move the area, described in words, and commit at once (US3-2)', async ({ page }) => {
   await open(page);
   await expect(area(page)).toHaveAttribute('aria-valuetext', 'cyan foncé, saturation 87 %, luminosité 46 %, #0f766e');

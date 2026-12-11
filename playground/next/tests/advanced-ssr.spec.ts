@@ -19,3 +19,11 @@ test('panels: the given sizes are laid out before scripts (US2-5)', async ({ pag
   const detail = (await page.getByTestId('panels-server').locator('cr-panel[label="Détail"]').boundingBox())!;
   expect(list.width / (list.width + detail.width)).toBeCloseTo(0.3, 2);
 });
+
+test('rich text: the cleaned content is in the server HTML, without image or script (US4-6)', async ({ page }) => {
+  const editor = page.getByTestId('rich-server');
+  await expect(editor.getByText('Titre')).toBeVisible();
+  await expect(editor.getByText('Texte')).toBeVisible();
+  // La valeur brute peut rester dans l'attribut value, sans effet : ce sont les éléments qui comptent.
+  await expect(editor.locator('img, script')).toHaveCount(0);
+});

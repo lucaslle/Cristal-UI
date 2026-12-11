@@ -5,7 +5,7 @@ import { expect, test, type Page } from './fixtures';
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 // Seuls les composants de la page sont audités, chacun limité à son hôte.
-const HOSTS = ['cr-carousel', 'cr-panel-group', 'cr-color-picker'];
+const HOSTS = ['cr-carousel', 'cr-panel-group', 'cr-color-picker', 'cr-rich-text'];
 
 const audit = async (page: Page) => {
   const violations: string[] = [];
@@ -24,6 +24,12 @@ for (const theme of ['light', 'dark']) {
     expect(await audit(page)).toEqual([]);
     // Le panneau de couleur ouvert : zone de nuances, teintes et palette.
     await page.getByTestId('color').getByRole('button', { name: /^Choisir une couleur/ }).click();
+    expect(await audit(page)).toEqual([]);
+    // Le formulaire du lien ouvert, avec une adresse refusée (le panneau de couleur fermé d'abord).
+    await page.keyboard.press('Escape');
+    await page.getByTestId('rich').getByRole('button', { name: 'Lien', exact: true }).click();
+    await page.getByTestId('rich').getByRole('textbox', { name: 'Adresse du lien' }).fill('javascript:x');
+    await page.keyboard.press('Enter');
     expect(await audit(page)).toEqual([]);
   });
 }

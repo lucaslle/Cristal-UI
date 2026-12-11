@@ -1865,6 +1865,60 @@ export namespace Components {
         "value": number;
     }
     /**
+     * Éditeur de texte riche au périmètre strict : paragraphes, gras, italique, listes à puces et numérotées, liens.
+     * La valeur est du HTML réduit à ces formats, nettoyé à l'entrée, au collage et à chaque émission ; nettoyez-la
+     * aussi côté serveur. Raccourcis : Ctrl ou Cmd + B, I, K, et + Maj + 8 ou 7 pour les listes.
+     * @prop --cr-rich-text-min-height: Hauteur minimale de la zone de texte (défaut : 120px).
+     * @prop --cr-rich-text-max-height: Hauteur au-delà de laquelle la zone défile (défaut : 400px).
+     */
+    interface CrRichText {
+        /**
+          * Désactive le champ : ni focus, ni modification, ni envoi.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
+         */
+        "error"?: string;
+        /**
+          * Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble.
+          * @default 'none'
+         */
+        "errorAnimation": ErrorAnimation;
+        /**
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
+         */
+        "hint"?: string;
+        /**
+          * Libellé affiché au-dessus de l'éditeur (obligatoire).
+         */
+        "label": string;
+        /**
+          * Nom envoyé avec le formulaire.
+         */
+        "name"?: string;
+        /**
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
+        /**
+          * Contenu en HTML ; tout ce qui sort des formats permis est retiré, le texte gardé.
+          * @default ''
+         */
+        "value": string;
+    }
+    /**
      * Champ de recherche. En entrant dans le champ, la loupe devient une flèche qui efface la recherche.
      * Options : mots qui défilent dans le texte indicatif, recherches récentes en puces, état « aucun résultat ».
      */
@@ -2977,6 +3031,10 @@ export interface CrRatingCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCrRatingElement;
 }
+export interface CrRichTextCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCrRichTextElement;
+}
 export interface CrSearchCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCrSearchElement;
@@ -3923,6 +3981,31 @@ declare global {
         prototype: HTMLCrRatingElement;
         new (): HTMLCrRatingElement;
     };
+    interface HTMLCrRichTextElementEventMap {
+        "crInput": string;
+        "crChange": string;
+    }
+    /**
+     * Éditeur de texte riche au périmètre strict : paragraphes, gras, italique, listes à puces et numérotées, liens.
+     * La valeur est du HTML réduit à ces formats, nettoyé à l'entrée, au collage et à chaque émission ; nettoyez-la
+     * aussi côté serveur. Raccourcis : Ctrl ou Cmd + B, I, K, et + Maj + 8 ou 7 pour les listes.
+     * @prop --cr-rich-text-min-height: Hauteur minimale de la zone de texte (défaut : 120px).
+     * @prop --cr-rich-text-max-height: Hauteur au-delà de laquelle la zone défile (défaut : 400px).
+     */
+    interface HTMLCrRichTextElement extends Components.CrRichText, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCrRichTextElementEventMap>(type: K, listener: (this: HTMLCrRichTextElement, ev: CrRichTextCustomEvent<HTMLCrRichTextElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCrRichTextElementEventMap>(type: K, listener: (this: HTMLCrRichTextElement, ev: CrRichTextCustomEvent<HTMLCrRichTextElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCrRichTextElement: {
+        prototype: HTMLCrRichTextElement;
+        new (): HTMLCrRichTextElement;
+    };
     interface HTMLCrSearchElementEventMap {
         "crInput": string;
         "crSubmit": string;
@@ -4443,6 +4526,7 @@ declare global {
         "cr-quantity": HTMLCrQuantityElement;
         "cr-radio-group": HTMLCrRadioGroupElement;
         "cr-rating": HTMLCrRatingElement;
+        "cr-rich-text": HTMLCrRichTextElement;
         "cr-search": HTMLCrSearchElement;
         "cr-segmented": HTMLCrSegmentedElement;
         "cr-select": HTMLCrSelectElement;
@@ -6488,6 +6572,72 @@ declare namespace LocalJSX {
         "value"?: number;
     }
     /**
+     * Éditeur de texte riche au périmètre strict : paragraphes, gras, italique, listes à puces et numérotées, liens.
+     * La valeur est du HTML réduit à ces formats, nettoyé à l'entrée, au collage et à chaque émission ; nettoyez-la
+     * aussi côté serveur. Raccourcis : Ctrl ou Cmd + B, I, K, et + Maj + 8 ou 7 pour les listes.
+     * @prop --cr-rich-text-min-height: Hauteur minimale de la zone de texte (défaut : 120px).
+     * @prop --cr-rich-text-max-height: Hauteur au-delà de laquelle la zone défile (défaut : 400px).
+     */
+    interface CrRichText {
+        /**
+          * Désactive le champ : ni focus, ni modification, ni envoi.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
+         */
+        "error"?: string;
+        /**
+          * Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble.
+          * @default 'none'
+         */
+        "errorAnimation"?: ErrorAnimation;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
+         */
+        "hint"?: string;
+        /**
+          * Libellé affiché au-dessus de l'éditeur (obligatoire).
+         */
+        "label": string;
+        /**
+          * Nom envoyé avec le formulaire.
+         */
+        "name"?: string;
+        /**
+          * Émis quand le focus quitte l'éditeur après une modification ; detail : le HTML nettoyé.
+         */
+        "onCrChange"?: (event: CrRichTextCustomEvent<string>) => void;
+        /**
+          * Émis à chaque modification ; detail : le HTML nettoyé.
+         */
+        "onCrInput"?: (event: CrRichTextCustomEvent<string>) => void;
+        /**
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
+        /**
+          * Contenu en HTML ; tout ce qui sort des formats permis est retiré, le texte gardé.
+          * @default ''
+         */
+        "value"?: string;
+    }
+    /**
      * Champ de recherche. En entrant dans le champ, la loupe devient une flèche qui efface la recherche.
      * Options : mots qui défilent dans le texte indicatif, recherches récentes en puces, état « aucun résultat ».
      */
@@ -8031,6 +8181,18 @@ declare namespace LocalJSX {
         "value": number;
         "max": number;
     }
+    interface CrRichTextAttributes {
+        "name": string;
+        "hint": string;
+        "error": string;
+        "required": boolean;
+        "disabled": boolean;
+        "readonly": boolean;
+        "size": FieldSize;
+        "errorAnimation": ErrorAnimation;
+        "label": string;
+        "value": string;
+    }
     interface CrSearchAttributes {
         "name": string;
         "hint": string;
@@ -8310,6 +8472,7 @@ declare namespace LocalJSX {
         "cr-quantity": Omit<CrQuantity, keyof CrQuantityAttributes> & { [K in keyof CrQuantity & keyof CrQuantityAttributes]?: CrQuantity[K] } & { [K in keyof CrQuantity & keyof CrQuantityAttributes as `attr:${K}`]?: CrQuantityAttributes[K] } & { [K in keyof CrQuantity & keyof CrQuantityAttributes as `prop:${K}`]?: CrQuantity[K] } & OneOf<"label", CrQuantity["label"], CrQuantityAttributes["label"]>;
         "cr-radio-group": Omit<CrRadioGroup, keyof CrRadioGroupAttributes> & { [K in keyof CrRadioGroup & keyof CrRadioGroupAttributes]?: CrRadioGroup[K] } & { [K in keyof CrRadioGroup & keyof CrRadioGroupAttributes as `attr:${K}`]?: CrRadioGroupAttributes[K] } & { [K in keyof CrRadioGroup & keyof CrRadioGroupAttributes as `prop:${K}`]?: CrRadioGroup[K] } & OneOf<"label", CrRadioGroup["label"], CrRadioGroupAttributes["label"]>;
         "cr-rating": Omit<CrRating, keyof CrRatingAttributes> & { [K in keyof CrRating & keyof CrRatingAttributes]?: CrRating[K] } & { [K in keyof CrRating & keyof CrRatingAttributes as `attr:${K}`]?: CrRatingAttributes[K] } & { [K in keyof CrRating & keyof CrRatingAttributes as `prop:${K}`]?: CrRating[K] } & OneOf<"label", CrRating["label"], CrRatingAttributes["label"]>;
+        "cr-rich-text": Omit<CrRichText, keyof CrRichTextAttributes> & { [K in keyof CrRichText & keyof CrRichTextAttributes]?: CrRichText[K] } & { [K in keyof CrRichText & keyof CrRichTextAttributes as `attr:${K}`]?: CrRichTextAttributes[K] } & { [K in keyof CrRichText & keyof CrRichTextAttributes as `prop:${K}`]?: CrRichText[K] } & OneOf<"label", CrRichText["label"], CrRichTextAttributes["label"]>;
         "cr-search": Omit<CrSearch, keyof CrSearchAttributes> & { [K in keyof CrSearch & keyof CrSearchAttributes]?: CrSearch[K] } & { [K in keyof CrSearch & keyof CrSearchAttributes as `attr:${K}`]?: CrSearchAttributes[K] } & { [K in keyof CrSearch & keyof CrSearchAttributes as `prop:${K}`]?: CrSearch[K] } & OneOf<"label", CrSearch["label"], CrSearchAttributes["label"]>;
         "cr-segmented": Omit<CrSegmented, keyof CrSegmentedAttributes> & { [K in keyof CrSegmented & keyof CrSegmentedAttributes]?: CrSegmented[K] } & { [K in keyof CrSegmented & keyof CrSegmentedAttributes as `attr:${K}`]?: CrSegmentedAttributes[K] } & { [K in keyof CrSegmented & keyof CrSegmentedAttributes as `prop:${K}`]?: CrSegmented[K] } & OneOf<"label", CrSegmented["label"], CrSegmentedAttributes["label"]>;
         "cr-select": Omit<CrSelect, keyof CrSelectAttributes> & { [K in keyof CrSelect & keyof CrSelectAttributes]?: CrSelect[K] } & { [K in keyof CrSelect & keyof CrSelectAttributes as `attr:${K}`]?: CrSelectAttributes[K] } & { [K in keyof CrSelect & keyof CrSelectAttributes as `prop:${K}`]?: CrSelect[K] } & OneOf<"label", CrSelect["label"], CrSelectAttributes["label"]>;
@@ -8647,6 +8810,14 @@ declare module "@stencil/core" {
              * En lecture seule, les étoiles forment une image nommée par la note (« Note : 4 sur 5 »).
              */
             "cr-rating": LocalJSX.IntrinsicElements["cr-rating"] & JSXBase.HTMLAttributes<HTMLCrRatingElement>;
+            /**
+             * Éditeur de texte riche au périmètre strict : paragraphes, gras, italique, listes à puces et numérotées, liens.
+             * La valeur est du HTML réduit à ces formats, nettoyé à l'entrée, au collage et à chaque émission ; nettoyez-la
+             * aussi côté serveur. Raccourcis : Ctrl ou Cmd + B, I, K, et + Maj + 8 ou 7 pour les listes.
+             * @prop --cr-rich-text-min-height: Hauteur minimale de la zone de texte (défaut : 120px).
+             * @prop --cr-rich-text-max-height: Hauteur au-delà de laquelle la zone défile (défaut : 400px).
+             */
+            "cr-rich-text": LocalJSX.IntrinsicElements["cr-rich-text"] & JSXBase.HTMLAttributes<HTMLCrRichTextElement>;
             /**
              * Champ de recherche. En entrant dans le champ, la loupe devient une flèche qui efface la recherche.
              * Options : mots qui défilent dans le texte indicatif, recherches récentes en puces, état « aucun résultat ».

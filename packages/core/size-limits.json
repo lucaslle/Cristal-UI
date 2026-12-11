@@ -85,5 +85,6 @@
   "cr-carousel-item": 12100,
   "cr-panel-group": 15500,
   "cr-panel": 12200,
-  "cr-color-picker": 32100
+  "cr-color-picker": 32100,
+  "cr-rich-text": 32000
 }

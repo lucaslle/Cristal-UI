@@ -1,4 +1,4 @@
-import { CrCarousel, CrCarouselItem, CrPanel, CrPanelGroup } from '@cristal-ui/react/ssr';
+import { CrCarousel, CrCarouselItem, CrPanel, CrPanelGroup, CrRichText } from '@cristal-ui/react/ssr';
 
 /** Composants avancés rendus par le serveur (spec 017) : test advanced-ssr, JavaScript coupé. */
 export default function ServerAdvancedPage() {
@@ -22,6 +22,7 @@ export default function ServerAdvancedPage() {
           </CrPanel>
         </CrPanelGroup>
       </div>
+      <CrRichText data-testid="rich-server" label="Description" value={'<h2>Titre</h2><img src=x onerror="window.hacked=1"><script>window.hacked=1</script><p>Texte</p>'} />
     </main>
   );
 }
