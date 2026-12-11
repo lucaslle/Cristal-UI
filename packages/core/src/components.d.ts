@@ -419,6 +419,48 @@ export namespace Components {
         "variant": 'fields' | 'card';
     }
     /**
+     * Carrousel : une diapositive à la fois, des boutons « précédente » et « suivante », des indicateurs facultatifs
+     * et le glissement au toucher (modèle APG « Carousel »). Rien ne défile seul par défaut ; avec `autoplay`, un bouton
+     * pause vient en premier, et le défilement s'arrête au survol, au focus et quand l'onglet est masqué.
+     * @prop --cr-carousel-indicator-size: Diamètre d'un indicateur (défaut : 8px).
+     */
+    interface CrCarousel {
+        /**
+          * Défilement automatique, désactivé par défaut. Il ne démarre jamais avec « réduire les animations ».
+          * @default false
+         */
+        "autoplay": boolean;
+        /**
+          * Diapositive affichée, à partir de 0. La changer par le code n'émet pas crChange.
+          * @default 0
+         */
+        "index": number;
+        /**
+          * Affiche les indicateurs de position sous les diapositives.
+          * @default false
+         */
+        "indicators": boolean;
+        /**
+          * Délai entre deux diapositives du défilement automatique, en millisecondes.
+          * @default 5000
+         */
+        "interval": number;
+        /**
+          * Nom du carrousel, annoncé par les lecteurs d'écran (« Photos du produit »), obligatoire.
+         */
+        "label": string;
+    }
+    /**
+     * Une diapositive du carrousel. Le carrousel lui donne son rôle, son nom (« Face, 2 sur 5 ») et la rend inerte
+     * tant qu'elle n'est pas affichée : ses liens et boutons ne sont atteignables que lorsqu'elle est visible.
+     */
+    interface CrCarouselItem {
+        /**
+          * Titre de la diapositive, annoncé avant sa position (« Face, 2 sur 5 »), facultatif.
+         */
+        "label"?: string;
+    }
+    /**
      * Graphique : colonnes, barres horizontales, courbe, surface ou donut, aux couleurs de la palette --cr-color-chart-1 à 8.
      * Chaque valeur se lit au survol, au clavier (flèches) et dans le tableau « Afficher les données ».
      */
@@ -2729,6 +2771,10 @@ export interface CrCardInputCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCrCardInputElement;
 }
+export interface CrCarouselCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCrCarouselElement;
+}
 export interface CrCheckboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCrCheckboxElement;
@@ -3021,6 +3067,39 @@ declare global {
     var HTMLCrCardInputElement: {
         prototype: HTMLCrCardInputElement;
         new (): HTMLCrCardInputElement;
+    };
+    interface HTMLCrCarouselElementEventMap {
+        "crChange": number;
+    }
+    /**
+     * Carrousel : une diapositive à la fois, des boutons « précédente » et « suivante », des indicateurs facultatifs
+     * et le glissement au toucher (modèle APG « Carousel »). Rien ne défile seul par défaut ; avec `autoplay`, un bouton
+     * pause vient en premier, et le défilement s'arrête au survol, au focus et quand l'onglet est masqué.
+     * @prop --cr-carousel-indicator-size: Diamètre d'un indicateur (défaut : 8px).
+     */
+    interface HTMLCrCarouselElement extends Components.CrCarousel, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCrCarouselElementEventMap>(type: K, listener: (this: HTMLCrCarouselElement, ev: CrCarouselCustomEvent<HTMLCrCarouselElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCrCarouselElementEventMap>(type: K, listener: (this: HTMLCrCarouselElement, ev: CrCarouselCustomEvent<HTMLCrCarouselElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCrCarouselElement: {
+        prototype: HTMLCrCarouselElement;
+        new (): HTMLCrCarouselElement;
+    };
+    /**
+     * Une diapositive du carrousel. Le carrousel lui donne son rôle, son nom (« Face, 2 sur 5 ») et la rend inerte
+     * tant qu'elle n'est pas affichée : ses liens et boutons ne sont atteignables que lorsqu'elle est visible.
+     */
+    interface HTMLCrCarouselItemElement extends Components.CrCarouselItem, HTMLStencilElement {
+    }
+    var HTMLCrCarouselItemElement: {
+        prototype: HTMLCrCarouselItemElement;
+        new (): HTMLCrCarouselItemElement;
     };
     /**
      * Graphique : colonnes, barres horizontales, courbe, surface ou donut, aux couleurs de la palette --cr-color-chart-1 à 8.
@@ -4145,6 +4224,8 @@ declare global {
         "cr-button": HTMLCrButtonElement;
         "cr-card": HTMLCrCardElement;
         "cr-card-input": HTMLCrCardInputElement;
+        "cr-carousel": HTMLCrCarouselElement;
+        "cr-carousel-item": HTMLCrCarouselItemElement;
         "cr-chart": HTMLCrChartElement;
         "cr-checkbox": HTMLCrCheckboxElement;
         "cr-code-block": HTMLCrCodeBlockElement;
@@ -4595,6 +4676,52 @@ declare namespace LocalJSX {
           * @default 'fields'
          */
         "variant"?: 'fields' | 'card';
+    }
+    /**
+     * Carrousel : une diapositive à la fois, des boutons « précédente » et « suivante », des indicateurs facultatifs
+     * et le glissement au toucher (modèle APG « Carousel »). Rien ne défile seul par défaut ; avec `autoplay`, un bouton
+     * pause vient en premier, et le défilement s'arrête au survol, au focus et quand l'onglet est masqué.
+     * @prop --cr-carousel-indicator-size: Diamètre d'un indicateur (défaut : 8px).
+     */
+    interface CrCarousel {
+        /**
+          * Défilement automatique, désactivé par défaut. Il ne démarre jamais avec « réduire les animations ».
+          * @default false
+         */
+        "autoplay"?: boolean;
+        /**
+          * Diapositive affichée, à partir de 0. La changer par le code n'émet pas crChange.
+          * @default 0
+         */
+        "index"?: number;
+        /**
+          * Affiche les indicateurs de position sous les diapositives.
+          * @default false
+         */
+        "indicators"?: boolean;
+        /**
+          * Délai entre deux diapositives du défilement automatique, en millisecondes.
+          * @default 5000
+         */
+        "interval"?: number;
+        /**
+          * Nom du carrousel, annoncé par les lecteurs d'écran (« Photos du produit »), obligatoire.
+         */
+        "label": string;
+        /**
+          * Émis quand la diapositive change par une action de la personne ou le défilement automatique ; detail : le nouvel index.
+         */
+        "onCrChange"?: (event: CrCarouselCustomEvent<number>) => void;
+    }
+    /**
+     * Une diapositive du carrousel. Le carrousel lui donne son rôle, son nom (« Face, 2 sur 5 ») et la rend inerte
+     * tant qu'elle n'est pas affichée : ses liens et boutons ne sont atteignables que lorsqu'elle est visible.
+     */
+    interface CrCarouselItem {
+        /**
+          * Titre de la diapositive, annoncé avant sa position (« Face, 2 sur 5 »), facultatif.
+         */
+        "label"?: string;
     }
     /**
      * Graphique : colonnes, barres horizontales, courbe, surface ou donut, aux couleurs de la palette --cr-color-chart-1 à 8.
@@ -7269,6 +7396,16 @@ declare namespace LocalJSX {
         "holder": boolean;
         "variant": 'fields' | 'card';
     }
+    interface CrCarouselAttributes {
+        "label": string;
+        "indicators": boolean;
+        "autoplay": boolean;
+        "interval": number;
+        "index": number;
+    }
+    interface CrCarouselItemAttributes {
+        "label": string;
+    }
     interface CrChartAttributes {
         "label": string;
         "hideLabel": boolean;
@@ -7802,6 +7939,8 @@ declare namespace LocalJSX {
         "cr-button": Omit<CrButton, keyof CrButtonAttributes> & { [K in keyof CrButton & keyof CrButtonAttributes]?: CrButton[K] } & { [K in keyof CrButton & keyof CrButtonAttributes as `attr:${K}`]?: CrButtonAttributes[K] } & { [K in keyof CrButton & keyof CrButtonAttributes as `prop:${K}`]?: CrButton[K] };
         "cr-card": CrCard;
         "cr-card-input": Omit<CrCardInput, keyof CrCardInputAttributes> & { [K in keyof CrCardInput & keyof CrCardInputAttributes]?: CrCardInput[K] } & { [K in keyof CrCardInput & keyof CrCardInputAttributes as `attr:${K}`]?: CrCardInputAttributes[K] } & { [K in keyof CrCardInput & keyof CrCardInputAttributes as `prop:${K}`]?: CrCardInput[K] } & OneOf<"label", CrCardInput["label"], CrCardInputAttributes["label"]>;
+        "cr-carousel": Omit<CrCarousel, keyof CrCarouselAttributes> & { [K in keyof CrCarousel & keyof CrCarouselAttributes]?: CrCarousel[K] } & { [K in keyof CrCarousel & keyof CrCarouselAttributes as `attr:${K}`]?: CrCarouselAttributes[K] } & { [K in keyof CrCarousel & keyof CrCarouselAttributes as `prop:${K}`]?: CrCarousel[K] } & OneOf<"label", CrCarousel["label"], CrCarouselAttributes["label"]>;
+        "cr-carousel-item": Omit<CrCarouselItem, keyof CrCarouselItemAttributes> & { [K in keyof CrCarouselItem & keyof CrCarouselItemAttributes]?: CrCarouselItem[K] } & { [K in keyof CrCarouselItem & keyof CrCarouselItemAttributes as `attr:${K}`]?: CrCarouselItemAttributes[K] } & { [K in keyof CrCarouselItem & keyof CrCarouselItemAttributes as `prop:${K}`]?: CrCarouselItem[K] };
         "cr-chart": Omit<CrChart, keyof CrChartAttributes> & { [K in keyof CrChart & keyof CrChartAttributes]?: CrChart[K] } & { [K in keyof CrChart & keyof CrChartAttributes as `attr:${K}`]?: CrChartAttributes[K] } & { [K in keyof CrChart & keyof CrChartAttributes as `prop:${K}`]?: CrChart[K] } & OneOf<"label", CrChart["label"], CrChartAttributes["label"]>;
         "cr-checkbox": Omit<CrCheckbox, keyof CrCheckboxAttributes> & { [K in keyof CrCheckbox & keyof CrCheckboxAttributes]?: CrCheckbox[K] } & { [K in keyof CrCheckbox & keyof CrCheckboxAttributes as `attr:${K}`]?: CrCheckboxAttributes[K] } & { [K in keyof CrCheckbox & keyof CrCheckboxAttributes as `prop:${K}`]?: CrCheckbox[K] } & OneOf<"label", CrCheckbox["label"], CrCheckboxAttributes["label"]>;
         "cr-code-block": Omit<CrCodeBlock, keyof CrCodeBlockAttributes> & { [K in keyof CrCodeBlock & keyof CrCodeBlockAttributes]?: CrCodeBlock[K] } & { [K in keyof CrCodeBlock & keyof CrCodeBlockAttributes as `attr:${K}`]?: CrCodeBlockAttributes[K] } & { [K in keyof CrCodeBlock & keyof CrCodeBlockAttributes as `prop:${K}`]?: CrCodeBlock[K] } & OneOf<"code", CrCodeBlock["code"], CrCodeBlockAttributes["code"]>;
@@ -7938,6 +8077,18 @@ declare module "@stencil/core" {
              * Envoie name (numéro sans espaces), name-expiry, name-cvc (et name-holder avec holder) avec le formulaire.
              */
             "cr-card-input": LocalJSX.IntrinsicElements["cr-card-input"] & JSXBase.HTMLAttributes<HTMLCrCardInputElement>;
+            /**
+             * Carrousel : une diapositive à la fois, des boutons « précédente » et « suivante », des indicateurs facultatifs
+             * et le glissement au toucher (modèle APG « Carousel »). Rien ne défile seul par défaut ; avec `autoplay`, un bouton
+             * pause vient en premier, et le défilement s'arrête au survol, au focus et quand l'onglet est masqué.
+             * @prop --cr-carousel-indicator-size: Diamètre d'un indicateur (défaut : 8px).
+             */
+            "cr-carousel": LocalJSX.IntrinsicElements["cr-carousel"] & JSXBase.HTMLAttributes<HTMLCrCarouselElement>;
+            /**
+             * Une diapositive du carrousel. Le carrousel lui donne son rôle, son nom (« Face, 2 sur 5 ») et la rend inerte
+             * tant qu'elle n'est pas affichée : ses liens et boutons ne sont atteignables que lorsqu'elle est visible.
+             */
+            "cr-carousel-item": LocalJSX.IntrinsicElements["cr-carousel-item"] & JSXBase.HTMLAttributes<HTMLCrCarouselItemElement>;
             /**
              * Graphique : colonnes, barres horizontales, courbe, surface ou donut, aux couleurs de la palette --cr-color-chart-1 à 8.
              * Chaque valeur se lit au survol, au clavier (flèches) et dans le tableau « Afficher les données ».

@@ -1,0 +1,59 @@
+---
+title: Carousel
+description: One slide at a time, with buttons, indicators and touch swipe, and no forced rotation. Tags cr-carousel and cr-carousel-item, React components CrCarousel and CrCarouselItem.
+---
+
+import CarouselPhotos from '@/demos/en/carousel-photos';
+import CarouselAutoplay from '@/demos/en/carousel-autoplay';
+
+## Example
+
+Each `cr-carousel-item` is a slide; its `label` is the title announced with its position ("Front, 1 of 4"). `indicators` adds one dot per slide.
+
+<Preview column>
+  <CarouselPhotos />
+</Preview>
+
+<include>../../../demos/en/carousel-photos.tsx</include>
+
+## Automatic rotation
+
+Nothing moves on its own by default. `autoplay` turns the slides every `interval` milliseconds (5000 by default), back to the first after the last.
+
+- A pause button comes first, at the top of the carousel.
+- Rotation stops on hover and while the tab is hidden, then resumes.
+- It also stops when keyboard focus enters the carousel, and resumes only with the button. A pause asked by the person lasts until they restart the rotation.
+- With "reduce motion", it does not start, and slides change without sliding.
+
+<Preview column>
+  <CarouselAutoplay />
+</Preview>
+
+<include>../../../demos/en/carousel-autoplay.tsx</include>
+
+Keep automatic rotation for secondary content (offers): important information must not disappear while someone reads it.
+
+## Behavior
+
+- A single slide: no buttons, no indicators.
+- Without automatic rotation, "previous" is unavailable on the first slide and "next" on the last.
+- Touch swipe and the horizontal wheel move to the next slide.
+- The carousel is as tall as its tallest slide: the page does not jump.
+- `index` picks the slide from code, without emitting `crChange`.
+
+## Accessibility
+
+- APG "Carousel" pattern: the carousel is a region named by `label`, each slide a group named by its title and position.
+- Only the links and buttons of the visible slide can be reached from the keyboard.
+- The slides area is a Tab stop: the left and right arrows move from one slide to the next there.
+- A change asked by the person is announced; automatic rotation announces nothing.
+- The current indicator is wider than the others and marked `aria-current`: it does not rely on color alone.
+- The chevrons are flipped in right-to-left reading.
+
+## API
+
+<ApiReference tag="cr-carousel" />
+
+## API of CrCarouselItem
+
+<ApiReference tag="cr-carousel-item" />

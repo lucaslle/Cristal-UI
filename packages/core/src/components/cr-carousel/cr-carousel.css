@@ -1,0 +1,124 @@
+/**
+ * @prop --cr-carousel-indicator-size: Diamètre d'un indicateur (défaut : 8px).
+ */
+:host {
+  position: relative;
+  display: block;
+  font-family: var(--cr-font-family);
+  color: var(--cr-color-text);
+}
+
+/* Défileur natif à accroche : le glissement au toucher est celui du navigateur, et la première diapositive est visible sans script. */
+.viewport {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: var(--cr-radius-m);
+}
+
+.viewport::-webkit-scrollbar {
+  display: none;
+}
+
+::slotted(*) {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cr-spacing-sm);
+  margin-block-start: var(--cr-spacing-sm);
+}
+
+.nav,
+.toggle {
+  display: grid;
+  place-items: center;
+  width: var(--cr-control-s);
+  height: var(--cr-control-s);
+  padding: 0;
+  color: var(--cr-color-text);
+  background: var(--cr-color-surface);
+  border: 1px solid var(--cr-color-border);
+  border-radius: var(--cr-radius-pill);
+  cursor: pointer;
+}
+
+.nav:hover:not(:disabled),
+.toggle:hover {
+  background: var(--cr-color-primary-subtle);
+}
+
+.nav:disabled {
+  color: var(--cr-color-on-disabled);
+  background: var(--cr-color-disabled);
+  cursor: not-allowed;
+}
+
+.toggle {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: var(--cr-spacing-sm);
+  inset-inline-end: var(--cr-spacing-sm);
+}
+
+.indicators {
+  display: flex;
+  align-items: center;
+}
+
+/* Zone de 24 × 24 px au pointeur ; le point visible est dessiné au centre. */
+.indicator {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.indicator::before {
+  content: '';
+  width: var(--cr-carousel-indicator-size, 8px);
+  height: var(--cr-carousel-indicator-size, 8px);
+  background: var(--cr-color-text-muted);
+  border-radius: var(--cr-radius-pill);
+  transition: width var(--cr-duration-fast) var(--cr-ease-standard);
+}
+
+/* L'indicateur courant est plus large : il ne repose pas sur la couleur seule. */
+.indicator[aria-current]::before {
+  width: calc(var(--cr-carousel-indicator-size, 8px) * 2.5);
+  background: var(--cr-color-primary);
+}
+
+.viewport:focus-visible,
+.nav:focus-visible,
+.toggle:focus-visible,
+.indicator:focus-visible {
+  outline: 2px solid var(--cr-color-focus);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indicator::before {
+    transition: none;
+  }
+}

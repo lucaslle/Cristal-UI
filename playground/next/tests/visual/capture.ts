@@ -16,6 +16,7 @@ export const PARTS: Record<string, string> = {
   'cr-description-item': 'cr-description-list',
   'cr-tree-item': 'cr-tree',
   'cr-timeline-item': 'cr-timeline',
+  'cr-carousel-item': 'cr-carousel',
 };
 
 /** Sans état fermé visible : capturés seulement ouverts, dans overlays.spec.ts. */

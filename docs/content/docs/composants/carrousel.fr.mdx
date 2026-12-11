@@ -1,0 +1,59 @@
+---
+title: Carrousel
+description: Une diapositive à la fois, avec des boutons, des indicateurs et le glissement au toucher, sans défilement imposé. Balises cr-carousel et cr-carousel-item, composants React CrCarousel et CrCarouselItem.
+---
+
+import CarouselPhotos from '@/demos/carousel-photos';
+import CarouselAutoplay from '@/demos/carousel-autoplay';
+
+## Exemple
+
+Chaque `cr-carousel-item` est une diapositive ; son `label` est le titre annoncé avec sa position (« Face, 1 sur 4 »). `indicators` ajoute un point par diapositive.
+
+<Preview column>
+  <CarouselPhotos />
+</Preview>
+
+<include>../../../demos/carousel-photos.tsx</include>
+
+## Défilement automatique
+
+Rien ne défile seul par défaut. `autoplay` fait tourner les diapositives toutes les `interval` millisecondes (5000 par défaut), en revenant à la première après la dernière.
+
+- Un bouton pause est placé en premier, en haut du carrousel.
+- Le défilement s'arrête au survol et quand l'onglet est masqué, puis reprend.
+- Il s'arrête aussi quand le focus clavier entre dans le carrousel, et ne reprend qu'avec le bouton. Une pause demandée par la personne dure jusqu'à ce qu'elle relance le défilement.
+- Avec « réduire les animations », il ne démarre pas, et les diapositives changent sans glisser.
+
+<Preview column>
+  <CarouselAutoplay />
+</Preview>
+
+<include>../../../demos/carousel-autoplay.tsx</include>
+
+Réservez le défilement automatique aux contenus secondaires (promotions) : une information importante ne doit pas disparaître pendant qu'on la lit.
+
+## Comportement
+
+- Une seule diapositive : ni boutons ni indicateurs.
+- Sans défilement automatique, « précédente » est indisponible sur la première diapositive et « suivante » sur la dernière.
+- Le glissement au toucher et la molette horizontale passent à la diapositive voisine.
+- La hauteur du carrousel est celle de la plus haute diapositive : la page ne saute pas.
+- `index` choisit la diapositive par le code, sans émettre `crChange`.
+
+## Accessibilité
+
+- Modèle APG « Carousel » : le carrousel est une région nommée par `label`, chaque diapositive un groupe nommé par son titre et sa position.
+- Seuls les liens et boutons de la diapositive affichée sont atteignables au clavier.
+- La zone des diapositives est un arrêt de Tab : les flèches gauche et droite y passent d'une diapositive à l'autre.
+- Un changement demandé par la personne est annoncé ; le défilement automatique n'annonce rien.
+- L'indicateur courant est plus large que les autres, et marqué `aria-current` : il ne repose pas sur la couleur seule.
+- Les chevrons sont inversés en lecture de droite à gauche.
+
+## API
+
+<ApiReference tag="cr-carousel" />
+
+## API de CrCarouselItem
+
+<ApiReference tag="cr-carousel-item" />
