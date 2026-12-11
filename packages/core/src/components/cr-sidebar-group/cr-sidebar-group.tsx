@@ -1,5 +1,6 @@
 import { AttachInternals, Build, Component, Element, Listen, Prop, Watch, h } from '@stencil/core';
 import { setStates } from '../../utils/states';
+import { afterEnd } from '../../utils/dir';
 import { narrowQuery } from '../../utils/sidebar';
 import { iconChevronDown } from '../../icons/paths';
 
@@ -56,7 +57,7 @@ export class CrSidebarGroup {
     if (floating && !items.matches(':popover-open')) {
       items.showPopover();
       const box = this.header!.getBoundingClientRect();
-      items.style.left = `${box.right + 8}px`;
+      items.style.insetInlineStart = afterEnd(box, items, 8);
       items.style.top = `${box.top}px`;
       document.addEventListener('pointerdown', this.outside, true);
     } else if (!floating && items.matches(':popover-open')) {

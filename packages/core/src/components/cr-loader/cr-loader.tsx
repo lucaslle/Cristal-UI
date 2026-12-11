@@ -7,7 +7,7 @@ import { t } from '../../utils/i18n';
  */
 @Component({
   tag: 'cr-loader',
-  styleUrl: 'cr-loader.css',
+  styleUrls: ['../../global/dir.css', 'cr-loader.css'],
   shadow: true,
 })
 export class CrLoader {

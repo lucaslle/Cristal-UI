@@ -12,7 +12,7 @@ import { iconChevronDown } from '../../icons/paths';
  */
 @Component({
   tag: 'cr-popover',
-  styleUrls: ['../../global/popup.css', '../../global/popup-animations.css', '../../global/popup-keyframes.css', '../cr-menu/cr-menu.css', 'cr-popover.css'],
+  styleUrls: ['../../global/dir.css', '../../global/popup.css', '../../global/popup-animations.css', '../../global/popup-keyframes.css', '../cr-menu/cr-menu.css', 'cr-popover.css'],
   shadow: true,
 })
 export class CrPopover {

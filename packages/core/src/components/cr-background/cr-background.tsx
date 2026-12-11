@@ -18,7 +18,7 @@ const wave = 'M0 50 Q180 14 360 50 T720 50 T1080 50 T1440 50 V100 H0 Z';
  */
 @Component({
   tag: 'cr-background',
-  styleUrls: ['cr-background.css', '../../global/pause-toggle.css'],
+  styleUrls: ['../../global/dir.css', 'cr-background.css', '../../global/pause-toggle.css'],
   shadow: true,
 })
 export class CrBackground {

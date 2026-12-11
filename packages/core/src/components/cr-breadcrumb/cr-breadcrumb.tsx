@@ -4,7 +4,7 @@ import { iconChevronRight } from '../../icons/paths';
 
 /** Séparateur décoratif : le chevron du jeu, ignoré par les lecteurs d'écran. */
 const Separator = () => (
-  <svg class="separator" viewBox="0 0 24 24" aria-hidden="true">
+  <svg class="separator" viewBox="0 0 24 24" aria-hidden="true" data-dir-icon>
     <path d={iconChevronRight.join('')} />
   </svg>
 );
@@ -18,7 +18,7 @@ const Separator = () => (
  */
 @Component({
   tag: 'cr-breadcrumb',
-  styleUrl: 'cr-breadcrumb.css',
+  styleUrls: ['../../global/dir.css', '../../global/dir-icon.css', 'cr-breadcrumb.css'],
   shadow: true,
 })
 export class CrBreadcrumb {

@@ -52,7 +52,7 @@ td {
   content: '';
   position: absolute;
   bottom: 5px;
-  left: calc(50% - 2px);
+  inset-inline-start: calc(50% - 2px);
   width: 4px;
   height: 4px;
   background: currentColor;
@@ -86,7 +86,7 @@ td {
 
 @keyframes cr-date-slide {
   from {
-    transform: translateX(var(--cr-date-from, 100%));
+    transform: translateX(calc(var(--cr-date-from, 100%) * var(--_dir)));
   }
 }
 

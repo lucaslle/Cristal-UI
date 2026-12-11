@@ -16,7 +16,7 @@ import { setFieldValidity } from '../../utils/validation';
  */
 @Component({
   tag: 'cr-slider',
-  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-slider.css'],
+  styleUrls: ['../../global/dir.css', '../../global/field.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-slider.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })

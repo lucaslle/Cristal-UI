@@ -57,13 +57,13 @@
 @keyframes cr-title-in {
   from {
     opacity: 0;
-    transform: translateX(24px);
+    transform: translateX(calc(24px * var(--_dir)));
   }
 }
 
 @keyframes cr-title-in-back {
   from {
     opacity: 0;
-    transform: translateX(-24px);
+    transform: translateX(calc(-24px * var(--_dir)));
   }
 }

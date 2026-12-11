@@ -19,7 +19,7 @@ const readActions = (host: HTMLElement) => readOptions(host, true);
  */
 @Component({
   tag: 'cr-context-menu',
-  styleUrls: ['../../global/popup.css', '../../global/popup-animations.css', '../../global/popup-keyframes.css', '../cr-menu/cr-menu.css', 'cr-context-menu.css'],
+  styleUrls: ['../../global/dir.css', '../../global/popup.css', '../../global/popup-animations.css', '../../global/popup-keyframes.css', '../cr-menu/cr-menu.css', 'cr-context-menu.css'],
   shadow: true,
 })
 export class CrContextMenu {

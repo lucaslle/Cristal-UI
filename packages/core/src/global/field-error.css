@@ -17,16 +17,16 @@
 .letter {
   position: relative;
   top: 0;
-  left: 0;
+  inset-inline-start: 0;
 }
 
 /* zigzag : un trait rouge plat sous le champ ; l'animation le fait passer en zigzag (--zigzag sert de masque), puis il se remet à plat. */
 :host([error-animation='zigzag']) .field:has(> .error) .error-frame::before {
   content: '';
   position: absolute;
-  right: var(--cr-radius-m);
+  inset-inline-end: var(--cr-radius-m);
   bottom: 0;
-  left: var(--cr-radius-m);
+  inset-inline-start: var(--cr-radius-m);
   height: 2px;
   translate: 0 50%;
   background: var(--cr-color-danger);
@@ -41,7 +41,7 @@
   content: '!' / '';
   position: absolute;
   top: var(--error-top, calc(var(--cr-control-m) / 2));
-  right: var(--error-end, var(--cr-spacing-sm));
+  inset-inline-end: var(--error-end, var(--cr-spacing-sm));
   display: grid;
   place-items: center;
   width: 20px;
@@ -57,7 +57,7 @@
 }
 
 :host([error-animation='pop']) .error-frame > input.control {
-  padding-right: 36px;
+  padding-inline-end: 36px;
 }
 
 :host([error-animation='drop']) .error {

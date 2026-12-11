@@ -147,13 +147,13 @@
   }
   45% {
     top: 0;
-    left: 1px;
+    inset-inline-start: 1px;
   }
   65% {
-    left: -1px;
+    inset-inline-start: -1px;
   }
   85% {
-    left: 0.5px;
+    inset-inline-start: 0.5px;
   }
 }
 

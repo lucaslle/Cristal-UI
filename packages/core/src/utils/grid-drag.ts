@@ -1,5 +1,9 @@
 import { EASE } from './accordion';
+import { isRtl } from './dir';
 import { reducedMotion } from './popup';
+
+/** Largeur d'une colonne, négative en droite à gauche où la colonne 0 est à droite : dx / pas donne des colonnes. */
+export const columnStep = (grid: HTMLElement, gap: number, columns: number) => ((grid.clientWidth + gap) / columns) * (isRtl(grid) ? -1 : 1);
 
 /** Suit le pointeur jusqu'au relâchement : onMove reçoit le déplacement depuis le départ. */
 export const track = (event: PointerEvent, target: HTMLElement, onMove: (dx: number, dy: number) => void, onEnd: (moved: boolean) => void) => {

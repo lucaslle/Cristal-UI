@@ -30,13 +30,13 @@
 /* Le rail se remplit jusqu'à la pastille. */
 .input::-webkit-slider-runnable-track {
   height: 6px;
-  background: linear-gradient(to right, var(--fill) calc(var(--ratio) * 100%), var(--cr-color-border) 0);
+  background: linear-gradient(calc(90deg * var(--_dir)), var(--fill) calc(var(--ratio) * 100%), var(--cr-color-border) 0);
   border-radius: var(--cr-radius-pill);
 }
 
 .input::-moz-range-track {
   height: 6px;
-  background: linear-gradient(to right, var(--fill) calc(var(--ratio) * 100%), var(--cr-color-border) 0);
+  background: linear-gradient(calc(90deg * var(--_dir)), var(--fill) calc(var(--ratio) * 100%), var(--cr-color-border) 0);
   border-radius: var(--cr-radius-pill);
 }
 
@@ -74,7 +74,7 @@
 .bubble {
   position: absolute;
   bottom: calc(var(--cr-slider-thumb, var(--_slider-thumb)) + var(--cr-spacing-xs));
-  left: calc(var(--cr-slider-thumb, var(--_slider-thumb)) / 2 + var(--ratio) * (100% - var(--cr-slider-thumb, var(--_slider-thumb))));
+  inset-inline-start: calc(var(--cr-slider-thumb, var(--_slider-thumb)) / 2 + var(--ratio) * (100% - var(--cr-slider-thumb, var(--_slider-thumb))));
   min-width: 2ch;
   padding: 2px var(--cr-spacing-sm);
   font-size: var(--cr-font-size-m);
@@ -87,7 +87,7 @@
   pointer-events: none;
   background: var(--fill);
   border-radius: var(--cr-radius-m);
-  translate: -50% 0;
+  translate: calc(-50% * var(--_dir)) 0;
   transform-origin: 50% 100%;
   scale: 0.85;
   transition: scale var(--cr-duration-slow) var(--cr-ease-bounce);

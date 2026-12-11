@@ -29,7 +29,7 @@ import { handleInvalid, setFieldValidity } from '../../utils/validation';
  */
 @Component({
   tag: 'cr-date-range',
-  styleUrls: ['../../global/field.css', '../../global/field-box.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/popup.css', '../../global/popup-animations.css', '../../global/popup-keyframes.css', '../../global/field-error.css', '../../global/field-error-motion.css', '../cr-date-picker/cr-date-picker.css', '../cr-date-picker/date-picker-calendar.css', 'cr-date-range.css'],
+  styleUrls: ['../../global/dir.css', '../../global/dir-icon.css', '../../global/field.css', '../../global/field-box.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/popup.css', '../../global/popup-animations.css', '../../global/popup-keyframes.css', '../../global/field-error.css', '../../global/field-error-motion.css', '../cr-date-picker/cr-date-picker.css', '../cr-date-picker/date-picker-calendar.css', 'cr-date-range.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
@@ -152,7 +152,7 @@ export class CrDateRange extends Mixin(fieldProps) {
   private onGridKeyDown = (event: KeyboardEvent) => {
     // Entrée et Espace choisissent le jour focalisé de l'état, même si le rendu qui déplace le focus n'a pas encore eu lieu.
     if (event.key === 'Enter' || event.key === ' ') return event.preventDefault(), this.pick(this.focused);
-    const target = dateForKey(event.key, this.focused, event.shiftKey, t(this.el).firstDay);
+    const target = dateForKey(event.key, this.focused, event.shiftKey, t(this.el).firstDay, this.el);
     if (!target) return;
     event.preventDefault();
     this.move(target);

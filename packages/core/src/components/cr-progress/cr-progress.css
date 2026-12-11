@@ -5,6 +5,8 @@
 }
 
 .value {
+  /* 45 % reste dans cet ordre, espace compris, dans une page de droite à gauche. */
+  direction: ltr;
   margin-bottom: var(--cr-spacing-sm);
   font-size: 3rem;
   font-weight: var(--cr-font-weight-bold);
@@ -14,7 +16,7 @@
 }
 
 .unit {
-  margin-left: var(--cr-spacing-xs);
+  margin-inline-start: var(--cr-spacing-xs);
   font-size: 0.5em;
   color: var(--cr-color-primary-text);
 }
@@ -43,14 +45,14 @@
 
 @keyframes cr-progress-glide {
   from {
-    left: -20%;
+    inset-inline-start: -20%;
     width: 20%;
   }
   50% {
     width: 45%;
   }
   to {
-    left: 100%;
+    inset-inline-start: 100%;
     width: 20%;
   }
 }
@@ -66,7 +68,7 @@
     transition: none;
   }
   .indeterminate {
-    left: 0;
+    inset-inline-start: 0;
     width: 100%;
     animation: cr-progress-fade 2.4s ease-in-out infinite;
   }

@@ -21,7 +21,7 @@ import { COLLAPSED, NARROW } from './sidebar-rules';
  */
 @Component({
   tag: 'cr-sidebar',
-  styleUrls: ['../../global/nav-link.css', 'cr-sidebar-vars.css', 'cr-sidebar.css'],
+  styleUrls: ['../../global/dir.css', '../../global/dir-icon.css', '../../global/nav-link.css', 'cr-sidebar-vars.css', 'cr-sidebar.css'],
   shadow: true,
 })
 export class CrSidebar {
@@ -186,7 +186,7 @@ export class CrSidebar {
             <slot />
           </nav>
           <button class="collapse" part="collapse" type="button" aria-label={this.collapsed ? m.sidebarExpand : m.sidebarCollapse} aria-expanded={this.collapsed ? 'false' : 'true'} onClick={() => (this.collapsed = !this.collapsed)}>
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-dir-icon>
               <path d={(this.collapsed ? iconChevronRight : iconChevronLeft).join('')} />
             </svg>
           </button>

@@ -21,14 +21,14 @@
 @keyframes cr-step-in {
   from {
     opacity: 0;
-    transform: translateX(16px);
+    transform: translateX(calc(16px * var(--_dir)));
   }
 }
 
 @keyframes cr-step-in-back {
   from {
     opacity: 0;
-    transform: translateX(-16px);
+    transform: translateX(calc(-16px * var(--_dir)));
   }
 }
 
@@ -105,7 +105,7 @@
   position: absolute;
   top: 32px;
   bottom: 4px;
-  left: 13px;
+  inset-inline-start: 13px;
   width: 2px;
   background: var(--cr-color-disabled);
 }

@@ -11,7 +11,8 @@
   gap: var(--cr-spacing-xs);
   box-sizing: border-box;
   min-height: var(--cr-tree-item-height, var(--cr-control-s));
-  padding: 0 var(--cr-spacing-sm) 0 calc(var(--level) * var(--cr-tree-indent, var(--cr-spacing-lg)) + var(--cr-spacing-xs));
+  padding-block: 0;
+  padding-inline: calc(var(--level) * var(--cr-tree-indent, var(--cr-spacing-lg)) + var(--cr-spacing-xs)) var(--cr-spacing-sm);
   border-radius: var(--cr-radius-m);
   cursor: pointer;
   user-select: none;

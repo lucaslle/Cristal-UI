@@ -19,14 +19,14 @@
 
 .icon {
   position: absolute;
-  left: var(--cr-spacing-sm);
+  inset-inline-start: var(--cr-spacing-sm);
   color: var(--cr-color-text-muted);
   pointer-events: none;
 }
 
 .number .control {
   width: 100%;
-  padding-left: 40px;
+  padding-inline-start: 40px;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
 }
@@ -67,7 +67,7 @@
 @keyframes cr-slide-in {
   from {
     opacity: 0;
-    transform: translateX(24px);
+    transform: translateX(calc(24px * var(--_dir)));
   }
 }
 

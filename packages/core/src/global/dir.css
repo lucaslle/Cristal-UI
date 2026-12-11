@@ -1,0 +1,11 @@
+/*
+ * Spec 010 : signe des mouvements horizontaux, 1 de gauche à droite et -1 de droite à gauche.
+ * Posé par chaque composant qui l'emploie, pour ne pas hériter du sens d'un composant parent.
+ */
+:host {
+  --_dir: 1;
+}
+
+:host(:dir(rtl)) {
+  --_dir: -1;
+}

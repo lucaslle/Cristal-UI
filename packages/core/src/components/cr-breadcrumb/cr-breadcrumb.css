@@ -94,7 +94,7 @@ button:focus-visible {
 @keyframes cr-breadcrumb-in {
   from {
     clip-path: inset(0 100% 0 0);
-    transform: translateX(calc(-1 * var(--cr-spacing-xl)));
+    transform: translateX(calc(-1 * var(--cr-spacing-xl) * var(--_dir)));
   }
 }
 

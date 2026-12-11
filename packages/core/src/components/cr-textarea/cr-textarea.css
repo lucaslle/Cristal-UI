@@ -34,13 +34,13 @@
 .has-end .control,
 .has-end .mirror {
   /* Largeur mesurée du slot end (watchAffixes), 40 px avant la première mesure. */
-  padding-right: calc(var(--cr-spacing-sm) + var(--cr-field-end, 40px));
+  padding-inline-end: calc(var(--cr-spacing-sm) + var(--cr-field-end, 40px));
 }
 
 .mirror {
   position: absolute;
   top: 0;
-  left: 0;
+  inset-inline-start: 0;
   visibility: hidden;
   border: 1px solid transparent;
   pointer-events: none;
@@ -48,7 +48,7 @@
 
 .end {
   position: absolute;
-  right: var(--cr-spacing-xs);
+  inset-inline-end: var(--cr-spacing-xs);
   bottom: var(--cr-spacing-xs);
   display: flex;
 }
@@ -67,5 +67,5 @@
 }
 
 .affixed .mirror {
-  padding-left: calc(var(--cr-spacing-sm) + var(--cr-field-start, 0px));
+  padding-inline-start: calc(var(--cr-spacing-sm) + var(--cr-field-start, 0px));
 }

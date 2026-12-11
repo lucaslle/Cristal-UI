@@ -4,6 +4,8 @@
 }
 
 .combo {
+  /* Une combinaison se lit de gauche à droite (Ctrl + K), même dans une page de droite à gauche. */
+  direction: ltr;
   display: inline-flex;
   align-items: center;
   gap: 2px;

@@ -68,7 +68,7 @@
 .thumb {
   position: absolute;
   top: 0;
-  left: 0;
+  inset-inline-start: 0;
   width: 0;
   height: var(--cr-pagination-height, var(--cr-control-s));
   background: var(--cr-color-primary-subtle);

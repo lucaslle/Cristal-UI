@@ -1,3 +1,5 @@
+import { logicalKey } from './dir';
+
 export type HeaderAction =
   | { type: 'focus'; to: 1 | -1 | 'first' | 'last' }
   | { type: 'move'; step: 1 | -1 }
@@ -9,7 +11,8 @@ export type HeaderAction =
 
 /** Raccourcis sur un en-tête de colonne. */
 export const headerAction = (event: KeyboardEvent): HeaderAction | undefined => {
-  const arrow = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0;
+  const key = logicalKey(event.key, event.target as Element);
+  const arrow = key === 'ArrowLeft' ? -1 : key === 'ArrowRight' ? 1 : 0;
   if (arrow && event.altKey) return { type: 'move', step: arrow };
   if (arrow && event.shiftKey) return { type: 'resize', delta: arrow * 16 };
   if (arrow) return { type: 'focus', to: arrow };

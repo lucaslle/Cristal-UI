@@ -17,7 +17,7 @@ import { NumberView, StepButton } from '../../utils/quantity-views';
  */
 @Component({
   tag: 'cr-quantity',
-  styleUrls: ['../../global/field.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-quantity.css', 'cr-quantity-motion.css', 'cr-quantity-keyframes.css'],
+  styleUrls: ['../../global/dir.css', '../../global/field.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', '../../global/field-error-motion.css', 'cr-quantity.css', 'cr-quantity-motion.css', 'cr-quantity-keyframes.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })

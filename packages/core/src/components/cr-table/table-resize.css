@@ -2,7 +2,7 @@
 .handle {
   position: absolute;
   top: 0;
-  right: 0;
+  inset-inline-end: 0;
   bottom: 0;
   width: 8px;
   cursor: col-resize;
@@ -14,7 +14,7 @@
   position: absolute;
   top: 25%;
   bottom: 25%;
-  right: 3px;
+  inset-inline-end: 3px;
   width: 2px;
   background: var(--cr-color-disabled);
   border-radius: 1px;
@@ -44,7 +44,8 @@ th.flying {
   bottom: 0;
   z-index: 5;
   width: 3px;
-  margin-left: -1px;
+  /* Placé par le code depuis la gauche (offsetLeft), quel que soit le sens : centré sur la limite. */
+  translate: -1px 0;
   background: var(--cr-color-primary-indicator);
   border-radius: 2px;
   pointer-events: none;

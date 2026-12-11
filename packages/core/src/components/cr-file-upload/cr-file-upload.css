@@ -91,7 +91,8 @@
   display: flex;
   align-items: center;
   gap: var(--cr-spacing-sm);
-  padding: var(--cr-spacing-xs) var(--cr-spacing-xs) var(--cr-spacing-xs) var(--cr-spacing-sm);
+  padding-block: var(--cr-spacing-xs);
+  padding-inline: var(--cr-spacing-sm) var(--cr-spacing-xs);
   font-size: var(--cr-font-size-m);
   border: 1px solid var(--cr-color-border);
   border-radius: var(--cr-radius-m);
@@ -100,7 +101,7 @@
 
 @keyframes cr-file-in {
   from {
-    transform: translateX(-16px);
+    transform: translateX(calc(-16px * var(--_dir)));
     clip-path: inset(0 100% 0 0);
   }
 }

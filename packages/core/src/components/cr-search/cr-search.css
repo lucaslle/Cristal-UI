@@ -73,7 +73,7 @@
 
 /* Variant underline : seulement un trait en bas. */
 :host([variant='underline']) .bar {
-  padding-left: 0;
+  padding-inline-start: 0;
   background: none;
   border-color: transparent transparent var(--cr-color-border);
   border-radius: 0;

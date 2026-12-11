@@ -19,7 +19,7 @@ export const pageRange = (page: number, total: number): PageItem[] => {
 export const pageHref = (template: string, page: number) => template.split('{page}').join(String(page));
 
 export const Chevron = ({ previous }: { previous?: boolean }) => (
-  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-dir-icon>
     <path d={previous ? iconChevronLeft.join('') : iconChevronRight.join('')} />
   </svg>
 );

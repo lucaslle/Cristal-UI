@@ -8,8 +8,8 @@
 /* Chevauchement : chaque avatar recouvre le bord du précédent, séparé par l'anneau du fond. */
 ::slotted(:not(:first-child)),
 .more {
-  margin-left: calc(-1 * var(--cr-spacing-sm));
-  transition: margin-left var(--cr-avatar-group-spring);
+  margin-inline-start: calc(-1 * var(--cr-spacing-sm));
+  transition: margin-inline-start var(--cr-avatar-group-spring);
 }
 
 /* Éventail : au survol ou au focus, les avatars s'écartent pour se montrer en entier. */
@@ -17,7 +17,7 @@
 :host(:hover) .more,
 :host(:focus-within) ::slotted(:not(:first-child)),
 :host(:focus-within) .more {
-  margin-left: var(--cr-spacing-xs);
+  margin-inline-start: var(--cr-spacing-xs);
 }
 
 /* Même hauteur que les avatars de la rangée, et carrée. */

@@ -150,8 +150,8 @@
 
 /* zigzag : le trait suit le bas droit de la pastille, entre ses deux arrondis. */
 :host([error-animation='zigzag']) .field:has(> .error) .error-frame::before {
-  right: calc(var(--size) / 2);
-  left: calc(var(--size) / 2);
+  inset-inline-end: calc(var(--size) / 2);
+  inset-inline-start: calc(var(--size) / 2);
 }
 
 @media (forced-colors: active) {
@@ -164,4 +164,9 @@
     color: GrayText;
     border-color: GrayText;
   }
+}
+
+/* En droite à gauche, la quantité reste de gauche à droite (-2), toujours centrée. */
+:host(:dir(rtl)) input {
+  direction: ltr;
 }

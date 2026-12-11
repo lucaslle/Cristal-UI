@@ -57,7 +57,8 @@
   position: absolute;
   width: 16px;
   height: 16px;
-  margin: 0 0 6px -8px;
+  margin-block: 0 6px;
+  margin-inline: -8px 0;
   background: var(--cr-color-text);
   border: 3px solid var(--cr-color-surface);
   border-radius: 50%;

@@ -1,5 +1,6 @@
 import { Build, Component, Element, Event, EventEmitter, Prop, h } from '@stencil/core';
 import { Control } from '../../utils/button-control';
+import { inlineShift } from '../../utils/dir';
 import { t } from '../../utils/i18n';
 import { Chevron, pageHref, pageRange } from '../../utils/pagination';
 
@@ -14,7 +15,7 @@ import { Chevron, pageHref, pageRange } from '../../utils/pagination';
  */
 @Component({
   tag: 'cr-pagination',
-  styleUrl: 'cr-pagination.css',
+  styleUrls: ['../../global/dir-icon.css', 'cr-pagination.css'],
   shadow: true,
 })
 export class CrPagination {
@@ -57,7 +58,7 @@ export class CrPagination {
 
   private place() {
     const current = this.list?.querySelector<HTMLElement>('[aria-current="page"]');
-    if (current && this.thumb) Object.assign(this.thumb.style, { transform: `translate(${current.offsetLeft}px, ${current.offsetTop}px)`, width: `${current.offsetWidth}px` });
+    if (current && this.thumb) Object.assign(this.thumb.style, { transform: `translate(${inlineShift(current, current.offsetParent as HTMLElement)}px, ${current.offsetTop}px)`, width: `${current.offsetWidth}px` });
   }
 
   private select(page: number, fromArrow = false) {

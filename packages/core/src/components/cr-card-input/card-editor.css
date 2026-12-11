@@ -77,7 +77,7 @@
   flex: 1;
   flex-direction: column;
   min-width: 0;
-  margin-right: 3cqw;
+  margin-inline-end: 3cqw;
 }
 
 .holder-input {
@@ -104,7 +104,10 @@
   text-align: center;
   background: #fff;
   border: 0;
-  border-radius: 0 1cqw 1cqw 0;
+  border-start-start-radius: 0;
+  border-start-end-radius: 1cqw;
+  border-end-end-radius: 1cqw;
+  border-end-start-radius: 0;
 }
 
 .cvc-input::placeholder {
@@ -119,4 +122,15 @@
   display: block;
   margin-top: 2cqw;
   text-align: end;
+}
+
+/* En droite à gauche, la saisie reste de gauche à droite, calée à droite. */
+:host(:dir(rtl)) input[inputmode='numeric'] {
+  direction: ltr;
+  text-align: end;
+}
+
+/* Le champ passé de gauche à droite garde la place de l'icône de carte, à droite. */
+:host(:dir(rtl)) .number .control {
+  padding-inline: var(--cr-field-padding, var(--cr-spacing-sm)) 40px;
 }

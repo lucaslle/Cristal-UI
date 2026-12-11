@@ -6,6 +6,7 @@ import { ListOption, watchOptions } from '../../utils/listbox';
 import { countFor, observeThumb, placeThumb, readSegments, tabPanels } from '../../utils/segmented-segments';
 import { SegmentContent, fieldAria, segmentRole, tabPanel } from '../../utils/segmented-tabs';
 import { setFieldValidity } from '../../utils/validation';
+import { logicalKey } from '../../utils/dir';
 
 /**
  * Choix d'une option parmi quelques-unes, côte à côte (Jour, Semaine, Mois…). Les options sont des éléments option enfants ;
@@ -22,7 +23,7 @@ import { setFieldValidity } from '../../utils/validation';
  */
 @Component({
   tag: 'cr-segmented',
-  styleUrls: ['../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', 'cr-segmented.css', 'segmented-clip.css'],
+  styleUrls: ['../../global/dir.css', '../../global/field-text.css', '../../global/field-size.css', '../../global/field-error.css', 'cr-segmented.css', 'segmented-clip.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
@@ -134,8 +135,7 @@ export class CrSegmented extends Mixin(fieldProps) {
     const index = enabled.findIndex((option) => option.value === this.selected());
     // Une barre d'onglets horizontale ne répond qu'aux flèches gauche et droite.
     const vertical = this.tabs() ? {} : { ArrowDown: index + 1, ArrowUp: index - 1 };
-    const moves: Record<string, number> = { ArrowRight: index + 1, ArrowLeft: index - 1, ...vertical, Home: 0, End: enabled.length - 1 };
-    const target = moves[event.key];
+    const target = ({ ArrowRight: index + 1, ArrowLeft: index - 1, ...vertical, Home: 0, End: enabled.length - 1 } as Record<string, number>)[logicalKey(event.key, this.el)];
     if (target === undefined || !enabled.length) return;
     event.preventDefault();
     this.focusChecked = true;

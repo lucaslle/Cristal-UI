@@ -12,5 +12,5 @@
   margin-block: 0;
   margin-inline: var(--cr-divider-spacing, var(--cr-spacing-sm));
   border-top: 0;
-  border-left: 1px solid var(--cr-divider-color, var(--cr-color-border));
+  border-inline-start: 1px solid var(--cr-divider-color, var(--cr-color-border));
 }

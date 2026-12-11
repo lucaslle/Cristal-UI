@@ -1,0 +1,4 @@
+/* Icône qui montre un sens (précédent, suivant, ouvrir une branche) : retournée en droite à gauche. */
+[data-dir-icon]:dir(rtl) {
+  scale: -1 1;
+}

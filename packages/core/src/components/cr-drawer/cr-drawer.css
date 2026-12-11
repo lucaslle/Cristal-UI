@@ -146,47 +146,6 @@
   flex: 1;
 }
 
-/* Coin de redimensionnement, en bas du côté de la page : à gauche d'un panneau placé à droite, et inversement. */
-.resize {
-  position: absolute;
-  bottom: 2px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  color: var(--cr-color-text-muted);
-  background: transparent;
-  border: none;
-  border-radius: var(--cr-radius-m);
-  touch-action: none;
-}
-
-.resize.at-left {
-  left: 2px;
-  cursor: nesw-resize;
-}
-
-.resize.at-left svg {
-  transform: scaleX(-1);
-}
-
-.resize.at-right {
-  right: 2px;
-  cursor: nwse-resize;
-}
-
-.resize:hover {
-  color: var(--cr-color-text);
-  background: var(--cr-color-disabled);
-}
-
-.resize:focus-visible {
-  outline: 2px solid var(--cr-color-focus);
-  outline-offset: -2px;
-}
-
 @media (forced-colors: active) {
   :host([variant='floating']) .drawer {
     border: 1px solid CanvasText;

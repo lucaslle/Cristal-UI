@@ -97,7 +97,7 @@
 .lens {
   position: absolute;
   top: 0;
-  left: 0;
+  inset-inline-start: 0;
   width: 1.5em;
   height: 1.5em;
   color: var(--cr-color-primary-indicator);
@@ -110,10 +110,10 @@
 
 @keyframes cr-loader-glide {
   25% {
-    transform: translate(1.5em, 0.5em);
+    transform: translate(calc(1.5em * var(--_dir)), 0.5em);
   }
   50% {
-    transform: translate(0.75em, 0);
+    transform: translate(calc(0.75em * var(--_dir)), 0);
   }
   75% {
     transform: translate(0, 0.5em);

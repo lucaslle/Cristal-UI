@@ -59,7 +59,7 @@
 .thumb {
   position: absolute;
   top: 3px;
-  left: 3px;
+  inset-inline-start: 3px;
   z-index: 1;
   display: grid;
   place-items: center;
@@ -100,7 +100,7 @@
 :host([theme='dark']) .thumb {
   color: var(--cr-theme-toggle-sun, var(--_theme-toggle-sun));
   background: var(--cr-theme-toggle-moon, var(--_theme-toggle-moon));
-  transform: translateX(28px);
+  transform: translateX(calc(28px * var(--_dir)));
 }
 
 .switch:hover .thumb {

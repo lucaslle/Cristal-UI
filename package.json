@@ -12,6 +12,7 @@
     "test": "pnpm --filter @cristal-ui/core test",
     "check:lines": "node scripts/check-lines.mjs",
     "check:changesets": "node scripts/check-changesets.mjs",
+    "check:rtl": "node scripts/check-rtl.mjs",
     "test:scripts": "node --test scripts/*.test.mjs"
   },
   "devDependencies": {

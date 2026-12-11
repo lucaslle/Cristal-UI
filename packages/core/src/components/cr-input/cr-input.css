@@ -96,7 +96,7 @@
   height: 100%;
   background: var(--level);
   transform: scaleX(0);
-  transform-origin: left;
+  transform-origin: calc(50% - 50% * var(--_dir));
   transition: transform 0.35s var(--cr-ease-standard), background var(--cr-duration-slow);
 }
 

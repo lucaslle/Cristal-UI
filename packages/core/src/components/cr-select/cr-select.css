@@ -9,7 +9,7 @@
   justify-content: space-between;
   gap: var(--cr-spacing-sm);
   width: 100%;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 }
 

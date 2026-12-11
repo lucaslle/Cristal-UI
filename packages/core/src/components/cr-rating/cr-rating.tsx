@@ -5,6 +5,7 @@ import { FieldText, RequiredMark, describedBy } from '../../utils/field';
 import { t } from '../../utils/i18n';
 import { handleInvalid, setFieldValidity } from '../../utils/validation';
 import { iconStar } from '../../icons/paths';
+import { logicalKey } from '../../utils/dir';
 
 const WAVE_MS = 60;
 
@@ -101,7 +102,7 @@ export class CrRating extends Mixin(fieldProps) {
 
   private onKeyDown = (event: KeyboardEvent) => {
     const value = this.current();
-    const target = ({ ArrowRight: value + 1, ArrowUp: value + 1, ArrowLeft: value - 1, ArrowDown: value - 1, Home: 1, End: this.max } as Record<string, number>)[event.key];
+    const target = ({ ArrowRight: value + 1, ArrowUp: value + 1, ArrowLeft: value - 1, ArrowDown: value - 1, Home: 1, End: this.max } as Record<string, number>)[logicalKey(event.key, this.el)];
     if (target === undefined || this.isDisabled) return;
     event.preventDefault();
     this.focusChecked = true;

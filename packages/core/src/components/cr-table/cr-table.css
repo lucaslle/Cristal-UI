@@ -67,6 +67,11 @@ td.end {
   font-variant-numeric: tabular-nums;
 }
 
+/* Un montant garde son ordre (1 240,50 €) dans une page de droite à gauche. */
+td.end .text {
+  unicode-bidi: plaintext;
+}
+
 /* En-tête collé en haut quand le tableau défile verticalement (--cr-table-max-height). */
 th {
   position: sticky;

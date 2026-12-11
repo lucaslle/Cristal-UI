@@ -1,4 +1,5 @@
 import type { Messages } from './i18n';
+import { logicalKey } from './dir';
 
 // Dates à minuit UTC, lues avec les méthodes getUTC* : le fuseau horaire de la machine ne décale jamais le jour.
 
@@ -64,8 +65,8 @@ export const monthWeeks = (date: Date, firstDay: number) => {
 /** Les 7 jours d'une semaine type, dans l'ordre de la langue (le 7 janvier 2024 est un dimanche). */
 export const weekDays = (firstDay: number) => Array.from({ length: 7 }, (_, index) => utc(2024, 0, 7 + ((firstDay + index) % 7)));
 
-/** Jour visé par une touche de la grille (motif Date Picker Dialog de l'APG). */
-export const dateForKey = (key: string, date: Date, shift: boolean, firstDay: number) =>
+/** Jour visé par une touche de la grille (motif Date Picker Dialog de l'APG) ; el donne le sens de lecture des flèches. */
+export const dateForKey = (key: string, date: Date, shift: boolean, firstDay: number, el?: Element) =>
   ({
     ArrowLeft: () => addDays(date, -1),
     ArrowRight: () => addDays(date, 1),
@@ -75,7 +76,7 @@ export const dateForKey = (key: string, date: Date, shift: boolean, firstDay: nu
     End: () => addDays(date, 6 - weekday(date, firstDay)),
     PageUp: () => addMonths(date, shift ? -12 : -1),
     PageDown: () => addMonths(date, shift ? 12 : 1),
-  })[key]?.();
+  })[el ? logicalKey(key, el) : key]?.();
 
 const numeric = (locale: string) => new Intl.DateTimeFormat(locale, { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });
 

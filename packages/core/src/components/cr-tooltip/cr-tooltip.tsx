@@ -9,7 +9,7 @@ import type { TooltipPlacement } from '../cr-icon-button/cr-icon-button';
  */
 @Component({
   tag: 'cr-tooltip',
-  styleUrls: ['../../global/tooltip.css', 'cr-tooltip.css'],
+  styleUrls: ['../../global/dir.css', '../../global/tooltip.css', 'cr-tooltip.css'],
   shadow: true,
 })
 export class CrTooltip {

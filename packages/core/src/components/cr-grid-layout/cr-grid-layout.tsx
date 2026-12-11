@@ -1,6 +1,6 @@
 import { AttachInternals, Component, Element, Event, EventEmitter, Host, Listen, Method, Prop, State, h } from '@stencil/core';
 import { t } from '../../utils/i18n';
-import { holdStill, onControl, onScrollbar, rectsOf, settle, slide, track, watchNarrow } from '../../utils/grid-drag';
+import { columnStep, holdStill, onControl, onScrollbar, rectsOf, settle, slide, track, watchNarrow } from '../../utils/grid-drag';
 import { GridLayoutItem, describe, itemOf, keyLayout, loadItems, plain, saveItems } from '../../utils/grid-keys';
 import { GridItem, moveItem, placeAll, resizeItem, sameLayout, updateItem } from '../../utils/grid-layout';
 import { GridOverlay } from '../../utils/grid-overlay';
@@ -145,7 +145,7 @@ export class CrGridLayout {
     const id = this.idOf(widget);
     const base = this.layout;
     const origin = base.find((i) => i.id === id)!;
-    const stepX = (this.grid.clientWidth + this.gap) / this.columns;
+    const stepX = columnStep(this.grid, this.gap, this.columns);
     const stepY = this.rowHeight + this.gap;
     track(
       event,
