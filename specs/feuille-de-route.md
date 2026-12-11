@@ -22,6 +22,7 @@ le plan et les tâches (`speckit-plan`, `speckit-tasks`) se font au moment de d�
 | 14 | [016](016-composants-donnees/spec.md) | Arborescence, frise, chiffre clé, liste libellés-valeurs | | Livrée |
 | 15 | [010](010-lecture-droite-gauche/spec.md) | Lecture de droite à gauche | 007, 008 | Livrée |
 | 16 | [017](017-composants-avances/spec.md) | Carrousel, couleur, panneaux redimensionnables, éditeur riche | 001, 011, 015, PR #52 | Livrée |
+| 17 | [018](018-tests-navigateurs/spec.md) | Tests sur Firefox et Safari | 011, 017 | Spec |
 
 ## Pourquoi cet ordre
 
@@ -30,6 +31,7 @@ le plan et les tâches (`speckit-plan`, `speckit-tasks`) se font au moment de d�
 - **011 avant 007** : les captures d'écran doivent exister avant de toucher aux tokens, qui changent l'apparence de tout.
 - **007, 008 puis 009** : la densité s'appuie sur les tokens et la taille des champs.
 - **010 tard** : la lecture de droite à gauche touche presque tous les fichiers CSS ; mieux vaut la faire une fois les tokens et les zones stables.
+- **018 en dernier** : elle fait tourner tout ce qui précède dans Firefox et Safari, et corrige ce qui y casse.
 
 « Souple » : la spec se livre sans l'autre, mais en profite si elle est déjà là.
 
