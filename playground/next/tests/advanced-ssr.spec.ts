@@ -13,3 +13,9 @@ test('carousel: the first slide is visible before scripts, the others out of vie
   const carousel = (await page.getByTestId('carousel-server').boundingBox())!;
   expect((await second.boundingBox())!.x).toBeGreaterThanOrEqual(carousel.x + carousel.width - 1);
 });
+
+test('panels: the given sizes are laid out before scripts (US2-5)', async ({ page }) => {
+  const list = (await page.getByTestId('panels-server').locator('cr-panel[label="Liste"]').boundingBox())!;
+  const detail = (await page.getByTestId('panels-server').locator('cr-panel[label="Détail"]').boundingBox())!;
+  expect(list.width / (list.width + detail.width)).toBeCloseTo(0.3, 2);
+});

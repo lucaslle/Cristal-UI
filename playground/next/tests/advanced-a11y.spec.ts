@@ -5,7 +5,7 @@ import { expect, test, type Page } from './fixtures';
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 // Seuls les composants de la page sont audités, chacun limité à son hôte.
-const HOSTS = ['cr-carousel'];
+const HOSTS = ['cr-carousel', 'cr-panel-group'];
 
 const audit = async (page: Page) => {
   const violations: string[] = [];

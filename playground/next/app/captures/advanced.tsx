@@ -1,6 +1,6 @@
 'use client';
 
-import { CrCarousel, CrCarouselItem } from '@cristal-ui/react';
+import { CrCarousel, CrCarouselItem, CrPanel, CrPanelGroup } from '@cristal-ui/react';
 import { Frame } from './frame';
 
 const slide = { display: 'grid', placeItems: 'center', height: 120, background: 'var(--cr-color-primary-subtle)' } as const;
@@ -21,6 +21,25 @@ export function Advanced() {
             <div style={slide}>Côté</div>
           </CrCarouselItem>
         </CrCarousel>
+      </Frame>
+      <Frame name="cr-panel-group">
+        <div style={{ height: 160, border: '1px solid var(--cr-color-border)' }}>
+          <CrPanelGroup>
+            <CrPanel label="Liste" size={40}>
+              <p style={{ margin: 8 }}>Commandes</p>
+            </CrPanel>
+            <CrPanel label="Détail et journal">
+              <CrPanelGroup orientation="vertical">
+                <CrPanel label="Détail">
+                  <p style={{ margin: 8 }}>Commande 1042</p>
+                </CrPanel>
+                <CrPanel label="Journal" size={35} collapsible>
+                  <p style={{ margin: 8 }}>Payée</p>
+                </CrPanel>
+              </CrPanelGroup>
+            </CrPanel>
+          </CrPanelGroup>
+        </div>
       </Frame>
     </>
   );

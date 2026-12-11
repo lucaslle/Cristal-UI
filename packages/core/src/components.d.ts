@@ -24,6 +24,7 @@ import { IconButtonVariant, TooltipPlacement } from "./components/cr-icon-button
 import { ButtonSize as ButtonSize1, ButtonType as ButtonType1 } from "./components/cr-button/cr-button";
 import { InputType } from "./components/cr-input/cr-input";
 import { NumberAnimation } from "./utils/number-views";
+import { PanelOrientation } from "./utils/panels";
 import { QuantityAnimation } from "./utils/quantity";
 import { StepperVariant } from "./utils/stepper";
 import { TableColumn, TableDensity, TableLayout, TableVariant } from "./utils/table-layout";
@@ -55,6 +56,7 @@ export { IconButtonVariant, TooltipPlacement } from "./components/cr-icon-button
 export { ButtonSize as ButtonSize1, ButtonType as ButtonType1 } from "./components/cr-button/cr-button";
 export { InputType } from "./components/cr-input/cr-input";
 export { NumberAnimation } from "./utils/number-views";
+export { PanelOrientation } from "./utils/panels";
 export { QuantityAnimation } from "./utils/quantity";
 export { StepperVariant } from "./utils/stepper";
 export { TableColumn, TableDensity, TableLayout, TableVariant } from "./utils/table-layout";
@@ -1520,6 +1522,54 @@ export namespace Components {
         "total": number;
     }
     /**
+     * Un panneau d'un groupe de panneaux redimensionnables (cr-panel-group). Ses tailles sont en pourcentage de la zone ;
+     * le groupe les garde dans les limites et pose la barre de séparation entre deux panneaux.
+     */
+    interface CrPanel {
+        /**
+          * Panneau replié. Le groupe le met à jour, et l'application peut le changer (par exemple depuis son propre bouton).
+          * @default false
+         */
+        "collapsed": boolean;
+        /**
+          * Le panneau peut se replier : Entrée sur la barre qui le contrôle le replie ou le déplie.
+          * @default false
+         */
+        "collapsible": boolean;
+        /**
+          * Nom du panneau, annoncé par la barre qui le contrôle (« Liste »), obligatoire.
+         */
+        "label": string;
+        /**
+          * Taille maximale, en %.
+          * @default 100
+         */
+        "max": number;
+        /**
+          * Taille minimale, en %.
+          * @default 0
+         */
+        "min": number;
+        /**
+          * Taille de départ, en % de la zone ; sans elle, le reste est partagé entre les panneaux sans taille. Redonnez ici les tailles reçues par crResize.
+         */
+        "size"?: number;
+    }
+    /**
+     * Panneaux redimensionnables : une zone partagée entre deux panneaux ou plus, séparés par une barre que l'on déplace
+     * à la souris, au toucher ou au clavier (modèle APG « Window Splitter »). Les tailles sont en pourcentage, posées dès
+     * le rendu serveur ; crResize les donne à la fin de chaque geste, pour que l'application les garde.
+     * @prop --cr-panel-separator-size: Épaisseur visible de la barre (défaut : 1px) ; elle se saisit sur 24px.
+     * @prop --cr-panel-separator-color: Couleur de la barre (défaut : var(--cr-color-border)).
+     */
+    interface CrPanelGroup {
+        /**
+          * Panneaux côte à côte (horizontal) ou l'un au-dessus de l'autre (vertical).
+          * @default 'horizontal'
+         */
+        "orientation": PanelOrientation;
+    }
+    /**
      * Fenêtre contextuelle : petit panneau non modal ouvert par un bouton, pour du contenu interactif (formulaire court, réglages…).
      * Le focus entre dans le panneau à l'ouverture et revient au bouton à la fermeture (Échap, clic à l'extérieur, bouton).
      */
@@ -2843,6 +2893,10 @@ export interface CrPaginationCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCrPaginationElement;
 }
+export interface CrPanelGroupCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCrPanelGroupElement;
+}
 export interface CrPopoverCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCrPopoverElement;
@@ -3641,6 +3695,40 @@ declare global {
         prototype: HTMLCrPaginationElement;
         new (): HTMLCrPaginationElement;
     };
+    /**
+     * Un panneau d'un groupe de panneaux redimensionnables (cr-panel-group). Ses tailles sont en pourcentage de la zone ;
+     * le groupe les garde dans les limites et pose la barre de séparation entre deux panneaux.
+     */
+    interface HTMLCrPanelElement extends Components.CrPanel, HTMLStencilElement {
+    }
+    var HTMLCrPanelElement: {
+        prototype: HTMLCrPanelElement;
+        new (): HTMLCrPanelElement;
+    };
+    interface HTMLCrPanelGroupElementEventMap {
+        "crResize": number[];
+    }
+    /**
+     * Panneaux redimensionnables : une zone partagée entre deux panneaux ou plus, séparés par une barre que l'on déplace
+     * à la souris, au toucher ou au clavier (modèle APG « Window Splitter »). Les tailles sont en pourcentage, posées dès
+     * le rendu serveur ; crResize les donne à la fin de chaque geste, pour que l'application les garde.
+     * @prop --cr-panel-separator-size: Épaisseur visible de la barre (défaut : 1px) ; elle se saisit sur 24px.
+     * @prop --cr-panel-separator-color: Couleur de la barre (défaut : var(--cr-color-border)).
+     */
+    interface HTMLCrPanelGroupElement extends Components.CrPanelGroup, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCrPanelGroupElementEventMap>(type: K, listener: (this: HTMLCrPanelGroupElement, ev: CrPanelGroupCustomEvent<HTMLCrPanelGroupElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCrPanelGroupElementEventMap>(type: K, listener: (this: HTMLCrPanelGroupElement, ev: CrPanelGroupCustomEvent<HTMLCrPanelGroupElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCrPanelGroupElement: {
+        prototype: HTMLCrPanelGroupElement;
+        new (): HTMLCrPanelGroupElement;
+    };
     interface HTMLCrPopoverElementEventMap {
         "crToggle": boolean;
     }
@@ -4259,6 +4347,8 @@ declare global {
         "cr-number": HTMLCrNumberElement;
         "cr-otp": HTMLCrOtpElement;
         "cr-pagination": HTMLCrPaginationElement;
+        "cr-panel": HTMLCrPanelElement;
+        "cr-panel-group": HTMLCrPanelGroupElement;
         "cr-popover": HTMLCrPopoverElement;
         "cr-progress": HTMLCrProgressElement;
         "cr-progress-steps": HTMLCrProgressStepsElement;
@@ -5909,6 +5999,58 @@ declare namespace LocalJSX {
           * @default 1
          */
         "total"?: number;
+    }
+    /**
+     * Un panneau d'un groupe de panneaux redimensionnables (cr-panel-group). Ses tailles sont en pourcentage de la zone ;
+     * le groupe les garde dans les limites et pose la barre de séparation entre deux panneaux.
+     */
+    interface CrPanel {
+        /**
+          * Panneau replié. Le groupe le met à jour, et l'application peut le changer (par exemple depuis son propre bouton).
+          * @default false
+         */
+        "collapsed"?: boolean;
+        /**
+          * Le panneau peut se replier : Entrée sur la barre qui le contrôle le replie ou le déplie.
+          * @default false
+         */
+        "collapsible"?: boolean;
+        /**
+          * Nom du panneau, annoncé par la barre qui le contrôle (« Liste »), obligatoire.
+         */
+        "label": string;
+        /**
+          * Taille maximale, en %.
+          * @default 100
+         */
+        "max"?: number;
+        /**
+          * Taille minimale, en %.
+          * @default 0
+         */
+        "min"?: number;
+        /**
+          * Taille de départ, en % de la zone ; sans elle, le reste est partagé entre les panneaux sans taille. Redonnez ici les tailles reçues par crResize.
+         */
+        "size"?: number;
+    }
+    /**
+     * Panneaux redimensionnables : une zone partagée entre deux panneaux ou plus, séparés par une barre que l'on déplace
+     * à la souris, au toucher ou au clavier (modèle APG « Window Splitter »). Les tailles sont en pourcentage, posées dès
+     * le rendu serveur ; crResize les donne à la fin de chaque geste, pour que l'application les garde.
+     * @prop --cr-panel-separator-size: Épaisseur visible de la barre (défaut : 1px) ; elle se saisit sur 24px.
+     * @prop --cr-panel-separator-color: Couleur de la barre (défaut : var(--cr-color-border)).
+     */
+    interface CrPanelGroup {
+        /**
+          * Émis à la fin d'un glissement, au relâchement d'une touche et à chaque repli ; detail : la taille de chaque panneau, en %.
+         */
+        "onCrResize"?: (event: CrPanelGroupCustomEvent<number[]>) => void;
+        /**
+          * Panneaux côte à côte (horizontal) ou l'un au-dessus de l'autre (vertical).
+          * @default 'horizontal'
+         */
+        "orientation"?: PanelOrientation;
     }
     /**
      * Fenêtre contextuelle : petit panneau non modal ouvert par un bouton, pour du contenu interactif (formulaire court, réglages…).
@@ -7649,6 +7791,17 @@ declare namespace LocalJSX {
         "total": number;
         "href": string;
     }
+    interface CrPanelAttributes {
+        "label": string;
+        "size": number;
+        "min": number;
+        "max": number;
+        "collapsible": boolean;
+        "collapsed": boolean;
+    }
+    interface CrPanelGroupAttributes {
+        "orientation": PanelOrientation;
+    }
     interface CrPopoverAttributes {
         "label": string;
         "open": boolean;
@@ -7974,6 +8127,8 @@ declare namespace LocalJSX {
         "cr-number": Omit<CrNumber, keyof CrNumberAttributes> & { [K in keyof CrNumber & keyof CrNumberAttributes]?: CrNumber[K] } & { [K in keyof CrNumber & keyof CrNumberAttributes as `attr:${K}`]?: CrNumberAttributes[K] } & { [K in keyof CrNumber & keyof CrNumberAttributes as `prop:${K}`]?: CrNumber[K] };
         "cr-otp": Omit<CrOtp, keyof CrOtpAttributes> & { [K in keyof CrOtp & keyof CrOtpAttributes]?: CrOtp[K] } & { [K in keyof CrOtp & keyof CrOtpAttributes as `attr:${K}`]?: CrOtpAttributes[K] } & { [K in keyof CrOtp & keyof CrOtpAttributes as `prop:${K}`]?: CrOtp[K] } & OneOf<"label", CrOtp["label"], CrOtpAttributes["label"]>;
         "cr-pagination": Omit<CrPagination, keyof CrPaginationAttributes> & { [K in keyof CrPagination & keyof CrPaginationAttributes]?: CrPagination[K] } & { [K in keyof CrPagination & keyof CrPaginationAttributes as `attr:${K}`]?: CrPaginationAttributes[K] } & { [K in keyof CrPagination & keyof CrPaginationAttributes as `prop:${K}`]?: CrPagination[K] };
+        "cr-panel": Omit<CrPanel, keyof CrPanelAttributes> & { [K in keyof CrPanel & keyof CrPanelAttributes]?: CrPanel[K] } & { [K in keyof CrPanel & keyof CrPanelAttributes as `attr:${K}`]?: CrPanelAttributes[K] } & { [K in keyof CrPanel & keyof CrPanelAttributes as `prop:${K}`]?: CrPanel[K] } & OneOf<"label", CrPanel["label"], CrPanelAttributes["label"]>;
+        "cr-panel-group": Omit<CrPanelGroup, keyof CrPanelGroupAttributes> & { [K in keyof CrPanelGroup & keyof CrPanelGroupAttributes]?: CrPanelGroup[K] } & { [K in keyof CrPanelGroup & keyof CrPanelGroupAttributes as `attr:${K}`]?: CrPanelGroupAttributes[K] } & { [K in keyof CrPanelGroup & keyof CrPanelGroupAttributes as `prop:${K}`]?: CrPanelGroup[K] };
         "cr-popover": Omit<CrPopover, keyof CrPopoverAttributes> & { [K in keyof CrPopover & keyof CrPopoverAttributes]?: CrPopover[K] } & { [K in keyof CrPopover & keyof CrPopoverAttributes as `attr:${K}`]?: CrPopoverAttributes[K] } & { [K in keyof CrPopover & keyof CrPopoverAttributes as `prop:${K}`]?: CrPopover[K] } & OneOf<"label", CrPopover["label"], CrPopoverAttributes["label"]>;
         "cr-progress": Omit<CrProgress, keyof CrProgressAttributes> & { [K in keyof CrProgress & keyof CrProgressAttributes]?: CrProgress[K] } & { [K in keyof CrProgress & keyof CrProgressAttributes as `attr:${K}`]?: CrProgressAttributes[K] } & { [K in keyof CrProgress & keyof CrProgressAttributes as `prop:${K}`]?: CrProgress[K] };
         "cr-progress-steps": Omit<CrProgressSteps, keyof CrProgressStepsAttributes> & { [K in keyof CrProgressSteps & keyof CrProgressStepsAttributes]?: CrProgressSteps[K] } & { [K in keyof CrProgressSteps & keyof CrProgressStepsAttributes as `attr:${K}`]?: CrProgressStepsAttributes[K] } & { [K in keyof CrProgressSteps & keyof CrProgressStepsAttributes as `prop:${K}`]?: CrProgressSteps[K] };
@@ -8268,6 +8423,19 @@ declare module "@stencil/core" {
              * Sans href, ce sont des boutons et crChange donne la page choisie. La pastille de la page courante glisse jusqu'au nouveau numéro.
              */
             "cr-pagination": LocalJSX.IntrinsicElements["cr-pagination"] & JSXBase.HTMLAttributes<HTMLCrPaginationElement>;
+            /**
+             * Un panneau d'un groupe de panneaux redimensionnables (cr-panel-group). Ses tailles sont en pourcentage de la zone ;
+             * le groupe les garde dans les limites et pose la barre de séparation entre deux panneaux.
+             */
+            "cr-panel": LocalJSX.IntrinsicElements["cr-panel"] & JSXBase.HTMLAttributes<HTMLCrPanelElement>;
+            /**
+             * Panneaux redimensionnables : une zone partagée entre deux panneaux ou plus, séparés par une barre que l'on déplace
+             * à la souris, au toucher ou au clavier (modèle APG « Window Splitter »). Les tailles sont en pourcentage, posées dès
+             * le rendu serveur ; crResize les donne à la fin de chaque geste, pour que l'application les garde.
+             * @prop --cr-panel-separator-size: Épaisseur visible de la barre (défaut : 1px) ; elle se saisit sur 24px.
+             * @prop --cr-panel-separator-color: Couleur de la barre (défaut : var(--cr-color-border)).
+             */
+            "cr-panel-group": LocalJSX.IntrinsicElements["cr-panel-group"] & JSXBase.HTMLAttributes<HTMLCrPanelGroupElement>;
             /**
              * Fenêtre contextuelle : petit panneau non modal ouvert par un bouton, pour du contenu interactif (formulaire court, réglages…).
              * Le focus entre dans le panneau à l'ouverture et revient au bouton à la fermeture (Échap, clic à l'extérieur, bouton).

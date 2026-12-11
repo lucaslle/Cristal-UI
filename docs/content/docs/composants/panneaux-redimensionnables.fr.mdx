@@ -1,0 +1,46 @@
+---
+title: Panneaux redimensionnables
+description: Une zone partagée entre plusieurs panneaux, séparés par une barre que l'on déplace à la souris, au toucher ou au clavier. Balises cr-panel-group et cr-panel, composants React CrPanelGroup et CrPanel.
+---
+
+import PanelsOrders from '@/demos/panels-orders';
+
+## Exemple
+
+Un `cr-panel-group` partage sa zone entre ses `cr-panel`, côte à côte ou, avec `orientation="vertical"`, l'un au-dessus de l'autre. Une barre sépare deux panneaux voisins. Un panneau peut contenir un autre groupe.
+
+<Preview column>
+  <PanelsOrders />
+</Preview>
+
+<include>../../../demos/panels-orders.tsx</include>
+
+## Tailles
+
+- `size`, `min` et `max` sont des pourcentages de la zone. Un panneau sans `size` prend une part égale du reste.
+- Les tailles restent dans leurs limites, et leur total vaut toujours 100. Des tailles hors limites sont ramenées dedans.
+- Le groupe prend la taille de son conteneur : donnez-lui une hauteur pour un groupe vertical.
+- Chaque panneau fait défiler son contenu s'il est plus grand. Pour un minimum en pixels, posez `min-inline-size` sur le contenu du panneau.
+
+## Garder les tailles
+
+`crResize` donne la taille de chaque panneau à la fin d'un glissement, au relâchement d'une touche et à chaque repli, jamais pendant le geste. Gardez-les (par exemple dans `localStorage`) et redonnez-les par `size` à la visite suivante : elles sont posées dès le rendu serveur, sans saut.
+
+## Replier un panneau
+
+`collapsible` permet de replier un panneau : Entrée sur la barre qui le contrôle le replie, puis le rend à sa taille d'avant. `collapsed` fait de même depuis le code, par exemple depuis un bouton de votre application.
+
+## Accessibilité
+
+- Modèle APG « Window Splitter » : chaque barre est un séparateur, nommé par le `label` du panneau qu'elle contrôle, qui annonce sa taille en pourcentage.
+- Flèches de l'axe : 1 % ; Maj + flèches : 10 % ; Début et Fin : jusqu'aux limites ; Entrée : replier ou déplier.
+- La barre fait 1 px à l'écran, et se saisit sur 24 px au pointeur.
+- En lecture de droite à gauche, la flèche gauche agrandit le premier panneau, qui est à droite.
+
+## API
+
+<ApiReference tag="cr-panel-group" />
+
+## API de CrPanel
+
+<ApiReference tag="cr-panel" />
