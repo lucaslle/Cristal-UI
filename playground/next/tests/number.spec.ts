@@ -36,7 +36,8 @@ test('the server HTML already shows the formatted value, and hydration logs no e
     const start = html.indexOf(`data-testid="number-${animation}"`);
     const rendered = html.slice(start, html.indexOf('</cr-number>', start));
     expect(rendered).toContain('<template shadowrootmode="open">');
-    expect(rendered).toMatch(new RegExp(`class="[^"]*sr-only[^"]*">(\\s|<!--[^>]*-->)*${fr('6 482')}\\s*<`));
+    // D'autres attributs (c-id) peuvent suivre la classe selon la version du rendu serveur.
+    expect(rendered).toMatch(new RegExp(`class="[^"]*sr-only[^"]*"[^>]*>(\\s|<!--[^>]*-->)*${fr('6 482')}\\s*<`));
   }
   await page.goto('/');
   await number(page, 'roll').scrollIntoViewIfNeeded();

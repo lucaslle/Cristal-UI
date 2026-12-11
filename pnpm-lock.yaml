@@ -77,8 +77,8 @@ importers:
         specifier: ^4.45.2
         version: 4.45.2
       '@stencil/react-output-target':
-        specifier: ^1.7.0
-        version: 1.7.0(@stencil/core@4.45.2)(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^1.9.0
+        version: 1.9.0(@stencil/core@4.45.2)(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       vitest:
         specifier: ^5.1.0
         version: 5.1.0(@types/node@22.20.5)(vite@8.3.8(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -89,8 +89,8 @@ importers:
         specifier: workspace:*
         version: link:../core
       '@stencil/react-output-target':
-        specifier: ^1.7.0
-        version: 1.7.0(@stencil/core@4.45.2)(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^1.9.0
+        version: 1.9.0(@stencil/core@4.45.2)(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     devDependencies:
       '@types/react':
         specifier: ^19.0.0
@@ -1344,12 +1344,15 @@ packages:
     engines: {node: '>=16.0.0', npm: '>=7.10.0'}
     hasBin: true
 
-  '@stencil/react-output-target@1.7.0':
-    resolution: {integrity: sha512-oKaPLciK5num1ArH5bYQV/OOCgp8mkgPylMESRwLv4eXy5d15rS71EGQnXrZsbD1c5Xa85Xc0rLTKri9VhzrLg==}
+  '@stencil/react-output-target@1.9.0':
+    resolution: {integrity: sha512-ugjh3Tv4JyRkKFNdrZNBI1cOxud9SOzgIXQi6X7owSpAbeP5DeCKjL+uPwXNq3kT3jU71XFN+OQDdqghrQ5IxA==}
     peerDependencies:
       '@stencil/core': '>=3 || >=4.0.0 || ^5.0.0 || >=5.0.0-beta.18'
       react: ^18 || ^19
       react-dom: ^18 || ^19
+    peerDependenciesMeta:
+      '@stencil/core':
+        optional: true
 
   '@swc/helpers@0.5.23':
     resolution: {integrity: sha512-5lSsMOTXURePglDfvuAQUqkGek9Hg2kksOYay2m0+XR++b2NWYL/4sWyuvVBIs8oKnJaxkdi9whaL/sqN13afw==}
@@ -4246,15 +4249,16 @@ snapshots:
       '@rollup/rollup-win32-arm64-msvc': 4.44.0
       '@rollup/rollup-win32-x64-msvc': 4.44.0
 
-  '@stencil/react-output-target@1.7.0(@stencil/core@4.45.2)(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@stencil/react-output-target@1.9.0(@stencil/core@4.45.2)(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@lit/react': 1.0.8(@types/react@19.3.0)
-      '@stencil/core': 4.45.2
       html-react-parser: 5.2.17(@types/react@19.3.0)(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       react-style-stringify: 1.2.0
       ts-morph: 28.0.0
+    optionalDependencies:
+      '@stencil/core': 4.45.2
     transitivePeerDependencies:
       - '@types/react'
 

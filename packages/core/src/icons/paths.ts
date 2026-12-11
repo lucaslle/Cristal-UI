@@ -47,3 +47,7 @@ export const iconInfo = [circle(12, 12, 9), 'M12 11v5', 'M12 8h.01'];
 export const iconSuccess = [circle(12, 12, 9), 'M8 12.5l2.7 2.7L16 9.5'];
 export const iconWarning = ['M12 4l9 16H3z', 'M12 10v4', 'M12 17h.01'];
 export const iconError = [circle(12, 12, 9), 'M12 7.5v5.5', 'M12 16.5h.01'];
+export const iconBold = ['M7 5h6a3.5 3.5 0 0 1 0 7H7z', 'M7 12h7a3.5 3.5 0 0 1 0 7H7z'];
+export const iconItalic = ['M10 5h8', 'M6 19h8', 'M14 5l-4 14'];
+export const iconList = ['M9 6h11', 'M9 12h11', 'M9 18h11', dot(4.5, 6), dot(4.5, 12), dot(4.5, 18)];
+export const iconListOrdered = ['M10 6h10', 'M10 12h10', 'M10 18h10', 'M4 5l1.5-1v5', 'M3.5 14.5a1.5 1.5 0 0 1 3 0c0 1.5-3 2-3 4h3'];

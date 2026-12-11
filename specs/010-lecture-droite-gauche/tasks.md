@@ -195,7 +195,7 @@ Règles pour toutes les tâches :
   - captures existantes sans mise à jour, puis les références `--rtl` ;
   - toute la suite e2e ;
   - build de la doc.
-- [ ] T038 [P] Passer la ligne 010 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
+- [x] T038 [P] Passer la ligne 010 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
 
 ---
 

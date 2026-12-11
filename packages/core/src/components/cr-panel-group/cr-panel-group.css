@@ -1,0 +1,70 @@
+/**
+ * @prop --cr-panel-separator-size: Épaisseur visible de la barre (défaut : 1px) ; elle se saisit sur 24px.
+ * @prop --cr-panel-separator-color: Couleur de la barre (défaut : var(--cr-color-border)).
+ */
+:host {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+}
+
+:host([orientation='vertical']) {
+  flex-direction: column;
+}
+
+/* La taille vient de flex-grow, le pourcentage du panneau, posé par la feuille de style du composant. */
+::slotted(cr-panel) {
+  flex: 0 1 0;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: auto;
+}
+
+/* Barre posée sur la frontière entre deux panneaux, sans prendre de place. */
+.separator {
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  inline-size: var(--cr-panel-separator-size, 1px);
+  margin-inline-start: calc(var(--cr-panel-separator-size, 1px) / -2);
+  background: var(--cr-panel-separator-color, var(--cr-color-border));
+  cursor: col-resize;
+  touch-action: none;
+}
+
+:host([orientation='vertical']) .separator {
+  inset-block: auto;
+  inset-inline: 0;
+  inline-size: auto;
+  block-size: var(--cr-panel-separator-size, 1px);
+  margin-inline-start: 0;
+  margin-block-start: calc(var(--cr-panel-separator-size, 1px) / -2);
+  cursor: row-resize;
+}
+
+/* Zone de saisie de 24 px au pointeur, centrée sur la barre. */
+.separator::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(50% - 12px);
+}
+
+:host([orientation='vertical']) .separator::before {
+  inset-block: calc(50% - 12px);
+  inset-inline: 0;
+}
+
+.separator:hover,
+:host([data-dragging]) .separator {
+  background: var(--cr-color-primary);
+}
+
+.separator:focus-visible {
+  outline: 2px solid var(--cr-color-focus);
+  outline-offset: 2px;
+  background: var(--cr-color-primary);
+}

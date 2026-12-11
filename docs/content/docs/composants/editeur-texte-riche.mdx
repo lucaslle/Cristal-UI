@@ -1,0 +1,49 @@
+---
+title: Rich text editor
+description: A formatted text field, limited to paragraphs, bold, italic, lists and links. Tag cr-rich-text, React component CrRichText.
+---
+
+import RichTextProduct from '@/demos/en/rich-text-product';
+
+## Clean on the server too
+
+The editor reduces its value to the allowed formats, but a request can always be sent without it. **Clean the HTML you receive on your server**, with the same allow list, before you store or show it.
+
+## Example
+
+<Preview>
+  <RichTextProduct />
+</Preview>
+
+<include>../../../demos/en/rich-text-product.tsx</include>
+
+## Formats and shortcuts
+
+| Format | Button | Shortcut (Cmd on Mac) |
+|---|---|---|
+| Bold | Bold | Ctrl + B |
+| Italic | Italic | Ctrl + I |
+| Bulleted list | Bulleted list | Ctrl + Shift + 8 |
+| Numbered list | Numbered list | Ctrl + Shift + 7 |
+| Link | Link | Ctrl + K |
+
+- Enter makes a paragraph, or a list item; Enter on an empty item leaves the list.
+- Ctrl + Z undoes and Ctrl + Shift + Z redoes, formatting and pasting included.
+- The link form accepts `http`, `https`, `mailto`, `tel` and relative addresses; any other address is refused with a message. On an existing link it is filled in and offers "Remove link".
+
+## Value
+
+- `value` only holds `p`, `br`, `strong`, `em`, `ul`, `ol`, `li` and `a` with its `href` alone. `b` and `i` become `strong` and `em`; headings and blocks become paragraphs; any other element is removed, its text kept; scripts, styles and frames are removed with their content.
+- Cleaning applies to the value given by the page, to pasting (Word, Google Docs, web pages), to dropping and to each event.
+- Content without text is `''`: with `required`, sending is blocked.
+- `crInput` fires on each change, `crChange` when focus leaves the editor after a change.
+
+## Accessibility
+
+- The area is a multi-line field named by the label and described by the hint and the error.
+- The toolbar is a single Tab stop; the arrows move from one button to the next. Each button tells whether it is active where the cursor is.
+- Pressing a button keeps the selection in the text.
+
+## API
+
+<ApiReference tag="cr-rich-text" />

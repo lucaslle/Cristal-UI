@@ -1,0 +1,91 @@
+.toolbar {
+  justify-self: start;
+}
+
+.tool {
+  display: inline-grid;
+  place-items: center;
+  width: var(--cr-control-s);
+  height: var(--cr-control-s);
+  margin: 0;
+  padding: 0;
+  color: var(--cr-color-text);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--cr-radius-m);
+  cursor: pointer;
+}
+
+.tool:hover:not(:disabled) {
+  background: var(--cr-color-primary-subtle);
+}
+
+/* Le format actif est marqué par un fond et une bordure : l'état ne repose pas sur la couleur seule. */
+.tool[aria-pressed='true'] {
+  background: var(--cr-color-primary-subtle);
+  border-color: var(--cr-color-primary);
+}
+
+.tool:focus-visible {
+  outline: 2px solid var(--cr-color-focus);
+  outline-offset: 2px;
+}
+
+.tool:disabled {
+  color: var(--cr-color-on-disabled);
+  cursor: not-allowed;
+}
+
+.area {
+  min-height: var(--cr-rich-text-min-height, 120px);
+  max-height: var(--cr-rich-text-max-height, 400px);
+  padding: var(--cr-spacing-sm) var(--cr-field-padding, var(--cr-spacing-sm));
+  overflow-y: auto;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+.area[aria-disabled='true'] {
+  color: var(--cr-color-on-disabled);
+  background: var(--cr-color-disabled);
+  cursor: not-allowed;
+}
+
+.area :is(p, ul, ol) {
+  margin: 0 0 var(--cr-spacing-sm);
+}
+
+.area :is(p, ul, ol):last-child {
+  margin-bottom: 0;
+}
+
+/* Marge verticale invisible : la cible du lien atteint 24 px de haut sans changer la ligne. */
+.area a {
+  padding-block: 4px;
+  color: var(--cr-color-primary-text);
+}
+
+.link-form {
+  display: grid;
+  gap: var(--cr-spacing-xs);
+  padding: var(--cr-spacing-sm);
+  border: 1px solid var(--cr-color-border);
+  border-radius: var(--cr-radius-m);
+}
+
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cr-spacing-xs);
+}
+
+.link-row .control {
+  flex: 1;
+  min-width: 12em;
+}
+
+.link-form .error {
+  color: var(--cr-color-danger);
+  font-size: var(--cr-font-size-s);
+}

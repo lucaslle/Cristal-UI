@@ -1,0 +1,49 @@
+---
+title: Éditeur de texte riche
+description: Un champ de texte mis en forme, limité aux paragraphes, au gras, à l'italique, aux listes et aux liens. Balise cr-rich-text, composant React CrRichText.
+---
+
+import RichTextProduct from '@/demos/rich-text-product';
+
+## Nettoyez aussi côté serveur
+
+L'éditeur réduit sa valeur aux formats permis, mais une requête peut toujours être envoyée sans lui. **Nettoyez le HTML reçu sur votre serveur**, avec la même liste blanche, avant de l'enregistrer ou de l'afficher.
+
+## Exemple
+
+<Preview>
+  <RichTextProduct />
+</Preview>
+
+<include>../../../demos/rich-text-product.tsx</include>
+
+## Formats et raccourcis
+
+| Format | Bouton | Raccourci (Cmd sur Mac) |
+|---|---|---|
+| Gras | Gras | Ctrl + B |
+| Italique | Italique | Ctrl + I |
+| Liste à puces | Liste à puces | Ctrl + Maj + 8 |
+| Liste numérotée | Liste numérotée | Ctrl + Maj + 7 |
+| Lien | Lien | Ctrl + K |
+
+- Entrée crée un paragraphe, ou un élément de liste ; Entrée sur un élément vide sort de la liste.
+- Ctrl + Z annule et Ctrl + Maj + Z rétablit, mise en forme et collage compris.
+- Le formulaire du lien accepte `http`, `https`, `mailto`, `tel` et les adresses relatives ; toute autre adresse est refusée avec un message. Sur un lien existant, il est prérempli et propose « Retirer le lien ».
+
+## Valeur
+
+- `value` ne contient que `p`, `br`, `strong`, `em`, `ul`, `ol`, `li` et `a` avec son seul `href`. `b` et `i` deviennent `strong` et `em` ; les titres et les blocs deviennent des paragraphes ; tout autre élément est retiré, son texte gardé ; scripts, styles et cadres sont retirés avec leur contenu.
+- Le nettoyage s'applique à la valeur donnée par la page, au collage (Word, Google Docs, pages web), au dépôt et à chaque événement.
+- Un contenu sans texte vaut `''` : avec `required`, l'envoi est bloqué.
+- `crInput` part à chaque modification, `crChange` quand le focus quitte l'éditeur après une modification.
+
+## Accessibilité
+
+- La zone est un champ multiligne nommé par le libellé et décrit par l'aide et l'erreur.
+- La barre d'outils est un seul arrêt de Tab ; les flèches passent d'un bouton à l'autre. Chaque bouton annonce s'il est actif à l'endroit du curseur.
+- Un appui sur un bouton garde la sélection dans le texte.
+
+## API
+
+<ApiReference tag="cr-rich-text" />

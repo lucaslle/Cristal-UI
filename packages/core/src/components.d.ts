@@ -24,6 +24,7 @@ import { IconButtonVariant, TooltipPlacement } from "./components/cr-icon-button
 import { ButtonSize as ButtonSize1, ButtonType as ButtonType1 } from "./components/cr-button/cr-button";
 import { InputType } from "./components/cr-input/cr-input";
 import { NumberAnimation } from "./utils/number-views";
+import { PanelOrientation } from "./utils/panels";
 import { QuantityAnimation } from "./utils/quantity";
 import { StepperVariant } from "./utils/stepper";
 import { TableColumn, TableDensity, TableLayout, TableVariant } from "./utils/table-layout";
@@ -55,6 +56,7 @@ export { IconButtonVariant, TooltipPlacement } from "./components/cr-icon-button
 export { ButtonSize as ButtonSize1, ButtonType as ButtonType1 } from "./components/cr-button/cr-button";
 export { InputType } from "./components/cr-input/cr-input";
 export { NumberAnimation } from "./utils/number-views";
+export { PanelOrientation } from "./utils/panels";
 export { QuantityAnimation } from "./utils/quantity";
 export { StepperVariant } from "./utils/stepper";
 export { TableColumn, TableDensity, TableLayout, TableVariant } from "./utils/table-layout";
@@ -419,6 +421,48 @@ export namespace Components {
         "variant": 'fields' | 'card';
     }
     /**
+     * Carrousel : une diapositive à la fois, des boutons « précédente » et « suivante », des indicateurs facultatifs
+     * et le glissement au toucher (modèle APG « Carousel »). Rien ne défile seul par défaut ; avec `autoplay`, un bouton
+     * pause vient en premier, et le défilement s'arrête au survol, au focus et quand l'onglet est masqué.
+     * @prop --cr-carousel-indicator-size: Diamètre d'un indicateur (défaut : 8px).
+     */
+    interface CrCarousel {
+        /**
+          * Défilement automatique, désactivé par défaut. Il ne démarre jamais avec « réduire les animations ».
+          * @default false
+         */
+        "autoplay": boolean;
+        /**
+          * Diapositive affichée, à partir de 0. La changer par le code n'émet pas crChange.
+          * @default 0
+         */
+        "index": number;
+        /**
+          * Affiche les indicateurs de position sous les diapositives.
+          * @default false
+         */
+        "indicators": boolean;
+        /**
+          * Délai entre deux diapositives du défilement automatique, en millisecondes.
+          * @default 5000
+         */
+        "interval": number;
+        /**
+          * Nom du carrousel, annoncé par les lecteurs d'écran (« Photos du produit »), obligatoire.
+         */
+        "label": string;
+    }
+    /**
+     * Une diapositive du carrousel. Le carrousel lui donne son rôle, son nom (« Face, 2 sur 5 ») et la rend inerte
+     * tant qu'elle n'est pas affichée : ses liens et boutons ne sont atteignables que lorsqu'elle est visible.
+     */
+    interface CrCarouselItem {
+        /**
+          * Titre de la diapositive, annoncé avant sa position (« Face, 2 sur 5 »), facultatif.
+         */
+        "label"?: string;
+    }
+    /**
      * Graphique : colonnes, barres horizontales, courbe, surface ou donut, aux couleurs de la palette --cr-color-chart-1 à 8.
      * Chaque valeur se lit au survol, au clavier (flèches) et dans le tableau « Afficher les données ».
      */
@@ -551,6 +595,66 @@ export namespace Components {
           * @default false
          */
         "open": boolean;
+    }
+    /**
+     * Sélecteur de couleur : la valeur hexadécimale se tape dans le champ, ou se choisit dans un panneau ouvert par le
+     * bouton aperçu (zone de nuances, barre de teintes, palette de l'application). `contrast-with` affiche et annonce le
+     * contraste de la couleur choisie avec une couleur de référence, et sa conformité au seuil AA (4,5:1).
+     */
+    interface CrColorPicker {
+        /**
+          * Couleur de référence du contraste (le texte blanc d'un bouton : `#ffffff`) ; invalide ou absente, aucun contraste n'est affiché.
+         */
+        "contrastWith"?: string;
+        /**
+          * Désactive le champ : ni focus, ni modification, ni envoi.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
+         */
+        "error"?: string;
+        /**
+          * Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble.
+          * @default 'none'
+         */
+        "errorAnimation": ErrorAnimation;
+        /**
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
+         */
+        "hint"?: string;
+        /**
+          * Libellé affiché au-dessus du champ (obligatoire).
+         */
+        "label": string;
+        /**
+          * Nom envoyé avec le formulaire.
+         */
+        "name"?: string;
+        /**
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
+        /**
+          * Couleurs proposées dans le panneau, séparées par des virgules (« #0f766e, #1d4ed8 ») ; les invalides sont ignorées.
+         */
+        "swatches"?: string;
+        /**
+          * Couleur choisie, `#rrggbb` en minuscules ; chaîne vide sans couleur.
+          * @default ''
+         */
+        "value": string;
     }
     /**
      * Palette de commandes : une fenêtre modale avec un champ qui filtre une liste de commandes (motif combobox).
@@ -1478,6 +1582,54 @@ export namespace Components {
         "total": number;
     }
     /**
+     * Un panneau d'un groupe de panneaux redimensionnables (cr-panel-group). Ses tailles sont en pourcentage de la zone ;
+     * le groupe les garde dans les limites et pose la barre de séparation entre deux panneaux.
+     */
+    interface CrPanel {
+        /**
+          * Panneau replié. Le groupe le met à jour, et l'application peut le changer (par exemple depuis son propre bouton).
+          * @default false
+         */
+        "collapsed": boolean;
+        /**
+          * Le panneau peut se replier : Entrée sur la barre qui le contrôle le replie ou le déplie.
+          * @default false
+         */
+        "collapsible": boolean;
+        /**
+          * Nom du panneau, annoncé par la barre qui le contrôle (« Liste »), obligatoire.
+         */
+        "label": string;
+        /**
+          * Taille maximale, en %.
+          * @default 100
+         */
+        "max": number;
+        /**
+          * Taille minimale, en %.
+          * @default 0
+         */
+        "min": number;
+        /**
+          * Taille de départ, en % de la zone ; sans elle, le reste est partagé entre les panneaux sans taille. Redonnez ici les tailles reçues par crResize.
+         */
+        "size"?: number;
+    }
+    /**
+     * Panneaux redimensionnables : une zone partagée entre deux panneaux ou plus, séparés par une barre que l'on déplace
+     * à la souris, au toucher ou au clavier (modèle APG « Window Splitter »). Les tailles sont en pourcentage, posées dès
+     * le rendu serveur ; crResize les donne à la fin de chaque geste, pour que l'application les garde.
+     * @prop --cr-panel-separator-size: Épaisseur visible de la barre (défaut : 1px) ; elle se saisit sur 24px.
+     * @prop --cr-panel-separator-color: Couleur de la barre (défaut : var(--cr-color-border)).
+     */
+    interface CrPanelGroup {
+        /**
+          * Panneaux côte à côte (horizontal) ou l'un au-dessus de l'autre (vertical).
+          * @default 'horizontal'
+         */
+        "orientation": PanelOrientation;
+    }
+    /**
      * Fenêtre contextuelle : petit panneau non modal ouvert par un bouton, pour du contenu interactif (formulaire court, réglages…).
      * Le focus entre dans le panneau à l'ouverture et revient au bouton à la fermeture (Échap, clic à l'extérieur, bouton).
      */
@@ -1711,6 +1863,60 @@ export namespace Components {
           * @default 0
          */
         "value": number;
+    }
+    /**
+     * Éditeur de texte riche au périmètre strict : paragraphes, gras, italique, listes à puces et numérotées, liens.
+     * La valeur est du HTML réduit à ces formats, nettoyé à l'entrée, au collage et à chaque émission ; nettoyez-la
+     * aussi côté serveur. Raccourcis : Ctrl ou Cmd + B, I, K, et + Maj + 8 ou 7 pour les listes.
+     * @prop --cr-rich-text-min-height: Hauteur minimale de la zone de texte (défaut : 120px).
+     * @prop --cr-rich-text-max-height: Hauteur au-delà de laquelle la zone défile (défaut : 400px).
+     */
+    interface CrRichText {
+        /**
+          * Désactive le champ : ni focus, ni modification, ni envoi.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
+         */
+        "error"?: string;
+        /**
+          * Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble.
+          * @default 'none'
+         */
+        "errorAnimation": ErrorAnimation;
+        /**
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
+         */
+        "hint"?: string;
+        /**
+          * Libellé affiché au-dessus de l'éditeur (obligatoire).
+         */
+        "label": string;
+        /**
+          * Nom envoyé avec le formulaire.
+         */
+        "name"?: string;
+        /**
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
+        /**
+          * Contenu en HTML ; tout ce qui sort des formats permis est retiré, le texte gardé.
+          * @default ''
+         */
+        "value": string;
     }
     /**
      * Champ de recherche. En entrant dans le champ, la loupe devient une flèche qui efface la recherche.
@@ -2729,6 +2935,10 @@ export interface CrCardInputCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCrCardInputElement;
 }
+export interface CrCarouselCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCrCarouselElement;
+}
 export interface CrCheckboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCrCheckboxElement;
@@ -2736,6 +2946,10 @@ export interface CrCheckboxCustomEvent<T> extends CustomEvent<T> {
 export interface CrCollapsibleCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCrCollapsibleElement;
+}
+export interface CrColorPickerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCrColorPickerElement;
 }
 export interface CrCommandPaletteCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -2797,6 +3011,10 @@ export interface CrPaginationCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCrPaginationElement;
 }
+export interface CrPanelGroupCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCrPanelGroupElement;
+}
 export interface CrPopoverCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCrPopoverElement;
@@ -2812,6 +3030,10 @@ export interface CrRadioGroupCustomEvent<T> extends CustomEvent<T> {
 export interface CrRatingCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCrRatingElement;
+}
+export interface CrRichTextCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCrRichTextElement;
 }
 export interface CrSearchCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -3022,6 +3244,39 @@ declare global {
         prototype: HTMLCrCardInputElement;
         new (): HTMLCrCardInputElement;
     };
+    interface HTMLCrCarouselElementEventMap {
+        "crChange": number;
+    }
+    /**
+     * Carrousel : une diapositive à la fois, des boutons « précédente » et « suivante », des indicateurs facultatifs
+     * et le glissement au toucher (modèle APG « Carousel »). Rien ne défile seul par défaut ; avec `autoplay`, un bouton
+     * pause vient en premier, et le défilement s'arrête au survol, au focus et quand l'onglet est masqué.
+     * @prop --cr-carousel-indicator-size: Diamètre d'un indicateur (défaut : 8px).
+     */
+    interface HTMLCrCarouselElement extends Components.CrCarousel, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCrCarouselElementEventMap>(type: K, listener: (this: HTMLCrCarouselElement, ev: CrCarouselCustomEvent<HTMLCrCarouselElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCrCarouselElementEventMap>(type: K, listener: (this: HTMLCrCarouselElement, ev: CrCarouselCustomEvent<HTMLCrCarouselElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCrCarouselElement: {
+        prototype: HTMLCrCarouselElement;
+        new (): HTMLCrCarouselElement;
+    };
+    /**
+     * Une diapositive du carrousel. Le carrousel lui donne son rôle, son nom (« Face, 2 sur 5 ») et la rend inerte
+     * tant qu'elle n'est pas affichée : ses liens et boutons ne sont atteignables que lorsqu'elle est visible.
+     */
+    interface HTMLCrCarouselItemElement extends Components.CrCarouselItem, HTMLStencilElement {
+    }
+    var HTMLCrCarouselItemElement: {
+        prototype: HTMLCrCarouselItemElement;
+        new (): HTMLCrCarouselItemElement;
+    };
     /**
      * Graphique : colonnes, barres horizontales, courbe, surface ou donut, aux couleurs de la palette --cr-color-chart-1 à 8.
      * Chaque valeur se lit au survol, au clavier (flèches) et dans le tableau « Afficher les données ».
@@ -3084,6 +3339,29 @@ declare global {
     var HTMLCrCollapsibleElement: {
         prototype: HTMLCrCollapsibleElement;
         new (): HTMLCrCollapsibleElement;
+    };
+    interface HTMLCrColorPickerElementEventMap {
+        "crInput": string;
+        "crChange": string;
+    }
+    /**
+     * Sélecteur de couleur : la valeur hexadécimale se tape dans le champ, ou se choisit dans un panneau ouvert par le
+     * bouton aperçu (zone de nuances, barre de teintes, palette de l'application). `contrast-with` affiche et annonce le
+     * contraste de la couleur choisie avec une couleur de référence, et sa conformité au seuil AA (4,5:1).
+     */
+    interface HTMLCrColorPickerElement extends Components.CrColorPicker, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCrColorPickerElementEventMap>(type: K, listener: (this: HTMLCrColorPickerElement, ev: CrColorPickerCustomEvent<HTMLCrColorPickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCrColorPickerElementEventMap>(type: K, listener: (this: HTMLCrColorPickerElement, ev: CrColorPickerCustomEvent<HTMLCrColorPickerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCrColorPickerElement: {
+        prototype: HTMLCrColorPickerElement;
+        new (): HTMLCrColorPickerElement;
     };
     interface HTMLCrCommandPaletteElementEventMap {
         "crSelect": string;
@@ -3562,6 +3840,40 @@ declare global {
         prototype: HTMLCrPaginationElement;
         new (): HTMLCrPaginationElement;
     };
+    /**
+     * Un panneau d'un groupe de panneaux redimensionnables (cr-panel-group). Ses tailles sont en pourcentage de la zone ;
+     * le groupe les garde dans les limites et pose la barre de séparation entre deux panneaux.
+     */
+    interface HTMLCrPanelElement extends Components.CrPanel, HTMLStencilElement {
+    }
+    var HTMLCrPanelElement: {
+        prototype: HTMLCrPanelElement;
+        new (): HTMLCrPanelElement;
+    };
+    interface HTMLCrPanelGroupElementEventMap {
+        "crResize": number[];
+    }
+    /**
+     * Panneaux redimensionnables : une zone partagée entre deux panneaux ou plus, séparés par une barre que l'on déplace
+     * à la souris, au toucher ou au clavier (modèle APG « Window Splitter »). Les tailles sont en pourcentage, posées dès
+     * le rendu serveur ; crResize les donne à la fin de chaque geste, pour que l'application les garde.
+     * @prop --cr-panel-separator-size: Épaisseur visible de la barre (défaut : 1px) ; elle se saisit sur 24px.
+     * @prop --cr-panel-separator-color: Couleur de la barre (défaut : var(--cr-color-border)).
+     */
+    interface HTMLCrPanelGroupElement extends Components.CrPanelGroup, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCrPanelGroupElementEventMap>(type: K, listener: (this: HTMLCrPanelGroupElement, ev: CrPanelGroupCustomEvent<HTMLCrPanelGroupElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCrPanelGroupElementEventMap>(type: K, listener: (this: HTMLCrPanelGroupElement, ev: CrPanelGroupCustomEvent<HTMLCrPanelGroupElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCrPanelGroupElement: {
+        prototype: HTMLCrPanelGroupElement;
+        new (): HTMLCrPanelGroupElement;
+    };
     interface HTMLCrPopoverElementEventMap {
         "crToggle": boolean;
     }
@@ -3668,6 +3980,31 @@ declare global {
     var HTMLCrRatingElement: {
         prototype: HTMLCrRatingElement;
         new (): HTMLCrRatingElement;
+    };
+    interface HTMLCrRichTextElementEventMap {
+        "crInput": string;
+        "crChange": string;
+    }
+    /**
+     * Éditeur de texte riche au périmètre strict : paragraphes, gras, italique, listes à puces et numérotées, liens.
+     * La valeur est du HTML réduit à ces formats, nettoyé à l'entrée, au collage et à chaque émission ; nettoyez-la
+     * aussi côté serveur. Raccourcis : Ctrl ou Cmd + B, I, K, et + Maj + 8 ou 7 pour les listes.
+     * @prop --cr-rich-text-min-height: Hauteur minimale de la zone de texte (défaut : 120px).
+     * @prop --cr-rich-text-max-height: Hauteur au-delà de laquelle la zone défile (défaut : 400px).
+     */
+    interface HTMLCrRichTextElement extends Components.CrRichText, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCrRichTextElementEventMap>(type: K, listener: (this: HTMLCrRichTextElement, ev: CrRichTextCustomEvent<HTMLCrRichTextElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCrRichTextElementEventMap>(type: K, listener: (this: HTMLCrRichTextElement, ev: CrRichTextCustomEvent<HTMLCrRichTextElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCrRichTextElement: {
+        prototype: HTMLCrRichTextElement;
+        new (): HTMLCrRichTextElement;
     };
     interface HTMLCrSearchElementEventMap {
         "crInput": string;
@@ -4145,10 +4482,13 @@ declare global {
         "cr-button": HTMLCrButtonElement;
         "cr-card": HTMLCrCardElement;
         "cr-card-input": HTMLCrCardInputElement;
+        "cr-carousel": HTMLCrCarouselElement;
+        "cr-carousel-item": HTMLCrCarouselItemElement;
         "cr-chart": HTMLCrChartElement;
         "cr-checkbox": HTMLCrCheckboxElement;
         "cr-code-block": HTMLCrCodeBlockElement;
         "cr-collapsible": HTMLCrCollapsibleElement;
+        "cr-color-picker": HTMLCrColorPickerElement;
         "cr-command-palette": HTMLCrCommandPaletteElement;
         "cr-confirm": HTMLCrConfirmElement;
         "cr-context-menu": HTMLCrContextMenuElement;
@@ -4178,12 +4518,15 @@ declare global {
         "cr-number": HTMLCrNumberElement;
         "cr-otp": HTMLCrOtpElement;
         "cr-pagination": HTMLCrPaginationElement;
+        "cr-panel": HTMLCrPanelElement;
+        "cr-panel-group": HTMLCrPanelGroupElement;
         "cr-popover": HTMLCrPopoverElement;
         "cr-progress": HTMLCrProgressElement;
         "cr-progress-steps": HTMLCrProgressStepsElement;
         "cr-quantity": HTMLCrQuantityElement;
         "cr-radio-group": HTMLCrRadioGroupElement;
         "cr-rating": HTMLCrRatingElement;
+        "cr-rich-text": HTMLCrRichTextElement;
         "cr-search": HTMLCrSearchElement;
         "cr-segmented": HTMLCrSegmentedElement;
         "cr-select": HTMLCrSelectElement;
@@ -4597,6 +4940,52 @@ declare namespace LocalJSX {
         "variant"?: 'fields' | 'card';
     }
     /**
+     * Carrousel : une diapositive à la fois, des boutons « précédente » et « suivante », des indicateurs facultatifs
+     * et le glissement au toucher (modèle APG « Carousel »). Rien ne défile seul par défaut ; avec `autoplay`, un bouton
+     * pause vient en premier, et le défilement s'arrête au survol, au focus et quand l'onglet est masqué.
+     * @prop --cr-carousel-indicator-size: Diamètre d'un indicateur (défaut : 8px).
+     */
+    interface CrCarousel {
+        /**
+          * Défilement automatique, désactivé par défaut. Il ne démarre jamais avec « réduire les animations ».
+          * @default false
+         */
+        "autoplay"?: boolean;
+        /**
+          * Diapositive affichée, à partir de 0. La changer par le code n'émet pas crChange.
+          * @default 0
+         */
+        "index"?: number;
+        /**
+          * Affiche les indicateurs de position sous les diapositives.
+          * @default false
+         */
+        "indicators"?: boolean;
+        /**
+          * Délai entre deux diapositives du défilement automatique, en millisecondes.
+          * @default 5000
+         */
+        "interval"?: number;
+        /**
+          * Nom du carrousel, annoncé par les lecteurs d'écran (« Photos du produit »), obligatoire.
+         */
+        "label": string;
+        /**
+          * Émis quand la diapositive change par une action de la personne ou le défilement automatique ; detail : le nouvel index.
+         */
+        "onCrChange"?: (event: CrCarouselCustomEvent<number>) => void;
+    }
+    /**
+     * Une diapositive du carrousel. Le carrousel lui donne son rôle, son nom (« Face, 2 sur 5 ») et la rend inerte
+     * tant qu'elle n'est pas affichée : ses liens et boutons ne sont atteignables que lorsqu'elle est visible.
+     */
+    interface CrCarouselItem {
+        /**
+          * Titre de la diapositive, annoncé avant sa position (« Face, 2 sur 5 »), facultatif.
+         */
+        "label"?: string;
+    }
+    /**
      * Graphique : colonnes, barres horizontales, courbe, surface ou donut, aux couleurs de la palette --cr-color-chart-1 à 8.
      * Chaque valeur se lit au survol, au clavier (flèches) et dans le tableau « Afficher les données ».
      */
@@ -4745,6 +5134,78 @@ declare namespace LocalJSX {
           * @default false
          */
         "open"?: boolean;
+    }
+    /**
+     * Sélecteur de couleur : la valeur hexadécimale se tape dans le champ, ou se choisit dans un panneau ouvert par le
+     * bouton aperçu (zone de nuances, barre de teintes, palette de l'application). `contrast-with` affiche et annonce le
+     * contraste de la couleur choisie avec une couleur de référence, et sa conformité au seuil AA (4,5:1).
+     */
+    interface CrColorPicker {
+        /**
+          * Couleur de référence du contraste (le texte blanc d'un bouton : `#ffffff`) ; invalide ou absente, aucun contraste n'est affiché.
+         */
+        "contrastWith"?: string;
+        /**
+          * Désactive le champ : ni focus, ni modification, ni envoi.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
+         */
+        "error"?: string;
+        /**
+          * Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble.
+          * @default 'none'
+         */
+        "errorAnimation"?: ErrorAnimation;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
+         */
+        "hint"?: string;
+        /**
+          * Libellé affiché au-dessus du champ (obligatoire).
+         */
+        "label": string;
+        /**
+          * Nom envoyé avec le formulaire.
+         */
+        "name"?: string;
+        /**
+          * Émis quand la couleur est validée (palette, fin d'un glissement, touche, champ texte quitté) ; detail : la couleur `#rrggbb`.
+         */
+        "onCrChange"?: (event: CrColorPickerCustomEvent<string>) => void;
+        /**
+          * Émis à chaque modification, pendant un glissement compris ; detail : la couleur `#rrggbb`.
+         */
+        "onCrInput"?: (event: CrColorPickerCustomEvent<string>) => void;
+        /**
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
+        /**
+          * Couleurs proposées dans le panneau, séparées par des virgules (« #0f766e, #1d4ed8 ») ; les invalides sont ignorées.
+         */
+        "swatches"?: string;
+        /**
+          * Couleur choisie, `#rrggbb` en minuscules ; chaîne vide sans couleur.
+          * @default ''
+         */
+        "value"?: string;
     }
     /**
      * Palette de commandes : une fenêtre modale avec un champ qui filtre une liste de commandes (motif combobox).
@@ -5784,6 +6245,58 @@ declare namespace LocalJSX {
         "total"?: number;
     }
     /**
+     * Un panneau d'un groupe de panneaux redimensionnables (cr-panel-group). Ses tailles sont en pourcentage de la zone ;
+     * le groupe les garde dans les limites et pose la barre de séparation entre deux panneaux.
+     */
+    interface CrPanel {
+        /**
+          * Panneau replié. Le groupe le met à jour, et l'application peut le changer (par exemple depuis son propre bouton).
+          * @default false
+         */
+        "collapsed"?: boolean;
+        /**
+          * Le panneau peut se replier : Entrée sur la barre qui le contrôle le replie ou le déplie.
+          * @default false
+         */
+        "collapsible"?: boolean;
+        /**
+          * Nom du panneau, annoncé par la barre qui le contrôle (« Liste »), obligatoire.
+         */
+        "label": string;
+        /**
+          * Taille maximale, en %.
+          * @default 100
+         */
+        "max"?: number;
+        /**
+          * Taille minimale, en %.
+          * @default 0
+         */
+        "min"?: number;
+        /**
+          * Taille de départ, en % de la zone ; sans elle, le reste est partagé entre les panneaux sans taille. Redonnez ici les tailles reçues par crResize.
+         */
+        "size"?: number;
+    }
+    /**
+     * Panneaux redimensionnables : une zone partagée entre deux panneaux ou plus, séparés par une barre que l'on déplace
+     * à la souris, au toucher ou au clavier (modèle APG « Window Splitter »). Les tailles sont en pourcentage, posées dès
+     * le rendu serveur ; crResize les donne à la fin de chaque geste, pour que l'application les garde.
+     * @prop --cr-panel-separator-size: Épaisseur visible de la barre (défaut : 1px) ; elle se saisit sur 24px.
+     * @prop --cr-panel-separator-color: Couleur de la barre (défaut : var(--cr-color-border)).
+     */
+    interface CrPanelGroup {
+        /**
+          * Émis à la fin d'un glissement, au relâchement d'une touche et à chaque repli ; detail : la taille de chaque panneau, en %.
+         */
+        "onCrResize"?: (event: CrPanelGroupCustomEvent<number[]>) => void;
+        /**
+          * Panneaux côte à côte (horizontal) ou l'un au-dessus de l'autre (vertical).
+          * @default 'horizontal'
+         */
+        "orientation"?: PanelOrientation;
+    }
+    /**
      * Fenêtre contextuelle : petit panneau non modal ouvert par un bouton, pour du contenu interactif (formulaire court, réglages…).
      * Le focus entre dans le panneau à l'ouverture et revient au bouton à la fermeture (Échap, clic à l'extérieur, bouton).
      */
@@ -6057,6 +6570,72 @@ declare namespace LocalJSX {
           * @default 0
          */
         "value"?: number;
+    }
+    /**
+     * Éditeur de texte riche au périmètre strict : paragraphes, gras, italique, listes à puces et numérotées, liens.
+     * La valeur est du HTML réduit à ces formats, nettoyé à l'entrée, au collage et à chaque émission ; nettoyez-la
+     * aussi côté serveur. Raccourcis : Ctrl ou Cmd + B, I, K, et + Maj + 8 ou 7 pour les listes.
+     * @prop --cr-rich-text-min-height: Hauteur minimale de la zone de texte (défaut : 120px).
+     * @prop --cr-rich-text-max-height: Hauteur au-delà de laquelle la zone défile (défaut : 400px).
+     */
+    interface CrRichText {
+        /**
+          * Désactive le champ : ni focus, ni modification, ni envoi.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
+         */
+        "error"?: string;
+        /**
+          * Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble.
+          * @default 'none'
+         */
+        "errorAnimation"?: ErrorAnimation;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
+         */
+        "hint"?: string;
+        /**
+          * Libellé affiché au-dessus de l'éditeur (obligatoire).
+         */
+        "label": string;
+        /**
+          * Nom envoyé avec le formulaire.
+         */
+        "name"?: string;
+        /**
+          * Émis quand le focus quitte l'éditeur après une modification ; detail : le HTML nettoyé.
+         */
+        "onCrChange"?: (event: CrRichTextCustomEvent<string>) => void;
+        /**
+          * Émis à chaque modification ; detail : le HTML nettoyé.
+         */
+        "onCrInput"?: (event: CrRichTextCustomEvent<string>) => void;
+        /**
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
+        /**
+          * Contenu en HTML ; tout ce qui sort des formats permis est retiré, le texte gardé.
+          * @default ''
+         */
+        "value"?: string;
     }
     /**
      * Champ de recherche. En entrant dans le champ, la loupe devient une flèche qui efface la recherche.
@@ -7269,6 +7848,16 @@ declare namespace LocalJSX {
         "holder": boolean;
         "variant": 'fields' | 'card';
     }
+    interface CrCarouselAttributes {
+        "label": string;
+        "indicators": boolean;
+        "autoplay": boolean;
+        "interval": number;
+        "index": number;
+    }
+    interface CrCarouselItemAttributes {
+        "label": string;
+    }
     interface CrChartAttributes {
         "label": string;
         "hideLabel": boolean;
@@ -7297,6 +7886,20 @@ declare namespace LocalJSX {
         "open": boolean;
         "disabled": boolean;
         "headingLevel": number;
+    }
+    interface CrColorPickerAttributes {
+        "name": string;
+        "hint": string;
+        "error": string;
+        "required": boolean;
+        "disabled": boolean;
+        "readonly": boolean;
+        "size": FieldSize;
+        "errorAnimation": ErrorAnimation;
+        "label": string;
+        "value": string;
+        "swatches": string;
+        "contrastWith": string;
     }
     interface CrCommandPaletteAttributes {
         "open": boolean;
@@ -7512,6 +8115,17 @@ declare namespace LocalJSX {
         "total": number;
         "href": string;
     }
+    interface CrPanelAttributes {
+        "label": string;
+        "size": number;
+        "min": number;
+        "max": number;
+        "collapsible": boolean;
+        "collapsed": boolean;
+    }
+    interface CrPanelGroupAttributes {
+        "orientation": PanelOrientation;
+    }
     interface CrPopoverAttributes {
         "label": string;
         "open": boolean;
@@ -7566,6 +8180,18 @@ declare namespace LocalJSX {
         "label": string;
         "value": number;
         "max": number;
+    }
+    interface CrRichTextAttributes {
+        "name": string;
+        "hint": string;
+        "error": string;
+        "required": boolean;
+        "disabled": boolean;
+        "readonly": boolean;
+        "size": FieldSize;
+        "errorAnimation": ErrorAnimation;
+        "label": string;
+        "value": string;
     }
     interface CrSearchAttributes {
         "name": string;
@@ -7802,10 +8428,13 @@ declare namespace LocalJSX {
         "cr-button": Omit<CrButton, keyof CrButtonAttributes> & { [K in keyof CrButton & keyof CrButtonAttributes]?: CrButton[K] } & { [K in keyof CrButton & keyof CrButtonAttributes as `attr:${K}`]?: CrButtonAttributes[K] } & { [K in keyof CrButton & keyof CrButtonAttributes as `prop:${K}`]?: CrButton[K] };
         "cr-card": CrCard;
         "cr-card-input": Omit<CrCardInput, keyof CrCardInputAttributes> & { [K in keyof CrCardInput & keyof CrCardInputAttributes]?: CrCardInput[K] } & { [K in keyof CrCardInput & keyof CrCardInputAttributes as `attr:${K}`]?: CrCardInputAttributes[K] } & { [K in keyof CrCardInput & keyof CrCardInputAttributes as `prop:${K}`]?: CrCardInput[K] } & OneOf<"label", CrCardInput["label"], CrCardInputAttributes["label"]>;
+        "cr-carousel": Omit<CrCarousel, keyof CrCarouselAttributes> & { [K in keyof CrCarousel & keyof CrCarouselAttributes]?: CrCarousel[K] } & { [K in keyof CrCarousel & keyof CrCarouselAttributes as `attr:${K}`]?: CrCarouselAttributes[K] } & { [K in keyof CrCarousel & keyof CrCarouselAttributes as `prop:${K}`]?: CrCarousel[K] } & OneOf<"label", CrCarousel["label"], CrCarouselAttributes["label"]>;
+        "cr-carousel-item": Omit<CrCarouselItem, keyof CrCarouselItemAttributes> & { [K in keyof CrCarouselItem & keyof CrCarouselItemAttributes]?: CrCarouselItem[K] } & { [K in keyof CrCarouselItem & keyof CrCarouselItemAttributes as `attr:${K}`]?: CrCarouselItemAttributes[K] } & { [K in keyof CrCarouselItem & keyof CrCarouselItemAttributes as `prop:${K}`]?: CrCarouselItem[K] };
         "cr-chart": Omit<CrChart, keyof CrChartAttributes> & { [K in keyof CrChart & keyof CrChartAttributes]?: CrChart[K] } & { [K in keyof CrChart & keyof CrChartAttributes as `attr:${K}`]?: CrChartAttributes[K] } & { [K in keyof CrChart & keyof CrChartAttributes as `prop:${K}`]?: CrChart[K] } & OneOf<"label", CrChart["label"], CrChartAttributes["label"]>;
         "cr-checkbox": Omit<CrCheckbox, keyof CrCheckboxAttributes> & { [K in keyof CrCheckbox & keyof CrCheckboxAttributes]?: CrCheckbox[K] } & { [K in keyof CrCheckbox & keyof CrCheckboxAttributes as `attr:${K}`]?: CrCheckboxAttributes[K] } & { [K in keyof CrCheckbox & keyof CrCheckboxAttributes as `prop:${K}`]?: CrCheckbox[K] } & OneOf<"label", CrCheckbox["label"], CrCheckboxAttributes["label"]>;
         "cr-code-block": Omit<CrCodeBlock, keyof CrCodeBlockAttributes> & { [K in keyof CrCodeBlock & keyof CrCodeBlockAttributes]?: CrCodeBlock[K] } & { [K in keyof CrCodeBlock & keyof CrCodeBlockAttributes as `attr:${K}`]?: CrCodeBlockAttributes[K] } & { [K in keyof CrCodeBlock & keyof CrCodeBlockAttributes as `prop:${K}`]?: CrCodeBlock[K] } & OneOf<"code", CrCodeBlock["code"], CrCodeBlockAttributes["code"]>;
         "cr-collapsible": Omit<CrCollapsible, keyof CrCollapsibleAttributes> & { [K in keyof CrCollapsible & keyof CrCollapsibleAttributes]?: CrCollapsible[K] } & { [K in keyof CrCollapsible & keyof CrCollapsibleAttributes as `attr:${K}`]?: CrCollapsibleAttributes[K] } & { [K in keyof CrCollapsible & keyof CrCollapsibleAttributes as `prop:${K}`]?: CrCollapsible[K] } & OneOf<"label", CrCollapsible["label"], CrCollapsibleAttributes["label"]>;
+        "cr-color-picker": Omit<CrColorPicker, keyof CrColorPickerAttributes> & { [K in keyof CrColorPicker & keyof CrColorPickerAttributes]?: CrColorPicker[K] } & { [K in keyof CrColorPicker & keyof CrColorPickerAttributes as `attr:${K}`]?: CrColorPickerAttributes[K] } & { [K in keyof CrColorPicker & keyof CrColorPickerAttributes as `prop:${K}`]?: CrColorPicker[K] } & OneOf<"label", CrColorPicker["label"], CrColorPickerAttributes["label"]>;
         "cr-command-palette": Omit<CrCommandPalette, keyof CrCommandPaletteAttributes> & { [K in keyof CrCommandPalette & keyof CrCommandPaletteAttributes]?: CrCommandPalette[K] } & { [K in keyof CrCommandPalette & keyof CrCommandPaletteAttributes as `attr:${K}`]?: CrCommandPaletteAttributes[K] } & { [K in keyof CrCommandPalette & keyof CrCommandPaletteAttributes as `prop:${K}`]?: CrCommandPalette[K] } & OneOf<"label", CrCommandPalette["label"], CrCommandPaletteAttributes["label"]>;
         "cr-confirm": Omit<CrConfirm, keyof CrConfirmAttributes> & { [K in keyof CrConfirm & keyof CrConfirmAttributes]?: CrConfirm[K] } & { [K in keyof CrConfirm & keyof CrConfirmAttributes as `attr:${K}`]?: CrConfirmAttributes[K] } & { [K in keyof CrConfirm & keyof CrConfirmAttributes as `prop:${K}`]?: CrConfirm[K] } & OneOf<"question", CrConfirm["question"], CrConfirmAttributes["question"]>;
         "cr-context-menu": Omit<CrContextMenu, keyof CrContextMenuAttributes> & { [K in keyof CrContextMenu & keyof CrContextMenuAttributes]?: CrContextMenu[K] } & { [K in keyof CrContextMenu & keyof CrContextMenuAttributes as `attr:${K}`]?: CrContextMenuAttributes[K] } & { [K in keyof CrContextMenu & keyof CrContextMenuAttributes as `prop:${K}`]?: CrContextMenu[K] } & OneOf<"label", CrContextMenu["label"], CrContextMenuAttributes["label"]>;
@@ -7835,12 +8464,15 @@ declare namespace LocalJSX {
         "cr-number": Omit<CrNumber, keyof CrNumberAttributes> & { [K in keyof CrNumber & keyof CrNumberAttributes]?: CrNumber[K] } & { [K in keyof CrNumber & keyof CrNumberAttributes as `attr:${K}`]?: CrNumberAttributes[K] } & { [K in keyof CrNumber & keyof CrNumberAttributes as `prop:${K}`]?: CrNumber[K] };
         "cr-otp": Omit<CrOtp, keyof CrOtpAttributes> & { [K in keyof CrOtp & keyof CrOtpAttributes]?: CrOtp[K] } & { [K in keyof CrOtp & keyof CrOtpAttributes as `attr:${K}`]?: CrOtpAttributes[K] } & { [K in keyof CrOtp & keyof CrOtpAttributes as `prop:${K}`]?: CrOtp[K] } & OneOf<"label", CrOtp["label"], CrOtpAttributes["label"]>;
         "cr-pagination": Omit<CrPagination, keyof CrPaginationAttributes> & { [K in keyof CrPagination & keyof CrPaginationAttributes]?: CrPagination[K] } & { [K in keyof CrPagination & keyof CrPaginationAttributes as `attr:${K}`]?: CrPaginationAttributes[K] } & { [K in keyof CrPagination & keyof CrPaginationAttributes as `prop:${K}`]?: CrPagination[K] };
+        "cr-panel": Omit<CrPanel, keyof CrPanelAttributes> & { [K in keyof CrPanel & keyof CrPanelAttributes]?: CrPanel[K] } & { [K in keyof CrPanel & keyof CrPanelAttributes as `attr:${K}`]?: CrPanelAttributes[K] } & { [K in keyof CrPanel & keyof CrPanelAttributes as `prop:${K}`]?: CrPanel[K] } & OneOf<"label", CrPanel["label"], CrPanelAttributes["label"]>;
+        "cr-panel-group": Omit<CrPanelGroup, keyof CrPanelGroupAttributes> & { [K in keyof CrPanelGroup & keyof CrPanelGroupAttributes]?: CrPanelGroup[K] } & { [K in keyof CrPanelGroup & keyof CrPanelGroupAttributes as `attr:${K}`]?: CrPanelGroupAttributes[K] } & { [K in keyof CrPanelGroup & keyof CrPanelGroupAttributes as `prop:${K}`]?: CrPanelGroup[K] };
         "cr-popover": Omit<CrPopover, keyof CrPopoverAttributes> & { [K in keyof CrPopover & keyof CrPopoverAttributes]?: CrPopover[K] } & { [K in keyof CrPopover & keyof CrPopoverAttributes as `attr:${K}`]?: CrPopoverAttributes[K] } & { [K in keyof CrPopover & keyof CrPopoverAttributes as `prop:${K}`]?: CrPopover[K] } & OneOf<"label", CrPopover["label"], CrPopoverAttributes["label"]>;
         "cr-progress": Omit<CrProgress, keyof CrProgressAttributes> & { [K in keyof CrProgress & keyof CrProgressAttributes]?: CrProgress[K] } & { [K in keyof CrProgress & keyof CrProgressAttributes as `attr:${K}`]?: CrProgressAttributes[K] } & { [K in keyof CrProgress & keyof CrProgressAttributes as `prop:${K}`]?: CrProgress[K] };
         "cr-progress-steps": Omit<CrProgressSteps, keyof CrProgressStepsAttributes> & { [K in keyof CrProgressSteps & keyof CrProgressStepsAttributes]?: CrProgressSteps[K] } & { [K in keyof CrProgressSteps & keyof CrProgressStepsAttributes as `attr:${K}`]?: CrProgressStepsAttributes[K] } & { [K in keyof CrProgressSteps & keyof CrProgressStepsAttributes as `prop:${K}`]?: CrProgressSteps[K] };
         "cr-quantity": Omit<CrQuantity, keyof CrQuantityAttributes> & { [K in keyof CrQuantity & keyof CrQuantityAttributes]?: CrQuantity[K] } & { [K in keyof CrQuantity & keyof CrQuantityAttributes as `attr:${K}`]?: CrQuantityAttributes[K] } & { [K in keyof CrQuantity & keyof CrQuantityAttributes as `prop:${K}`]?: CrQuantity[K] } & OneOf<"label", CrQuantity["label"], CrQuantityAttributes["label"]>;
         "cr-radio-group": Omit<CrRadioGroup, keyof CrRadioGroupAttributes> & { [K in keyof CrRadioGroup & keyof CrRadioGroupAttributes]?: CrRadioGroup[K] } & { [K in keyof CrRadioGroup & keyof CrRadioGroupAttributes as `attr:${K}`]?: CrRadioGroupAttributes[K] } & { [K in keyof CrRadioGroup & keyof CrRadioGroupAttributes as `prop:${K}`]?: CrRadioGroup[K] } & OneOf<"label", CrRadioGroup["label"], CrRadioGroupAttributes["label"]>;
         "cr-rating": Omit<CrRating, keyof CrRatingAttributes> & { [K in keyof CrRating & keyof CrRatingAttributes]?: CrRating[K] } & { [K in keyof CrRating & keyof CrRatingAttributes as `attr:${K}`]?: CrRatingAttributes[K] } & { [K in keyof CrRating & keyof CrRatingAttributes as `prop:${K}`]?: CrRating[K] } & OneOf<"label", CrRating["label"], CrRatingAttributes["label"]>;
+        "cr-rich-text": Omit<CrRichText, keyof CrRichTextAttributes> & { [K in keyof CrRichText & keyof CrRichTextAttributes]?: CrRichText[K] } & { [K in keyof CrRichText & keyof CrRichTextAttributes as `attr:${K}`]?: CrRichTextAttributes[K] } & { [K in keyof CrRichText & keyof CrRichTextAttributes as `prop:${K}`]?: CrRichText[K] } & OneOf<"label", CrRichText["label"], CrRichTextAttributes["label"]>;
         "cr-search": Omit<CrSearch, keyof CrSearchAttributes> & { [K in keyof CrSearch & keyof CrSearchAttributes]?: CrSearch[K] } & { [K in keyof CrSearch & keyof CrSearchAttributes as `attr:${K}`]?: CrSearchAttributes[K] } & { [K in keyof CrSearch & keyof CrSearchAttributes as `prop:${K}`]?: CrSearch[K] } & OneOf<"label", CrSearch["label"], CrSearchAttributes["label"]>;
         "cr-segmented": Omit<CrSegmented, keyof CrSegmentedAttributes> & { [K in keyof CrSegmented & keyof CrSegmentedAttributes]?: CrSegmented[K] } & { [K in keyof CrSegmented & keyof CrSegmentedAttributes as `attr:${K}`]?: CrSegmentedAttributes[K] } & { [K in keyof CrSegmented & keyof CrSegmentedAttributes as `prop:${K}`]?: CrSegmented[K] } & OneOf<"label", CrSegmented["label"], CrSegmentedAttributes["label"]>;
         "cr-select": Omit<CrSelect, keyof CrSelectAttributes> & { [K in keyof CrSelect & keyof CrSelectAttributes]?: CrSelect[K] } & { [K in keyof CrSelect & keyof CrSelectAttributes as `attr:${K}`]?: CrSelectAttributes[K] } & { [K in keyof CrSelect & keyof CrSelectAttributes as `prop:${K}`]?: CrSelect[K] } & OneOf<"label", CrSelect["label"], CrSelectAttributes["label"]>;
@@ -7939,6 +8571,18 @@ declare module "@stencil/core" {
              */
             "cr-card-input": LocalJSX.IntrinsicElements["cr-card-input"] & JSXBase.HTMLAttributes<HTMLCrCardInputElement>;
             /**
+             * Carrousel : une diapositive à la fois, des boutons « précédente » et « suivante », des indicateurs facultatifs
+             * et le glissement au toucher (modèle APG « Carousel »). Rien ne défile seul par défaut ; avec `autoplay`, un bouton
+             * pause vient en premier, et le défilement s'arrête au survol, au focus et quand l'onglet est masqué.
+             * @prop --cr-carousel-indicator-size: Diamètre d'un indicateur (défaut : 8px).
+             */
+            "cr-carousel": LocalJSX.IntrinsicElements["cr-carousel"] & JSXBase.HTMLAttributes<HTMLCrCarouselElement>;
+            /**
+             * Une diapositive du carrousel. Le carrousel lui donne son rôle, son nom (« Face, 2 sur 5 ») et la rend inerte
+             * tant qu'elle n'est pas affichée : ses liens et boutons ne sont atteignables que lorsqu'elle est visible.
+             */
+            "cr-carousel-item": LocalJSX.IntrinsicElements["cr-carousel-item"] & JSXBase.HTMLAttributes<HTMLCrCarouselItemElement>;
+            /**
              * Graphique : colonnes, barres horizontales, courbe, surface ou donut, aux couleurs de la palette --cr-color-chart-1 à 8.
              * Chaque valeur se lit au survol, au clavier (flèches) et dans le tableau « Afficher les données ».
              */
@@ -7958,6 +8602,12 @@ declare module "@stencil/core" {
              * de la section d'accordéon. Pour plusieurs sections liées, préférer cr-accordion.
              */
             "cr-collapsible": LocalJSX.IntrinsicElements["cr-collapsible"] & JSXBase.HTMLAttributes<HTMLCrCollapsibleElement>;
+            /**
+             * Sélecteur de couleur : la valeur hexadécimale se tape dans le champ, ou se choisit dans un panneau ouvert par le
+             * bouton aperçu (zone de nuances, barre de teintes, palette de l'application). `contrast-with` affiche et annonce le
+             * contraste de la couleur choisie avec une couleur de référence, et sa conformité au seuil AA (4,5:1).
+             */
+            "cr-color-picker": LocalJSX.IntrinsicElements["cr-color-picker"] & JSXBase.HTMLAttributes<HTMLCrColorPickerElement>;
             /**
              * Palette de commandes : une fenêtre modale avec un champ qui filtre une liste de commandes (motif combobox).
              * Les commandes sont des éléments option enfants ; data-group les range sous un titre de groupe.
@@ -8118,6 +8768,19 @@ declare module "@stencil/core" {
              */
             "cr-pagination": LocalJSX.IntrinsicElements["cr-pagination"] & JSXBase.HTMLAttributes<HTMLCrPaginationElement>;
             /**
+             * Un panneau d'un groupe de panneaux redimensionnables (cr-panel-group). Ses tailles sont en pourcentage de la zone ;
+             * le groupe les garde dans les limites et pose la barre de séparation entre deux panneaux.
+             */
+            "cr-panel": LocalJSX.IntrinsicElements["cr-panel"] & JSXBase.HTMLAttributes<HTMLCrPanelElement>;
+            /**
+             * Panneaux redimensionnables : une zone partagée entre deux panneaux ou plus, séparés par une barre que l'on déplace
+             * à la souris, au toucher ou au clavier (modèle APG « Window Splitter »). Les tailles sont en pourcentage, posées dès
+             * le rendu serveur ; crResize les donne à la fin de chaque geste, pour que l'application les garde.
+             * @prop --cr-panel-separator-size: Épaisseur visible de la barre (défaut : 1px) ; elle se saisit sur 24px.
+             * @prop --cr-panel-separator-color: Couleur de la barre (défaut : var(--cr-color-border)).
+             */
+            "cr-panel-group": LocalJSX.IntrinsicElements["cr-panel-group"] & JSXBase.HTMLAttributes<HTMLCrPanelGroupElement>;
+            /**
              * Fenêtre contextuelle : petit panneau non modal ouvert par un bouton, pour du contenu interactif (formulaire court, réglages…).
              * Le focus entre dans le panneau à l'ouverture et revient au bouton à la fermeture (Échap, clic à l'extérieur, bouton).
              */
@@ -8147,6 +8810,14 @@ declare module "@stencil/core" {
              * En lecture seule, les étoiles forment une image nommée par la note (« Note : 4 sur 5 »).
              */
             "cr-rating": LocalJSX.IntrinsicElements["cr-rating"] & JSXBase.HTMLAttributes<HTMLCrRatingElement>;
+            /**
+             * Éditeur de texte riche au périmètre strict : paragraphes, gras, italique, listes à puces et numérotées, liens.
+             * La valeur est du HTML réduit à ces formats, nettoyé à l'entrée, au collage et à chaque émission ; nettoyez-la
+             * aussi côté serveur. Raccourcis : Ctrl ou Cmd + B, I, K, et + Maj + 8 ou 7 pour les listes.
+             * @prop --cr-rich-text-min-height: Hauteur minimale de la zone de texte (défaut : 120px).
+             * @prop --cr-rich-text-max-height: Hauteur au-delà de laquelle la zone défile (défaut : 400px).
+             */
+            "cr-rich-text": LocalJSX.IntrinsicElements["cr-rich-text"] & JSXBase.HTMLAttributes<HTMLCrRichTextElement>;
             /**
              * Champ de recherche. En entrant dans le champ, la loupe devient une flèche qui efface la recherche.
              * Options : mots qui défilent dans le texte indicatif, recherches récentes en puces, état « aucun résultat ».

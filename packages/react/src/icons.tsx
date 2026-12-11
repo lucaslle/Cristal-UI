@@ -42,6 +42,10 @@ import {
   iconSuccess,
   iconWarning,
   iconError,
+  iconBold,
+  iconItalic,
+  iconList,
+  iconListOrdered,
 } from '@cristal-ui/core/dist/components';
 
 export type CrIconProps = Omit<SVGProps<SVGSVGElement>, 'color'> & {
@@ -125,3 +129,7 @@ export const CrIconInfo = /* @__PURE__ */ icon('CrIconInfo', iconInfo);
 export const CrIconSuccess = /* @__PURE__ */ icon('CrIconSuccess', iconSuccess);
 export const CrIconWarning = /* @__PURE__ */ icon('CrIconWarning', iconWarning);
 export const CrIconError = /* @__PURE__ */ icon('CrIconError', iconError);
+export const CrIconBold = /* @__PURE__ */ icon('CrIconBold', iconBold);
+export const CrIconItalic = /* @__PURE__ */ icon('CrIconItalic', iconItalic);
+export const CrIconList = /* @__PURE__ */ icon('CrIconList', iconList);
+export const CrIconListOrdered = /* @__PURE__ */ icon('CrIconListOrdered', iconListOrdered);

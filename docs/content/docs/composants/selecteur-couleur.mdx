@@ -1,0 +1,43 @@
+---
+title: Color picker
+description: A field to choose a color, by typing it in hexadecimal or in a panel of shades, with the contrast shown. Tag cr-color-picker, React component CrColorPicker.
+---
+
+import ColorTheme from '@/demos/en/color-theme';
+
+## Example
+
+The color is typed in the field (`#0f766e`, `0F766E` or `#0f7`), or chosen in the panel opened by the preview button: shade area, hue bar and the application's palette.
+
+<Preview>
+  <ColorTheme />
+</Preview>
+
+<include>../../../demos/en/color-theme.tsx</include>
+
+## Value
+
+- `value` is always `#rrggbb` in lowercase, or empty. Transparency is not supported.
+- The field joins a form like the others: `name`, `required`, `form.reset()` and restoring by the browser.
+- `crInput` fires on each change, during a drag too; `crChange` when the color is committed: swatch, release, key, field left.
+- An invalid entry shows a message and keeps the previous color.
+
+## Palette
+
+`swatches` lists the suggested colors, separated by commas. Give your brand's colors: people come back to them in one click.
+
+## Contrast
+
+`contrast-with` gives a reference color, for example the text set on the chosen color. The field shows the ratio ("Contrast 5.5:1") and whether it meets the AA threshold of 4.5:1, computed on the exact value. The text is announced after a short pause, not at each step.
+
+## Accessibility
+
+- The text field is the fastest way, from the keyboard as with a screen reader.
+- The shade area is a two-axis slider: left and right arrows for saturation, up and down for brightness (Shift: by 10), Home and End for the edges. It announces the color in words ("dark cyan"), its saturation, its brightness and its value.
+- The hue bar is a native slider; each palette color is a button, named and marked when chosen.
+- Escape closes the panel and gives focus back to the preview button.
+- The area stays left to right in right-to-left reading: it is a gradient, not a layout.
+
+## API
+
+<ApiReference tag="cr-color-picker" />

@@ -1,0 +1,46 @@
+---
+title: Resizable panels
+description: An area shared between several panels, split by a bar you move with the mouse, by touch or from the keyboard. Tags cr-panel-group and cr-panel, React components CrPanelGroup and CrPanel.
+---
+
+import PanelsOrders from '@/demos/en/panels-orders';
+
+## Example
+
+A `cr-panel-group` shares its area between its `cr-panel`, side by side or, with `orientation="vertical"`, one above the other. A bar splits two neighbouring panels. A panel can hold another group.
+
+<Preview column>
+  <PanelsOrders />
+</Preview>
+
+<include>../../../demos/en/panels-orders.tsx</include>
+
+## Sizes
+
+- `size`, `min` and `max` are percentages of the area. A panel without `size` takes an equal share of the rest.
+- Sizes stay within their limits, and always add up to 100. Sizes outside the limits are brought back within.
+- The group takes the size of its container: give it a height for a vertical group.
+- Each panel scrolls its content when it is bigger. For a minimum in pixels, set `min-inline-size` on the panel content.
+
+## Keeping the sizes
+
+`crResize` gives the size of each panel at the end of a drag, when a key is released and at each fold, never during the gesture. Keep them (for example in `localStorage`) and give them back through `size` on the next visit: they are set from the server render, with no jump.
+
+## Folding a panel
+
+`collapsible` lets a panel fold: Enter on the bar that controls it folds it, then brings it back to its previous size. `collapsed` does the same from code, for example from a button of your application.
+
+## Accessibility
+
+- APG "Window Splitter" pattern: each bar is a separator, named by the `label` of the panel it controls, which announces its size in percent.
+- Arrows of the axis: 1%; Shift + arrows: 10%; Home and End: to the limits; Enter: fold or unfold.
+- The bar is 1 px on screen, and can be grabbed over 24 px with a pointer.
+- In right-to-left reading, the left arrow grows the first panel, which is on the right.
+
+## API
+
+<ApiReference tag="cr-panel-group" />
+
+## API of CrPanel
+
+<ApiReference tag="cr-panel" />

@@ -1,5 +1,5 @@
 {
-  "total": 272900,
+  "total": 303700,
   "tokens": 2100,
   "cr-accordion-item": 17400,
   "cr-accordion": 20900,
@@ -80,5 +80,11 @@
   "cr-timeline-item": 20600,
   "cr-timeline": 19000,
   "cr-tree-item": 12100,
-  "cr-tree": 24000
+  "cr-tree": 24000,
+  "cr-carousel": 24000,
+  "cr-carousel-item": 12100,
+  "cr-panel-group": 15500,
+  "cr-panel": 12200,
+  "cr-color-picker": 32100,
+  "cr-rich-text": 32000
 }
