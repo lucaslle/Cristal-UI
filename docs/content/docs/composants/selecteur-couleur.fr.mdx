@@ -1,0 +1,43 @@
+---
+title: Sélecteur de couleur
+description: Un champ pour choisir une couleur, en la tapant en hexadécimal ou dans un panneau de nuances, avec le contraste affiché. Balise cr-color-picker, composant React CrColorPicker.
+---
+
+import ColorTheme from '@/demos/color-theme';
+
+## Exemple
+
+La couleur se tape dans le champ (`#0f766e`, `0F766E` ou `#0f7`), ou se choisit dans le panneau qu'ouvre le bouton aperçu : zone de nuances, barre de teintes et palette de l'application.
+
+<Preview>
+  <ColorTheme />
+</Preview>
+
+<include>../../../demos/color-theme.tsx</include>
+
+## Valeur
+
+- `value` est toujours `#rrggbb` en minuscules, ou vide. La transparence n'est pas prise en charge.
+- Le champ suit un formulaire comme les autres : `name`, `required`, `form.reset()` et la restauration par le navigateur.
+- `crInput` part à chaque modification, y compris pendant un glissement ; `crChange` quand la couleur est validée : palette, relâchement, touche, champ quitté.
+- Une saisie invalide affiche un message et garde la couleur d'avant.
+
+## Palette
+
+`swatches` liste les couleurs proposées, séparées par des virgules. Donnez celles de votre charte : la personne y revient en un clic.
+
+## Contraste
+
+`contrast-with` donne une couleur de référence, par exemple le texte posé sur la couleur choisie. Le champ affiche le ratio (« Contraste 5,5:1 ») et s'il atteint le seuil AA de 4,5:1, calculé sur la valeur exacte. Le texte est annoncé après une courte pause, pas à chaque pas.
+
+## Accessibilité
+
+- Le champ texte est la voie la plus rapide, au clavier comme au lecteur d'écran.
+- La zone de nuances est un curseur à deux axes : flèches gauche et droite pour la saturation, haut et bas pour la luminosité (Maj : par 10), Début et Fin pour les bords. Elle annonce la couleur en mots (« cyan foncé »), sa saturation, sa luminosité et sa valeur.
+- La barre de teintes est un curseur natif ; chaque couleur de la palette est un bouton nommé et marqué quand elle est choisie.
+- Échap ferme le panneau et rend le focus au bouton aperçu.
+- La zone reste de gauche à droite en lecture de droite à gauche : c'est un dégradé, pas une mise en page.
+
+## API
+
+<ApiReference tag="cr-color-picker" />

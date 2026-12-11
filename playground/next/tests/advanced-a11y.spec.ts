@@ -5,7 +5,7 @@ import { expect, test, type Page } from './fixtures';
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 // Seuls les composants de la page sont audités, chacun limité à son hôte.
-const HOSTS = ['cr-carousel', 'cr-panel-group'];
+const HOSTS = ['cr-carousel', 'cr-panel-group', 'cr-color-picker'];
 
 const audit = async (page: Page) => {
   const violations: string[] = [];
@@ -21,6 +21,9 @@ for (const theme of ['light', 'dark']) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/avances');
     await page.evaluate((value) => (document.documentElement.dataset.theme = value), theme);
+    expect(await audit(page)).toEqual([]);
+    // Le panneau de couleur ouvert : zone de nuances, teintes et palette.
+    await page.getByTestId('color').getByRole('button', { name: /^Choisir une couleur/ }).click();
     expect(await audit(page)).toEqual([]);
   });
 }

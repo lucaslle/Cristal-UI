@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 
 /** Fichier → raison : ses déclarations physiques sont voulues. */
 const EXCEPTIONS = {
+  'packages/core/src/components/cr-color-picker/color-picker-panel.css': 'la zone de nuances est un dégradé (saturation de gauche à droite), pas une mise en page',
   'packages/core/src/components/cr-chart/chart-marks.css': "l'axe du temps du graphique reste de gauche à droite",
 };
 

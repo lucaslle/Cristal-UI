@@ -1,6 +1,6 @@
 'use client';
 
-import { CrCarousel, CrCarouselItem, CrPanel, CrPanelGroup } from '@cristal-ui/react';
+import { CrCarousel, CrCarouselItem, CrColorPicker, CrPanel, CrPanelGroup } from '@cristal-ui/react';
 import { Frame } from './frame';
 
 const slide = { display: 'grid', placeItems: 'center', height: 120, background: 'var(--cr-color-primary-subtle)' } as const;
@@ -40,6 +40,9 @@ export function Advanced() {
             </CrPanel>
           </CrPanelGroup>
         </div>
+      </Frame>
+      <Frame name="cr-color-picker">
+        <CrColorPicker label="Couleur principale" value="#0f766e" swatches="#0f766e, #1d4ed8, #7c3aed, #be123c" contrastWith="#ffffff" />
       </Frame>
     </>
   );

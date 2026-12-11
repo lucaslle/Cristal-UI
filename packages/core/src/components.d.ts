@@ -597,6 +597,66 @@ export namespace Components {
         "open": boolean;
     }
     /**
+     * Sélecteur de couleur : la valeur hexadécimale se tape dans le champ, ou se choisit dans un panneau ouvert par le
+     * bouton aperçu (zone de nuances, barre de teintes, palette de l'application). `contrast-with` affiche et annonce le
+     * contraste de la couleur choisie avec une couleur de référence, et sa conformité au seuil AA (4,5:1).
+     */
+    interface CrColorPicker {
+        /**
+          * Couleur de référence du contraste (le texte blanc d'un bouton : `#ffffff`) ; invalide ou absente, aucun contraste n'est affiché.
+         */
+        "contrastWith"?: string;
+        /**
+          * Désactive le champ : ni focus, ni modification, ni envoi.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
+         */
+        "error"?: string;
+        /**
+          * Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble.
+          * @default 'none'
+         */
+        "errorAnimation": ErrorAnimation;
+        /**
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
+         */
+        "hint"?: string;
+        /**
+          * Libellé affiché au-dessus du champ (obligatoire).
+         */
+        "label": string;
+        /**
+          * Nom envoyé avec le formulaire.
+         */
+        "name"?: string;
+        /**
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
+        /**
+          * Couleurs proposées dans le panneau, séparées par des virgules (« #0f766e, #1d4ed8 ») ; les invalides sont ignorées.
+         */
+        "swatches"?: string;
+        /**
+          * Couleur choisie, `#rrggbb` en minuscules ; chaîne vide sans couleur.
+          * @default ''
+         */
+        "value": string;
+    }
+    /**
      * Palette de commandes : une fenêtre modale avec un champ qui filtre une liste de commandes (motif combobox).
      * Les commandes sont des éléments option enfants ; data-group les range sous un titre de groupe.
      * Ctrl+K (⌘K sur Mac) l'ouvre de n'importe où dans la page. Haut et Bas parcourent les commandes, Entrée choisit, Échap ferme.
@@ -2833,6 +2893,10 @@ export interface CrCollapsibleCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCrCollapsibleElement;
 }
+export interface CrColorPickerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCrColorPickerElement;
+}
 export interface CrCommandPaletteCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCrCommandPaletteElement;
@@ -3217,6 +3281,29 @@ declare global {
     var HTMLCrCollapsibleElement: {
         prototype: HTMLCrCollapsibleElement;
         new (): HTMLCrCollapsibleElement;
+    };
+    interface HTMLCrColorPickerElementEventMap {
+        "crInput": string;
+        "crChange": string;
+    }
+    /**
+     * Sélecteur de couleur : la valeur hexadécimale se tape dans le champ, ou se choisit dans un panneau ouvert par le
+     * bouton aperçu (zone de nuances, barre de teintes, palette de l'application). `contrast-with` affiche et annonce le
+     * contraste de la couleur choisie avec une couleur de référence, et sa conformité au seuil AA (4,5:1).
+     */
+    interface HTMLCrColorPickerElement extends Components.CrColorPicker, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCrColorPickerElementEventMap>(type: K, listener: (this: HTMLCrColorPickerElement, ev: CrColorPickerCustomEvent<HTMLCrColorPickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCrColorPickerElementEventMap>(type: K, listener: (this: HTMLCrColorPickerElement, ev: CrColorPickerCustomEvent<HTMLCrColorPickerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCrColorPickerElement: {
+        prototype: HTMLCrColorPickerElement;
+        new (): HTMLCrColorPickerElement;
     };
     interface HTMLCrCommandPaletteElementEventMap {
         "crSelect": string;
@@ -4318,6 +4405,7 @@ declare global {
         "cr-checkbox": HTMLCrCheckboxElement;
         "cr-code-block": HTMLCrCodeBlockElement;
         "cr-collapsible": HTMLCrCollapsibleElement;
+        "cr-color-picker": HTMLCrColorPickerElement;
         "cr-command-palette": HTMLCrCommandPaletteElement;
         "cr-confirm": HTMLCrConfirmElement;
         "cr-context-menu": HTMLCrContextMenuElement;
@@ -4962,6 +5050,78 @@ declare namespace LocalJSX {
           * @default false
          */
         "open"?: boolean;
+    }
+    /**
+     * Sélecteur de couleur : la valeur hexadécimale se tape dans le champ, ou se choisit dans un panneau ouvert par le
+     * bouton aperçu (zone de nuances, barre de teintes, palette de l'application). `contrast-with` affiche et annonce le
+     * contraste de la couleur choisie avec une couleur de référence, et sa conformité au seuil AA (4,5:1).
+     */
+    interface CrColorPicker {
+        /**
+          * Couleur de référence du contraste (le texte blanc d'un bouton : `#ffffff`) ; invalide ou absente, aucun contraste n'est affiché.
+         */
+        "contrastWith"?: string;
+        /**
+          * Désactive le champ : ni focus, ni modification, ni envoi.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Message d'erreur : rend le champ invalide et remplace le message automatique de validation ; vide, la validation automatique reprend.
+         */
+        "error"?: string;
+        /**
+          * Animation de l'erreur quand elle apparaît et à chaque envoi refusé : none (par défaut), zigzag, pop, drop, echo, jitter ou wobble.
+          * @default 'none'
+         */
+        "errorAnimation"?: ErrorAnimation;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Texte d'aide affiché sous le champ, lu par les lecteurs d'écran.
+         */
+        "hint"?: string;
+        /**
+          * Libellé affiché au-dessus du champ (obligatoire).
+         */
+        "label": string;
+        /**
+          * Nom envoyé avec le formulaire.
+         */
+        "name"?: string;
+        /**
+          * Émis quand la couleur est validée (palette, fin d'un glissement, touche, champ texte quitté) ; detail : la couleur `#rrggbb`.
+         */
+        "onCrChange"?: (event: CrColorPickerCustomEvent<string>) => void;
+        /**
+          * Émis à chaque modification, pendant un glissement compris ; detail : la couleur `#rrggbb`.
+         */
+        "onCrInput"?: (event: CrColorPickerCustomEvent<string>) => void;
+        /**
+          * Lecture seule : le champ reste atteignable au clavier et envoie sa valeur, mais ne se modifie pas.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Rend la saisie obligatoire : un champ vide bloque l'envoi du formulaire.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Taille : s, m ou l, alignée sur les boutons. Sans elle, la variable --cr-field-height héritée, sinon m.
+         */
+        "size"?: FieldSize;
+        /**
+          * Couleurs proposées dans le panneau, séparées par des virgules (« #0f766e, #1d4ed8 ») ; les invalides sont ignorées.
+         */
+        "swatches"?: string;
+        /**
+          * Couleur choisie, `#rrggbb` en minuscules ; chaîne vide sans couleur.
+          * @default ''
+         */
+        "value"?: string;
     }
     /**
      * Palette de commandes : une fenêtre modale avec un champ qui filtre une liste de commandes (motif combobox).
@@ -7577,6 +7737,20 @@ declare namespace LocalJSX {
         "disabled": boolean;
         "headingLevel": number;
     }
+    interface CrColorPickerAttributes {
+        "name": string;
+        "hint": string;
+        "error": string;
+        "required": boolean;
+        "disabled": boolean;
+        "readonly": boolean;
+        "size": FieldSize;
+        "errorAnimation": ErrorAnimation;
+        "label": string;
+        "value": string;
+        "swatches": string;
+        "contrastWith": string;
+    }
     interface CrCommandPaletteAttributes {
         "open": boolean;
         "label": string;
@@ -8098,6 +8272,7 @@ declare namespace LocalJSX {
         "cr-checkbox": Omit<CrCheckbox, keyof CrCheckboxAttributes> & { [K in keyof CrCheckbox & keyof CrCheckboxAttributes]?: CrCheckbox[K] } & { [K in keyof CrCheckbox & keyof CrCheckboxAttributes as `attr:${K}`]?: CrCheckboxAttributes[K] } & { [K in keyof CrCheckbox & keyof CrCheckboxAttributes as `prop:${K}`]?: CrCheckbox[K] } & OneOf<"label", CrCheckbox["label"], CrCheckboxAttributes["label"]>;
         "cr-code-block": Omit<CrCodeBlock, keyof CrCodeBlockAttributes> & { [K in keyof CrCodeBlock & keyof CrCodeBlockAttributes]?: CrCodeBlock[K] } & { [K in keyof CrCodeBlock & keyof CrCodeBlockAttributes as `attr:${K}`]?: CrCodeBlockAttributes[K] } & { [K in keyof CrCodeBlock & keyof CrCodeBlockAttributes as `prop:${K}`]?: CrCodeBlock[K] } & OneOf<"code", CrCodeBlock["code"], CrCodeBlockAttributes["code"]>;
         "cr-collapsible": Omit<CrCollapsible, keyof CrCollapsibleAttributes> & { [K in keyof CrCollapsible & keyof CrCollapsibleAttributes]?: CrCollapsible[K] } & { [K in keyof CrCollapsible & keyof CrCollapsibleAttributes as `attr:${K}`]?: CrCollapsibleAttributes[K] } & { [K in keyof CrCollapsible & keyof CrCollapsibleAttributes as `prop:${K}`]?: CrCollapsible[K] } & OneOf<"label", CrCollapsible["label"], CrCollapsibleAttributes["label"]>;
+        "cr-color-picker": Omit<CrColorPicker, keyof CrColorPickerAttributes> & { [K in keyof CrColorPicker & keyof CrColorPickerAttributes]?: CrColorPicker[K] } & { [K in keyof CrColorPicker & keyof CrColorPickerAttributes as `attr:${K}`]?: CrColorPickerAttributes[K] } & { [K in keyof CrColorPicker & keyof CrColorPickerAttributes as `prop:${K}`]?: CrColorPicker[K] } & OneOf<"label", CrColorPicker["label"], CrColorPickerAttributes["label"]>;
         "cr-command-palette": Omit<CrCommandPalette, keyof CrCommandPaletteAttributes> & { [K in keyof CrCommandPalette & keyof CrCommandPaletteAttributes]?: CrCommandPalette[K] } & { [K in keyof CrCommandPalette & keyof CrCommandPaletteAttributes as `attr:${K}`]?: CrCommandPaletteAttributes[K] } & { [K in keyof CrCommandPalette & keyof CrCommandPaletteAttributes as `prop:${K}`]?: CrCommandPalette[K] } & OneOf<"label", CrCommandPalette["label"], CrCommandPaletteAttributes["label"]>;
         "cr-confirm": Omit<CrConfirm, keyof CrConfirmAttributes> & { [K in keyof CrConfirm & keyof CrConfirmAttributes]?: CrConfirm[K] } & { [K in keyof CrConfirm & keyof CrConfirmAttributes as `attr:${K}`]?: CrConfirmAttributes[K] } & { [K in keyof CrConfirm & keyof CrConfirmAttributes as `prop:${K}`]?: CrConfirm[K] } & OneOf<"question", CrConfirm["question"], CrConfirmAttributes["question"]>;
         "cr-context-menu": Omit<CrContextMenu, keyof CrContextMenuAttributes> & { [K in keyof CrContextMenu & keyof CrContextMenuAttributes]?: CrContextMenu[K] } & { [K in keyof CrContextMenu & keyof CrContextMenuAttributes as `attr:${K}`]?: CrContextMenuAttributes[K] } & { [K in keyof CrContextMenu & keyof CrContextMenuAttributes as `prop:${K}`]?: CrContextMenu[K] } & OneOf<"label", CrContextMenu["label"], CrContextMenuAttributes["label"]>;
@@ -8264,6 +8439,12 @@ declare module "@stencil/core" {
              * de la section d'accordéon. Pour plusieurs sections liées, préférer cr-accordion.
              */
             "cr-collapsible": LocalJSX.IntrinsicElements["cr-collapsible"] & JSXBase.HTMLAttributes<HTMLCrCollapsibleElement>;
+            /**
+             * Sélecteur de couleur : la valeur hexadécimale se tape dans le champ, ou se choisit dans un panneau ouvert par le
+             * bouton aperçu (zone de nuances, barre de teintes, palette de l'application). `contrast-with` affiche et annonce le
+             * contraste de la couleur choisie avec une couleur de référence, et sa conformité au seuil AA (4,5:1).
+             */
+            "cr-color-picker": LocalJSX.IntrinsicElements["cr-color-picker"] & JSXBase.HTMLAttributes<HTMLCrColorPickerElement>;
             /**
              * Palette de commandes : une fenêtre modale avec un champ qui filtre une liste de commandes (motif combobox).
              * Les commandes sont des éléments option enfants ; data-group les range sous un titre de groupe.

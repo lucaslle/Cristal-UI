@@ -10,6 +10,7 @@ const components: { tag: string; styles: { name: string; docs: string }[] }[] = 
 const settable = [
   '--cr-accordion-padding',
   '--cr-carousel-indicator-size',
+  '--cr-color-picker-area-size',
   '--cr-panel-separator-color',
   '--cr-panel-separator-size',
   '--cr-pagination-height',
