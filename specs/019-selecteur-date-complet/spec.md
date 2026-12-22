@@ -96,6 +96,8 @@ Une développeuse place le champ de date et heure dans un formulaire compact, av
 
 - **Valeur posée par le code sur un jour bloqué** : le champ l'affiche telle quelle et devient invalide, avec le même message ; il ne la corrige jamais en silence. L'erreur s'affiche au même moment que les autres erreurs du champ.
 - **Aujourd'hui est un jour bloqué** : le calendrier s'ouvre quand même sur aujourd'hui, annoncé comme indisponible ; les flèches mènent aux jours voisins.
+- **Un jour n'a plus aucun horaire possible** (premier moment à 20 h un jour qui ferme à 19 h) : dans le champ de date et heure, ce jour est indisponible, comme un jour bloqué.
+- **La personne passe d'une saisie à l'autre dans le même champ** (de « du » à « au », de la date à l'heure) : aucun message ne lui dit que la seconde manque tant qu'elle n'a pas quitté le champ. La plage actuelle l'affiche trop tôt ; elle est corrigée ici.
 - **Tous les jours d'un mois sont bloqués** : le mois s'affiche entièrement barré, et la navigation continue de marcher.
 - **La liste des jours bloqués change pendant que le calendrier est ouvert** : l'affichage et la validité se mettent à jour, sans perdre le focus ni la saisie.
 - **Une date de la liste est mal écrite ou n'existe pas** (2026-02-31) : elle est ignorée, les autres comptent.

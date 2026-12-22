@@ -23,7 +23,7 @@ le plan et les tâches (`speckit-plan`, `speckit-tasks`) se font au moment de d�
 | 15 | [010](010-lecture-droite-gauche/spec.md) | Lecture de droite à gauche | 007, 008 | Livrée |
 | 16 | [017](017-composants-avances/spec.md) | Carrousel, couleur, panneaux redimensionnables, éditeur riche | 001, 011, 015, PR #52 | Livrée |
 | 17 | [018](018-tests-navigateurs/spec.md) | Tests sur Firefox et Safari | 011, 017 | Tâches |
-| 18 | [019](019-selecteur-date-complet/spec.md) | Sélecteur de date : jours indisponibles, date et heure, deux mois | 006, 018 | Spec |
+| 18 | [019](019-selecteur-date-complet/spec.md) | Sélecteur de date : jours indisponibles, date et heure, deux mois | 006, 018 | Plan |
 
 ## Pourquoi cet ordre
 
