@@ -182,7 +182,7 @@ Four fields are never restored, and nothing they contain is handed to the browse
 
 In React, a field that receives `value` (or `checked`) follows the page: the value passed by the component is set again after the restore and wins, as with a controlled native field. To benefit from restoring, do not pass a controlled value.
 
-Restoring does not apply to the instant back navigation, where the browser keeps the whole page in memory, nor to the internal navigation of a single-page application.
+Restoring does not apply to the instant back navigation, where the browser keeps the whole page in memory, nor to the internal navigation of a single-page application. Firefox often loses the values of a form with several fields: they then return to their default value (see [Browsers](/docs/navigateurs)).
 
 **Field group.** The 18 fields are disabled with the `fieldset` that contains them, and enabled again with it.
 

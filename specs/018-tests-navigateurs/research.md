@@ -121,13 +121,15 @@ Le conteneur est lancé avec `--ulimit core=0` : à la sonde, chaque plantage de
 | `:dir()` (11 fichiers, droite à gauche) | 120 | 49 | 16.4 |
 | champs associés aux formulaires (`ElementInternals`) | 77 | 98 | 16.4 |
 | `color-mix()`, `oklch()` (tokens) | 111 | 113 | 16.2 |
-| **Minimum** | **120** | **125** | **17** |
+| `oklch(from …)` (tokens et 16 composants) | 122 | 128 | 16.4 |
+| **Minimum** | **122** | **128** | **17** |
 
 Dégradations sous une version plus récente :
 - `:state()` (états stylables, spec 008) : Chrome 125, Firefox 126, Safari 17.4. En dessous, le composant garde son style de base.
-- `scrollend` (carrousel) : un délai après le dernier défilement le remplace.
+- `@starting-style` : Chrome 117, Firefox 129, Safari 17.5. En dessous, tiroir, confirmation et infobulle s'affichent d'un coup.
+- `scrollend` (carrousel ; Safari 26.2) : un délai après le dernier défilement le remplace.
 
-Les pages « Thème » et « Lecture de droite à gauche » gardent leur phrase et renvoient à la page « Navigateurs » (FR-013). Le tableau est revérifié dans les données de compatibilité de MDN pendant l'implémentation.
+Les pages « Thème » et « Lecture de droite à gauche » gardent leur phrase et renvoient à la page « Navigateurs » (FR-013). Tableau revérifié dans les données de compatibilité de MDN 8.1.14 (décembre 2026) : la ligne `oklch(from …)`, oubliée au plan, relève le minimum de Chrome et de Firefox.
 
 **Rationale** : une version minimale vient de la fonction requise la plus récente : sans `popover`, aucune liste ne s'ouvre.
 

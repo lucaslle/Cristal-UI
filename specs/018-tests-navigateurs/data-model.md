@@ -44,8 +44,8 @@ Limite : au plus 2 % de la suite par moteur, soit 19 tests aujourd'hui (SC-001).
 
 | Navigateur | Version | Fonction qui la fixe |
 |---|---|---|
-| Chrome, Edge | 120 | `:dir()` |
-| Firefox | 125 | `popover` |
+| Chrome, Edge | 122 | `oklch(from …)` |
+| Firefox | 128 | `oklch(from …)` |
 | Safari (macOS, iOS, iPadOS) | 17 | `popover` |
 
 Dégradations, sous une version plus récente :
@@ -54,6 +54,7 @@ Dégradations, sous une version plus récente :
 |---|---|---|---|---|
 | `:state()` | 125 | 126 | 17.4 | les états stylables ne s'appliquent pas ; style de base |
 | `getComposedRanges` (éditeur) | 137 | 142 | 17 | l'éditeur lit la sélection comme aujourd'hui |
-| `scrollend` (carrousel) | 114 | 109 | non | un délai après le dernier défilement le remplace |
+| `@starting-style` (entrée du tiroir, de la confirmation, de l'infobulle) | 117 | 129 | 17.5 | l'élément s'affiche d'un coup |
+| `scrollend` (carrousel) | 114 | 109 | 26.2 | un délai après le dernier défilement le remplace |
 
 Source unique : la page « Navigateurs ». Les pages « Thème » et « Lecture de droite à gauche » y renvoient (FR-013).

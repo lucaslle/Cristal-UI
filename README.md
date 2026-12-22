@@ -587,6 +587,21 @@ pnpm --filter playground-next visual:update   # régénère, après un changemen
 
 Commitez les images régénérées dans la même PR : la relecture voit l'avant et l'après. En cas d'échec en CI, l'artefact `captures-differences` contient, pour chaque composant, l'image attendue, l'image obtenue et leur différence. Un nouveau composant doit avoir son cadre sur `/captures`, sinon la CI le nomme.
 
+### Firefox et Safari
+
+La suite de tests passe dans trois moteurs à chaque PR : Chromium, Firefox et WebKit, celui de Safari. Pour relancer un test dans l'un d'eux, il faut Docker, sur Linux ou WSL, et rien à installer dans le système :
+
+```bash
+pnpm build
+pnpm --filter playground-next browser --project=firefox tests/overlays.spec.ts
+pnpm --filter playground-next browser --project=webkit -g "drawer"
+pnpm --filter playground-next browser --project=e2e --project=firefox --project=webkit   # toute la suite
+```
+
+Les options sont celles de `playwright test`. En cas d'échec en CI, l'artefact `traces-<moteur>-<part>` contient la trace de chaque test échoué, à ouvrir avec `npx playwright show-trace`.
+
+Un test qui ne peut pas passer dans un moteur, à cause du navigateur ou de l'outil et jamais de Cristal, est écarté par `skipOn(['firefox'], 'raison')`, en tête de fichier ou dans un `describe`. La version de l'image Docker (`scripts/container.sh` et la CI) et celle de `@playwright/test` doivent rester égales.
+
 ### Poids des composants
 
 La CI mesure le poids compressé de chaque composant importé seul et le compare à son seuil dans `packages/core/size-limits.json`. Le rapport, avec l'écart par rapport à `main`, est publié en commentaire de la PR.
