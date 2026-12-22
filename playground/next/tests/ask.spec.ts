@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from './fixtures';
+import { expect, motionDone, test, type Page } from './fixtures';
 
 const dialog = (page: Page) => page.getByRole('alertdialog');
 const answers = (page: Page) => page.evaluate(() => window.answers ?? []);
@@ -77,7 +77,7 @@ for (const theme of ['light', 'dark']) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     if (theme === 'dark') await page.evaluate(() => (document.documentElement.dataset.theme = 'dark'));
     await askFrom(page);
-    await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)));
+    await motionDone(page);
     const results = await new AxeBuilder({ page }).include('cr-dialog').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     expect(results.violations).toEqual([]);
   });

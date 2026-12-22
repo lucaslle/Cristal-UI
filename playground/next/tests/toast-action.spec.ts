@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from './fixtures';
+import { expect, motionDone, test, type Page } from './fixtures';
 
 const toast = (page: Page) => page.locator('cr-toaster cr-alert', { hasText: 'Adresse supprimée' });
 const reasons = (page: Page) => page.evaluate(() => Promise.all(window.toasts.map((handle) => Promise.race([handle.closed, 'open']))));
@@ -34,7 +34,7 @@ for (const theme of ['light', 'dark']) {
   test(`a notification with an action has no axe violation, ${theme} theme`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     if (theme === 'dark') await page.evaluate(() => (document.documentElement.dataset.theme = 'dark'));
-    await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)));
+    await motionDone(page);
     const results = await new AxeBuilder({ page }).include('cr-toaster').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     expect(results.violations).toEqual([]);
   });

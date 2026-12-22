@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from './fixtures';
+import { expect, motionDone, test, type Page } from './fixtures';
 
 const toasts = (page: Page) => page.locator('cr-toaster cr-alert');
 const press = (page: Page, id: string) => page.getByTestId(id).click();
@@ -71,7 +71,7 @@ test('above an open modal, the notification is visible and read from the modal',
   const overModal = await heading.screenshot();
   await page.keyboard.press('Escape');
   await expect(page.locator('cr-dialog')).not.toHaveAttribute('open');
-  await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)));
+  await motionDone(page);
   expect(overModal.equals(await heading.screenshot())).toBe(true);
 });
 
@@ -83,12 +83,12 @@ for (const theme of ['light', 'dark']) {
       (await new AxeBuilder({ page }).include('cr-toaster').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()).violations;
     await press(page, 'toast-danger');
     await expect(toasts(page)).toHaveCount(1);
-    await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)));
+    await motionDone(page);
     expect(await audit()).toEqual([]);
     // Notifications sans durée : aucune barre ne les ferme pendant l'audit.
     await press(page, 'toast-five');
     await expect(toasts(page)).toHaveCount(3);
-    await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)));
+    await motionDone(page);
     expect(await audit()).toEqual([]);
   });
 }

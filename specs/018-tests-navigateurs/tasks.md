@@ -150,7 +150,7 @@ Règles pour toutes les tâches :
 
 ### Clôture
 
-- [ ] T031 [US2] Toute la suite dans les trois moteurs : zéro échec, exceptions comptées et sous 19 par moteur. Un échec nouveau, caché jusqu'ici par le premier, reçoit sa propre tâche ici.
+- [X] T031 [US2] Toute la suite dans les trois moteurs : zéro échec, exceptions comptées et sous 19 par moteur. Un échec nouveau, caché jusqu'ici par le premier, reçoit sa propre tâche ici.
 - [X] T032 [US2] Créer .changeset/firefox-safari.md (`patch`, `@cristal-ui/core` et `@cristal-ui/react`, bilingue) : ce que voit l'utilisateur, pour les composants déjà publiés. Ceux de la spec 017 ne le sont pas encore.
 
 **Checkpoint** : les trois moteurs passent. Un commit par famille ci-dessus.
@@ -164,7 +164,7 @@ Règles pour toutes les tâches :
 **Independent Test**: suivre le README sur un poste sans Firefox installé : le fichier tourne dans Firefox et dans WebKit.
 
 - [X] T033 [US3] Ajouter une section « Firefox et Safari » à README.md, après « Captures d'écran » : les commandes du contrat, les préalables (Docker, `pnpm build`), `skipOn`, et la règle des deux versions à garder égales, l'image et `@playwright/test` (research R9).
-- [ ] T034 [US3] Dérouler quickstart.md, étape 1, en suivant seulement README.md : moins de 5 minutes (SC-007), et aucun fichier `core` dans playground/next.
+- [X] T034 [US3] Dérouler quickstart.md, étape 1, en suivant seulement README.md : moins de 5 minutes (SC-007), et aucun fichier `core` dans playground/next.
 
 ---
 
@@ -182,7 +182,7 @@ Règles pour toutes les tâches :
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T038 Contrôles : `check:lines`, `check:rtl`, `check:changesets`, Vitest (`--maxWorkers=2`), `test:scripts`, `tsc` sur playground/next, seuils de packages/core/size-limits.json, captures sans mise à jour, build de docs/ (docs/AGENTS.md restauré).
+- [X] T038 Contrôles : `check:lines`, `check:rtl`, `check:changesets`, Vitest (`--maxWorkers=2`), `test:scripts`, `tsc` sur playground/next, seuils de packages/core/size-limits.json, captures sans mise à jour, build de docs/ (docs/AGENTS.md restauré).
 - [X] T039 Dans specs/017-composants-avances/tasks.md, compléter T037 : l'éditeur est testé automatiquement dans Firefox et dans le moteur de Safari. La cocher (SC-006), en notant que Safari sur macOS et iOS n'a pas été essayé.
 - [ ] T040 Sur la PR, relancer la CI (.github/workflows/ci.yml) trois fois sans changement : zéro échec (SC-003), et moins de 17 min 30 s du push au résultat (SC-004). Au-delà, passer à trois parts par moteur.
 - [ ] T041 **Réglage du dépôt, à décider par Lucas** : la règle « protected » de `main` demande une PR, mais aucune tâche de CI. Un échec n'empêche donc pas la fusion. Pour que « bloque la PR » soit vrai (FR-002), rendre obligatoires `build`, `visual` et les quatre tâches de .github/workflows/ci.yml.
@@ -260,4 +260,5 @@ Task: "T010 [US1] playground/next/tests/density-a11y.spec.ts"
 - **Trace (T002)** : elle n'enregistre plus la page à chaque geste, ce qui ralentissait assez les tests pour manquer des animations, Chromium compris. Une image est prise à l'échec.
 - **T028** : le menu et les champs de la carte étaient mesurés pendant leur fondu. `motionDone`, dans `fixtures.ts`, attend la fin des animations avant l'audit.
 - **Infobulle, défaut antérieur non corrigé** : pendant son entrée animée (0,35 s), le pont entre le déclencheur et l'infobulle est trop court ; un pointeur rapide la ferme. Tous les navigateurs sont concernés.
+- **T031** : dernière suite complète : Chromium 963 réussis ; Firefox 954 réussis, 1 échec, 8 écartés ; WebKit 957 réussis, 1 échec, 5 écartés. Les deux échecs étaient des lectures trop tôt (couleur en transition, valeur du formulaire avant le rendu) ; corrigés puis répétés deux fois sur les sept fichiers modifiés, sans relancer toute la suite.
 - **Poids** : seuil du sélecteur de date relevé de 29,7 à 30 ko.

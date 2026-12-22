@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from './fixtures';
+import { expect, motionDone, test, type Page } from './fixtures';
 import { fields, setAttr } from './fields';
 
 // Sans animation, axe mesure les couleurs finales (certains champs font une transition de couleur).
@@ -26,7 +26,7 @@ for (const theme of ['light', 'dark']) {
       if (theme === 'dark') await page.evaluate(() => (document.documentElement.dataset.theme = 'dark'));
       for (const { tag } of fields) for (const [name, value] of attributes) await setAttr(page, tag, name, value);
       // Les transitions de couleur du changement de thème doivent être terminées avant de mesurer les contrastes.
-      await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)));
+      await motionDone(page);
       expect((await audit(page)).violations).toEqual([]);
     });
   }
