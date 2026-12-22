@@ -14,8 +14,8 @@ const ready = () =>
  */
 export const test = base.extend({
   page: async ({ page, javaScriptEnabled, browserName }, use) => {
-    // Firefox 159 s'arrête quand axe lit cette propriété sur le bouton d'un cr-select, après un focus dans la page.
-    // Sans elle, axe lit l'attribut aria-labelledby. Aucun composant ne la lit : seul l'audit est touché.
+    // Firefox s'arrête quand l'outil de test, puis axe dans la page, lisent cette propriété du même élément
+    // (https://bugzilla.mozilla.org/show_bug.cgi?id=2090055). Sans elle, axe lit l'attribut aria-labelledby.
     if (browserName === 'firefox') await page.addInitScript(() => delete (Element.prototype as Partial<Element>).ariaLabelledByElements);
     const goto = page.goto.bind(page);
     page.goto = async (url, options) => {

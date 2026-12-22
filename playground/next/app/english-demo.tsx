@@ -1,4 +1,4 @@
-import { CrInput, CrSelect, CrStep, CrStepper, CrTable } from '@cristal-ui/react/ssr';
+import { CrButton, CrInput, CrSelect, CrStep, CrStepper, CrTable } from '@cristal-ui/react/ssr';
 
 /** Même composants, parent en anglais : les textes intégrés passent en anglais. */
 export function EnglishDemo() {
@@ -6,7 +6,7 @@ export function EnglishDemo() {
     <section lang="en" data-testid="english" style={{ display: 'grid', gap: 'var(--cr-spacing-lg)', maxWidth: 520 }}>
       <form data-testid="english-form">
         <CrInput label="Email" name="english-email" type="email" required />
-        <button type="submit">Send</button>
+        <CrButton type="submit">Send</CrButton>
       </form>
       <CrSelect label="Country" searchable>
         <option value="uk">United Kingdom</option>

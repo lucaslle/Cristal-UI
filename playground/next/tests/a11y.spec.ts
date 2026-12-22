@@ -59,6 +59,8 @@ test('animated fields have no WCAG 2.1 AA violations detectable by axe', async (
   await form.getByLabel('Nouveau mot de passe').fill('Sunset42');
   await form.getByLabel('Adresse de contact').pressSequentially('mia@mail.co');
   await page.waitForTimeout(800);
+  // Les champs de la carte entrent en fondu : les contrastes se mesurent une fois l'animation finie.
+  await expect.poll(() => page.getByLabel('Carte bancaire').first().evaluate((el) => (el.getRootNode() as ShadowRoot).getAnimations().length)).toBe(0);
   expect((await audit(page)).violations).toEqual([]);
 });
 
