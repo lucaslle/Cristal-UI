@@ -73,8 +73,8 @@ test('in compact, every target is at least 24 × 24 px or spaced enough', async 
 for (const density of ['compact', 'normal', 'comfortable'] as Density[]) {
   test(`the focus outline is never cut, ${density}`, async ({ page }) => {
     await choose(page, density);
-    // Une touche met la page en navigation au clavier : le focus donné ensuite par le code est visible, comme au clavier.
-    await page.keyboard.press('Shift');
+    // Tab met la page en navigation au clavier : le focus donné ensuite par le code est visible, comme au clavier.
+    await page.keyboard.press('Tab');
     // La recherche dessine son focus par une ombre sur sa boîte (focus-within), dans ses propres limites : elle n'est pas mesurée ici.
     for (const [testId, selector] of [
       ['status', '[part~="control"]'],

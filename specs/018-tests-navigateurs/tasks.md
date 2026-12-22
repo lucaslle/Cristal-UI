@@ -37,7 +37,7 @@ Règles pour toutes les tâches :
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-- [ ] T001 Installer (`pnpm install --frozen-lockfile`) et construire les paquets et le playground (packages/tokens, packages/core, packages/react, playground/next). `git status` reste propre.
+- [X] T001 Installer (`pnpm install --frozen-lockfile`) et construire les paquets et le playground (packages/tokens, packages/core, packages/react, playground/next). `git status` reste propre.
 
 ---
 
@@ -45,9 +45,9 @@ Règles pour toutes les tâches :
 
 **⚠️ CRITICAL** : aucune correction ne peut être vérifiée avant T005.
 
-- [ ] T002 Ajouter à playground/next/playwright.config.ts les projets `firefox` et `webkit` (`testIgnore: 'visual/**'`, `use: { browserName }`), et `trace: 'retain-on-failure'` aux trois projets e2e. `visual` ne change pas, `retries` n'est pas posé (FR-004, FR-006).
-- [ ] T003 [P] Ajouter `skipOn(browsers: ('firefox' | 'webkit')[], reason: string)` à playground/next/tests/fixtures.ts : `test.skip` avec une condition sur `browserName` (research R3). `tsc` refuse un appel sans raison et un appel avec `chromium`.
-- [ ] T004 [P] Créer playground/next/scripts/container.sh à partir de visual.sh (research R6) :
+- [X] T002 Ajouter à playground/next/playwright.config.ts les projets `firefox` et `webkit` (`testIgnore: 'visual/**'`, `use: { browserName }`), et `trace: 'retain-on-failure'` aux trois projets e2e. `visual` ne change pas, `retries` n'est pas posé (FR-004, FR-006).
+- [X] T003 [P] Ajouter `skipOn(browsers: ('firefox' | 'webkit')[], reason: string)` à playground/next/tests/fixtures.ts : `test.skip` avec une condition sur `browserName` (research R3). `tsc` refuse un appel sans raison et un appel avec `chromium`.
+- [X] T004 [P] Créer playground/next/scripts/container.sh à partir de visual.sh (research R6) :
   - tous les arguments vont à `playwright test` ;
   - `--ulimit core=0`, et `NODE_OPTIONS=--max-old-space-size=2048` ;
   - playground/next/scripts/visual.sh se réduit à un appel avec `--project=visual` ;
@@ -68,21 +68,21 @@ Règles pour toutes les tâches :
 
 ### Tests qui dépendent de Chromium
 
-- [ ] T006 [P] [US1] playground/next/tests/context-menu-touch.spec.ts : `skipOn(['firefox', 'webkit'], …)` en tête de fichier ; l'appui long au doigt passe par CDP, propre à Chromium (4 tests).
-- [ ] T007 [P] [US1] playground/next/tests/content.spec.ts:58 : remplacer les permissions du presse-papiers par un espion sur `navigator.clipboard.writeText` posé par `addInitScript`. Le test vérifie toujours le texte copié et l'annonce.
-- [ ] T008 [P] [US1] playground/next/tests/heading-text.spec.ts:21 : comparer les polices sans leurs guillemets.
-- [ ] T009 [P] [US1] playground/next/tests/cr-button.spec.ts:17 : comparer les hauteurs avec `toBeCloseTo` (29,99998 px dans Firefox).
-- [ ] T010 [P] [US1] playground/next/tests/density-a11y.spec.ts:74 : passer en navigation au clavier par Tab au lieu de Maj. Si le contour manque encore, le défaut est dans le composant du statut et passe en US2.
+- [X] T006 [P] [US1] playground/next/tests/context-menu-touch.spec.ts : `skipOn(['firefox', 'webkit'], …)` en tête de fichier ; l'appui long au doigt passe par CDP, propre à Chromium (4 tests).
+- [X] T007 [P] [US1] playground/next/tests/content.spec.ts:58 : remplacer les permissions du presse-papiers par un espion sur `navigator.clipboard.writeText` posé par `addInitScript`. Le test vérifie toujours le texte copié et l'annonce.
+- [X] T008 [P] [US1] playground/next/tests/heading-text.spec.ts:21 : comparer les polices sans leurs guillemets.
+- [X] T009 [P] [US1] playground/next/tests/cr-button.spec.ts:17 : comparer les hauteurs avec `toBeCloseTo` (29,99998 px dans Firefox).
+- [X] T010 [P] [US1] playground/next/tests/density-a11y.spec.ts:74 : passer en navigation au clavier par Tab au lieu de Maj. Si le contour manque encore, le défaut est dans le composant du statut et passe en US2.
 
 ### CI
 
-- [ ] T011 [US1] Ajouter la tâche `e2e-navigateurs` à .github/workflows/ci.yml (research R2) :
+- [X] T011 [US1] Ajouter la tâche `e2e-navigateurs` à .github/workflows/ci.yml (research R2) :
   - matrice `browser: [firefox, webkit]` × `shard: [1/2, 2/2]`, `fail-fast: false` ;
   - conteneur `mcr.microsoft.com/playwright:v1.65.0-noble`, `--ipc=host`, `HOME: /root` (sans quoi Firefox ne démarre pas en root) ;
   - mêmes étapes d'installation et de construction que `visual` ;
   - `playwright test --project=… --shard=…` ;
   - en cas d'échec, artefact `traces-<moteur>-<moitié>` (une barre oblique est interdite dans son nom) ; `traces-chromium` dans la tâche `build`.
-- [ ] T012 [US1] Commit de la phase 2 et de l'US1, puis push. La CI ne tourne que sur une PR : **ouvrir la PR en brouillon demande l'accord de Lucas**. Sans lui, T013 attend la PR finale.
+- [X] T012 [US1] Commit de la phase 2 et de l'US1, puis push. La CI ne tourne que sur une PR : **ouvrir la PR en brouillon demande l'accord de Lucas**. Sans lui, T013 attend la PR finale.
 - [ ] T013 [US1] Sur la PR, vérifier .github/workflows/ci.yml en vrai : les quatre tâches démarrent, celles qui échouent nomment le moteur et le test, les traces se téléchargent et s'ouvrent, « N skipped » s'affiche (FR-002, FR-003, SC-005). Relever la durée de chaque tâche.
 
 **Checkpoint** : les écarts sont visibles en CI. Elle reste rouge jusqu'à la fin de l'US2.

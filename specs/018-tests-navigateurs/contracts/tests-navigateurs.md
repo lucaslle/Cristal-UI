@@ -30,7 +30,7 @@ import { skipOn, test } from './fixtures';
 skipOn(['firefox', 'webkit'], "l'outil de test ne simule un appui long au doigt que dans Chromium");
 ```
 
-- `skipOn` s'appelle en tête de fichier, dans un `describe` ou au début d'un test.
+- `skipOn` s'appelle en tête de fichier ou dans un `describe`, jamais dans le corps d'un test.
 - La raison est obligatoire (typage) et relève du navigateur ou de l'outil.
 - Chromium n'est jamais écarté.
 - Le nombre de tests écartés apparaît dans la sortie de chaque tâche (« N skipped »).

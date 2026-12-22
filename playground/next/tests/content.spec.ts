@@ -55,12 +55,15 @@ test('cr-hover-card: opens on hover and keyboard focus, stays while hovered, Esc
   await expect(card).toBeHidden();
 });
 
-test('cr-code-block: Copy writes the code to the clipboard and announces it', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+test('cr-code-block: Copy writes the code to the clipboard and announces it', async ({ page }) => {
+  // Lire le presse-papiers demande une permission propre à Chromium : on note ce que le composant y écrit.
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = async (text) => void ((window as any).copied = text);
+  });
   const block = page.locator('cr-code-block[label="Terminal"]');
   await block.getByRole('button', { name: 'Copier Terminal' }).click();
   await expect(block.getByRole('status')).toHaveText('Copié');
   await expect(block.getByRole('button', { name: 'Copier Terminal' })).toContainText('Copié');
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('pnpm add @cristal-ui/react');
+  expect(await page.evaluate(() => (window as any).copied)).toBe('pnpm add @cristal-ui/react');
   await expect(block.getByRole('button')).toContainText('Copier', { timeout: 4000 });
 });

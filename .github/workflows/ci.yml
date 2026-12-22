@@ -53,6 +53,12 @@ jobs:
           path: sizes.json
       - run: pnpm --filter playground-next exec playwright install --with-deps chromium
       - run: pnpm --filter playground-next test:e2e
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: traces-chromium
+          path: playground/next/test-results
+          if-no-files-found: ignore
 
   # Captures d'écran : produites et comparées dans le conteneur Playwright, le même que playground/next/scripts/visual.sh.
   visual:
@@ -75,3 +81,35 @@ jobs:
         with:
           name: captures-differences
           path: playground/next/test-results
+
+  # La suite e2e et les audits axe dans Firefox et WebKit, le moteur de Safari ; Chromium tourne dans build.
+  # Sur un poste : pnpm --filter playground-next browser --project=firefox
+  e2e-navigateurs:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+        shard: [1, 2]
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.0-noble
+      options: --ipc=host
+    env:
+      # GitHub pose un HOME qui n'appartient pas à root, et Firefox refuse alors de démarrer.
+      HOME: /root
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @cristal-ui/tokens --filter @cristal-ui/core --filter @cristal-ui/react --filter playground-next build
+      - run: pnpm --filter playground-next exec playwright test --project=${{ matrix.browser }} --shard=${{ matrix.shard }}/2
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: traces-${{ matrix.browser }}-${{ matrix.shard }}
+          path: playground/next/test-results
+          if-no-files-found: ignore

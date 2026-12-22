@@ -39,7 +39,7 @@ Les échecs de Firefox qui plantent la page ont été relancés seuls, un proces
 
 ## R3 — Exceptions : `skipOn(moteurs, raison)`
 
-**Decision** : `tests/fixtures.ts` exporte `skipOn(browsers: ('firefox' | 'webkit')[], reason: string)`, qui appelle `test.skip` avec une condition sur `browserName`. Il s'utilise en tête de fichier, d'un `describe` ou d'un test. La raison est un paramètre obligatoire : `tsc` refuse un appel sans elle. Le nombre de tests écartés s'affiche dans la sortie de Playwright de chaque tâche (« N skipped »).
+**Decision** : `tests/fixtures.ts` exporte `skipOn(browsers: ('firefox' | 'webkit')[], reason: string)`, qui appelle `test.skip` avec une condition sur `browserName`. Il s'utilise en tête de fichier ou d'un `describe`. La raison est un paramètre obligatoire : `tsc` refuse un appel sans elle. Le nombre de tests écartés s'affiche dans la sortie de Playwright de chaque tâche (« N skipped »).
 
 **Rationale** : FR-003 sans nouvel outil ; la raison est visible à côté du test et dans le rapport.
 

@@ -1,5 +1,12 @@
 import { defineConfig } from '@playwright/test';
 
+// La même suite dans trois moteurs ; webkit est celui de Safari. Les captures restent dans Chromium (projet visual).
+const e2e = (name: string, browserName: 'chromium' | 'firefox' | 'webkit') => ({
+  name,
+  testIgnore: 'visual/**',
+  use: { browserName, trace: 'retain-on-failure' as const },
+});
+
 export default defineConfig({
   testDir: 'tests',
   // Une seule plateforme produit les références : le conteneur Playwright (scripts/visual.sh et la CI).
@@ -8,7 +15,9 @@ export default defineConfig({
   use: { baseURL: 'http://localhost:3100' },
   expect: { toHaveScreenshot: { threshold: 0, maxDiffPixels: 0, animations: 'disabled', caret: 'hide' } },
   projects: [
-    { name: 'e2e', testIgnore: 'visual/**' },
+    e2e('e2e', 'chromium'),
+    e2e('firefox', 'firefox'),
+    e2e('webkit', 'webkit'),
     { name: 'visual', testMatch: 'visual/**/*.spec.ts', use: { viewport: { width: 1024, height: 768 }, reducedMotion: 'reduce' } },
   ],
   webServer: {

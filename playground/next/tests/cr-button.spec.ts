@@ -18,7 +18,7 @@ test('follows the height scale', async ({ page }) => {
   await page.goto('/');
   for (const [label, height] of [['XS', 30], ['S', 36], ['M', 40], ['L', 48]] as const) {
     const box = await page.getByRole('button', { name: label, exact: true }).boundingBox();
-    expect(box?.height).toBe(height);
+    expect(box?.height).toBeCloseTo(height, 2);
   }
 });
 

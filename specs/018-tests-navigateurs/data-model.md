@@ -24,7 +24,7 @@ Un test écarté dans un ou deux moteurs.
 
 | Champ | Type | Règle |
 |---|---|---|
-| test | fichier, `describe` ou test | l'appel `skipOn` est placé au niveau le plus étroit possible |
+| test | fichier ou `describe` | l'appel `skipOn` est placé au niveau le plus étroit possible |
 | moteurs | `('firefox' \| 'webkit')[]` | jamais Chromium : la référence garde tous les tests |
 | raison | texte, obligatoire | relève du navigateur ou de l'outil, jamais d'un défaut de Cristal (FR-003) |
 | défaut signalé | lien, facultatif | le défaut du navigateur chez son éditeur, s'il existe, mis dans la raison |

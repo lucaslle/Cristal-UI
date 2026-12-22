@@ -13,7 +13,10 @@ const ready = () =>
  * sur une machine chargée (CI), les composants ne sont définis qu'une à deux secondes après l'événement load.
  */
 export const test = base.extend({
-  page: async ({ page, javaScriptEnabled }, use) => {
+  page: async ({ page, javaScriptEnabled, browserName }, use) => {
+    // Firefox 159 s'arrête quand axe lit cette propriété sur le bouton d'un cr-select, après un focus dans la page.
+    // Sans elle, axe lit l'attribut aria-labelledby. Aucun composant ne la lit : seul l'audit est touché.
+    if (browserName === 'firefox') await page.addInitScript(() => delete (Element.prototype as Partial<Element>).ariaLabelledByElements);
     const goto = page.goto.bind(page);
     page.goto = async (url, options) => {
       const response = await goto(url, options);
@@ -23,3 +26,10 @@ export const test = base.extend({
     await use(page);
   },
 });
+
+/**
+ * Écarte un test, un describe ou un fichier dans un moteur. La raison relève du navigateur ou de l'outil de test,
+ * jamais d'un défaut de Cristal ; Chromium garde tous les tests.
+ */
+export const skipOn = (browsers: ('firefox' | 'webkit')[], reason: string) =>
+  test.skip(({ browserName }) => browsers.some((browser) => browser === browserName), reason);

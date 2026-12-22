@@ -7,6 +7,7 @@
     "start": "next start",
     "test:e2e": "playwright test --project=e2e",
     "test:visual": "playwright test --project=visual",
+    "browser": "sh scripts/container.sh",
     "visual": "sh scripts/visual.sh",
     "visual:update": "sh scripts/visual.sh --update-snapshots"
   },
