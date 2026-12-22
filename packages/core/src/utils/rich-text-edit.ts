@@ -1,14 +1,31 @@
-import { cleanHtml } from './rich-text-clean';
+import { cleanPaste } from './rich-text-clean';
 import { FORMATS } from './rich-text-view';
 
+type Composed = Selection & { getComposedRanges?: (from: unknown) => StaticRange[] };
+
 /** Sélection dans le shadow DOM : getSelection de la racine sous Chromium, celle du document ailleurs. */
-export const selectionIn = (root: ShadowRoot) => (root as ShadowRoot & { getSelection?: () => Selection | null }).getSelection?.() ?? document.getSelection();
+const selectionIn = (root: ShadowRoot) => (root as ShadowRoot & { getSelection?: () => Selection | null }).getSelection?.() ?? document.getSelection();
+
+/** Hors de Chromium, seul getComposedRanges voit dans le shadow DOM ; les premiers Safari 17 y prennent la racine elle-même. */
+const boundsIn = (root: ShadowRoot): AbstractRange | undefined => {
+  const selection = selectionIn(root) as Composed | null;
+  if (!selection?.rangeCount) return undefined;
+  if ('getSelection' in root || !selection.getComposedRanges) return selection.getRangeAt(0);
+  try {
+    return selection.getComposedRanges({ shadowRoots: [root] })[0];
+  } catch {
+    return selection.getComposedRanges(root)[0];
+  }
+};
 
 /** La sélection courante si elle est dans la zone de texte. */
 export const rangeIn = (root: ShadowRoot, area?: HTMLElement) => {
-  const selection = selectionIn(root);
-  const range = selection?.rangeCount ? selection.getRangeAt(0) : undefined;
-  return range && area?.contains(range.commonAncestorContainer) ? range.cloneRange() : undefined;
+  const bounds = boundsIn(root);
+  if (!bounds || !area?.contains(bounds.startContainer) || !area.contains(bounds.endContainer)) return undefined;
+  const range = document.createRange();
+  range.setStart(bounds.startContainer, bounds.startOffset);
+  range.setEnd(bounds.endContainer, bounds.endOffset);
+  return range;
 };
 
 /** Le lien où se trouve le début de la sélection. */
@@ -30,8 +47,7 @@ export const formatStates = (range: Range) => ({
 export const resume = (root: ShadowRoot, area: HTMLElement, range?: Range) => {
   if (root.activeElement === area) return;
   area.focus();
-  const selection = selectionIn(root);
-  if (range && selection) selection.removeAllRanges(), selection.addRange(range);
+  if (range) selectionIn(root)?.setBaseAndExtent(range.startContainer, range.startOffset, range.endContainer, range.endOffset);
 };
 
 /** Le seul passage vers execCommand : le navigateur garde ainsi l'annulation et le rétablissement. */
@@ -50,5 +66,5 @@ export const onTransfer = (event: ClipboardEvent | DragEvent, insert: (html: str
   const html = data?.getData('text/html');
   if (!html && data?.types.includes('text/plain')) return;
   event.preventDefault();
-  if (html) insert(cleanHtml(html));
+  if (html) insert(cleanPaste(html));
 };

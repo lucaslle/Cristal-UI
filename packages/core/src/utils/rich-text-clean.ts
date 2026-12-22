@@ -10,6 +10,9 @@ const DROP = new Set(['SCRIPT', 'STYLE', 'TEMPLATE', 'IFRAME', 'OBJECT', 'EMBED'
 const BLOCK = /<\/(p|ul|ol)>/;
 const INLINE = ['strong', 'em', 'a'];
 
+/** Retire le <br> final que WebKit et Firefox laissent en bout de ligne ; seul ou doublé, il fait une ligne vide voulue. */
+const trimBreak = (inner: string) => (inner.length > 4 && inner.endsWith('<br>') && !inner.endsWith('<br><br>') ? inner.slice(0, -4) : inner);
+
 /** Gras et italique posés par un style (Google Docs : <span style="font-weight:700">). */
 const styled = (el: Element, inner: string) => {
   const style = el.getAttribute('style') ?? '';
@@ -39,16 +42,33 @@ const walk = (node: Node): string => {
   if (name === 'p' && !inner.trim()) return '';
   // Google Docs enveloppe tout le collage dans un <b style="font-weight:normal">.
   if (tag === 'B' && /font-weight:\s*(normal|[1-5]00)/.test(el.getAttribute('style') ?? '')) return inner;
-  return name ? `<${name}>${inner}</${name}>` : inner;
+  return name ? `<${name}>${name === 'p' || name === 'li' ? trimBreak(inner) : inner}</${name}>` : inner;
 };
+
+const paragraph = (line: string) => (line.trim() ? `<p>${trimBreak(line.trim())}</p>` : '');
+
+const pieces = (html: string) => {
+  const template = document.createElement('template');
+  template.innerHTML = html;
+  return Array.from(template.content.childNodes, walk);
+};
+
+/** Un collage : nettoyé comme la valeur, mais son texte nu rejoint le paragraphe où il est collé. */
+export const cleanPaste = (html: string) => pieces(html).join('').trim();
 
 /**
  * HTML réduit aux formats de l'éditeur : p, br, strong, em, ul, ol, li et a avec un href sûr, sans aucun autre attribut.
  * Le HTML est lu dans un <template>, qui ne charge ni n'exécute rien. Toute autre balise est retirée, son texte gardé.
+ * Le texte nu de premier niveau, que Firefox laisse en sortant d'une liste, devient un paragraphe.
  */
 export const cleanHtml = (html: string) => {
-  const template = document.createElement('template');
-  template.innerHTML = html;
-  const out = Array.from(template.content.childNodes, walk).join('').trim();
+  let out = '';
+  let line = '';
+  for (const piece of pieces(html)) {
+    if (BLOCK.test(piece)) (out += paragraph(line) + piece), (line = '');
+    else line += piece;
+  }
+  // Firefox ouvre une nouvelle liste à côté de la précédente, là où les autres l'agrandissent.
+  out = (out + paragraph(line)).replace(/<\/(ul|ol)><\1>/g, '');
   return isEmptyHtml(out) ? '' : out;
 };
