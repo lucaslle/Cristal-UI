@@ -16,7 +16,7 @@ Préalables : `pnpm build` à la racine, Docker sur Linux ou WSL. Tout argument 
 
 ## CI
 
-- Tâches : `build` (inchangée, Chromium) ; `visual` (inchangée) ; `e2e-navigateurs`, quatre tâches : `firefox` et `webkit`, chacune en deux moitiés.
+- Tâches : `build` (Chromium ; dépose en plus `traces-chromium` en cas d'échec) ; `visual` (inchangée) ; `e2e-navigateurs`, quatre tâches : `firefox` et `webkit`, chacune en deux moitiés.
 - Une PR ne passe que si les six tâches passent.
 - Un échec nomme le projet (`[firefox]` ou `[webkit]`) et le test dans la sortie, et dépose `test-results` (traces) en artefact `traces-<moteur>-<moitié>`.
 - Aucune relance automatique.

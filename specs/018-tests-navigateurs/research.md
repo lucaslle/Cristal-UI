@@ -24,11 +24,13 @@ Les échecs de Firefox qui plantent la page ont été relancés seuls, un proces
 
 ## R2 — CI : quatre tâches dans le conteneur Playwright
 
-**Decision** : une tâche `e2e-navigateurs` en matrice : moteur (`firefox`, `webkit`) × moitié (`1/2`, `2/2`), dans le conteneur `v1.65.0-noble`, comme la tâche `visual`. Chaque tâche installe, construit les paquets et le playground, puis lance `playwright test --project=<moteur> --shard=<moitié>`. En cas d'échec, `test-results` part en artefact `traces-<moteur>-<moitié>`. `fail-fast: false`, pour voir tous les moteurs. La tâche `build` (Chromium, poids, contrôles) ne change pas.
+**Decision** : une tâche `e2e-navigateurs` en matrice : moteur (`firefox`, `webkit`) × moitié (`1/2`, `2/2`), dans le conteneur `v1.65.0-noble`, comme la tâche `visual`. Chaque tâche installe, construit les paquets et le playground, puis lance `playwright test --project=<moteur> --shard=<moitié>`. En cas d'échec, `test-results` part en artefact `traces-<moteur>-<moitié>`. `fail-fast: false`, pour voir tous les moteurs. La tâche `build` (Chromium, poids, contrôles) ne reçoit que le même dépôt de traces en cas d'échec (`traces-chromium`, FR-002).
 
 **Rationale** :
 - le conteneur contient déjà les trois navigateurs et leurs bibliothèques : pas d'installation (26 s pour Chromium seul aujourd'hui) ;
 - la tâche `visual` y construit tout en moins de 2 minutes ;
+- `HOME: /root` est posé sur la tâche : Firefox refuse de démarrer en root quand `HOME` appartient à un autre utilisateur, ce qui est le cas dans un conteneur GitHub ;
+- la CI ne tourne que sur une PR ou sur `main` : pousser la branche ne lance rien ;
 - une moitié de suite dure environ 6 à 7 minutes (sonde : 11,3 et 13,1 min pour une suite entière), donc chaque tâche finit vers 9 minutes, avant la tâche `build` (12,5 min). La CI ne rallonge pas (SC-004).
 
 **Alternatives considered** :
@@ -51,7 +53,7 @@ Les échecs de Firefox qui plantent la page ont été relancés seuls, un proces
 
 ## R5 — Échecs de la sonde, par cause
 
-Chaque échec est rangé dans une des trois catégories suivantes. La cause marquée « probable » est à confirmer à l'implémentation.
+Chaque échec est rangé dans une des trois catégories suivantes, d'après son message et une relecture du code le 22 décembre. La sonde donne le symptôme, pas la cause : une cause « probable » se confirme avant toute correction, et un échec peut changer de catégorie.
 
 **Le test dépend de Chromium ou de l'outil** : on corrige le test.
 
@@ -61,8 +63,7 @@ Chaque échec est rangé dans une des trois catégories suivantes. La cause marq
 | `heading-text.spec.ts:21` police | FF, WK | `"Segoe UI"` écrit sans guillemets | comparer sans guillemets |
 | `cr-button.spec.ts:17` hauteur | FF | 29,99998 px au lieu de 30 | `toBeCloseTo` |
 | `context-menu-touch.spec.ts` (4 tests) | FF, WK | appui long simulé par CDP, propre à Chromium | `skipOn` : l'outil ne simule un appui long au doigt que dans Chromium |
-| `density-a11y.spec.ts:74` (3 densités) | FF, WK | « pas de contour de focus » sur le statut : probable heuristique de `:focus-visible` après `focus()` | donner le focus au clavier |
-| `field-error.spec.ts:45, 99` (5 tests) | FF | la liste des animations est vide : probable lecture des animations de pseudo-éléments dans un shadow root | lire les animations autrement, sinon corriger le composant |
+| `density-a11y.spec.ts:74` (3 densités) | FF, WK | le test appuie sur Maj pour passer en navigation au clavier, ce qui ne suffit probablement que dans Chromium | appuyer sur Tab à la place |
 
 **Le composant se comporte autrement** : on corrige le composant, avec un changeset `patch`.
 
@@ -70,26 +71,27 @@ Chaque échec est rangé dans une des trois catégories suivantes. La cause marq
 |---|---|---|
 | `rich-text.spec.ts:27, 65` | WK | `aria-pressed` des boutons Gras et Lien ne suit pas la sélection : la sélection dans le shadow root n'est pas lue (R8) |
 | `rich-text.spec.ts:45` | FF, WK | listes : Firefox retire le `<p>` du paragraphe voisin, WebKit laisse des `<br>` en fin de ligne (R8) |
-| `rich-text.spec.ts:107` | FF | le collage simulé n'insère rien (R8) |
-| `overlays.spec.ts:100` | FF, WK | le tiroir apparaît sans glisser (1 position mesurée au lieu de plus de 3) |
+| `rich-text.spec.ts:107` | FF | le collage simulé n'insère rien ; probable écart du test (R8) |
+| `field-error.spec.ts:45, 99` (5 tests) | FF | aucune animation d'erreur en cours. Les cinq règles en échec passent par `.field:has(> .error)` ; les deux variantes sans `:has()` (`drop`, `jitter`) réussissent |
+| `overlays.spec.ts:100` | FF, WK | une seule position mesurée hors du bord, au lieu de plus de 3 : soit le tiroir ne glisse pas (`@starting-style`), soit la fenêtre de mesure de 700 ms, ouverte avant le clic, se ferme trop tôt |
 | `overlays.spec.ts:121, 159` | FF | tiroir flottant : le déplacement n'aboutit pas, le redimensionnement donne 1 264 px au lieu de 280 |
 | `tooltip.spec.ts:31` | FF | l'infobulle ne s'affiche pas au survol |
-| `color-picker.spec.ts:46` | WK | `crChange` n'arrive pas au relâchement d'un glissement |
+| `color-picker.spec.ts:46` | WK | `crChange` n'a pas la couleur du relâchement ; il part de `lostpointercapture`, probablement émis à un autre moment |
 | `grid-layout.spec.ts:145` | WK | la poignée redimensionne d'une colonne et d'une ligne de moins |
-| `number.spec.ts:60, 69, 102` | WK | l'animation des chiffres ne se termine jamais |
-| `stepper.spec.ts:86` | WK | la bille ne saute pas au bloc suivant |
+| `number.spec.ts:60, 69, 102` | WK | le test dépasse 30 s. Aucune assertion n'échoue, donc rien ne dit que l'animation ne se termine pas ; `decimals`, qui change aussi les nombres, réussit |
+| `stepper.spec.ts:86` | WK | aucune animation sur la bille juste après le clic : elle part au rendu suivant, que le test n'attend pas |
 | `rtl-keys.spec.ts:123` | WK | curseur natif de droite à gauche : la flèche gauche baisse la valeur. La spec 010 promet l'inverse : le composant doit gérer les flèches lui-même |
-| axe, contraste (`a11y.spec.ts:12, 54`, `frame-a11y`, `temporal-a11y`) | WK | contrastes de 1,81 à 2,7 sur des menus et listes ouverts et en thème sombre ; probable mesure pendant l'animation d'ouverture, ou fond natif (`#c0c0c0`) d'un bouton |
-| axe, contraste (`fields-a11y.spec.ts:25`, thème sombre) | FF | zone de dépôt de fichiers : texte `#b4bbc6` sur `#686c76` |
+| axe, contraste (`a11y.spec.ts:12, 54`, `frame-a11y`, `temporal-a11y`) | WK | contrastes de 1,81 à 2,7 sur des menus et listes ouverts et en thème sombre . `frame-a11y` et `temporal-a11y` coupent déjà les animations. `#c0c0c0` est probablement le fond natif d'un bouton dans WebKit |
+| axe, contraste (`fields-a11y.spec.ts:25`, thème sombre) | FF | zone de dépôt de fichiers : texte `#b4bbc6` sur `#686c76`, une couleur à mi-chemin entre les deux thèmes. Probable transition de fond encore en cours, que « réduire les animations » ne coupe pas dans ce composant |
 
 **La cause vient probablement du navigateur** : on documente une exception, sauf si un contournement raisonnable existe.
 
 | Test | Moteurs | Constat |
 |---|---|---|
-| `a11y.spec.ts:54`, `advanced-a11y.spec.ts:20` (2 thèmes), `rtl-a11y.spec.ts:21` | FF | « Page crashed » pendant l'audit axe, à chaque fois avec un panneau ouvert. À isoler par règle axe. Si c'est un défaut de Firefox : `skipOn` de ces audits, avec le lien vers le défaut signalé ; Chromium et WebKit gardent l'audit |
+| `a11y.spec.ts:54`, `advanced-a11y.spec.ts:20` (2 thèmes), `rtl-a11y.spec.ts:21` | FF | le processus de Firefox s'arrête. Pas toujours pendant axe ni avec un panneau ouvert : `a11y.spec.ts:54` n'en ouvre aucun, et `advanced-a11y` s'arrête en remplissant le formulaire du lien. À isoler composant par composant. Une page Cristal qui fait tomber l'onglet d'un utilisateur se corrige ou se contourne ; `skipOn` n'est permis que si seul l'audit la déclenche |
 | `fields-restore.spec.ts:39, 59, 66` | FF | au retour par « Précédent », les champs Cristal ne sont pas restaurés (6 entrées sur 43). Probable : Firefox n'appelle pas `formStateRestoreCallback`. Si c'est confirmé : exception, documentée sur la page « Formulaires » et la page « Navigateurs » |
 
-**Total** : 41 tests distincts, 53 échecs. Les exceptions prévues sont au plus 11 dans Firefox (4 appuis longs, 4 audits, 3 restaurations) et 4 dans WebKit, sous la limite de 2 % (19 tests par moteur, SC-001).
+**Total** : 41 tests distincts, 53 échecs. Les exceptions possibles sont au plus 11 dans Firefox (4 appuis longs, 4 audits, 3 restaurations) et 4 dans WebKit, sous la limite de 2 % (19 tests par moteur, SC-001).
 
 ## R6 — Poste local : `scripts/container.sh`
 
@@ -132,7 +134,7 @@ Les pages « Thème » et « Lecture de droite à gauche » gardent leur phrase 
 ## R8 — Éditeur de texte riche
 
 **Decision** :
-- **Sélection** : là où `shadowRoot.getSelection` manque (WebKit, Firefox), lire la sélection par `getSelection().getComposedRanges({ shadowRoots: [root] })` (Safari 17, Firefox 142, Chrome 137), dans l'utilitaire `selectionIn` de `rich-text-edit.ts`, seul point de lecture.
+- **Sélection** : là où `shadowRoot.getSelection` manque (WebKit, Firefox), lire la sélection par `getSelection().getComposedRanges({ shadowRoots: [root] })` (Safari 17, Firefox 142, Chrome 137), dans `rich-text-edit.ts`, seul point de lecture. Cette API rend un `StaticRange` : `rangeIn` en tire un `Range`. Les premières versions de Safari 17 attendent les racines en arguments (`getComposedRanges(root)`) : les deux formes sont essayées. `resume` repose la sélection par `setBaseAndExtent`.
 - **Listes** : la normalisation en sortie (`cleanHtml`) range le texte de premier niveau dans un `<p>` et retire le `<br>` final d'un `<p>` ou d'un `<li>`.
 - **Collage dans Firefox** : on vérifie d'abord si l'écart vient du test (`ClipboardEvent` construit avec `clipboardData`) ou de `onTransfer`.
 - **Repli** : si la sélection reste illisible dans WebKit, on applique le repli de la spec 017 : la zone `contenteditable` passe dans le DOM léger, rangée dans un slot (FR-008).

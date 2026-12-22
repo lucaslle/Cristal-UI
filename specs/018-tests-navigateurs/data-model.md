@@ -8,7 +8,7 @@ Pas de données stockées : les entités ci-dessous sont des éléments de confi
 |---|---|---|---|
 | Projet Playwright | `e2e` (inchangé) | `firefox` | `webkit` |
 | `browserName` | `chromium` | `firefox` | `webkit` |
-| Tâche de CI | `build` (inchangée) | `e2e-navigateurs (firefox, 1/2)` et `(firefox, 2/2)` | `e2e-navigateurs (webkit, 1/2)` et `(webkit, 2/2)` |
+| Tâche de CI | `build` | `e2e-navigateurs (firefox, 1/2)` et `(firefox, 2/2)` | `e2e-navigateurs (webkit, 1/2)` et `(webkit, 2/2)` |
 | Environnement | runner Ubuntu, Chromium installé par Playwright | conteneur `playwright:v1.65.0-noble` | idem |
 | Captures (`visual`) | oui | non | non |
 | Navigateurs réels couverts | Chrome, Edge, Opera, Brave | Firefox | Safari (moteur seulement, sous Linux) |
@@ -35,7 +35,7 @@ Exceptions prévues par la sonde (research R5), à confirmer :
 | Tests | Moteurs | Raison |
 |---|---|---|
 | `context-menu-touch.spec.ts` (4) | firefox, webkit | l'outil de test ne simule un appui long au doigt que dans Chromium |
-| audits axe avec panneau ouvert (4) | firefox | le processus de contenu de Firefox plante pendant l'audit (si confirmé) |
+| audits axe où Firefox s'arrête (4) | firefox | seulement si l'audit seul déclenche l'arrêt, jamais l'usage de la page |
 | `fields-restore.spec.ts` (3) | firefox | Firefox ne restaure pas les champs associés aux formulaires (si confirmé) |
 
 Limite : au plus 2 % de la suite par moteur, soit 19 tests aujourd'hui (SC-001).

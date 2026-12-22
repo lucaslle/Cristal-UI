@@ -41,12 +41,12 @@ La suite e2e existante tourne telle quelle dans deux moteurs de plus :
 - les captures restent dans le projet `visual`, Chromium seul ;
 - fichiers de moins de 200 lignes ;
 - doc en français et en anglais ;
-- un changeset `patch` seulement pour les composants corrigés ; l'outillage seul n'en demande pas.
+- un seul changeset `patch`, bilingue, pour les corrections de composants déjà publiés ; ceux de la spec 017 ne le sont pas encore, leur changeset en attente suffit. L'outillage n'en demande pas.
 
 **Scale/Scope** :
 - 961 tests × 2 moteurs de plus ;
 - 1 config Playwright, 1 workflow, 1 script de conteneur, 1 utilitaire de test ;
-- les échecs de la sonde (R5), en 21 groupes : 6 se corrigent dans le test, 13 dans le composant, 2 viennent probablement de Firefox ;
+- les échecs de la sonde (R5), en 21 groupes : 5 dans le test, 14 à confirmer dans le composant ou son test, 2 peut-être dues à Firefox ;
 - 1 page de doc × 2 langues, et 2 pages existantes alignées.
 
 ## Constitution Check
@@ -61,10 +61,10 @@ La suite e2e existante tourne telle quelle dans deux moteurs de plus :
 | IV. Personnalisable par les tokens | Aucun style nouveau, sauf correction ; les corrections utilisent les tokens. | Conforme |
 | V. Testé à chaque niveau | C'est l'objet de la spec. Une exception porte sa raison, typée obligatoire. Aucune relance automatique. | Conforme |
 | VI. Bilingue | Page « Navigateurs » en français et en anglais ; écarts documentés dans les deux langues. | Conforme |
-| VII. Publication maîtrisée | Changeset `patch` pour chaque composant corrigé ; rien pour l'outillage. | Conforme |
+| VII. Publication maîtrisée | Un changeset `patch` pour les composants publiés corrigés ; rien pour l'outillage. | Conforme |
 | Droite à gauche | Les tests de miroir, de clavier et d'icônes tournent dans les trois moteurs. | Conforme |
 
-**Re-check après Phase 1** : la conception ne change pas d'API publique. Les corrections de composants passent par un changeset `patch`. L'éditeur peut changer de structure interne (repli de R8) sans changer sa valeur, ses événements ni ses `part`. Toujours conforme.
+**Re-check après Phase 1** : la conception ne change pas d'API publique. Les corrections de composants publiés passent par un changeset `patch`. L'éditeur peut changer de structure interne (repli de R8) sans changer sa valeur, ses événements ni ses `part`. Toujours conforme.
 
 ## Project Structure
 
@@ -100,7 +100,7 @@ docs/content/docs/navigateurs(.fr).mdx           # NOUVEAU
 docs/content/docs/{theme,lecture-droite-gauche}(.fr).mdx   # renvoi vers « Navigateurs »
 docs/content/docs/meta(.fr).json                 # page ajoutée à la navigation
 README.md                                        # section « Firefox et Safari » après « Captures d'écran » (R6)
-.changeset/*.md                                  # un patch par composant corrigé
+.changeset/firefox-safari.md                     # NOUVEAU : un patch pour toutes les corrections
 ```
 
 **Structure Decision** :
@@ -114,15 +114,15 @@ README.md                                        # section « Firefox et Safari 
    - `container.sh`, `visual.sh` réduit, script `browser`, section du README ;
    - tâche `e2e-navigateurs` dans la CI.
 
-   Un commit. La CI est rouge jusqu'à la fin de l'étape 3 : c'est voulu, elle montre ce qui reste.
-2. **Tests qui dépendent de Chromium** (R5, premier tableau) : presse-papiers, police, hauteur, focus au clavier, animations des pseudo-éléments, `skipOn` de l'appui long. Un commit.
-3. **Composants (US2)**, un commit par composant ou par famille, chacun avec son test et son changeset `patch` :
+   Un commit. La CI ne tourne que sur une PR : ouverte en brouillon ici, elle est rouge jusqu'à la fin de l'étape 4, et prouve SC-005 sans test artificiel.
+2. **Tests qui dépendent de Chromium** (R5, premier tableau) : presse-papiers, police, hauteur, focus au clavier, `skipOn` de l'appui long. Un commit.
+3. **Composants (US2)**, un commit par composant ou par famille, chacun avec son test. La cause est établie avant la correction :
    1. l'éditeur de texte riche (R8), d'abord, parce qu'il peut demander le repli ;
    2. tiroir et tiroir flottant, infobulle ;
-   3. sélecteur de couleur, grille, nombre animé, étapes ;
+   3. sélecteur de couleur, grille, nombre animé, étapes, erreur animée ;
    4. curseur natif de droite à gauche ;
    5. contrastes relevés par axe.
-4. **Défauts des navigateurs** : plantage de Firefox pendant axe, restauration des champs dans Firefox. On isole chacun ; une exception n'est posée qu'une fois la cause établie, avec sa raison et, s'il existe, le lien vers le défaut signalé.
+4. **Défauts des navigateurs** : plantage de Firefox, restauration des champs dans Firefox. On isole chacun ; une exception n'est posée qu'une fois la cause établie, avec sa raison et, s'il existe, le lien vers le défaut signalé.
 5. **Doc (US4)** : page « Navigateurs », renvois depuis « Thème » et « Lecture de droite à gauche », différences connues sur les pages des composants.
 6. **Finitions** : trois passages de la CI sans changement (SC-003), mesure de la durée (SC-004), contrôles habituels, T037 de la spec 017 coché.
 
@@ -130,7 +130,7 @@ README.md                                        # section « Firefox et Safari 
 
 - **Nombre de corrections** : la sonde en compte 41 tests distincts, dont plusieurs à la cause seulement probable. Un écart peut en cacher un autre : un test qui échoue tôt n'a pas vérifié la suite de son scénario.
 - **Éditeur dans WebKit** : si `getComposedRanges` ne suffit pas, le repli de la spec 017 (zone d'édition dans le DOM léger) change la structure interne de l'éditeur. Les captures de l'éditeur peuvent alors changer : on les relit une à une.
-- **Plantage de Firefox** : un défaut du navigateur peut disparaître ou apparaître à une mise à jour de Playwright (R9). L'exception porte le lien du défaut pour être retirée quand il est corrigé.
+- **Plantage de Firefox** : s'il peut toucher un utilisateur, et pas seulement l'audit, c'est la correction la plus urgente de la spec. Un défaut du navigateur peut disparaître ou apparaître à une mise à jour de Playwright (R9). L'exception porte le lien du défaut pour être retirée quand il est corrigé.
 - **Restauration dans Firefox** : si Firefox ne restaure pas les champs associés aux formulaires, la spec 002 ne tient que dans Chromium et WebKit. Pas de contournement par stockage : la spec 002 l'a écarté (données de la personne gardées hors du navigateur).
 - **Durée de la CI** : les moitiés de suite se mesurent sur GitHub, pas sur le poste. Si une tâche dépasse 12 minutes, la suite passe en trois parts par moteur.
 - **Contraste mesuré pendant une animation** : si axe lit une couleur intermédiaire, le test attend la fin des animations (`getAnimations`) avant l'audit, dans les trois moteurs ; ce n'est pas une exception.
