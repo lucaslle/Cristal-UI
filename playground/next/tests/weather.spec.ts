@@ -163,7 +163,7 @@ test('changing the condition cross-fades to the new effect without errors', asyn
   await expect(card(page, 'clear')).toHaveAttribute('paused', '');
   await card(page, 'clear').evaluate((el) => el.setAttribute('condition', 'frost'));
   // Le rendu qui suit un changement d'attribut est asynchrone.
-  await page.waitForTimeout(100);
+  await page.waitForTimeout(500);
   const { first, second, inked } = await frames(page, 'clear');
   expect(second).toBe(first);
   expect(inked).toBeGreaterThan(0.01);

@@ -8,7 +8,7 @@ import { fieldProps } from '../../utils/field-props';
 import { t } from '../../utils/i18n';
 import { tAdvanced } from '../../utils/i18n-advanced';
 import type { Popup } from '../../utils/popup';
-import { handleInvalid, missingMessage, setFieldValidity } from '../../utils/validation';
+import { afterPress, handleInvalid, missingMessage, setFieldValidity } from '../../utils/validation';
 
 /**
  * Sélecteur de couleur : la valeur hexadécimale se tape dans le champ, ou se choisit dans un panneau ouvert par le
@@ -130,7 +130,7 @@ export class CrColorPicker extends Mixin(fieldProps) {
     this.before ??= this.value;
     this.text = hex;
     this.badText = false;
-    this.touched = true;
+    afterPress(() => (this.touched = true));
     if (hex !== this.value) {
       byField(this, () => (this.value = hex));
       this.crInput.emit(hex);
@@ -153,7 +153,7 @@ export class CrColorPicker extends Mixin(fieldProps) {
   private onChange = () => {
     const hex = this.text.trim() ? parseHex(this.text) : '';
     if (hex !== undefined) return this.apply(hex, true);
-    this.touched = this.badText = true;
+    afterPress(() => (this.touched = this.badText = true));
     byField(this, () => (this.value = this.before ?? this.value));
     this.before = undefined;
   };

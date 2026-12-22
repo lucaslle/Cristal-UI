@@ -3,7 +3,7 @@ import { byField, restore, toState } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { Affix, FieldHeader, describedBy } from '../../utils/field';
 import { watchAffixes } from '../../utils/affix';
-import { handleInvalid, setFieldValidity, validationMessage } from '../../utils/validation';
+import { afterPress, handleInvalid, setFieldValidity, validationMessage } from '../../utils/validation';
 import { t } from '../../utils/i18n';
 
 /**
@@ -127,7 +127,7 @@ export class CrTextarea extends Mixin(fieldProps) {
             onInput={this.onInput}
             onKeyDown={this.onKeyDown}
             onChange={() => {
-              this.touched = true;
+              afterPress(() => (this.touched = true));
               this.crChange.emit(this.value);
             }}
           />

@@ -11,6 +11,7 @@ Firefox et Safari : la suite de tests passe maintenant dans les trois moteurs (v
 - Firefox : les animations d'erreur `zigzag`, `pop`, `echo` et `wobble` se jouent.
 - Firefox : après un retour par l'historique, un champ ne reçoit plus la valeur d'un autre champ du formulaire. Il revient à sa valeur de départ quand le navigateur perd la sienne.
 - Dépôt de fichiers : plus de transition de couleur quand la personne demande de réduire les animations.
+- Tous les navigateurs : quitter un champ en cliquant sur un bouton ne fait plus perdre le clic. L'erreur du champ s'affiche au relâchement, au lieu de décaler le bouton pendant l'appui.
 
 <!-- en -->
 Firefox and Safari: the test suite now passes in all three engines (see the "Browsers" page of the docs, which also gives the minimum versions).
@@ -20,3 +21,4 @@ Firefox and Safari: the test suite now passes in all three engines (see the "Bro
 - Firefox: the `zigzag`, `pop`, `echo` and `wobble` error animations play.
 - Firefox: after going back through history, a field no longer receives the value of another field in the form. It returns to its default value when the browser loses its own.
 - File upload: no more color transition when the person asks to reduce motion.
+- All browsers: leaving a field by clicking a button no longer loses the click. The field error appears on release instead of moving the button while it is pressed.

@@ -3,7 +3,7 @@ import { fieldProps } from '../../utils/field-props';
 import { FieldText, RequiredMark } from '../../utils/field';
 import { controlOf, ensureTexts, isNative, linkControl } from '../../utils/field-control';
 import { t } from '../../utils/i18n';
-import { handleInvalid, kindOf, missingMessage, validationMessage } from '../../utils/validation';
+import { afterPress, handleInvalid, kindOf, missingMessage, validationMessage } from '../../utils/validation';
 
 let instances = 0;
 
@@ -88,8 +88,8 @@ export class CrField extends Mixin(fieldProps) {
   // Le message apparaît après une modification (change) puis suit la saisie, comme sur les champs Cristal.
   private onEdit = (event: Event) => {
     if (event.target !== this.control) return;
-    if (event.type === 'change') this.touched = true;
     this.message = this.automatic();
+    if (event.type === 'change') afterPress(() => ((this.touched = true), (this.message = this.automatic())));
   };
 
   render() {

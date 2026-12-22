@@ -94,8 +94,9 @@ test('with reduced motion the value changes at once, with no animation', async (
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await change(page);
-  await page.waitForTimeout(50);
   for (const animation of animations) {
+    // La première valeur différente est déjà la bonne.
+    await expect.poll(() => visible(page, animation)).not.toBe(fr('6 482'));
     expect(await visible(page, animation)).toBe(fr('10 315'));
     expect(await number(page, animation).evaluate((el) => el.shadowRoot!.getAnimations().length)).toBe(0);
   }

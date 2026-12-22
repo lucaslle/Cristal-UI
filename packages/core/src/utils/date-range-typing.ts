@@ -3,6 +3,7 @@ import { formatDate, fromIso, parseDate, toIso } from './date';
 import type { DateRangeValue } from './date-range';
 import { settle } from './date-field';
 import { byField } from './field-memory';
+import { afterPress } from './validation';
 
 type Side = 'start' | 'end';
 
@@ -34,7 +35,7 @@ export const typeIn = (field: RangeTyping, side: Side, text: string) => {
 
 /** Une saisie quittée (même pour l'autre date) : les dates reconnues sont remises au format. */
 export const reformat = (field: RangeTyping) => {
-  field.touched = true;
+  afterPress(() => (field.touched = true));
   const again = (text: string) => formatDate(field.locale(), parseDate(field.locale(), text)) || text;
   field.texts = { start: settle(field.inputs.start, again(field.texts.start)), end: settle(field.inputs.end, again(field.texts.end)) };
 };

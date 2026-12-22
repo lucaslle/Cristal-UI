@@ -8,7 +8,7 @@ import { escapeHtml, isEmptyHtml, safeHref } from '../../utils/rich-text';
 import { cleanHtml } from '../../utils/rich-text-clean';
 import { exec, formatStates, linkAt, onTransfer, rangeIn, resume } from '../../utils/rich-text-edit';
 import { LinkForm, RichToolbar, shortcut } from '../../utils/rich-text-view';
-import { handleInvalid, missingMessage, setFieldValidity } from '../../utils/validation';
+import { afterPress, handleInvalid, missingMessage, setFieldValidity } from '../../utils/validation';
 
 /**
  * Éditeur de texte riche au périmètre strict : paragraphes, gras, italique, listes à puces et numérotées, liens.
@@ -66,7 +66,7 @@ export class CrRichText extends Mixin(fieldProps) {
   @Listen('focusout')
   onFocusout(event: FocusEvent) {
     if (this.el.contains(event.relatedTarget as Node)) return;
-    this.touched = true;
+    afterPress(() => (this.touched = true));
     this.linkOpen = false;
     if (this.before !== undefined && this.before !== this.value) this.crChange.emit(this.value);
     this.before = undefined;

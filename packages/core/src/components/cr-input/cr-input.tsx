@@ -4,7 +4,7 @@ import { fieldProps } from '../../utils/field-props';
 import { Affix, FieldHeader, describedBy } from '../../utils/field';
 import { watchAffixes } from '../../utils/affix';
 import { Ghost, StrengthMeter, completionFor } from '../../utils/input-extras';
-import { handleInvalid, kindOf, setFieldValidity, validationMessage } from '../../utils/validation';
+import { afterPress, handleInvalid, kindOf, setFieldValidity, validationMessage } from '../../utils/validation';
 import { t } from '../../utils/i18n';
 import { logicalKey } from '../../utils/dir';
 
@@ -149,7 +149,7 @@ export class CrInput extends Mixin(fieldProps) {
           onBlur={() => (this.focused = false)}
           onInput={(event) => ((this.filled = false), this.onInput(event))}
           onChange={() => {
-            this.touched = true;
+            afterPress(() => (this.touched = true));
             this.crChange.emit(this.value);
           }}
           onKeyDown={this.onKeyDown}

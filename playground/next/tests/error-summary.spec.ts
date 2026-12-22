@@ -34,6 +34,7 @@ test('a link takes the focus to its field, with the label on screen', async ({ p
 
 test('the list only changes at the next submission, and disappears when the submission succeeds or on reset', async ({ page }) => {
   await submit(page);
+  await expect(summary(page).getByRole('group')).toBeFocused();
   await expect(links(page)).toHaveCount(2);
   await form(page).locator('cr-input[name="name"]').getByRole('textbox').fill('Ada');
   await expect(links(page)).toHaveCount(2);
