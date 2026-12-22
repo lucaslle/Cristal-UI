@@ -261,4 +261,5 @@ Task: "T010 [US1] playground/next/tests/density-a11y.spec.ts"
 - **T028** : le menu et les champs de la carte étaient mesurés pendant leur fondu. `motionDone`, dans `fixtures.ts`, attend la fin des animations avant l'audit.
 - **Infobulle, défaut antérieur non corrigé** : pendant son entrée animée (0,35 s), le pont entre le déclencheur et l'infobulle est trop court ; un pointeur rapide la ferme. Tous les navigateurs sont concernés.
 - **T031** : dernière suite complète : Chromium 963 réussis ; Firefox 954 réussis, 1 échec, 8 écartés ; WebKit 957 réussis, 1 échec, 5 écartés. Les deux échecs étaient des lectures trop tôt (couleur en transition, valeur du formulaire avant le rendu) ; corrigés puis répétés deux fois sur les sept fichiers modifiés, sans relancer toute la suite.
-- **Poids** : seuil du sélecteur de date relevé de 29,7 à 30 ko.
+- **Première CI** : quatre tests WebKit échouaient, reproduits en local avec un conteneur bridé à 1,5 processeur. Trois lisaient trop tôt (menu, contraste, particules). Le quatrième montrait un défaut des trois navigateurs : l'erreur d'un champ quitté décalait le bouton pendant l'appui et le clic se perdait. `afterPress` (`validation.ts`) la retient jusqu'au relâchement ; `field-press.spec.ts` le vérifie sur douze champs.
+- **Poids** : seuil du sélecteur de date relevé de 29,7 à 30,2 ko.

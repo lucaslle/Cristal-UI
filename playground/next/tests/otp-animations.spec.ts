@@ -1,4 +1,4 @@
-import { expect, test, type Locator, type Page } from './fixtures';
+import { expect, motionDone, test, type Locator, type Page } from './fixtures';
 
 const animations = ['pop', 'bounce', 'stretch', 'spin', 'merge', 'zoom', 'tint'];
 const demo = (page: Page, animation: string) => page.getByTestId(`otp-${animation}`);
@@ -43,6 +43,7 @@ for (const animation of ['merge', 'tint']) {
     const otp = demo(page, animation).getByRole('textbox');
     await otp.pressSequentially('48291', { delay: 60 });
     await page.waitForTimeout(800);
+    await motionDone(page);
     const before = await looks(host);
     await otp.press('3');
     await expect(host.locator('.otp.complete')).toBeVisible();

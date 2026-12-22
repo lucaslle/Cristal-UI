@@ -54,11 +54,15 @@ test('tooltip appears on hover and leaves with the pointer', async ({ page }) =>
 });
 
 test('badge is part of the name and pops when it changes', async ({ page }) => {
+  const badge = page.locator('cr-icon-button[label="Notifications"]').locator('.badge');
+  const popped = badge.evaluate((el) => new Promise((resolve) => {
+    const tick = () => (el.getAnimations().length ? resolve(true) : requestAnimationFrame(tick));
+    tick();
+  }));
   await page.getByRole('button', { name: 'Notifications (3)' }).click();
   const bell = page.getByRole('button', { name: 'Notifications (4)' });
   await expect(bell).toBeVisible();
-  const badge = page.locator('cr-icon-button[label="Notifications"]').locator('.badge');
-  expect(await badge.evaluate((el) => el.getAnimations().length)).toBeGreaterThan(0);
+  expect(await popped).toBe(true);
 });
 
 test('nothing animates on load and reduced motion skips the pop', async ({ page }) => {

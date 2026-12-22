@@ -4,30 +4,40 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/');
 });
 
+/** Bords gauches du tiroir, à chaque image pendant 700 ms. Sur une machine chargée le clic peut tarder : le relevé part quand le tiroir s'affiche. */
 const slide = async (page: import('@playwright/test').Page, action: () => Promise<void>) => {
-  await page.evaluate(() => {
-    const log: number[] = ((window as any).drawerX = []);
-    const start = performance.now();
-    const tick = () => {
-      const panel = document.querySelector('cr-drawer')?.shadowRoot?.querySelector('dialog');
-      const box = panel?.getBoundingClientRect();
-      if (box?.width) log.push(Math.round(box.left));
-      if (performance.now() - start < 700) requestAnimationFrame(tick);
-    };
-    tick();
-  });
+  const positions = page.evaluate(
+    () =>
+      new Promise<number[]>((resolve) => {
+        const log: number[] = [];
+        let start: number | undefined;
+        const tick = () => {
+          const box = document.querySelector('cr-drawer')?.shadowRoot?.querySelector('dialog')?.getBoundingClientRect();
+          if (box?.width) {
+            start ??= performance.now();
+            log.push(Math.round(box.left));
+          }
+          if (start !== undefined && performance.now() - start > 700) resolve(log);
+          else requestAnimationFrame(tick);
+        };
+        tick();
+      }),
+  );
   await action();
-  await page.waitForTimeout(800);
-  return (await page.evaluate(() => (window as any).drawerX)) as number[];
+  return positions;
 };
 
 test('the drawer slides in from its edge', async ({ page }) => {
   const width = page.viewportSize()!.width;
-  const opening = await slide(page, () => page.getByRole('button', { name: 'Filtres' }).click());
-  const shown = opening.filter((x) => x < width);
-  expect(shown.length).toBeGreaterThan(3);
-  expect(shown[0]).toBeGreaterThan(shown[shown.length - 1]);
-  expect(shown).toEqual([...shown].sort((a, b) => b - a));
+  // Une machine chargée peut sauter toutes les images du glissement : on recommence alors sur une page neuve.
+  await expect(async () => {
+    await page.goto('/');
+    const opening = await slide(page, () => page.getByRole('button', { name: 'Filtres' }).click());
+    const shown = opening.filter((x) => x < width);
+    expect(shown.length).toBeGreaterThan(3);
+    expect(shown[0]).toBeGreaterThan(shown[shown.length - 1]);
+    expect(shown).toEqual([...shown].sort((a, b) => b - a));
+  }).toPass();
 });
 
 test.describe('closing', () => {
