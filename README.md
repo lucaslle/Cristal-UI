@@ -598,7 +598,7 @@ pnpm --filter playground-next browser --project=webkit -g "drawer"
 pnpm --filter playground-next browser --project=e2e --project=firefox --project=webkit   # toute la suite
 ```
 
-Les options sont celles de `playwright test`. En cas d'échec en CI, l'artefact `traces-<moteur>-<part>` contient la trace de chaque test échoué, à ouvrir avec `npx playwright show-trace`.
+Les options sont celles de `playwright test`. En cas d'échec en CI, l'artefact `traces-<moteur>-<part>` contient, pour chaque test échoué, une image de la page et la trace des gestes, à ouvrir avec `npx playwright show-trace`.
 
 Un test qui ne peut pas passer dans un moteur, à cause du navigateur ou de l'outil et jamais de Cristal, est écarté par `skipOn(['firefox'], 'raison')`, en tête de fichier ou dans un `describe`. La version de l'image Docker (`scripts/container.sh` et la CI) et celle de `@playwright/test` doivent rester égales.
 

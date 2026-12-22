@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from './fixtures';
+import { expect, motionDone, test, type Page } from './fixtures';
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
@@ -20,6 +20,7 @@ for (const [name, state] of Object.entries(states)) {
       await page.goto(state.url);
       if (theme === 'dark') await page.evaluate(() => (document.documentElement.dataset.theme = 'dark'));
       await state.act?.(page);
+      await motionDone(page);
       const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
       expect(results.violations.map((violation) => `${violation.id}: ${violation.nodes.map((node) => node.target.join(' ')).join(', ')}`)).toEqual([]);
     });

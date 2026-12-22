@@ -1,10 +1,11 @@
 import { defineConfig } from '@playwright/test';
 
 // La même suite dans trois moteurs ; webkit est celui de Safari. Les captures restent dans Chromium (projet visual).
+// La trace n'enregistre pas la page à chaque geste : assez lent pour manquer une animation. Une image est prise à l'échec.
 const e2e = (name: string, browserName: 'chromium' | 'firefox' | 'webkit') => ({
   name,
   testIgnore: 'visual/**',
-  use: { browserName, trace: 'retain-on-failure' as const },
+  use: { browserName, screenshot: 'only-on-failure' as const, trace: { mode: 'retain-on-failure' as const, snapshots: false, screenshots: false } },
 });
 
 export default defineConfig({

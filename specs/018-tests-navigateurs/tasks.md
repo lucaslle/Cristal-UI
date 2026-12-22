@@ -54,7 +54,7 @@ Règles pour toutes les tâches :
   - script `browser` dans playground/next/package.json.
 
   `pnpm --filter playground-next visual` passe comme avant.
-- [ ] T005 Relancer toute la suite dans Firefox puis WebKit avec ce script. Comparer aux 29 et 24 échecs de research R5, et noter pour chacun la valeur reçue complète, que la sonde n'avait pas gardée. Les rapports restent hors du dépôt.
+- [X] T005 Relancer toute la suite dans Firefox puis WebKit avec ce script. Comparer aux 29 et 24 échecs de research R5, et noter pour chacun la valeur reçue complète, que la sonde n'avait pas gardée. Les rapports restent hors du dépôt.
 
 **Checkpoint** : les trois moteurs tournent en local ; la liste des échecs est à jour.
 
@@ -97,61 +97,61 @@ Règles pour toutes les tâches :
 
 ### Arrêt de Firefox (le plus grave : l'onglet de l'utilisateur tombe)
 
-- [ ] T014 [US2] Isoler l'arrêt de Firefox : a11y.spec.ts:54, advanced-a11y.spec.ts:20 (deux thèmes), rtl-a11y.spec.ts:21 dans playground/next/tests/.
+- [X] T014 [US2] Isoler l'arrêt de Firefox : a11y.spec.ts:54, advanced-a11y.spec.ts:20 (deux thèmes), rtl-a11y.spec.ts:21 dans playground/next/tests/.
   - Refaire les mêmes gestes **sans axe**. Si Firefox s'arrête encore, un utilisateur peut le subir : trouver le composant et la règle CSS ou l'appel en cause dans packages/core/src/, et le corriger ou le contourner.
   - S'il ne s'arrête qu'avec axe, trouver la règle axe : désactiver cette seule règle dans Firefox pour ces audits, sinon `skipOn`, avec le lien du défaut s'il est signalé.
 
 ### Éditeur de texte riche (research R8)
 
-- [ ] T015 [US2] Lire et reposer la sélection dans packages/core/src/utils/rich-text-edit.ts :
+- [X] T015 [US2] Lire et reposer la sélection dans packages/core/src/utils/rich-text-edit.ts :
   - `rangeIn` : `shadowRoot.getSelection` s'il existe ; sinon `getComposedRanges`, sous ses deux formes (`{ shadowRoots: [root] }` et `(root)`), dont le `StaticRange` devient un `Range` ; sinon `document.getSelection` ;
   - `resume` : `setBaseAndExtent` au lieu de `addRange`.
 
   rich-text.spec.ts:27 et :65 passent dans WebKit : « Gras » et « Lien » suivent la sélection.
-- [ ] T016 [US2] Même HTML dans les trois moteurs, dans packages/core/src/utils/rich-text-clean.ts :
+- [X] T016 [US2] Même HTML dans les trois moteurs, dans packages/core/src/utils/rich-text-clean.ts :
   - le texte nu de premier niveau va dans un `<p>` (Firefox) ;
   - le `<br>` final d'un `<p>` ou d'un `<li>` qui a un autre contenu est retiré (WebKit) ; une ligne vide voulue garde le sien.
 
   Ajouter les deux cas à playground/next/tests/rich-text-clean.spec.ts. rich-text.spec.ts:45 passe partout, et le curseur ne saute pas pendant la frappe.
-- [ ] T017 [US2] rich-text.spec.ts:107 dans Firefox : vérifier si le `ClipboardEvent` construit par le test porte bien ses données. Si non, les poser autrement dans le test ; si oui, corriger `onTransfer` dans packages/core/src/utils/rich-text-edit.ts.
-- [ ] T018 [US2] **Décision** : si T015 ne suffit pas dans WebKit, appliquer le repli de la spec 017 (FR-008) dans packages/core/src/components/cr-rich-text/ : zone `contenteditable` dans le DOM léger, rangée dans un slot. Valeur, événements et `part` inchangés ; rendu serveur et captures revérifiés. Sinon, cocher en notant que le repli est inutile.
+- [X] T017 [US2] rich-text.spec.ts:107 dans Firefox : vérifier si le `ClipboardEvent` construit par le test porte bien ses données. Si non, les poser autrement dans le test ; si oui, corriger `onTransfer` dans packages/core/src/utils/rich-text-edit.ts.
+- [X] T018 [US2] **Décision** : si T015 ne suffit pas dans WebKit, appliquer le repli de la spec 017 (FR-008) dans packages/core/src/components/cr-rich-text/ : zone `contenteditable` dans le DOM léger, rangée dans un slot. Valeur, événements et `part` inchangés ; rendu serveur et captures revérifiés. Sinon, cocher en notant que le repli est inutile.
 
 ### Tiroir et infobulle
 
-- [ ] T019 [US2] overlays.spec.ts:100 (Firefox, WebKit) : établir si le tiroir glisse, avec la trace, avant de toucher à packages/core/src/components/cr-drawer/cr-drawer.css. S'il glisse, mesurer dans le test depuis l'ouverture réelle, pas depuis avant le clic.
-- [ ] T020 [US2] overlays.spec.ts:121 et :159 (Firefox) : tiroir flottant qui n'arrive pas à sa place, et taille de 1 264 px au lieu de 280. Corriger dans packages/core/src/components/cr-drawer/ ou packages/core/src/utils/drawer-move.ts.
-- [ ] T021 [P] [US2] tooltip.spec.ts:31 (Firefox) : trouver laquelle des trois attentes échoue. L'ouverture au survol est en CSS seul (`:host(:hover)`, `@media (hover: hover)`) dans packages/core/src/components/cr-tooltip/cr-tooltip.css.
+- [X] T019 [US2] overlays.spec.ts:100 (Firefox, WebKit) : établir si le tiroir glisse, avec la trace, avant de toucher à packages/core/src/components/cr-drawer/cr-drawer.css. S'il glisse, mesurer dans le test depuis l'ouverture réelle, pas depuis avant le clic.
+- [X] T020 [US2] overlays.spec.ts:121 et :159 (Firefox) : tiroir flottant qui n'arrive pas à sa place, et taille de 1 264 px au lieu de 280. Corriger dans packages/core/src/components/cr-drawer/ ou packages/core/src/utils/drawer-move.ts.
+- [X] T021 [P] [US2] tooltip.spec.ts:31 (Firefox) : trouver laquelle des trois attentes échoue. L'ouverture au survol est en CSS seul (`:host(:hover)`, `@media (hover: hover)`) dans packages/core/src/components/cr-tooltip/cr-tooltip.css.
 
 ### Pointeur
 
-- [ ] T022 [US2] color-picker.spec.ts:46 (WebKit) : dans packages/core/src/utils/drawer-move.ts, donner à `followPointer` un `onEnd` facultatif, appelé sur `pointerup` et `pointercancel`. L'utiliser à la place de `lostpointercapture` dans packages/core/src/utils/color-view.tsx et, pour garder un seul chemin, packages/core/src/components/cr-panel-group/cr-panel-group.tsx. panels.spec.ts passe toujours.
-- [ ] T023 [P] [US2] grid-layout.spec.ts:145 (WebKit) : poignée qui s'arrête une colonne et une ligne trop tôt. Comparer la position de la poignée et les mouvements reçus dans les trois moteurs, puis corriger packages/core/src/utils/grid-drag.ts ou le test.
+- [X] T022 [US2] color-picker.spec.ts:46 (WebKit) : dans packages/core/src/utils/drawer-move.ts, donner à `followPointer` un `onEnd` facultatif, appelé sur `pointerup` et `pointercancel`. L'utiliser à la place de `lostpointercapture` dans packages/core/src/utils/color-view.tsx et, pour garder un seul chemin, packages/core/src/components/cr-panel-group/cr-panel-group.tsx. panels.spec.ts passe toujours.
+- [X] T023 [P] [US2] grid-layout.spec.ts:145 (WebKit) : poignée qui s'arrête une colonne et une ligne trop tôt. Comparer la position de la poignée et les mouvements reçus dans les trois moteurs, puis corriger packages/core/src/utils/grid-drag.ts ou le test.
 
 ### Animations
 
-- [ ] T024 [P] [US2] number.spec.ts:60, :69, :102 (WebKit) : trouver l'étape qui attend 30 s (le clic, la lecture des chiffres ou axe). Si une animation bloque la page dans WebKit, corriger packages/core/src/components/cr-number/ ; un utilisateur d'iPhone le sentirait aussi.
-- [ ] T025 [P] [US2] stepper.spec.ts:86 (WebKit) : attendre l'animation de la bille par `expect.poll`. Si elle n'arrive jamais, corriger packages/core/src/components/cr-stepper/cr-stepper.tsx.
-- [ ] T026 [P] [US2] field-error.spec.ts:45 et :99 (Firefox) : les cinq règles en échec passent par `.field:has(> .error)`. Vérifier si l'animation joue au premier envoi. Si `:has()` est en cause, poser une classe sur `.field` au rendu, dans `FieldHeader` ou les champs, et l'utiliser dans packages/core/src/global/field-error-motion.css.
+- [X] T024 [P] [US2] number.spec.ts:60, :69, :102 (WebKit) : trouver l'étape qui attend 30 s (le clic, la lecture des chiffres ou axe). Si une animation bloque la page dans WebKit, corriger packages/core/src/components/cr-number/ ; un utilisateur d'iPhone le sentirait aussi.
+- [X] T025 [P] [US2] stepper.spec.ts:86 (WebKit) : attendre l'animation de la bille par `expect.poll`. Si elle n'arrive jamais, corriger packages/core/src/components/cr-stepper/cr-stepper.tsx.
+- [X] T026 [P] [US2] field-error.spec.ts:45 et :99 (Firefox) : les cinq règles en échec passent par `.field:has(> .error)`. Vérifier si l'animation joue au premier envoi. Si `:has()` est en cause, poser une classe sur `.field` au rendu, dans `FieldHeader` ou les champs, et l'utiliser dans packages/core/src/global/field-error-motion.css.
 
 ### Droite à gauche
 
-- [ ] T027 [P] [US2] rtl-keys.spec.ts:123 (WebKit) : la flèche gauche doit augmenter la valeur de droite à gauche (spec 010). Gérer les flèches gauche et droite par `logicalKey` dans packages/core/src/components/cr-slider/cr-slider.tsx, avec le pas, les bornes, `crInput` et `crChange` d'un curseur natif. Même correction pour la barre de teintes de packages/core/src/utils/color-view.tsx, avec son test dans color-picker.spec.ts. La lecture seule bloque toujours les touches.
+- [X] T027 [P] [US2] rtl-keys.spec.ts:123 (WebKit) : la flèche gauche doit augmenter la valeur de droite à gauche (spec 010). Gérer les flèches gauche et droite par `logicalKey` dans packages/core/src/components/cr-slider/cr-slider.tsx, avec le pas, les bornes, `crInput` et `crChange` d'un curseur natif. Même correction pour la barre de teintes de packages/core/src/utils/color-view.tsx, avec son test dans color-picker.spec.ts. La lecture seule bloque toujours les touches.
 
 ### Contrastes
 
-- [ ] T028 [P] [US2] WebKit : a11y.spec.ts:12 et :54, frame-a11y.spec.ts:17 (menu de compte), temporal-a11y.spec.ts:46 (liste d'heures). Relever l'élément et les deux couleurs. Un fond natif non réinitialisé se corrige dans packages/core/src/global/ ou, si le bouton appartient à la page de démo, dans playground/next/app/. Une couleur encore en transition se corrige dans le test, qui attend la fin des animations.
-- [ ] T029 [P] [US2] Firefox : fields-a11y.spec.ts:25, thème sombre. Si la transition de fond de la zone de dépôt est en cause, attendre aussi les animations des shadow roots dans le test, et couper cette transition avec « réduire les animations » dans packages/core/src/components/cr-file-upload/cr-file-upload.css.
+- [X] T028 [P] [US2] WebKit : a11y.spec.ts:12 et :54, frame-a11y.spec.ts:17 (menu de compte), temporal-a11y.spec.ts:46 (liste d'heures). Relever l'élément et les deux couleurs. Un fond natif non réinitialisé se corrige dans packages/core/src/global/ ou, si le bouton appartient à la page de démo, dans playground/next/app/. Une couleur encore en transition se corrige dans le test, qui attend la fin des animations.
+- [X] T029 [P] [US2] Firefox : fields-a11y.spec.ts:25, thème sombre. Si la transition de fond de la zone de dépôt est en cause, attendre aussi les animations des shadow roots dans le test, et couper cette transition avec « réduire les animations » dans packages/core/src/components/cr-file-upload/cr-file-upload.css.
 
 ### Restauration des champs
 
-- [ ] T030 [US2] fields-restore.spec.ts:39, :59, :66 (Firefox) : établir si Firefox appelle `formStateRestoreCallback`.
+- [X] T030 [US2] fields-restore.spec.ts:39, :59, :66 (Firefox) : établir si Firefox appelle `formStateRestoreCallback`.
   - S'il l'appelle, corriger packages/core/src/utils/field-memory.ts.
   - Sinon, `skipOn(['firefox'], …)` avec le lien du défaut, et une phrase dans « Restauration » de docs/content/docs/formulaires.mdx et formulaires.fr.mdx (FR-010). Pas de contournement par stockage (plan, « Risques »).
 
 ### Clôture
 
 - [ ] T031 [US2] Toute la suite dans les trois moteurs : zéro échec, exceptions comptées et sous 19 par moteur. Un échec nouveau, caché jusqu'ici par le premier, reçoit sa propre tâche ici.
-- [ ] T032 [US2] Créer .changeset/firefox-safari.md (`patch`, `@cristal-ui/core` et `@cristal-ui/react`, bilingue) : ce que voit l'utilisateur, pour les composants déjà publiés. Ceux de la spec 017 ne le sont pas encore.
+- [X] T032 [US2] Créer .changeset/firefox-safari.md (`patch`, `@cristal-ui/core` et `@cristal-ui/react`, bilingue) : ce que voit l'utilisateur, pour les composants déjà publiés. Ceux de la spec 017 ne le sont pas encore.
 
 **Checkpoint** : les trois moteurs passent. Un commit par famille ci-dessus.
 
@@ -163,7 +163,7 @@ Règles pour toutes les tâches :
 
 **Independent Test**: suivre le README sur un poste sans Firefox installé : le fichier tourne dans Firefox et dans WebKit.
 
-- [ ] T033 [US3] Ajouter une section « Firefox et Safari » à README.md, après « Captures d'écran » : les commandes du contrat, les préalables (Docker, `pnpm build`), `skipOn`, et la règle des deux versions à garder égales, l'image et `@playwright/test` (research R9).
+- [X] T033 [US3] Ajouter une section « Firefox et Safari » à README.md, après « Captures d'écran » : les commandes du contrat, les préalables (Docker, `pnpm build`), `skipOn`, et la règle des deux versions à garder égales, l'image et `@playwright/test` (research R9).
 - [ ] T034 [US3] Dérouler quickstart.md, étape 1, en suivant seulement README.md : moins de 5 minutes (SC-007), et aucun fichier `core` dans playground/next.
 
 ---
@@ -174,19 +174,19 @@ Règles pour toutes les tâches :
 
 **Independent Test**: ouvrir la page en français puis en anglais ; les versions citées ailleurs sont les mêmes.
 
-- [ ] T035 [US4] Revérifier dans les données de compatibilité de MDN chaque version de research R7, `getComposedRanges` et `scrollend` compris, et les fonctions que R7 n'a pas comptées (`@starting-style`, `allow-discrete`). Corriger research.md et data-model.md s'il le faut.
-- [ ] T036 [US4] Écrire docs/content/docs/navigateurs.mdx et navigateurs.fr.mdx selon le plan du contrat (cinq parties), avec les exceptions retenues en T014 et T030. L'ajouter après `lecture-droite-gauche` dans docs/content/docs/meta.json et meta.fr.json.
-- [ ] T037 [P] [US4] Renvoyer à cette page depuis theme(.fr).mdx et lecture-droite-gauche(.fr).mdx dans docs/content/docs/, avec les mêmes versions (FR-013).
+- [X] T035 [US4] Revérifier dans les données de compatibilité de MDN chaque version de research R7, `getComposedRanges` et `scrollend` compris, et les fonctions que R7 n'a pas comptées (`@starting-style`, `allow-discrete`). Corriger research.md et data-model.md s'il le faut.
+- [X] T036 [US4] Écrire docs/content/docs/navigateurs.mdx et navigateurs.fr.mdx selon le plan du contrat (cinq parties), avec les exceptions retenues en T014 et T030. L'ajouter après `lecture-droite-gauche` dans docs/content/docs/meta.json et meta.fr.json.
+- [X] T037 [P] [US4] Renvoyer à cette page depuis theme(.fr).mdx et lecture-droite-gauche(.fr).mdx dans docs/content/docs/, avec les mêmes versions (FR-013).
 
 ---
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
 - [ ] T038 Contrôles : `check:lines`, `check:rtl`, `check:changesets`, Vitest (`--maxWorkers=2`), `test:scripts`, `tsc` sur playground/next, seuils de packages/core/size-limits.json, captures sans mise à jour, build de docs/ (docs/AGENTS.md restauré).
-- [ ] T039 Dans specs/017-composants-avances/tasks.md, compléter T037 : l'éditeur est testé automatiquement dans Firefox et dans le moteur de Safari. La cocher (SC-006), en notant que Safari sur macOS et iOS n'a pas été essayé.
+- [X] T039 Dans specs/017-composants-avances/tasks.md, compléter T037 : l'éditeur est testé automatiquement dans Firefox et dans le moteur de Safari. La cocher (SC-006), en notant que Safari sur macOS et iOS n'a pas été essayé.
 - [ ] T040 Sur la PR, relancer la CI (.github/workflows/ci.yml) trois fois sans changement : zéro échec (SC-003), et moins de 17 min 30 s du push au résultat (SC-004). Au-delà, passer à trois parts par moteur.
 - [ ] T041 **Réglage du dépôt, à décider par Lucas** : la règle « protected » de `main` demande une PR, mais aucune tâche de CI. Un échec n'empêche donc pas la fusion. Pour que « bloque la PR » soit vrai (FR-002), rendre obligatoires `build`, `visual` et les quatre tâches de .github/workflows/ci.yml.
-- [ ] T042 [P] Consigner les écarts au plan à la fin de ce fichier, specs/018-tests-navigateurs/tasks.md.
+- [X] T042 [P] Consigner les écarts au plan à la fin de ce fichier, specs/018-tests-navigateurs/tasks.md.
 - [ ] T043 [P] Passer la ligne 018 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
 
 ---
@@ -240,3 +240,24 @@ Task: "T010 [US1] playground/next/tests/density-a11y.spec.ts"
 - Une branche, une PR, un commit par famille de corrections.
 - US3 et US4 s'ajoutent sans toucher aux composants.
 - Si une correction de l'US2 grossit (repli de l'éditeur, arrêt de Firefox), elle peut partir dans sa propre PR avant celle-ci : elle sert aussi sans la CI.
+
+---
+
+## Écarts au plan
+
+- **T005** : seuls les tests en échec ont été relancés pour lire leurs valeurs ; la suite complète est passée en T031.
+- **T014** : l'arrêt de Firefox vient de l'outil. Sans axe, les mêmes gestes ne l'arrêtent jamais. Axe et Playwright lisent `ariaLabelledByElements` du même élément depuis deux contextes, ce que Firefox ne supporte pas ([défaut 2090055](https://bugzilla.mozilla.org/show_bug.cgi?id=2090055), ouvert). `fixtures.ts` retire la propriété dans Firefox ; toutes les règles axe restent actives, aucun test n'est écarté.
+- **T016** : en plus des deux cas prévus, deux listes voisines du même type sont réunies (Firefox en ouvre une nouvelle à côté). Un collage garde son texte nu, pour rejoindre le paragraphe où il est collé.
+- **T018** : repli inutile. `getComposedRanges` suffit dans WebKit.
+- **T019** : à l'ouverture, le tiroir glisse partout. À la fermeture, non : `overlay` n'existe que dans Chromium. Le test est coupé en deux et la fermeture écartée dans Firefox et WebKit.
+- **T020, T021, T023, T025** : pas de défaut dans les composants. Les gestes simulés sortaient de la page, ou le test lisait avant le rendu.
+- **T022** : pas de `onEnd`. WebKit émet bien `lostpointercapture` ; le test lisait la valeur avant le dernier rendu.
+- **T024** : ce n'était pas une animation sans fin. La colonne de `roll` couvrait les boutons voisins dans WebKit, qui ne recevaient pas les clics.
+- **T026** : pas de classe à poser. Firefox ne réévalue pas un `:has()` placé après `:host(…)` ; dans un `:is()`, si.
+- **T027** : la barre de teintes garde les flèches natives. Elle reste de gauche à droite dans tous les sens de lecture (`direction: ltr`), la flèche droite y augmente donc la teinte.
+- **T030** : Firefox appelle `formStateRestoreCallback`, mais retrouve l'état d'un champ par son rang parmi les éléments déjà définis. Il en perd, et peut donner à un champ la valeur d'un autre. Chaque état porte maintenant la marque de son champ (balise et `name`) et un état étranger est ignoré. Deux champs de même balise et de même `name` ne se distinguent pas. La restauration complète reste impossible dans Firefox : trois tests écartés, limite documentée, aucun signalement trouvé.
+- **T035** : `oklch(from …)`, oublié au plan, relève le minimum à Chrome 122 et Firefox 128.
+- **Trace (T002)** : elle n'enregistre plus la page à chaque geste, ce qui ralentissait assez les tests pour manquer des animations, Chromium compris. Une image est prise à l'échec.
+- **T028** : le menu et les champs de la carte étaient mesurés pendant leur fondu. `motionDone`, dans `fixtures.ts`, attend la fin des animations avant l'audit.
+- **Infobulle, défaut antérieur non corrigé** : pendant son entrée animée (0,35 s), le pont entre le déclencheur et l'infobulle est trop court ; un pointeur rapide la ferme. Tous les navigateurs sont concernés.
+- **Poids** : seuil du sélecteur de date relevé de 29,7 à 30 ko.

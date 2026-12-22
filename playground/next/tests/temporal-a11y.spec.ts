@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from './fixtures';
+import { expect, motionDone, test, type Page } from './fixtures';
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const FIELDS = ['range', 'time'];
@@ -33,6 +33,7 @@ for (const theme of ['light', 'dark']) {
           await page.getByTestId(testId).evaluate((el, attributes) => Object.entries(attributes).forEach(([name, value]) => el.setAttribute(name, value)), attributes);
         }
         await page.evaluate(() => new Promise(requestAnimationFrame));
+        await motionDone(page);
         expect(await violations(page)).toEqual([]);
       });
     }
@@ -40,12 +41,14 @@ for (const theme of ['light', 'dark']) {
     test('no axe violation, calendar open with its shortcuts', async ({ page }) => {
       await page.getByTestId('range').getByRole('button', { name: 'Choisir une période' }).click();
       await expect(page.getByRole('dialog', { name: 'Choisir une période' })).toBeVisible();
+      await motionDone(page);
       expect(await violations(page)).toEqual([]);
     });
 
     test('no axe violation, list of times open', async ({ page }) => {
       await page.getByRole('combobox', { name: 'Heure de retrait' }).press('ArrowDown');
       await expect(page.getByRole('listbox', { name: 'Horaires proposés' })).toBeVisible();
+      await motionDone(page);
       expect(await violations(page)).toEqual([]);
     });
   });

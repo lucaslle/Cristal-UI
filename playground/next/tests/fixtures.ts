@@ -1,4 +1,4 @@
-import { test as base } from '@playwright/test';
+import { test as base, type Page } from '@playwright/test';
 
 export { expect } from '@playwright/test';
 export type { Locator, Page } from '@playwright/test';
@@ -26,6 +26,15 @@ export const test = base.extend({
     await use(page);
   },
 });
+
+/** Attend la fin des animations, shadow DOM compris : un audit axe lancé pendant un fondu mesure des couleurs de passage. */
+export const motionDone = (page: Page) =>
+  page.waitForFunction(() => {
+    const running = (root: Document | ShadowRoot): boolean =>
+      root.getAnimations().some((animation) => animation.playState === 'running' && animation.effect?.getComputedTiming().endTime !== Infinity) ||
+      [...root.querySelectorAll('*')].some((el) => !!el.shadowRoot && running(el.shadowRoot));
+    return !running(document);
+  });
 
 /**
  * Écarte un test, un describe ou un fichier dans un moteur. La raison relève du navigateur ou de l'outil de test,
