@@ -30,11 +30,22 @@
   transition-behavior: allow-discrete;
 }
 
-/* Pont invisible : le pointeur peut passer du déclencheur à l'infobulle sans la fermer. */
+/* Pont invisible : le pointeur peut passer du déclencheur à l'infobulle sans la fermer.
+   Il part à l'échelle inverse de l'infobulle (1 / 0,4), au même moment et depuis le même point : dès la première image,
+   il couvre sa place finale et tout l'écart. Sa courbe suit --cr-ease-bounce d'un peu moins près, pour ne jamais être trop court. */
 .tooltip::before {
   content: '';
   position: absolute;
   inset: calc(-1 * var(--gap));
+  transition: scale cubic-bezier(0.3, 1.2, 0.5, 1);
+  transition-duration: inherit;
+  transition-delay: inherit;
+}
+
+@starting-style {
+  .tooltip::before {
+    scale: 2.5;
+  }
 }
 
 .tooltip[data-placement='top'] {
@@ -44,11 +55,19 @@
   transform-origin: 50% 100%;
 }
 
+.tooltip[data-placement='top']::before {
+  transform-origin: 50% calc(100% - var(--gap));
+}
+
 .tooltip[data-placement='bottom'] {
   top: calc(100% + var(--gap));
   inset-inline-start: 50%;
   translate: calc(-50% * var(--_dir)) 0;
   transform-origin: 50% 0;
+}
+
+.tooltip[data-placement='bottom']::before {
+  transform-origin: 50% var(--gap);
 }
 
 .tooltip[data-placement='start'] {
@@ -58,6 +77,10 @@
   transform-origin: calc(50% + 50% * var(--_dir)) 50%;
 }
 
+.tooltip[data-placement='start']::before {
+  transform-origin: calc(50% + (50% - var(--gap)) * var(--_dir)) 50%;
+}
+
 .tooltip[data-placement='end'] {
   inset-inline-start: calc(100% + var(--gap));
   top: 50%;
@@ -65,8 +88,13 @@
   transform-origin: calc(50% - 50% * var(--_dir)) 50%;
 }
 
+.tooltip[data-placement='end']::before {
+  transform-origin: calc(50% - (50% - var(--gap)) * var(--_dir)) 50%;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .tooltip {
+  .tooltip,
+  .tooltip::before {
     transition-property: none;
   }
 }

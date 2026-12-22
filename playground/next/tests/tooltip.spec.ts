@@ -1,4 +1,4 @@
-import { expect, motionDone, test } from './fixtures';
+import { expect, test } from './fixtures';
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/');
@@ -33,8 +33,7 @@ test('hover shows the tooltip below, it can be hovered, and Escape hides it with
   const tip = page.getByRole('tooltip', { name: 'À compter de la date de livraison' });
   await link.hover();
   await expect(tip).toBeVisible();
-  // Le pont entre le lien et l'infobulle grandit avec elle : on la rejoint une fois arrivée à sa taille.
-  await motionDone(page);
+  // Sans attendre la fin de l'entrée animée : le pont couvre l'écart dès la première image.
   const [tipBox, linkBox] = [await tip.boundingBox(), await link.boundingBox()];
   expect(tipBox!.y).toBeGreaterThan(linkBox!.y + linkBox!.height);
   await page.mouse.move(tipBox!.x + tipBox!.width / 2, tipBox!.y + tipBox!.height / 2, { steps: 5 });
