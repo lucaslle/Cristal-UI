@@ -17,3 +17,20 @@ export const afterEnd = (box: DOMRect, el: Element, gap: number) => `${(isRtl(el
 
 export const logicalKey = (key: string, el: Element) =>
   (key === 'ArrowLeft' || key === 'ArrowRight') && isRtl(el) ? (key === 'ArrowLeft' ? 'ArrowRight' : 'ArrowLeft') : key;
+
+/**
+ * Curseur natif de droite à gauche : la flèche gauche augmente la valeur. WebKit ne le fait pas, on le fait partout,
+ * avec le pas, les bornes et les événements du navigateur.
+ */
+export const rangeKeys = (event: KeyboardEvent) => {
+  const input = event.currentTarget as HTMLInputElement;
+  const arrow = event.key === 'ArrowLeft' || event.key === 'ArrowRight';
+  if (!arrow || event.altKey || event.ctrlKey || event.metaKey || !isRtl(input)) return;
+  event.preventDefault();
+  const before = input.value;
+  if (event.key === 'ArrowLeft') input.stepUp();
+  else input.stepDown();
+  if (input.value === before) return;
+  input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+  input.dispatchEvent(new Event('change', { bubbles: true }));
+};

@@ -3,7 +3,7 @@ import { areaKey, contrastText, followHsv, hsvToHex, parseHex, parseList } from 
 import { ColorBox, ColorPanel, Contrast, trackArea } from '../../utils/color-view';
 import { calendarPopup } from '../../utils/date-field';
 import { FieldHeader, describedBy } from '../../utils/field';
-import { byField, restore } from '../../utils/field-memory';
+import { byField, restore, toState } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { t } from '../../utils/i18n';
 import { tAdvanced } from '../../utils/i18n-advanced';
@@ -96,7 +96,7 @@ export class CrColorPicker extends Mixin(fieldProps) {
 
   componentDidRender() {
     const [flag, message] = this.problem();
-    this.internals.setFormValue(this.value || null);
+    this.internals.setFormValue(this.value || null, toState(this, this.value || null));
     setFieldValidity(this, flag ? { [flag]: true } : {}, message, this.input);
     if (this.open && !this.popup?.isOpen()) {
       this.popup?.open();
@@ -117,7 +117,7 @@ export class CrColorPicker extends Mixin(fieldProps) {
   }
 
   formStateRestoreCallback(state: string) {
-    restore(this, () => (this.value = parseHex(state) ?? ''));
+    restore(this, state, (own) => (this.value = parseHex(own) ?? ''));
   }
 
   private follow = (hex: string) => hex && (this.hsv = followHsv(hex, this.hsv.h));

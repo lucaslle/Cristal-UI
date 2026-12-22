@@ -1,5 +1,5 @@
 import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, Watch, h } from '@stencil/core';
-import { byField, restore } from '../../utils/field-memory';
+import { byField, restore, toState } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { CalendarPanel } from '../../utils/calendar-view';
 import { addMonths, clampDate, dateForKey, datePattern, dateProblem, formatDate, formatLong, fromIso, monthDirection, parseDate, toIso, today } from '../../utils/date';
@@ -85,7 +85,7 @@ export class CrDatePicker extends Mixin(fieldProps) {
 
   componentDidRender() {
     const [flag, message] = this.problem();
-    this.internals.setFormValue(this.value || null);
+    this.internals.setFormValue(this.value || null, toState(this, this.value || null));
     setFieldValidity(this, flag ? { [flag]: true } : {}, message, this.input);
     if (this.open && !this.popup?.isOpen()) {
       delete this.panel!.dataset.picked;
@@ -107,7 +107,7 @@ export class CrDatePicker extends Mixin(fieldProps) {
   }
 
   formStateRestoreCallback(state: string) {
-    restore(this, () => (this.value = state));
+    restore(this, state, (own) => (this.value = own));
   }
 
   private locale = () => t(this.el).locale;

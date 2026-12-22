@@ -1,5 +1,5 @@
 import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, Watch, h } from '@stencil/core';
-import { byField, restore } from '../../utils/field-memory';
+import { byField, restore, toState } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { FieldText, RequiredMark, describedBy } from '../../utils/field';
 import { t } from '../../utils/i18n';
@@ -61,7 +61,7 @@ export class CrRating extends Mixin(fieldProps) {
   }
 
   componentDidRender() {
-    this.internals.setFormValue(this.current() ? String(this.current()) : null);
+    this.internals.setFormValue(this.current() ? String(this.current()) : null, toState(this, this.current() || null));
     const missing = this.required && !this.current();
     setFieldValidity(this, { valueMissing: missing }, missing ? t(this.el).rating : '', this.group?.querySelector<HTMLElement>('[tabindex="0"]') ?? undefined);
     if (this.focusChecked) this.group?.querySelector<HTMLElement>('[aria-checked="true"]')?.focus();
@@ -83,7 +83,7 @@ export class CrRating extends Mixin(fieldProps) {
   }
 
   formStateRestoreCallback(state: string) {
-    restore(this, () => (this.value = Number(state)));
+    restore(this, state, (own) => (this.value = Number(own)));
   }
 
   // shortcut: pas de demi-étoile, une moyenne (4,3) s'affiche arrondie ; ajouter un remplissage partiel si on en a besoin.

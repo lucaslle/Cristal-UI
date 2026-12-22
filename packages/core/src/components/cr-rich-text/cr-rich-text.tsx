@@ -1,6 +1,6 @@
 import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, Watch, h } from '@stencil/core';
 import { FieldHeader, describedBy } from '../../utils/field';
-import { byField, restore } from '../../utils/field-memory';
+import { byField, restore, toState } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { t } from '../../utils/i18n';
 import { tAdvanced } from '../../utils/i18n-advanced';
@@ -91,7 +91,7 @@ export class CrRichText extends Mixin(fieldProps) {
 
   componentDidRender() {
     const empty = this.required && isEmptyHtml(this.value);
-    this.internals.setFormValue(this.value || null);
+    this.internals.setFormValue(this.value || null, toState(this, this.value || null));
     setFieldValidity(this, empty ? { valueMissing: true } : {}, empty ? missingMessage('text', t(this.el)) : '', this.area);
   }
 
@@ -102,7 +102,7 @@ export class CrRichText extends Mixin(fieldProps) {
   }
 
   formStateRestoreCallback(state: string) {
-    restore(this, () => (this.value = cleanHtml(state))).then(() => this.area && (this.area.innerHTML = this.value));
+    restore(this, state, (own) => (this.value = cleanHtml(own))).then(() => this.area && (this.area.innerHTML = this.value));
   }
 
   // La sélection est gardée pour la barre et le lien, qui prennent un instant le focus.

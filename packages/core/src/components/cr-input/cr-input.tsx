@@ -1,5 +1,5 @@
 import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, Watch, h } from '@stencil/core';
-import { byField, restore } from '../../utils/field-memory';
+import { byField, restore, toState } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { Affix, FieldHeader, describedBy } from '../../utils/field';
 import { watchAffixes } from '../../utils/affix';
@@ -84,11 +84,11 @@ export class CrInput extends Mixin(fieldProps) {
   }
 
   formStateRestoreCallback(state: string) {
-    restore(this, () => (this.value = state));
+    restore(this, state, (own) => (this.value = own));
   }
 
   private syncForm() {
-    this.internals.setFormValue(this.value, this.type === 'password' ? null : this.value);
+    this.internals.setFormValue(this.value, this.type === 'password' ? null : toState(this, this.value));
     if (this.input) setFieldValidity(this, this.input.validity, validationMessage(this.input.validity, kindOf(this.type), t(this.el)), this.input);
   }
 

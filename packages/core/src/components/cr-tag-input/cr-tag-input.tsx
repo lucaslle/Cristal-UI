@@ -70,13 +70,13 @@ export class CrTagInput extends Mixin(fieldProps) {
   }
 
   formStateRestoreCallback(state: string) {
-    restore(this, () => (this.values = listFromState(state) ?? this.values));
+    restore(this, state, (own) => (this.values = listFromState(own) ?? this.values));
   }
 
   componentDidRender() {
     const data = new FormData();
     if (this.name) this.values.forEach((value) => data.append(this.name!, value));
-    this.internals.setFormValue(this.values.length ? data : null, toState(this.values));
+    this.internals.setFormValue(this.values.length ? data : null, toState(this, this.values));
     const missing = this.required && !this.values.length;
     setFieldValidity(this, missing ? { valueMissing: true } : {}, missing ? t(this.el).tagsMissing : '', this.input);
   }

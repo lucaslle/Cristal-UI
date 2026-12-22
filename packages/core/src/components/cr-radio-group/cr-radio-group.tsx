@@ -1,5 +1,5 @@
 import { AttachInternals, Build, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, Watch, h } from '@stencil/core';
-import { byField, restore } from '../../utils/field-memory';
+import { byField, restore, toState } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { FieldText, RequiredMark, describedBy } from '../../utils/field';
 import { t } from '../../utils/i18n';
@@ -70,7 +70,7 @@ export class CrRadioGroup extends Mixin(fieldProps) {
 
   componentDidRender() {
     const missing = this.required && !this.value;
-    this.internals.setFormValue(this.value || null);
+    this.internals.setFormValue(this.value || null, toState(this, this.value || null));
     setFieldValidity(this, { valueMissing: missing }, missing ? t(this.el).radio : '', this.group?.querySelector<HTMLElement>('[tabindex="0"]') ?? undefined);
     if (!Build.isBrowser || !this.group) return;
     this.place();
@@ -94,7 +94,7 @@ export class CrRadioGroup extends Mixin(fieldProps) {
   }
 
   formStateRestoreCallback(state: string) {
-    restore(this, () => (this.value = state));
+    restore(this, state, (own) => (this.value = own));
   }
 
   /** Le point s'étend par le bord qui va vers la nouvelle option, puis l'autre bord le rejoint (délais dans le CSS). */

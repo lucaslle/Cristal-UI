@@ -1,5 +1,6 @@
 import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, Watch, h } from '@stencil/core';
-import { byField, restore } from '../../utils/field-memory';
+import { rangeKeys } from '../../utils/dir';
+import { byField, restore, toState } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { FieldHeader, describedBy } from '../../utils/field';
 import { t } from '../../utils/i18n';
@@ -47,7 +48,8 @@ export class CrSlider extends Mixin(fieldProps) {
   private fromField = false;
 
   componentDidRender() {
-    this.internals.setFormValue(this.input?.value ?? String(this.value));
+    const value = this.input?.value ?? String(this.value);
+    this.internals.setFormValue(value, toState(this, value));
     // Un curseur a toujours une valeur : seul un message error le rend invalide.
     setFieldValidity(this, {}, '', this.input);
   }
@@ -73,7 +75,7 @@ export class CrSlider extends Mixin(fieldProps) {
   }
 
   formStateRestoreCallback(state: string) {
-    restore(this, () => (this.value = Number(state)));
+    restore(this, state, (own) => (this.value = Number(own)));
   }
 
   private onInput = (event: Event) => {
@@ -100,7 +102,7 @@ export class CrSlider extends Mixin(fieldProps) {
             value={String(value)}
             required={this.required}
             aria-readonly={this.readonly ? 'true' : undefined}
-            onKeyDown={(event: KeyboardEvent) => this.readonly && event.key !== 'Tab' && event.preventDefault()}
+            onKeyDown={(event: KeyboardEvent) => (this.readonly ? event.key !== 'Tab' && event.preventDefault() : rangeKeys(event))}
             disabled={this.isDisabled}
             aria-invalid={this.error ? 'true' : undefined}
             aria-describedby={describedBy({ id: 'control', hint: this.hint, error: this.error })}

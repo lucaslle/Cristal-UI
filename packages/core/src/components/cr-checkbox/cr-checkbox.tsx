@@ -68,11 +68,11 @@ export class CrCheckbox extends Mixin(fieldProps) {
   }
 
   formStateRestoreCallback(state: string) {
-    restore(this, () => (this.checked = state === 'true'));
+    restore(this, state, (own) => (this.checked = own === 'true'));
   }
 
   private syncForm() {
-    this.internals.setFormValue(this.checked ? this.value : null, toState(this.checked));
+    this.internals.setFormValue(this.checked ? this.value : null, toState(this, this.checked));
     if (this.input) setFieldValidity(this, this.input.validity, validationMessage(this.input.validity, 'checkbox', t(this.el)), this.input);
   }
 

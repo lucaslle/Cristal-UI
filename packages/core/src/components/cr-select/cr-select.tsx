@@ -102,7 +102,7 @@ export class CrSelect extends Mixin(fieldProps) {
     const chosen = this.selection();
     this.options.forEach((option) => chosen.includes(option.value) && this.labels.set(option.value, option.label));
     const missing = this.required && !this.selection().length;
-    this.internals.setFormValue(formValue(this.name, this.selection(), this.multiple), toState(this.multiple ? this.values : this.value));
+    this.internals.setFormValue(formValue(this.name, this.selection(), this.multiple), toState(this, this.multiple ? this.values : this.value));
     setFieldValidity(this, { valueMissing: missing }, missing ? missingMessage(this.kind(), t(this.el)) : '', this.trigger);
     if (this.open) revealInList(this.listbox?.querySelector<HTMLElement>('[data-active]'));
   }
@@ -120,7 +120,7 @@ export class CrSelect extends Mixin(fieldProps) {
   }
 
   formStateRestoreCallback(state: string) {
-    restore(this, () => this.setSelection(restoredSelection(this.multiple ? listFromState(state) : [state], this.options) ?? this.selection()));
+    restore(this, state, (own) => this.setSelection(restoredSelection(this.multiple ? listFromState(own) : [own], this.options) ?? this.selection()));
   }
 
   @Listen('invalid')
