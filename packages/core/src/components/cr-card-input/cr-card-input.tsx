@@ -4,7 +4,7 @@ import { CardEditor, CardFields, CardInputs } from '../../utils/card-layouts';
 import { CardVisual } from '../../utils/card-visual';
 import { cardError, cardLength, caretAfter, digitsOf, expiryError, formatExpiry, groupCard } from '../../utils/card';
 import { FieldHeader, describedBy } from '../../utils/field';
-import { handleInvalid, setFieldValidity } from '../../utils/validation';
+import { afterPress, handleInvalid, setFieldValidity } from '../../utils/validation';
 import { t } from '../../utils/i18n';
 
 export interface CardValue {
@@ -120,7 +120,7 @@ export class CrCardInput extends Mixin(fieldProps) {
 
   /** Attributs des quatre champs, partagés par les deux présentations. */
   private inputs(described: string | undefined, wrong: string): CardInputs {
-    const blur = (field: string) => () => !this.left.includes(field) && (this.left = [...this.left, field]);
+    const blur = (field: string) => () => afterPress(() => !this.left.includes(field) && (this.left = [...this.left, field]));
     const common = { disabled: this.isDisabled, readOnly: this.readonly, 'aria-describedby': described };
     const typed = (set: (value: string) => string) => (event: Event) => {
       const input = event.target as HTMLInputElement;

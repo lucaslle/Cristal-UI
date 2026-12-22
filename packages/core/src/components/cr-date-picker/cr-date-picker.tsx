@@ -7,7 +7,7 @@ import { DateBox, calendarPopup, settle } from '../../utils/date-field';
 import { FieldHeader, describedBy } from '../../utils/field';
 import { t } from '../../utils/i18n';
 import type { Popup } from '../../utils/popup';
-import { handleInvalid, setFieldValidity } from '../../utils/validation';
+import { afterPress, handleInvalid, setFieldValidity } from '../../utils/validation';
 
 /**
  * Champ de date : saisie au clavier dans le format de la langue (JJ/MM/AAAA en français, MM/DD/YYYY en anglais),
@@ -124,7 +124,7 @@ export class CrDatePicker extends Mixin(fieldProps) {
   };
 
   private onChange = () => {
-    this.touched = true;
+    afterPress(() => (this.touched = true));
     this.text = settle(this.input, formatDate(this.locale(), parseDate(this.locale(), this.text)) || this.text);
     if (this.valueBeforeTyping !== undefined && this.valueBeforeTyping !== this.value) this.crChange.emit(this.value);
     this.valueBeforeTyping = undefined;

@@ -3,7 +3,7 @@ import { byField } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { t } from '../../utils/i18n';
 import { FieldHeader, describedBy } from '../../utils/field';
-import { handleInvalid, setFieldValidity } from '../../utils/validation';
+import { afterPress, handleInvalid, setFieldValidity } from '../../utils/validation';
 
 /**
  * Code à usage unique (reçu par SMS ou e-mail), une case par chiffre.
@@ -122,7 +122,7 @@ export class CrOtp extends Mixin(fieldProps) {
             aria-describedby={describedBy({ id, hint: this.hint, error })}
             onInput={this.onInput}
             onFocus={() => (this.focused = true)}
-            onBlur={() => ((this.focused = false), (this.touched = this.touched || !!this.value))}
+            onBlur={() => ((this.focused = false), afterPress(() => (this.touched ||= !!this.value)))}
             onSelect={(event) => {
               const input = event.target as HTMLInputElement;
               input.setSelectionRange(input.value.length, input.value.length);

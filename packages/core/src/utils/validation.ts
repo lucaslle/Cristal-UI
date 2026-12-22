@@ -29,6 +29,30 @@ export const handleInvalid = (event: Event, host: HTMLElement, focusTarget?: HTM
   if (!form?.querySelector('cr-error-summary') && form?.querySelector(':invalid') === invalid) focusTarget?.focus();
 };
 
+let pressed = false;
+const waiting = new Set<() => void>();
+
+const release = () => {
+  pressed = false;
+  waiting.forEach((show) => show());
+  waiting.clear();
+};
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('pointerdown', () => (pressed = true), true);
+  window.addEventListener('pointerup', release, true);
+  window.addEventListener('pointercancel', release, true);
+}
+
+/**
+ * Montre l'erreur d'un champ qu'on vient de quitter. Quitté en appuyant sur un bouton, il attend le relâchement :
+ * affichée pendant l'appui, l'erreur décalerait le bouton sous le pointeur et le clic se perdrait.
+ */
+export const afterPress = (show: () => void) => {
+  if (pressed) waiting.add(show);
+  else show();
+};
+
 interface FieldState {
   error?: string;
   readonly: boolean;
