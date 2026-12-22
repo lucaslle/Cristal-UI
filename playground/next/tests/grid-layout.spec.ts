@@ -151,7 +151,7 @@ test('the knob and the corner arc resize in both directions', async ({ page }) =
     const corner = (await widget(page, 'revenus').locator('.resize').boundingBox())!;
     expect(corner.width).toBeGreaterThanOrEqual(24);
     await dragBy(page, corner.x + 12, corner.y + 12, 120, 100);
-    expect(await area(page, 'revenus')).toBe('1 / span 5 | 1 / span 3');
+    await expect.poll(() => area(page, 'revenus')).toBe('1 / span 5 | 1 / span 3');
   }
 });
 

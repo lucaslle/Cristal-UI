@@ -86,7 +86,7 @@ test('gauge: the needle springs past the tick before settling', async ({ page })
 test('blocks: the ball hops to the next block', async ({ page }) => {
   const host = page.locator('cr-stepper[variant="blocks"]');
   await stepper(page, 'Inscription Level Blocks').getByRole('button', { name: 'Suivant' }).click();
-  expect(await host.evaluate((el) => el.shadowRoot!.querySelector('.ball')!.getAnimations().length)).toBe(1);
+  await expect.poll(() => host.evaluate((el) => el.shadowRoot!.querySelector('.ball')!.getAnimations().length), { intervals: [20] }).toBe(1);
 });
 
 test('timeline: Continuer ticks the step, opens the next one, moves focus and completes', async ({ page }) => {

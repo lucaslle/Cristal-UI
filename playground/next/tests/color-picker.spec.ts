@@ -52,8 +52,8 @@ test('dragging in the area reports on the way and commits at release (US3-2)', a
   await expect(page.getByTestId('color-input')).not.toHaveText('');
   await expect(page.getByTestId('color-change')).toHaveText('');
   await page.mouse.up();
-  await expect(page.getByTestId('color-change')).toHaveText(await text(page).inputValue());
   await expect(area(page)).toHaveAttribute('aria-valuenow', '50');
+  await expect(page.getByTestId('color-change')).toHaveText(await text(page).inputValue());
 });
 
 test('the native hue bar changes the hue, named in words', async ({ page }) => {
