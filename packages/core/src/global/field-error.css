@@ -1,4 +1,5 @@
-/* Erreur animée (error-animation). Tout se déclenche quand le message .error apparaît ; replayError() relance à chaque envoi refusé.
+/* Firefox ne réévalue pas un :has() placé après :host(…) : on le garde dans un :is().
+   Erreur animée (error-animation). Tout se déclenche quand le message .error apparaît ; replayError() relance à chaque envoi refusé.
    Le message reste lisible à chaque image : translation, rotation ou décalage, jamais de fondu sur le texte. */
 .error-frame {
   position: relative;
@@ -21,7 +22,7 @@
 }
 
 /* zigzag : un trait rouge plat sous le champ ; l'animation le fait passer en zigzag (--zigzag sert de masque), puis il se remet à plat. */
-:host([error-animation='zigzag']) .field:has(> .error) .error-frame::before {
+:host([error-animation='zigzag']) :is(.field:has(> .error) .error-frame)::before {
   content: '';
   position: absolute;
   inset-inline-end: var(--cr-radius-m);
@@ -37,7 +38,7 @@
 }
 
 /* pop : une pastille « ! » au bout du champ ; le ! est décoratif (texte alternatif vide), le message dit l'erreur. */
-:host([error-animation='pop']) .field:has(> .error) .error-frame::after {
+:host([error-animation='pop']) :is(.field:has(> .error) .error-frame)::after {
   content: '!' / '';
   position: absolute;
   top: var(--error-top, calc(var(--cr-control-m) / 2));
@@ -72,12 +73,12 @@
 }
 
 @media (forced-colors: active) {
-  :host(:not([error-animation='none'])) .field:has(> .error) .error-frame::before,
-  :host(:not([error-animation='none'])) .field:has(> .error) .error-frame::after {
+  :host(:not([error-animation='none'])) :is(.field:has(> .error) .error-frame)::before,
+  :host(:not([error-animation='none'])) :is(.field:has(> .error) .error-frame)::after {
     display: none;
   }
 
-  :host(:not([error-animation='none'])) .field:has(> .error) .error-frame {
+  :host(:not([error-animation='none'])) :is(.field:has(> .error) .error-frame) {
     outline: 2px solid CanvasText;
     outline-offset: 4px;
   }

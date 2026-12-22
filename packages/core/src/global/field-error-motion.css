@@ -1,10 +1,10 @@
 /* Animations de l'erreur animée ; rien ne bouge quand l'utilisateur réduit les animations. */
 @media (prefers-reduced-motion: no-preference) {
-  :host([error-animation='zigzag']) .field:has(> .error) .error-frame::before {
+  :host([error-animation='zigzag']) :is(.field:has(> .error) .error-frame)::before {
     animation: cr-err-zigzag 0.7s ease-out;
   }
 
-  :host([error-animation='pop']) .field:has(> .error) .error-frame::after {
+  :host([error-animation='pop']) :is(.field:has(> .error) .error-frame)::after {
     animation:
       cr-err-pop 0.55s cubic-bezier(0.3, 1.6, 0.5, 1),
       cr-err-sparks 0.6s 0.08s ease-out;
@@ -14,13 +14,13 @@
     animation: cr-err-drop 0.9s;
   }
 
-  :host([error-animation='echo']) .field:has(> .error) .error-frame {
+  :host([error-animation='echo']) :is(.field:has(> .error) .error-frame) {
     animation: cr-err-flash 0.6s linear;
   }
 
   /* Deux échos, un par éclair ; ils n'existent que pendant l'animation. */
-  :host([error-animation='echo']) .field:has(> .error) .error-frame::before,
-  :host([error-animation='echo']) .field:has(> .error) .error-frame::after {
+  :host([error-animation='echo']) :is(.field:has(> .error) .error-frame)::before,
+  :host([error-animation='echo']) :is(.field:has(> .error) .error-frame)::after {
     content: '';
     position: absolute;
     inset: 0;
@@ -31,7 +31,7 @@
     animation: cr-err-ring 0.6s ease-out;
   }
 
-  :host([error-animation='echo']) .field:has(> .error) .error-frame::after {
+  :host([error-animation='echo']) :is(.field:has(> .error) .error-frame)::after {
     animation-delay: 0.3s;
   }
 
@@ -39,7 +39,7 @@
     animation: cr-err-hop 0.45s calc(min(var(--i) * 15ms, 0.45s)) ease-out;
   }
 
-  :host([error-animation='wobble']) .field:has(> .error) .error-frame {
+  :host([error-animation='wobble']) :is(.field:has(> .error) .error-frame) {
     animation: cr-err-wobble 0.75s ease-in-out;
   }
 }
