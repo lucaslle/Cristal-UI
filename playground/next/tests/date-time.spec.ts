@@ -98,6 +98,8 @@ test('a missing half is asked for when leaving the field, not before, and the fo
   await listButton(page).click();
   await page.keyboard.press('Escape');
   await calendarButton(page).click();
+  // Échap se joue dans le calendrier, qui s'ouvre et prend le focus au rendu suivant.
+  await expect(calendar(page)).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(calendar(page)).toBeHidden();
   await expect(time(page)).toHaveAccessibleDescription(FORMAT);
