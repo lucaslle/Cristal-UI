@@ -7,7 +7,7 @@ import { datePattern, dateProblem, formatDate, formatLong, fromIso, parseDate, t
 import { DateBox, settle } from '../../utils/date-field';
 import { FieldHeader, describedBy } from '../../utils/field';
 import { t } from '../../utils/i18n';
-import { afterPress, handleInvalid, setFieldValidity } from '../../utils/validation';
+import { afterPress, handleInvalid, setFieldValidity, submitForm } from '../../utils/validation';
 
 /**
  * Champ de date : saisie au clavier dans le format de la langue (JJ/MM/AAAA en français, MM/DD/YYYY en anglais),
@@ -148,7 +148,7 @@ export class CrDatePicker extends Mixin(fieldProps, calendarField) {
           toggleLabel={selected ? m.dateChange(formatLong(locale, selected)) : m.dateChoose}
           onInput={this.onInput}
           onChange={this.onChange}
-          onEnter={() => (this.onChange(), this.internals.form?.requestSubmit())}
+          onEnter={() => (this.onChange(), submitForm(this))}
           onToggle={() => this.toggleCalendar(selected)}
         />
         <CalendarPanel

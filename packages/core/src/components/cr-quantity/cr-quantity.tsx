@@ -3,7 +3,7 @@ import { byField, restore, toState } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { t } from '../../utils/i18n';
 import { FieldHeader, describedBy } from '../../utils/field';
-import { afterPress, handleInvalid, setFieldValidity } from '../../utils/validation';
+import { afterPress, handleInvalid, setFieldValidity, submitForm } from '../../utils/validation';
 import { QuantityAnimation, clamp, formatter, parse, precision, keyTarget, limits, quantityValidity, replayStep, stepBy } from '../../utils/quantity';
 import { NumberView, StepButton } from '../../utils/quantity-views';
 
@@ -150,7 +150,7 @@ export class CrQuantity extends Mixin(fieldProps) {
   private onKeyDown = (event: KeyboardEvent) => {
     const next = keyTarget(event.key, this.value ?? clamp(0, this.bounds()), this.bounds());
     if (next !== undefined) this.go(next, false);
-    else if (event.key === 'Enter') this.commit() || this.internals.form?.requestSubmit();
+    else if (event.key === 'Enter') this.commit() || submitForm(this);
     else return;
     event.preventDefault();
   };

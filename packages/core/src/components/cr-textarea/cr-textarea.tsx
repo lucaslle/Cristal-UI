@@ -3,7 +3,7 @@ import { byField, restore, toState } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { Affix, FieldHeader, describedBy } from '../../utils/field';
 import { watchAffixes } from '../../utils/affix';
-import { afterPress, handleInvalid, setFieldValidity, validationMessage } from '../../utils/validation';
+import { afterPress, handleInvalid, setFieldValidity, submitForm, validationMessage } from '../../utils/validation';
 import { t } from '../../utils/i18n';
 
 /**
@@ -96,7 +96,7 @@ export class CrTextarea extends Mixin(fieldProps) {
   };
 
   private onKeyDown = (event: KeyboardEvent) => {
-    if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) this.internals.form?.requestSubmit();
+    if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) submitForm(this);
   };
 
   render() {

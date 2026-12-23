@@ -185,7 +185,7 @@ Règles pour toutes les tâches :
 - **Calendrier et liste partagés** : au-delà des fonctions pures prévues, l'ouverture, le clavier et le focus sont dans deux compléments de classe, `utils/calendar-field.ts` et `utils/time-list-field.ts` (sur le modèle de `fieldProps`). Sans eux, `cr-date-time` faisait 222 lignes.
 - **Commits** : les phases 1 à 6 partagent des fichiers (vue du calendrier, page `/temps`) et sont dans un même commit.
 - **Entrée et Espace au calendrier** : le sélecteur de date choisit maintenant le jour focalisé de l'état, comme la plage. Une touche plus rapide que le rendu choisissait sinon le jour précédent.
-- **Entrée juste après la frappe** : `cr-date-time` transmet sa valeur au formulaire avant l'envoi. Elle ne suivait sinon qu'au rendu, et le formulaire partait avec l'ancienne. Les autres champs temporels gardent ce défaut, hors périmètre ici.
+- **Entrée juste après la frappe** : `cr-date-time` transmet sa valeur au formulaire avant l'envoi. Elle ne suivait sinon qu'au rendu, et le formulaire partait avec l'ancienne. Les autres champs qui envoient avec Entrée avaient le même défaut, corrigé à part (branche `entree-derniere-frappe`).
 - **Noms des saisies** : « Rendez-vous date », sans virgule, comme « Période de commande du » dans la plage.
 - **Format rappelé** : une seule phrase, « Format : JJ/MM/AAAA HH:MM ».
 - **Plage, premier jour choisi au calendrier** : il n'affiche plus « Saisissez la date de fin. » ; seul le départ du champ, ou une période complète, montre un message.

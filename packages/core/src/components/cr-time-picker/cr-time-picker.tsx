@@ -7,7 +7,7 @@ import { formatTime, parseTime, timeProblem, timeSlots } from '../../utils/time'
 import { timeListField } from '../../utils/time-list-field';
 import { TimeBox, TimeList } from '../../utils/time-view';
 import { settle } from '../../utils/date-field';
-import { afterPress, handleInvalid, setFieldValidity } from '../../utils/validation';
+import { afterPress, handleInvalid, setFieldValidity, submitForm } from '../../utils/validation';
 
 /**
  * Sélecteur d'heure : heure tapée dans le format de la langue (14:30 en français, 2:30 PM en anglais, saisie libre)
@@ -123,7 +123,7 @@ export class CrTimePicker extends Mixin(fieldProps, timeListField) {
 
   submit = () => {
     this.onChange();
-    this.internals.form?.requestSubmit();
+    submitForm(this);
   };
 
   pickSlot = (value: string) => {

@@ -4,7 +4,7 @@ import { fieldProps } from '../../utils/field-props';
 import { t } from '../../utils/i18n';
 import { FieldHeader, describedBy } from '../../utils/field';
 import { reducedMotion } from '../../utils/popup';
-import { afterPress, handleInvalid, setFieldValidity } from '../../utils/validation';
+import { afterPress, handleInvalid, setFieldValidity, submitForm } from '../../utils/validation';
 import { iconClose } from '../../icons/paths';
 
 /**
@@ -111,7 +111,7 @@ export class CrTagInput extends Mixin(fieldProps) {
       event.preventDefault();
       this.add(input.value);
       input.value = '';
-    } else if (event.key === 'Enter') this.internals.form?.requestSubmit();
+    } else if (event.key === 'Enter') submitForm(this);
     else if (event.key === 'Backspace' && !input.value && this.values.length) this.remove(this.values[this.values.length - 1], false);
   };
 

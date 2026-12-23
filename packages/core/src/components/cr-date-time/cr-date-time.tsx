@@ -12,7 +12,7 @@ import { t } from '../../utils/i18n';
 import { formatTime, parseTime } from '../../utils/time';
 import { timeListField } from '../../utils/time-list-field';
 import { TimeList } from '../../utils/time-view';
-import { afterPress, handleInvalid, setFieldValidity } from '../../utils/validation';
+import { afterPress, handleInvalid, setFieldValidity, submitForm } from '../../utils/validation';
 
 /**
  * Date et heure sous un seul libellé, envoyées en une seule valeur sans fuseau horaire (2027-01-12T14:30). La date se tape
@@ -98,7 +98,9 @@ export class CrDateTime extends Mixin(fieldProps, calendarField, timeListField) 
   }
 
   componentDidRender() {
-    this.sync();
+    const problem = this.problem();
+    this.internals.setFormValue(this.value || null, toState(this, this.value || null));
+    setFieldValidity(this, problem ? { [problem.flag]: true } : {}, problem?.message ?? '', this.inputs[problem?.target ?? 'date']);
     this.calendarRendered();
     this.listRendered();
   }
@@ -131,18 +133,10 @@ export class CrDateTime extends Mixin(fieldProps, calendarField, timeListField) 
     return (day: Date) => off(day) || noSlot(toIso(day), this);
   }
 
-  private sync() {
-    const problem = this.problem();
-    this.internals.setFormValue(this.value || null, toState(this, this.value || null));
-    setFieldValidity(this, problem ? { [problem.flag]: true } : {}, problem?.message ?? '', this.inputs[problem?.target ?? 'date']);
-  }
-
   submit = () => {
     reformatMoment(this);
     commitMoment(this);
-    // Entrée peut suivre la dernière frappe avant le rendu : le formulaire ne doit pas partir avec l'ancienne valeur.
-    this.sync();
-    this.internals.form?.requestSubmit();
+    submitForm(this);
   };
 
   pick = (day: Date) => {

@@ -70,3 +70,12 @@ export const setFieldValidity = (field: FieldState & { internals: ElementInterna
   // Les états stylables (:state) suivent la validité qu'on vient de poser.
   fieldStates(field);
 };
+
+/**
+ * Entrée dans un champ envoie son formulaire. La valeur et la validité ne sont transmises qu'au rendu, et Entrée peut suivre
+ * la dernière frappe avant lui : on les transmet d'abord, sinon le formulaire part avec l'ancienne valeur.
+ */
+export const submitForm = (field: { internals: ElementInternals; componentDidRender: () => void }) => {
+  field.componentDidRender();
+  field.internals.form?.requestSubmit();
+};

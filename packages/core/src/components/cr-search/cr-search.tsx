@@ -2,7 +2,7 @@ import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin
 import { fieldProps } from '../../utils/field-props';
 import { FieldText, RequiredMark, describedBy } from '../../utils/field';
 import { t } from '../../utils/i18n';
-import { handleInvalid, setFieldValidity } from '../../utils/validation';
+import { handleInvalid, setFieldValidity, submitForm } from '../../utils/validation';
 import { MAX_ROLLS, MorphIcon, NoResults, ROLL_MS, RecentSearches, RollingPlaceholder, flyTo, reducedMotion } from '../../utils/search-views';
 import { byField, restore, toState } from '../../utils/field-memory';
 
@@ -135,7 +135,7 @@ export class CrSearch extends Mixin(fieldProps) {
       this.set('');
     } else if (event.key === 'Enter') {
       this.crSubmit.emit(this.value);
-      this.internals.form?.requestSubmit();
+      submitForm(this);
     }
   };
 

@@ -10,7 +10,7 @@ import { commit, reformat, setRange, textsOf, typeIn } from '../../utils/date-ra
 import { RangeCalendar, presetsOf } from '../../utils/date-range-calendar';
 import { FieldHeader, describedBy } from '../../utils/field';
 import { t } from '../../utils/i18n';
-import { afterPress, handleInvalid, setFieldValidity } from '../../utils/validation';
+import { afterPress, handleInvalid, setFieldValidity, submitForm } from '../../utils/validation';
 
 /**
  * Plage de dates : début et fin tapés dans le format de la langue (comme cr-date-picker), ou choisis au calendrier,
@@ -148,7 +148,7 @@ export class CrDateRange extends Mixin(fieldProps, calendarField) {
           onInput={(side, event) => typeIn(this, side, (event.target as HTMLInputElement).value)}
           onChange={() => reformat(this)}
           onLeave={() => commit(this)}
-          onEnter={() => (commit(this), this.internals.form?.requestSubmit())}
+          onEnter={() => (commit(this), submitForm(this))}
           onToggle={() => this.toggleCalendar(fromIso(this.start))}
         />
         <RangeCalendar
