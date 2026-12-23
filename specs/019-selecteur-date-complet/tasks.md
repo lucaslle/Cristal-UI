@@ -173,7 +173,7 @@ Règles pour toutes les tâches :
 
 - [X] T035 [P] Compléter playground/next/tests/temporal-a11y.spec.ts : axe sans violation pour les six états de `cr-date-time`, calendrier avec jours indisponibles, deux mois et liste ouverts, dans les deux thèmes (FR-018) ; cibles d'au moins 24 × 24 px à 375 px de large.
 - [X] T036 [P] Poids : mesurer avec `pnpm --filter @cristal-ui/core sizes`, puis ajouter ou relever à la main dans packages/core/size-limits.json les seuls seuils concernés, et noter les écarts dans ce fichier. Pas de `--update`.
-- [ ] T037 Relire le diff entier : `pnpm check:lines`, `check:rtl`, `check:changesets`, `test:scripts` ; aucun nom d'employeur ni mention d'outil ; aucun test existant modifié dans les trois fichiers de SC-007.
+- [X] T037 Relire le diff entier : `pnpm check:lines`, `check:rtl`, `check:changesets`, `test:scripts` ; aucun nom d'employeur ni mention d'outil ; aucun test existant modifié dans les trois fichiers de SC-007.
 - [ ] T038 Dérouler quickstart.md, une suite lourde à la fois : Vitest, captures, puis toute la suite dans les trois moteurs ; build de la doc, pages lues en français et en anglais. Noter les écarts en fin de ce fichier. L'essai au lecteur d'écran reste à faire par une personne.
 - [ ] T039 Quand la PR 74 est fusionnée : reprendre `main` dans la branche (fusion, sans réécrire l'historique), relancer les tests des champs temporels, puis ouvrir la PR à la demande de Lucas.
 - [ ] T040 Passer la ligne 019 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
@@ -192,6 +192,7 @@ Règles pour toutes les tâches :
 - **Raccourcis et week-ends** : « Aujourd'hui » et « 7 derniers jours » sont désactivés un samedi quand les week-ends sont bloqués, puisqu'ils finissent ce jour-là (FR-005).
 - **Restauration** : la doc comptait 13 champs restaurés, sans la plage ni l'heure ; elle en compte 16, comme les tests.
 - **États stylables** : la référence d'API oubliait la plage et l'heure ; elles y sont, avec la date et heure.
+- **Captures existantes** : quatre références régénérées, `cr-color-picker` et `cr-context-menu` ouverts, dans les deux thèmes. La page des captures est plus longue, donc ces deux cadres défilent autrement ; le rendu des composants est le même.
 - **Poids** : seuil de `cr-date-picker` 30,2 → 31,5 ko, `cr-date-time` 37,0 ko (mesuré 36,2), `cr-menu` 18,6 → 18,7 ko (dépassé de 7 octets par les textes communs).
 
 ## Dependencies & Execution Order
