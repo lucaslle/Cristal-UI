@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from './fixtures';
 
-const fields = ['cr-input', 'cr-textarea', 'cr-select', 'cr-search', 'cr-checkbox', 'cr-switch', 'cr-radio-group', 'cr-segmented', 'cr-slider', 'cr-rating', 'cr-quantity', 'cr-otp', 'cr-date-picker', 'cr-file-upload', 'cr-tag-input', 'cr-card-input'];
+const fields = ['cr-input', 'cr-textarea', 'cr-select', 'cr-search', 'cr-checkbox', 'cr-switch', 'cr-radio-group', 'cr-segmented', 'cr-slider', 'cr-rating', 'cr-quantity', 'cr-otp', 'cr-date-picker', 'cr-date-time', 'cr-file-upload', 'cr-tag-input', 'cr-card-input'];
 /** Curseur, contrôle segmenté et quantité ont toujours une valeur dès le chargement : ni vides, ni invalides parce que vides. */
 const alwaysValued = ['cr-slider', 'cr-segmented', 'cr-quantity'];
 
@@ -20,7 +20,7 @@ const fill = async (page: Page, tag: string) => {
     await host.getByRole('textbox').nth(1).fill('12/30');
     return host.getByRole('textbox').nth(2).fill('123');
   }
-  const values: Record<string, unknown> = { 'cr-select': 'fr', 'cr-radio-group': 'standard', 'cr-segmented': 'day', 'cr-rating': 3, 'cr-quantity': 2, 'cr-tag-input': ['bio'], 'cr-otp': '123456', 'cr-date-picker': '2026-06-15' };
+  const values: Record<string, unknown> = { 'cr-select': 'fr', 'cr-radio-group': 'standard', 'cr-segmented': 'day', 'cr-rating': 3, 'cr-quantity': 2, 'cr-tag-input': ['bio'], 'cr-otp': '123456', 'cr-date-picker': '2026-06-15', 'cr-date-time': '2026-06-15T10:00' };
   return set(tag === 'cr-tag-input' ? 'values' : 'value', values[tag] ?? 'Lyon');
 };
 

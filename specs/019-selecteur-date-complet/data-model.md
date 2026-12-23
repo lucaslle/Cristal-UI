@@ -75,5 +75,6 @@ Détail des deux : la valeur, ou une chaîne vide.
 | date indisponible | Cette date n'est pas disponible. Choisissez un autre jour. | This date is not available. Choose another day. |
 | nom de la saisie de date | date | date |
 | nom de la saisie d'heure | heure | time |
+| format de l'heure | HH:MM | HH:MM AM/PM |
 | heure manquante | Saisissez aussi l'heure. | Enter the time too. |
 | date manquante | Saisissez aussi la date. | Enter the date too. |

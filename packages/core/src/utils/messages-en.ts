@@ -79,6 +79,8 @@ export const en = {
   dateHint: (pattern: string) => `Format: ${pattern}`,
   dateFormat: (pattern: string) => `Enter a valid date as ${pattern}.`,
   dateRange: (from: string, to: string) => (from && to ? `Choose a date between ${from} and ${to}.` : from ? `Choose a date on or after ${from}.` : `Choose a date on or before ${to}.`),
+  dateUnavailable: 'This date is not available. Choose another day.',
+  dateTime: { date: 'date', time: 'time', timePattern: 'HH:MM AM/PM', timeMissing: 'Enter the time too.', dateMissing: 'Enter the date too.' },
   previousMonth: 'Previous month',
   nextMonth: 'Next month',
   firstDay: 0,

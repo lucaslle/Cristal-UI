@@ -3,12 +3,9 @@ import { byField, restore, toState } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { FieldHeader, describedBy } from '../../utils/field';
 import { t } from '../../utils/i18n';
-import { keyMove, revealInList } from '../../utils/listbox';
-import { OptionList } from '../../utils/listbox-view';
-import { createPopup, type Popup } from '../../utils/popup';
-import { PopupPanel } from '../../utils/popup-view';
-import { formatTime, nearestSlot, parseTime, timeProblem, timeSlots } from '../../utils/time';
-import { TimeBox } from '../../utils/time-view';
+import { formatTime, parseTime, timeProblem, timeSlots } from '../../utils/time';
+import { timeListField } from '../../utils/time-list-field';
+import { TimeBox, TimeList } from '../../utils/time-view';
 import { settle } from '../../utils/date-field';
 import { afterPress, handleInvalid, setFieldValidity } from '../../utils/validation';
 
@@ -31,7 +28,7 @@ import { afterPress, handleInvalid, setFieldValidity } from '../../utils/validat
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class CrTimePicker extends Mixin(fieldProps) {
+export class CrTimePicker extends Mixin(fieldProps, timeListField) {
   @Element() el!: HTMLCrTimePickerElement;
   @AttachInternals() internals: ElementInternals;
 
@@ -52,13 +49,9 @@ export class CrTimePicker extends Mixin(fieldProps) {
   @Event() crInput: EventEmitter<string>;
 
   @State() text = '';
-  @State() open = false;
-  @State() active = -1;
   @State() touched = false;
 
   private input?: HTMLInputElement;
-  private panel?: HTMLElement;
-  private popup?: Popup;
   private initialValue = '';
   private fromField = false;
   private valueBeforeTyping?: string;
@@ -82,19 +75,18 @@ export class CrTimePicker extends Mixin(fieldProps) {
   }
 
   componentDidLoad() {
-    const box = this.el.shadowRoot!.querySelector<HTMLElement>('.box')!;
-    this.popup = createPopup({ popup: this.panel!, anchor: box, host: this.el, onOpen: () => (this.open = true), onClose: () => (this.open = false) });
+    this.createList();
   }
 
   componentDidRender() {
     const [flag, message] = this.problem();
     this.internals.setFormValue(this.value || null, toState(this, this.value || null));
     setFieldValidity(this, flag ? { [flag]: true } : {}, message, this.input);
-    if (this.open) revealInList(this.panel?.querySelector<HTMLElement>('[data-active]'));
+    this.listRendered();
   }
 
   disconnectedCallback() {
-    this.popup?.destroy();
+    this.list?.destroy();
   }
 
   formResetCallback() {
@@ -108,14 +100,10 @@ export class CrTimePicker extends Mixin(fieldProps) {
   }
 
   private locale = () => t(this.el).locale;
-  private slots = () => timeSlots(this.min, this.max, this.step);
+  timeText = () => this.text;
+  timeInput = () => this.input;
+  slots = () => timeSlots(this.min, this.max, this.step);
   private problem = () => timeProblem(this.text, this.locale(), t(this.el), this.required, this.min, this.max);
-
-  private show = () => {
-    if (this.readonly || this.isDisabled) return;
-    this.active = nearestSlot(this.slots(), parseTime(this.text) ?? '');
-    this.popup?.open();
-  };
 
   private onInput = (event: Event) => {
     this.text = (event.target as HTMLInputElement).value;
@@ -133,10 +121,12 @@ export class CrTimePicker extends Mixin(fieldProps) {
     this.valueBeforeTyping = undefined;
   };
 
-  private pick = (index: number) => {
-    const value = this.slots()[index];
-    this.popup?.close();
-    this.input?.focus();
+  submit = () => {
+    this.onChange();
+    this.internals.form?.requestSubmit();
+  };
+
+  pickSlot = (value: string) => {
     this.touched = true;
     this.text = formatTime(this.locale(), value);
     if (value === this.value) return;
@@ -145,47 +135,24 @@ export class CrTimePicker extends Mixin(fieldProps) {
     this.crChange.emit(value);
   };
 
-  private onKeyDown = (event: KeyboardEvent) => {
-    const open = !!this.popup?.isOpen();
-    if (event.key === 'ArrowDown' && (!open || event.altKey)) return event.preventDefault(), this.show();
-    if (event.key === 'Escape' && open) return event.preventDefault(), this.popup?.close();
-    if (event.key === 'Tab' && open) return void this.popup?.close();
-    if (event.key === 'Enter') {
-      event.preventDefault();
-      if (open && this.active >= 0) return this.pick(this.active);
-      this.onChange();
-      this.internals.form?.requestSubmit();
-      return;
-    }
-    const next = open ? keyMove(event.key, this.slots().map((value) => ({ value, label: value, disabled: false })), this.active) : undefined;
-    if (next === undefined) return;
-    event.preventDefault();
-    this.active = next;
-  };
-
   render() {
     const m = t(this.el);
     const hint = [this.hint, m.time.hint].filter(Boolean).join(' ');
     const error = this.error || (this.touched ? this.problem()[1] : '');
-    const options = this.slots().map((value) => ({ value, label: formatTime(this.locale(), value), disabled: false }));
     return (
       <div class="field">
         <FieldHeader id="control" label={this.label} required={this.required} hint={hint} error={error} animation={this.errorAnimation} />
         <TimeBox
-          {...{ text: this.text, open: this.open, active: this.active, error, required: this.required, readonly: this.readonly, disabled: this.isDisabled }}
+          {...{ text: this.text, open: this.listOpen, active: this.active, error, required: this.required, readonly: this.readonly, disabled: this.isDisabled }}
           inputRef={(el) => (this.input = el)}
           describedBy={describedBy({ id: 'control', hint, error })}
           toggleLabel={m.time.choose}
           onInput={this.onInput}
           onChange={this.onChange}
-          onKeyDown={this.onKeyDown}
-          onToggle={() => (this.popup?.isOpen() ? this.popup.close() : (this.show(), this.input?.focus()))}
+          onKeyDown={this.onTimeKeyDown}
+          onToggle={this.toggleList}
         />
-        <PopupPanel panelRef={(el) => (this.panel = el)} part="listbox" animation="fade">
-          <div class="list" id="listbox" role="listbox" aria-label={m.time.list}>
-            <OptionList options={options} visible={options.map((_, index) => index)} selection={[this.value]} multiple={false} active={this.active} open={this.open} onHover={(index) => (this.active = index)} onPick={this.pick} />
-          </div>
-        </PopupPanel>
+        <TimeList {...{ m, slots: this.slots(), value: this.value, active: this.active, open: this.listOpen }} panelRef={(el) => (this.listPanel = el)} onHover={(index) => (this.active = index)} onPick={this.pickTime} />
       </div>
     );
   }

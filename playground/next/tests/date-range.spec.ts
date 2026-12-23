@@ -83,6 +83,37 @@ test('a missing end in a required period, or an end before the start, blocks the
   await expect(to(page)).toHaveAccessibleDescription(/La date de fin doit suivre la date de début\./);
 });
 
+test('a missing end is not asked for while the person is still in the field, only when leaving it', async ({ page }) => {
+  await page.getByTestId('range').evaluate((el) => el.setAttribute('required', ''));
+  const silent = () => expect(to(page)).toHaveAccessibleDescription('Format : JJ/MM/AAAA');
+  const leave = async () => {
+    await page.getByTestId('time').locator('input').click();
+    await expect(to(page)).toHaveAccessibleDescription(/Saisissez la date de fin\./);
+  };
+  await from(page).click();
+  await page.keyboard.type('1/3/2025');
+  await page.keyboard.press('Tab');
+  await expect(to(page)).toBeFocused();
+  await expect(from(page)).toHaveValue('01/03/2025');
+  await silent();
+  await toggle(page).click();
+  await expect(day(page, /^samedi 1 mars 2025/)).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(dialog(page)).toBeHidden();
+  await silent();
+  await leave();
+  // Le premier jour choisi au calendrier ne réclame pas non plus la fin.
+  await page.goto('/temps');
+  await page.getByTestId('range').evaluate((el) => el.setAttribute('required', ''));
+  await toggle(page).click();
+  await day(page, /^lundi 3 mars 2025/).click();
+  await expect(from(page)).toHaveValue('03/03/2025');
+  await silent();
+  await page.keyboard.press('Escape');
+  await silent();
+  await leave();
+});
+
 test('every date accepted by the date picker is accepted and shown the same way, in both languages', async ({ page }) => {
   const cases = { fr: ['1/3/2025', '01.03.2025', '1 3 2025', '31/02/2025', '2025-03-01', '15/3/25'], en: ['3/1/2025', '03.01.2025', '2/31/2025', '12/25/2025'] };
   for (const [lang, texts] of Object.entries(cases)) {

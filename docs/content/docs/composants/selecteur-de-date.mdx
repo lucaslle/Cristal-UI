@@ -4,6 +4,7 @@ description: Date field, typed in or picked from a calendar. Tag cr-date-picker,
 ---
 
 import DatePickerBasic from '@/demos/en/date-picker-basic';
+import DatePickerUnavailable from '@/demos/en/date-picker-unavailable';
 
 ## Example
 
@@ -16,6 +17,22 @@ Month and weekday names come from `Intl.DateTimeFormat`, in the component langua
 </Preview>
 
 <include>../../../demos/en/date-picker-basic.tsx</include>
+
+## Unavailable days
+
+`unavailable` blocks weekdays (`monday` to `sunday`) and precise dates `YYYY-MM-DD`, separated by spaces. For every weekend, `unavailable="saturday sunday"` is enough. For public holidays, add their dates: Cristal computes none, since they change with the country, the region and the company.
+
+<Preview>
+  <DatePickerUnavailable />
+</Preview>
+
+<include>../../../demos/en/date-picker-unavailable.tsx</include>
+
+An unavailable day is crossed out and cannot be picked. Typed in or set by the code, it stays shown, and the field becomes invalid with the message "This date is not available. Choose another day." `unavailable` adds to `min` and `max`.
+
+## Two months
+
+`months={2}` shows two months side by side. On a screen narrower than 660 px, the calendar shows only one. With the keyboard, the days follow each other from one month to the next.
 
 ## In a form
 
@@ -35,6 +52,7 @@ An impossible date (02/31), a date outside `min`–`max`, or no date with `requi
 - The calendar button is named "Choose a date", then "Change the date," followed by the selected date in words; it has `aria-haspopup="dialog"` and `aria-expanded`.
 - The calendar follows the APG Date Picker Dialog pattern: a modal dialog (focus stays inside, Tab cycles through previous month, next month and the grid), a grid of buttons named by the full date ("Friday, March 14, 2025"), the shown month announced on every change.
 - With the keyboard in the grid: Left and Right Arrow for a day, Up and Down Arrow for a week, Page Up and Page Down for a month (with Shift, a year), Home and End for the start and end of the week, Enter or Space to pick, Escape to close; focus then goes back to the button.
+- An unavailable day stays reachable with the arrows and has `aria-disabled`: the screen reader announces it as unavailable instead of skipping it without a word.
 - The selected day is a filled disc, today has a dot under the number (`aria-current="date"`), days outside the range are struck through and disabled: nothing relies on colour alone.
 
 The settings shared by every field (size, hint, error, required, read-only, events, style parts) are described in [Forms](/docs/formulaires).

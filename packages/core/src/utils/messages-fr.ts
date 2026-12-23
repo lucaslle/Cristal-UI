@@ -80,6 +80,8 @@ export const fr: Messages = {
   dateHint: (pattern) => `Format : ${pattern}`,
   dateFormat: (pattern) => `Saisissez une date valide au format ${pattern}.`,
   dateRange: (from, to) => (from && to ? `Choisissez une date entre le ${from} et le ${to}.` : from ? `Choisissez une date à partir du ${from}.` : `Choisissez une date jusqu’au ${to}.`),
+  dateUnavailable: 'Cette date n’est pas disponible. Choisissez un autre jour.',
+  dateTime: { date: 'date', time: 'heure', timePattern: 'HH:MM', timeMissing: 'Saisissez aussi l’heure.', dateMissing: 'Saisissez aussi la date.' },
   previousMonth: 'Mois précédent',
   nextMonth: 'Mois suivant',
   firstDay: 1,

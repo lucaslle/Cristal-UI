@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fromIso, toIso } from '../src/utils/date';
+import { fromIso, toIso, unavailableDays } from '../src/utils/date';
 import { dayMark, orderRange, parsePreset, pickDay, presetRange, rangeProblem } from '../src/utils/date-range';
 import { en } from '../src/utils/messages-en';
 import { fr } from '../src/utils/messages-fr';
@@ -81,5 +81,14 @@ describe('rangeProblem', () => {
     expect(problem('01/03/2025', '', true)).toMatchObject({ target: 'end', flag: 'valueMissing', message: 'Saisissez la date de fin.' });
     expect(problem('', '15/03/2025', true)).toMatchObject({ target: 'start', flag: 'valueMissing', message: 'Saisissez la date de début.' });
     expect(problem('15/03/2025', '01/03/2025')).toMatchObject({ target: 'end', flag: 'rangeUnderflow', message: 'La date de fin doit suivre la date de début.' });
+  });
+});
+
+describe('unavailable days in a period', () => {
+  const problem = (start: string, end: string) => rangeProblem(start, end, fr.locale, fr, true, undefined, undefined, unavailableDays('saturday sunday'));
+  it('may be crossed, but not be the start nor the end', () => {
+    expect(problem('17/12/2026', '22/12/2026')).toBeUndefined();
+    expect(problem('19/12/2026', '22/12/2026')).toEqual({ target: 'start', flag: 'customError', message: fr.dateUnavailable });
+    expect(problem('17/12/2026', '20/12/2026')).toEqual({ target: 'end', flag: 'customError', message: fr.dateUnavailable });
   });
 });

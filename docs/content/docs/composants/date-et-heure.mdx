@@ -1,0 +1,43 @@
+---
+title: Date and time
+description: "A date and a time under one label, sent as one value. Tag cr-date-time, React component CrDateTime."
+---
+
+import DateTimeBasic from '@/demos/en/date-time-basic';
+
+## Example
+
+`cr-date-time` brings the [date picker](/docs/composants/selecteur-de-date) and the [time picker](/docs/composants/selecteur-d-heure) together for an appointment, a pickup or a scheduled post. Each input keeps its format, its tolerance and its panel: a calendar for the date, a list of times for the time.
+
+<Preview>
+  <DateTimeBasic />
+</Preview>
+
+<include>../../../demos/en/date-time-basic.tsx</include>
+
+## Possible moments
+
+- `min` and `max`: the first and last moments, `2027-01-12T14:00`. A date alone means the whole day.
+- `min-time` and `max-time`: the opening hours, the same every day.
+- `step`: the interval between two suggested times, in minutes (30 by default). A typed time outside the list stays accepted.
+- `unavailable` and `months`: the [unavailable days](/docs/composants/selecteur-de-date#unavailable-days) and the two months of the date picker.
+
+The list only suggests the times possible on the chosen day. A day with none left is crossed out in the calendar.
+
+## In a form
+
+The value is `YYYY-MM-DDTHH:MM`, on 24 hours and without a time zone, whatever the language: it is the time shown. It is empty while the date or the time is missing. The form receives it under the field `name`.
+
+Submitting is blocked by an impossible moment, an unavailable day or a missing half, even without `required`. The message says what to fix, and the focus goes to the input at fault. If the date changes and makes the time impossible, the time stays shown with a message.
+
+## Accessibility
+
+- The two inputs are named by the label followed by "date" or "time"; the expected format is shown and linked to both.
+- Everything can be typed, without opening the calendar or the list. The panels follow the APG patterns, with the keys of the two original fields.
+- A missing half is only asked for when leaving the field, not when moving from the date to the time.
+
+The settings shared by all fields (size, hint, error, required, read only, events, styleable parts) are described in [Forms](/docs/formulaires).
+
+## API
+
+<ApiReference tag="cr-date-time" />

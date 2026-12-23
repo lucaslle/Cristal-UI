@@ -32,9 +32,9 @@ interface RangeCalendarProps extends CalendarProps {
   onPreset: (range: [Date, Date]) => void;
 }
 
-/** Calendrier de la plage, avec ses raccourcis à côté du mois : celui de la période en cours est enfoncé, ceux hors bornes indisponibles. */
+/** Calendrier de la plage, avec ses raccourcis à côté du mois : celui de la période en cours est enfoncé, ceux dont un bout est hors bornes ou bloqué, indisponibles. */
 export const RangeCalendar = ({ presets, onPreset, ...panel }: RangeCalendarProps) => {
-  const { m, min, max, range } = panel;
+  const { m, min, max, range, unavailable } = panel;
   const current = `${toIso(range?.start)}/${toIso(range?.end)}`;
   return (
     <CalendarPanel {...panel}>
@@ -42,7 +42,7 @@ export const RangeCalendar = ({ presets, onPreset, ...panel }: RangeCalendarProp
         <ul class="presets" part="presets" aria-label={m.range.presets}>
           {presets.map(({ label, range: [start, end] }) => {
             const pressed = `${toIso(start)}/${toIso(end)}` === current;
-            const blocked = !inRange(start, min, max) || !inRange(end, min, max);
+            const blocked = [start, end].some((day) => !inRange(day, min, max) || unavailable?.(day));
             return (
               <li>
                 <button type="button" class="preset" part="preset" aria-pressed={pressed ? 'true' : 'false'} aria-disabled={blocked ? 'true' : undefined} onClick={() => !blocked && onPreset([start, end])}>

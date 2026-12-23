@@ -3,9 +3,11 @@
 import { useState } from 'react';
 import { CrButton, CrDatePicker, CrDateRange, CrTimePicker } from '@cristal-ui/react';
 import { Hydrated } from '../hydrated';
+import { Appointment } from './appointment';
+import { Delivery, sent } from './delivery';
+import { Leave } from './leave';
 
 const PRESETS = 'today last-7-days last-30-days this-month last-month';
-const sent = (form: HTMLFormElement) => JSON.stringify([...new FormData(form).entries()]);
 
 /** Champs temporels (spec 006) : plage de dates et sélecteur d'heure, en français et en anglais ; tests date-range, time-picker. */
 export default function TimeFieldsPage() {
@@ -38,6 +40,10 @@ export default function TimeFieldsPage() {
         <CrTimePicker data-testid="time-en" label="Pickup time" name="time-en" />
         <CrDatePicker data-testid="witness-en" label="Witness date" name="witness-en" />
       </section>
+      <Delivery />
+      <Appointment lang="fr" label="Rendez-vous" />
+      <Appointment lang="en" label="Appointment" />
+      <Leave />
       <Hydrated />
     </main>
   );

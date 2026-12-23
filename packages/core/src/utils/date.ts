@@ -40,15 +40,19 @@ export const addMonths = (date: Date, months: number) => {
 export const monthStart = (date: Date) => utc(date.getUTCFullYear(), date.getUTCMonth(), 1);
 export const monthEnd = (date: Date) => utc(date.getUTCFullYear(), date.getUTCMonth() + 1, 0);
 
-/** Sens d'un changement de mois, ou undefined dans le même mois. */
-export const monthDirection = (from: Date, to: Date) => {
-  const month = (day: Date) => day.getUTCFullYear() * 12 + day.getUTCMonth();
-  return month(to) === month(from) ? undefined : month(to) > month(from) ? 'next' : 'prev';
-};
-
 export const clampDate = (date: Date, min?: Date, max?: Date) => (min && date < min ? min : max && date > max ? max : date);
 
 export const inRange = (date: Date, min?: Date, max?: Date) => clampDate(date, min, max) === date;
+
+const WEEKDAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+
+export type DayTest = (day: Date) => boolean;
+
+/** Jours indisponibles : « saturday sunday 2026-12-25 » ; un mot qui n'est ni un jour ni une date ne correspond à rien. */
+export const unavailableDays = (list = ''): DayTest => {
+  const words = new Set(list.split(/\s+/));
+  return (day) => words.has(WEEKDAYS[day.getUTCDay()]) || words.has(toIso(day));
+};
 
 /** Position dans la semaine, 0 pour le premier jour (lundi en français, dimanche en anglais). */
 const weekday = (date: Date, firstDay: number) => (date.getUTCDay() - firstDay + 7) % 7;
@@ -104,10 +108,10 @@ export const parseDate = (locale: string, text: string) => {
 };
 
 /** Contrainte non respectée par le texte saisi : drapeau de validité et message, ou rien. */
-export const dateProblem = (text: string, locale: string, m: Messages, required: boolean, min?: Date, max?: Date): [keyof ValidityStateFlags | undefined, string] => {
+export const dateProblem = (text: string, locale: string, m: Messages, required: boolean, min?: Date, max?: Date, unavailable?: DayTest): [keyof ValidityStateFlags | undefined, string] => {
   const date = parseDate(locale, text);
   if (!text.trim()) return required ? ['valueMissing', m.required] : [undefined, ''];
   if (!date) return ['badInput', m.dateFormat(datePattern(locale, m.dateLetters))];
-  if (inRange(date, min, max)) return [undefined, ''];
+  if (inRange(date, min, max)) return unavailable?.(date) ? ['customError', m.dateUnavailable] : [undefined, ''];
   return [min && date < min ? 'rangeUnderflow' : 'rangeOverflow', m.dateRange(formatDate(locale, min), formatDate(locale, max))];
 };

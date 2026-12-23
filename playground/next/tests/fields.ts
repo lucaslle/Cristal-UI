@@ -1,7 +1,7 @@
 import type { Page } from './fixtures';
 
 /**
- * Les 18 champs de la démo fields-common-demo.
+ * Les 19 champs de la démo fields-common-demo.
  * - `canBeEmpty` : le champ peut n'avoir aucune valeur (un curseur, un contrôle segmenté ou une quantité en ont toujours une).
  * - `box` : l'élément dont la taille suit `size`, dans le shadow DOM.
  * - `aligned` : à taille égale, la hauteur de `box` est celle d'un bouton ; sinon elle grandit seulement avec la taille.
@@ -20,6 +20,7 @@ export const fields = [
   { tag: 'cr-date-picker', canBeEmpty: true, box: '.control', aligned: true },
   { tag: 'cr-date-range', canBeEmpty: true, box: '.control', aligned: true },
   { tag: 'cr-time-picker', canBeEmpty: true, box: '.control', aligned: true },
+  { tag: 'cr-date-time', canBeEmpty: true, box: '.control', aligned: true },
   { tag: 'cr-file-upload', canBeEmpty: true, box: '.zone', aligned: false },
   { tag: 'cr-tag-input', canBeEmpty: true, box: '.tags', aligned: true },
   { tag: 'cr-card-input', canBeEmpty: true, box: '.control', aligned: true },
@@ -103,6 +104,12 @@ export const interactions: Record<FieldTag, (page: Page) => Promise<void>> = {
     const box = field(page, 'cr-time-picker').getByRole('combobox');
     await box.fill('14h30');
     await box.blur();
+  },
+  'cr-date-time': async (page) => {
+    const [date, time] = [field(page, 'cr-date-time').getByRole('textbox'), field(page, 'cr-date-time').getByRole('combobox')];
+    await date.fill('12/05/2026');
+    await time.fill('14h30');
+    await time.blur();
   },
   'cr-file-upload': (page) => field(page, 'cr-file-upload').locator('input[type="file"]').setInputFiles({ name: 'devis.txt', mimeType: 'text/plain', buffer: Buffer.from('devis') }),
   'cr-tag-input': async (page) => {

@@ -43,7 +43,7 @@ Envoyé avec le formulaire : `rdv=2027-01-12T14:30`.
   - saisie complète sans ouvrir de panneau ;
   - calendrier et liste avec les touches des champs actuels ;
   - avec deux mois, les jours se suivent d'un mois à l'autre.
-- **Accessibilité** : noms « Rendez-vous, date » et « Rendez-vous, heure » ; chaque grille porte le nom de son mois ; erreur sur la saisie fautive.
+- **Accessibilité** : noms « Rendez-vous date » et « Rendez-vous heure » ; chaque grille porte le nom de son mois ; erreur sur la saisie fautive.
 - **Petit écran** : un seul mois sous 660 px ; aucun défilement horizontal jusqu'à 320 px.
 - **Réinitialisation et restauration** : règles de la spec 002.
 

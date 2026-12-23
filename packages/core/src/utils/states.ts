@@ -44,6 +44,8 @@ export const isEmpty = (field: Valued) => {
 interface Field extends Valued {
   internals?: ElementInternals;
   open?: boolean;
+  /** Liste d'horaires ouverte (cr-time-picker, cr-date-time). */
+  listOpen?: boolean;
   indeterminate?: boolean;
   required?: boolean;
   isDisabled?: boolean;
@@ -62,7 +64,7 @@ export const fieldStates = (field: Field) => {
     readonly: !!field.readonly,
     empty: isEmpty(field),
     // Liste déroulante et sélecteur de date (ouvert), case à cocher et interrupteur (coché, indéterminé).
-    ...(typeof field.open === 'boolean' && { open: field.open }),
+    ...(typeof (field.open ?? field.listOpen) === 'boolean' && { open: !!(field.open || field.listOpen) }),
     ...(typeof field.checked === 'boolean' && { checked: field.checked && !field.indeterminate }),
     ...(typeof field.indeterminate === 'boolean' && { indeterminate: field.indeterminate }),
   });

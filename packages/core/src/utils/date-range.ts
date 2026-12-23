@@ -1,4 +1,4 @@
-import { addDays, dateProblem, fromIso, monthEnd, monthStart, parseDate } from './date';
+import { type DayTest, addDays, dateProblem, fromIso, monthEnd, monthStart, parseDate } from './date';
 import type { Messages } from './i18n';
 
 /** Valeur de cr-date-range et détail de ses événements : deux dates ISO, vides sans date. */
@@ -70,9 +70,9 @@ export interface RangeProblem {
 }
 
 /** Premier problème de la période, sur la saisie concernée : chaque date comme le sélecteur de date, puis manque, puis ordre. */
-export const rangeProblem = (startText: string, endText: string, locale: string, m: Messages, required: boolean, min?: Date, max?: Date): RangeProblem | undefined => {
+export const rangeProblem = (startText: string, endText: string, locale: string, m: Messages, required: boolean, min?: Date, max?: Date, unavailable?: DayTest): RangeProblem | undefined => {
   for (const [target, text] of [['start', startText], ['end', endText]] as const) {
-    const [flag, message] = dateProblem(text, locale, m, false, min, max);
+    const [flag, message] = dateProblem(text, locale, m, false, min, max, unavailable);
     if (flag) return { target, flag, message };
   }
   const [start, end] = [parseDate(locale, startText), parseDate(locale, endText)];

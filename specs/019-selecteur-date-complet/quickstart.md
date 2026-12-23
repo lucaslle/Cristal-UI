@@ -30,5 +30,5 @@ Attendu : zéro échec, et `git diff main` ne montre aucun test existant modifi�
 
 1. **Livraison** : ouvrir le sélecteur qui bloque les week-ends et le 25 décembre 2026. Aller du vendredi au samedi avec la flèche droite : le samedi prend le focus, Entrée ne fait rien. Taper `25/12/2026`, quitter : le message s'affiche.
 2. **Congés** : plage sur deux mois, choisir le 20 mars puis le 10 avril en deux clics. Réduire la fenêtre sous 660 px, calendrier ouvert : un seul mois reste, le jour focalisé est visible.
-3. **Rendez-vous** : taper `12/1/2027`, Tab : aucun message. Taper `14h30`, envoyer : `2027-01-12T14:30`. Effacer l'heure et envoyer : le message dit qu'elle manque, et le focus y va.
-4. **Lecteur d'écran** (NVDA ou VoiceOver) : le samedi est annoncé comme indisponible ; les deux saisies sont annoncées « Rendez-vous, date » et « Rendez-vous, heure ».
+3. **Rendez-vous** : taper `12/1/2027`, Tab deux fois (le bouton du calendrier, puis l'heure) : aucun message. Taper `14h30`, envoyer : `2027-01-12T14:30`. Effacer l'heure et envoyer : le message dit qu'elle manque, et le focus y va.
+4. **Lecteur d'écran** (NVDA ou VoiceOver) : le samedi est annoncé comme indisponible ; les deux saisies sont annoncées « Rendez-vous date » et « Rendez-vous heure ».

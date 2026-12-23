@@ -5,6 +5,7 @@ import {
   CrCardInput,
   CrCheckbox,
   CrDatePicker,
+  CrDateTime,
   CrFileUpload,
   CrInput,
   CrOtp,
@@ -46,6 +47,7 @@ export function Fields() {
       <CrQuantity data-testid="cr-quantity" label="Quantité" name="quantity" required />
       <CrOtp data-testid="cr-otp" label="Code" name="code" required />
       <CrDatePicker data-testid="cr-date-picker" label="Date" name="date" required />
+      <CrDateTime data-testid="cr-date-time" label="Rendez-vous" name="moment" required />
       <CrFileUpload data-testid="cr-file-upload" label="Fichiers" name="files" required />
       <CrTagInput data-testid="cr-tag-input" label="Étiquettes" name="tags" required />
       <CrCardInput data-testid="cr-card-input" label="Carte bancaire" name="card" required />

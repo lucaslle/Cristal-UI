@@ -21,13 +21,19 @@ Dans le calendrier, le début et la fin sont des disques pleins et les jours com
 
 `presets` ajoute des raccourcis prêts à l'emploi, calculés à partir d'aujourd'hui : `today` (Aujourd'hui), `last-7-days` (7 derniers jours, aujourd'hui compris), `last-30-days`, `this-month` (du 1er à aujourd'hui) et `last-month` (le mois précédent entier). Les vôtres s'écrivent en éléments `<option>`, la période en valeur : `<option value="2026-01-07/2026-02-03">Soldes d'hiver</option>`.
 
-Un raccourci remplit les deux dates et ferme le calendrier. Celui de la période choisie est marqué, ceux qui sortent de `min`–`max` sont désactivés.
+Un raccourci remplit les deux dates et ferme le calendrier. Celui de la période choisie est marqué, ceux qui sortent de `min`–`max`, ou dont le début ou la fin est un jour indisponible, sont désactivés.
+
+## Jours indisponibles et deux mois
+
+`unavailable` bloque des jours, comme dans le [sélecteur de date](/docs/composants/selecteur-de-date#jours-indisponibles) : `unavailable="saturday sunday 2026-12-25"`. La période ne peut ni commencer ni finir un de ces jours, mais elle peut les traverser.
+
+`months={2}` affiche deux mois côte à côte : une période du 20 mars au 10 avril se choisit en deux clics. Sous 660 px de large, un seul mois s'affiche.
 
 ## Dans un formulaire
 
 `start`, `end`, `min` et `max` s'écrivent au format ISO `AAAA-MM-JJ`. Le formulaire reçoit `name-start` et `name-end` (par exemple `periode-start=2026-03-01`). `onCrChange` donne `{ start, end }` quand la personne quitte le champ, choisit au calendrier ou prend un raccourci.
 
-L'envoi est bloqué par une date impossible ou hors de l'intervalle, une fin antérieure au début, ou, avec `required`, une date manquante ; le message vise la saisie à corriger. Une période d'un seul jour est valide.
+L'envoi est bloqué par une date impossible ou hors de l'intervalle, une fin antérieure au début, ou, avec `required`, une date manquante ; le message vise la saisie à corriger. Il s'affiche quand la personne quitte le champ, pas quand elle passe de « du » à « au ». Une période d'un seul jour est valide.
 
 ## Accessibilité
 

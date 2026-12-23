@@ -43,7 +43,7 @@ td {
   cursor: pointer;
 }
 
-.day:hover:not(:disabled) {
+.day:hover:not(:disabled, [aria-disabled='true']) {
   background: var(--cr-color-primary-subtle);
 }
 
@@ -59,7 +59,8 @@ td {
   border-radius: 50%;
 }
 
-.day:disabled {
+/* Hors de l'intervalle (disabled) ou indisponible (aria-disabled, qui garde le focus) : barré, pas seulement grisé. */
+.day:is(:disabled, [aria-disabled='true']) {
   color: var(--cr-color-on-disabled);
   text-decoration: line-through;
   cursor: not-allowed;
@@ -70,6 +71,27 @@ td {
   color: var(--cr-color-on-primary);
   background: var(--cr-color-primary);
   animation: cr-date-pop 0.4s var(--cr-date-spring);
+}
+
+/* Deux mois côte à côte : les boutons de mois restent aux deux bouts, et chaque nom au milieu de sa grille. */
+.calendar:has(.months) {
+  max-width: calc(100vw - 2 * var(--cr-spacing-sm));
+}
+
+.months {
+  display: flex;
+  gap: var(--cr-spacing-lg);
+}
+
+.months .header {
+  display: grid;
+  grid-template-columns: var(--cr-control-s) 1fr var(--cr-control-s);
+  min-height: var(--cr-control-s);
+}
+
+.months .month {
+  grid-column: 2;
+  text-align: center;
 }
 
 @keyframes cr-date-in {
@@ -128,7 +150,7 @@ td {
     color: HighlightText;
     background: Highlight;
   }
-  .day:disabled,
+  .day:is(:disabled, [aria-disabled='true']),
   .nav[aria-disabled='true'] {
     color: GrayText;
   }

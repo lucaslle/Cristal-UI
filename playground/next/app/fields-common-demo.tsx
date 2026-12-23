@@ -5,6 +5,7 @@ import {
   CrCardInput,
   CrCheckbox,
   CrDatePicker,
+  CrDateTime,
   CrDateRange,
   CrFileUpload,
   CrInput,
@@ -22,7 +23,7 @@ import {
   CrTimePicker,
 } from '@cristal-ui/react';
 
-/** Les 18 champs de formulaire réunis, pour vérifier leurs réglages communs (aide, erreur, taille, événements, lecture seule…). */
+/** Les 19 champs de formulaire réunis, pour vérifier leurs réglages communs (aide, erreur, taille, événements, lecture seule…). */
 export function FieldsCommonDemo() {
   return (
     <form data-testid="fields-form" onSubmit={(event) => event.preventDefault()} style={{ display: 'grid', gap: 16, maxWidth: 480 }}>
@@ -45,6 +46,7 @@ export function FieldsCommonDemo() {
       <CrDatePicker label="Date de retrait" name="f-date" />
       <CrDateRange label="Période de location" name="f-periode" />
       <CrTimePicker label="Heure de rendez-vous" name="f-heure" />
+      <CrDateTime label="Rendez-vous" name="f-moment" />
       <CrFileUpload label="Pièce jointe" name="f-file" />
       <CrTagInput label="Mots-clés" name="f-tags" />
       <CrCardInput label="Carte de paiement" name="f-card" />

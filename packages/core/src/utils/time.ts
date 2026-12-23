@@ -1,4 +1,5 @@
 import type { Messages } from './i18n';
+import { keyMove } from './listbox';
 
 const pad = (value: number) => String(value).padStart(2, '0');
 const toMinutes = (value: string) => Number(value.slice(0, 2)) * 60 + Number(value.slice(3, 5));
@@ -56,4 +57,27 @@ export const timeProblem = (text: string, locale: string, m: Messages, required:
   if (min && value < min) return ['rangeUnderflow', range];
   if (max && value > max) return ['rangeOverflow', range];
   return [undefined, ''];
+};
+
+interface TimeKeyActions {
+  show: () => void;
+  close: () => void;
+  move: (index: number) => void;
+  pick: (index: number) => void;
+  /** Entrée, liste fermée : valide la saisie et envoie le formulaire. */
+  enter: () => void;
+}
+
+/** Touches de la saisie d'heure (motif combobox de l'APG) : flèche bas ouvre, flèches, Début et Fin parcourent, Entrée choisit, Échap et Tab ferment. */
+export const onTimeKey = (event: KeyboardEvent, { open, slots, active }: { open: boolean; slots: string[]; active: number }, act: TimeKeyActions) => {
+  if (event.key === 'Tab') return open ? act.close() : undefined;
+  const next = open ? keyMove(event.key, slots.map((value) => ({ value, label: value, disabled: false })), active) : undefined;
+  let run: (() => void) | undefined;
+  if (event.key === 'ArrowDown' && (!open || event.altKey)) run = act.show;
+  else if (event.key === 'Escape' && open) run = act.close;
+  else if (event.key === 'Enter') run = () => (open && active >= 0 ? act.pick(active) : act.enter());
+  else if (next !== undefined) run = () => act.move(next);
+  if (!run) return;
+  event.preventDefault();
+  run();
 };

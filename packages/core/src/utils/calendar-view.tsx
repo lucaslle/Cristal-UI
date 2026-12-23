@@ -1,19 +1,20 @@
 import { h } from '@stencil/core';
-import { formatLong, inRange, monthEnd, monthStart, monthWeeks, sameDay, today, weekDays } from './date';
+import type { CalendarState } from './calendar-state';
+import { type DayTest, addMonths, formatLong, inRange, monthEnd, monthWeeks, sameDay, today, weekDays } from './date';
 import { dayMark, type Period } from './date-range';
 import type { Messages } from './i18n';
 import { iconChevronLeft, iconChevronRight } from '../icons/paths';
 
-export interface CalendarProps {
-  /** Jour qui porte l'arrêt de tabulation ; le mois affiché est le sien. */
-  focused: Date;
+export interface CalendarProps extends CalendarState {
+  /** Nombre de mois côte à côte, 1 par défaut. */
+  months?: number;
   selected?: Date;
   min?: Date;
   max?: Date;
+  /** Jours indisponibles dans l'intervalle : barrés et atteignables au clavier, mais refusés. */
+  unavailable?: DayTest;
   locale: string;
   m: Messages;
-  /** Sens du dernier changement de mois, pour faire glisser le nouveau mois du bon côté. */
-  direction?: 'next' | 'prev';
   onMonth: (step: 1 | -1) => void;
   onPick: (date: Date) => void;
   onGridKeyDown: (event: KeyboardEvent) => void;
@@ -30,28 +31,32 @@ const NavIcon = ({ d }: { d: string }) => (
   </svg>
 );
 
-/** Calendrier du motif Date Picker Dialog de l'APG : mois annoncé, mois précédent et suivant, grille de jours. */
-const Calendar = ({ focused, selected, min, max, locale, m, direction, onMonth, onPick, onGridKeyDown, range, hover, onHover }: CalendarProps) => {
+interface MonthProps extends Omit<CalendarProps, 'first' | 'onMonth' | 'onGridKeyDown'> {
+  /** Premier jour du mois. */
+  first: Date;
+  /** Identifiant du nom du mois, qui nomme sa grille. */
+  id: string;
+  previous?: unknown;
+  next?: unknown;
+  onKeyDown: (event: KeyboardEvent) => void;
+}
+
+/** Un mois : son nom entre les boutons de mois qui lui reviennent, et sa grille de jours. */
+const Month = ({ first, id, previous, next, focused, selected, min, max, unavailable, locale, m, direction, onPick, onKeyDown, range, hover, onHover }: MonthProps) => {
   const now = today();
   const short = new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: 'UTC' });
   const long = new Intl.DateTimeFormat(locale, { weekday: 'long', timeZone: 'UTC' });
-  const month = new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(focused);
-  // Le bouton reste focalisable quand il ne mène nulle part : un bouton disabled perdrait le focus et casserait le piège à focus.
-  const nav = (step: 1 | -1, blocked: boolean, label: string, d: string) => (
-    <button type="button" class="nav" aria-label={label} aria-disabled={blocked ? 'true' : undefined} onClick={() => !blocked && onMonth(step)}>
-      <NavIcon d={d} />
-    </button>
-  );
+  const month = new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(first);
   return [
     <div class="header">
-      {nav(-1, !!min && monthStart(focused) <= min, m.previousMonth, iconChevronLeft.join(''))}
-      <span class="month" id="month" aria-live="polite">
+      {previous}
+      <span class="month" id={id} aria-live="polite">
         {month}
       </span>
-      {nav(1, !!max && monthEnd(focused) >= max, m.nextMonth, iconChevronRight.join(''))}
+      {next}
     </div>,
     <div class="days">
-      <table key={month} class="grid" role="grid" aria-labelledby="month" aria-multiselectable={range ? 'true' : undefined} data-direction={direction} onKeyDown={onGridKeyDown} onPointerLeave={() => onHover?.()}>
+      <table key={month} class="grid" role="grid" aria-labelledby={id} aria-multiselectable={range ? 'true' : undefined} data-direction={direction} onKeyDown={onKeyDown} onPointerLeave={() => onHover?.()}>
         <thead>
           <tr>
             {weekDays(m.firstDay).map((day) => (
@@ -62,10 +67,12 @@ const Calendar = ({ focused, selected, min, max, locale, m, direction, onMonth, 
           </tr>
         </thead>
         <tbody>
-          {monthWeeks(focused, m.firstDay).map((week) => (
+          {monthWeeks(first, m.firstDay).map((week) => (
             <tr>
               {week.map((day) => {
                 if (!day) return <td role="gridcell" />;
+                const outside = !inRange(day, min, max);
+                const off = !outside && unavailable?.(day);
                 const mark = range ? dayMark(day, range.start, range.end, hover) : undefined;
                 // Seuls le début, la fin et les jours compris sont choisis ; l'aperçu au survol ne l'est pas.
                 const chosen = range ? !!mark && !mark.startsWith('preview') : sameDay(day, selected);
@@ -79,9 +86,10 @@ const Calendar = ({ focused, selected, min, max, locale, m, direction, onMonth, 
                       aria-label={[formatLong(locale, day), ...ends].join(', ')}
                       aria-current={sameDay(day, now) ? 'date' : undefined}
                       tabIndex={sameDay(day, focused) ? 0 : -1}
-                      disabled={!inRange(day, min, max)}
-                      onClick={() => onPick(day)}
-                      onPointerEnter={() => onHover?.(day)}
+                      disabled={outside}
+                      aria-disabled={off ? 'true' : undefined}
+                      onClick={() => !off && onPick(day)}
+                      onPointerEnter={() => onHover?.(off ? undefined : day)}
                     >
                       {day.getUTCDate()}
                     </button>
@@ -94,6 +102,31 @@ const Calendar = ({ focused, selected, min, max, locale, m, direction, onMonth, 
       </table>
     </div>,
   ];
+};
+
+/** Calendrier du motif Date Picker Dialog de l'APG : un ou deux mois, une seule paire de boutons aux deux bouts, un seul jour dans le parcours de Tab. */
+const Calendar = ({ first, months = 1, onMonth, onGridKeyDown, ...days }: CalendarProps) => {
+  const { m, min, max } = days;
+  const last = addMonths(first, months - 1);
+  // Le bouton reste focalisable quand il ne mène nulle part : un bouton disabled perdrait le focus et casserait le piège à focus.
+  const nav = (step: 1 | -1, blocked: boolean, label: string, d: string) => (
+    <button type="button" class="nav" aria-label={label} aria-disabled={blocked ? 'true' : undefined} onClick={() => !blocked && onMonth(step)}>
+      <NavIcon d={d} />
+    </button>
+  );
+  const previous = nav(-1, !!min && first <= min, m.previousMonth, iconChevronLeft.join(''));
+  const next = nav(1, !!max && monthEnd(last) >= max, m.nextMonth, iconChevronRight.join(''));
+  if (months === 1) return <Month {...{ ...days, first, previous, next }} id="month" onKeyDown={onGridKeyDown} />;
+  return (
+    <div class="months">
+      <div>
+        <Month {...{ ...days, first, previous }} id="month" onKeyDown={onGridKeyDown} />
+      </div>
+      <div>
+        <Month {...{ ...days, first: last, next }} id="month-2" onKeyDown={onGridKeyDown} />
+      </div>
+    </div>
+  );
 };
 
 /** Dialogue modal : Tab tourne entre mois précédent, mois suivant et le jour focalisable, sans sortir du calendrier. */

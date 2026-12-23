@@ -10,6 +10,7 @@ import { Tools } from './tools';
 import { DataDisplay } from './data-display';
 import { Advanced } from './advanced';
 import { TimeFields } from './time-fields';
+import { DateTimes } from './date-times';
 
 export const metadata = { title: 'Cristal — captures' };
 
@@ -41,6 +42,7 @@ async function Captures({ params }: { params: Params }) {
       <DataDisplay />
       <Advanced />
       <Tools />
+      <DateTimes />
       <Hydrated />
     </main>
   );

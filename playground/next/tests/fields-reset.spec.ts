@@ -55,11 +55,11 @@ test.describe('cr-search', () => {
   });
 });
 
-test('a disabled field group disables the 18 fields, and enables them again', async ({ page }) => {
+test('a disabled field group disables the 19 fields, and enables them again', async ({ page }) => {
   await form(page).evaluate((el) => {
     const group = document.createElement('fieldset');
     group.id = 'group';
-    group.append(...el.querySelectorAll('cr-input, cr-textarea, cr-select, cr-checkbox, cr-switch, cr-radio-group, cr-slider, cr-rating, cr-quantity, cr-otp, cr-date-picker, cr-date-range, cr-time-picker, cr-file-upload, cr-tag-input, cr-card-input, cr-search, cr-segmented'));
+    group.append(...el.querySelectorAll('cr-input, cr-textarea, cr-select, cr-checkbox, cr-switch, cr-radio-group, cr-slider, cr-rating, cr-quantity, cr-otp, cr-date-picker, cr-date-range, cr-time-picker, cr-date-time, cr-file-upload, cr-tag-input, cr-card-input, cr-search, cr-segmented'));
     el.prepend(group);
   });
   const disabledInside = () =>
@@ -86,6 +86,7 @@ const pageValues: Partial<Record<FieldTag, [string, unknown]>> = {
   'cr-date-picker': ['value', '2026-01-15'],
   'cr-date-range': ['start', '2026-01-15'],
   'cr-time-picker': ['value', '10:30'],
+  'cr-date-time': ['value', '2026-01-15T10:30'],
   'cr-tag-input': ['values', ['client']],
   'cr-search': ['value', 'sacs'],
   'cr-segmented': ['value', 'csv'],

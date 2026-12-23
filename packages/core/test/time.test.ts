@@ -1,7 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { en } from '../src/utils/messages-en';
 import { fr } from '../src/utils/messages-fr';
-import { formatTime, nearestSlot, parseTime, timeProblem, timeSlots } from '../src/utils/time';
+import { formatTime, nearestSlot, onTimeKey, parseTime, timeProblem, timeSlots } from '../src/utils/time';
 
 describe('parseTime', () => {
   it('reads the usual ways of writing a time, in both languages', () => {
@@ -69,5 +69,35 @@ describe('timeProblem', () => {
     expect(timeProblem('25:10', fr.locale, fr, false)).toEqual(['badInput', 'Saisissez une heure valide au format HH:MM.']);
     expect(timeProblem('20:00', fr.locale, fr, false, '09:00', '19:00')).toEqual(['rangeOverflow', 'Choisissez une heure entre 09:00 et 19:00.']);
     expect(timeProblem('8 am', en.locale, en, false, '09:00', '19:00')).toEqual(['rangeUnderflow', 'Choose a time between 9:00 AM and 7:00 PM.']);
+  });
+});
+
+describe('onTimeKey', () => {
+  const slots = ['09:00', '09:30', '10:00'];
+  const press = (key: string, open: boolean, active = 1, altKey = false) => {
+    const calls: unknown[][] = [];
+    const log = (name: string) => (...args: unknown[]) => void calls.push([name, ...args]);
+    const preventDefault = vi.fn();
+    onTimeKey({ key, altKey, preventDefault } as unknown as KeyboardEvent, { open, slots, active }, { show: log('show'), close: log('close'), move: log('move'), pick: log('pick'), enter: log('enter') });
+    return [calls.flat(), preventDefault.mock.calls.length === 1];
+  };
+
+  it('opens, browses, picks and closes the list', () => {
+    expect(press('ArrowDown', false)).toEqual([['show'], true]);
+    expect(press('ArrowDown', true)).toEqual([['move', 2], true]);
+    expect(press('ArrowDown', true, 1, true)).toEqual([['show'], true]);
+    expect(press('ArrowUp', true)).toEqual([['move', 0], true]);
+    expect(press('Home', true)).toEqual([['move', 0], true]);
+    expect(press('End', true)).toEqual([['move', 2], true]);
+    expect(press('Enter', true)).toEqual([['pick', 1], true]);
+    expect(press('Escape', true)).toEqual([['close'], true]);
+  });
+
+  it('leaves the text field its own keys, and Tab its move', () => {
+    expect(press('Enter', false)).toEqual([['enter'], true]);
+    expect(press('Home', false)).toEqual([[], false]);
+    expect(press('Escape', false)).toEqual([[], false]);
+    expect(press('Tab', true)).toEqual([['close'], false]);
+    expect(press('a', true)).toEqual([[], false]);
   });
 });

@@ -4,6 +4,7 @@ import {
   CrCardInput,
   CrCheckbox,
   CrDatePicker,
+  CrDateTime,
   CrDateRange,
   CrFileUpload,
   CrInput,
@@ -22,7 +23,7 @@ import {
 } from '@cristal-ui/react';
 
 /**
- * Les 18 champs sans valeur contrôlée par React, pour vérifier la restauration au retour par l'historique :
+ * Les 19 champs sans valeur contrôlée par React, pour vérifier la restauration au retour par l'historique :
  * une valeur passée en propriété serait reposée par la page après la restauration, et l'emporterait.
  */
 export function FieldsRestoreDemo() {
@@ -48,6 +49,7 @@ export function FieldsRestoreDemo() {
         <CrDatePicker label="Date de retrait" name="r-date" />
         <CrDateRange label="Période de location" name="r-periode" />
         <CrTimePicker label="Heure de rendez-vous" name="r-heure" />
+        <CrDateTime label="Rendez-vous" name="r-moment" />
         <CrFileUpload label="Pièce jointe" name="r-file" />
         <CrTagInput label="Mots-clés" name="r-tags" />
         <CrCardInput label="Carte de paiement" name="r-card" />

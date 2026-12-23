@@ -1,9 +1,9 @@
 import type { Page } from '../fixtures';
 
-/** Les 18 champs de formulaire : capturés en s, m et l. */
+/** Les 19 champs de formulaire : capturés en s, m et l. */
 export const FIELDS = [
   'cr-input', 'cr-textarea', 'cr-select', 'cr-search', 'cr-checkbox', 'cr-switch', 'cr-radio-group', 'cr-segmented',
-  'cr-slider', 'cr-rating', 'cr-quantity', 'cr-otp', 'cr-date-picker', 'cr-file-upload', 'cr-tag-input', 'cr-card-input', 'cr-date-range', 'cr-time-picker',
+  'cr-slider', 'cr-rating', 'cr-quantity', 'cr-otp', 'cr-date-picker', 'cr-file-upload', 'cr-tag-input', 'cr-card-input', 'cr-date-range', 'cr-time-picker', 'cr-date-time',
 ];
 
 /** Parties d'un parent : elles sont dans le cadre de leur parent. */

@@ -1,12 +1,12 @@
 import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, Watch, h } from '@stencil/core';
 import { byField, restore, toState } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
+import { calendarField } from '../../utils/calendar-field';
 import { CalendarPanel } from '../../utils/calendar-view';
-import { addMonths, clampDate, dateForKey, datePattern, dateProblem, formatDate, formatLong, fromIso, monthDirection, parseDate, toIso, today } from '../../utils/date';
-import { DateBox, calendarPopup, settle } from '../../utils/date-field';
+import { datePattern, dateProblem, formatDate, formatLong, fromIso, parseDate, toIso } from '../../utils/date';
+import { DateBox, settle } from '../../utils/date-field';
 import { FieldHeader, describedBy } from '../../utils/field';
 import { t } from '../../utils/i18n';
-import type { Popup } from '../../utils/popup';
 import { afterPress, handleInvalid, setFieldValidity } from '../../utils/validation';
 
 /**
@@ -28,7 +28,7 @@ import { afterPress, handleInvalid, setFieldValidity } from '../../utils/validat
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class CrDatePicker extends Mixin(fieldProps) {
+export class CrDatePicker extends Mixin(fieldProps, calendarField) {
   @Element() el!: HTMLCrDatePickerElement;
   @AttachInternals() internals: ElementInternals;
 
@@ -47,19 +47,12 @@ export class CrDatePicker extends Mixin(fieldProps) {
   @Event() crInput: EventEmitter<string>;
 
   @State() text = '';
-  @State() open = false;
-  @State() focused = today();
-  @State() direction?: 'next' | 'prev';
   @State() touched = false;
 
   private input?: HTMLInputElement;
-  private toggle?: HTMLButtonElement;
-  private panel?: HTMLElement;
-  private popup?: Popup;
   private initialValue = '';
   private fromField = false;
   private valueBeforeTyping?: string;
-  private focusDay = false;
 
   @Listen('invalid')
   onInvalid(event: Event) {
@@ -80,24 +73,18 @@ export class CrDatePicker extends Mixin(fieldProps) {
   }
 
   componentDidLoad() {
-    this.popup = calendarPopup(this.el, this.panel!, this.toggle, () => (this.open = false));
+    this.createCalendar();
   }
 
   componentDidRender() {
     const [flag, message] = this.problem();
     this.internals.setFormValue(this.value || null, toState(this, this.value || null));
     setFieldValidity(this, flag ? { [flag]: true } : {}, message, this.input);
-    if (this.open && !this.popup?.isOpen()) {
-      delete this.panel!.dataset.picked;
-      this.popup?.open();
-      this.focusDay = true;
-    }
-    if (this.focusDay) this.panel?.querySelector<HTMLElement>('.day[tabindex="0"]')?.focus();
-    this.focusDay = false;
+    this.calendarRendered();
   }
 
   disconnectedCallback() {
-    this.popup?.destroy();
+    this.destroyCalendar();
   }
 
   formResetCallback() {
@@ -111,8 +98,8 @@ export class CrDatePicker extends Mixin(fieldProps) {
   }
 
   private locale = () => t(this.el).locale;
-  private bounds = () => [fromIso(this.min), fromIso(this.max)] as const;
-  private problem = () => dateProblem(this.text, this.locale(), t(this.el), this.required, ...this.bounds());
+  bounds = () => [fromIso(this.min), fromIso(this.max)] as const;
+  private problem = () => dateProblem(this.text, this.locale(), t(this.el), this.required, ...this.bounds(), this.unavailableTest());
 
   private onInput = (event: Event) => {
     this.text = (event.target as HTMLInputElement).value;
@@ -130,19 +117,7 @@ export class CrDatePicker extends Mixin(fieldProps) {
     this.valueBeforeTyping = undefined;
   };
 
-  private show = () => {
-    this.focused = clampDate(fromIso(this.value) ?? today(), ...this.bounds());
-    this.direction = undefined;
-    this.open = true;
-  };
-
-  private move(date: Date) {
-    const next = clampDate(date, ...this.bounds());
-    this.direction = monthDirection(this.focused, next) ?? this.direction;
-    this.focused = next;
-  }
-
-  private pick = (date: Date) => {
+  pick = (date: Date) => {
     this.text = formatDate(this.locale(), date);
     this.touched = true;
     if (toIso(date) !== this.value) {
@@ -155,18 +130,9 @@ export class CrDatePicker extends Mixin(fieldProps) {
     this.popup?.close();
   };
 
-  private onGridKeyDown = (event: KeyboardEvent) => {
-    const target = dateForKey(event.key, this.focused, event.shiftKey, t(this.el).firstDay, this.el);
-    if (!target) return;
-    event.preventDefault();
-    this.move(target);
-    this.focusDay = true;
-  };
-
   render() {
     const m = t(this.el);
     const locale = this.locale();
-    const [min, max] = this.bounds();
     // L'aide de l'utilisateur passe avant le format attendu, qui reste toujours indiqué.
     const hint = [this.hint, m.dateHint(datePattern(locale, m.dateLetters))].filter(Boolean).join(' ');
     const error = this.error || (this.touched ? this.problem()[1] : '');
@@ -183,13 +149,15 @@ export class CrDatePicker extends Mixin(fieldProps) {
           onInput={this.onInput}
           onChange={this.onChange}
           onEnter={() => (this.onChange(), this.internals.form?.requestSubmit())}
-          onToggle={() => (this.popup?.isOpen() ? this.popup.close() : this.show())}
+          onToggle={() => this.toggleCalendar(selected)}
         />
         <CalendarPanel
-          {...{ focused: this.focused, selected, min, max, locale, m, direction: this.direction, toggle: this.toggle }}
+          {...this.calendar}
+          {...this.calendarView()}
+          {...{ selected, unavailable: this.unavailableTest(), locale, m, toggle: this.toggle }}
           panelRef={(el) => (this.panel = el)}
           onClose={() => this.popup?.close()}
-          onMonth={(step) => this.move(addMonths(this.focused, step))}
+          onMonth={this.onMonth}
           onPick={this.pick}
           onGridKeyDown={this.onGridKeyDown}
         />

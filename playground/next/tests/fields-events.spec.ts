@@ -53,6 +53,7 @@ test('a value changed by code emits nothing', async ({ page }) => {
     'cr-otp': '1234',
     'cr-date-picker': '2026-05-12',
     'cr-time-picker': '10:00',
+    'cr-date-time': '2026-05-12T10:00',
     'cr-search': 'chaise',
     'cr-segmented': 'csv',
   };

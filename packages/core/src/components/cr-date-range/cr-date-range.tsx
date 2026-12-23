@@ -1,16 +1,16 @@
 import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, Watch, h } from '@stencil/core';
 import { listFromState, restore, toState } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
-import { addMonths, clampDate, dateForKey, datePattern, fromIso, monthDirection, parseDate, toIso, today } from '../../utils/date';
+import { calendarField } from '../../utils/calendar-field';
+import { goTo } from '../../utils/calendar-state';
+import { datePattern, fromIso, parseDate, toIso, today } from '../../utils/date';
 import { type DateRangeValue, pickDay, rangeFormData, rangeProblem } from '../../utils/date-range';
 import { RangeBox } from '../../utils/date-range-view';
 import { commit, reformat, setRange, textsOf, typeIn } from '../../utils/date-range-typing';
 import { RangeCalendar, presetsOf } from '../../utils/date-range-calendar';
-import { calendarPopup } from '../../utils/date-field';
 import { FieldHeader, describedBy } from '../../utils/field';
 import { t } from '../../utils/i18n';
-import type { Popup } from '../../utils/popup';
-import { handleInvalid, setFieldValidity } from '../../utils/validation';
+import { afterPress, handleInvalid, setFieldValidity } from '../../utils/validation';
 
 /**
  * Plage de dates : début et fin tapés dans le format de la langue (comme cr-date-picker), ou choisis au calendrier,
@@ -33,7 +33,7 @@ import { handleInvalid, setFieldValidity } from '../../utils/validation';
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class CrDateRange extends Mixin(fieldProps) {
+export class CrDateRange extends Mixin(fieldProps, calendarField) {
   @Element() el!: HTMLCrDateRangeElement;
   @AttachInternals() internals: ElementInternals;
 
@@ -56,25 +56,24 @@ export class CrDateRange extends Mixin(fieldProps) {
   @Event() crInput: EventEmitter<DateRangeValue>;
 
   @State() texts: DateRangeValue = { start: '', end: '' };
-  @State() open = false;
-  @State() focused = today();
-  @State() direction?: 'next' | 'prev';
   @State() hover?: Date;
   @State() touched = false;
 
   inputs: Partial<Record<keyof DateRangeValue, HTMLInputElement>> = {};
-  private toggle?: HTMLButtonElement;
-  private panel?: HTMLElement;
-  private popup?: Popup;
   private initial: DateRangeValue = { start: '', end: '' };
   private fromField = false;
   before?: DateRangeValue;
-  private focusDay = false;
 
   @Listen('invalid')
   onInvalid(event: Event) {
     this.touched = true;
     handleInvalid(event, this.el, this.inputs[this.problem()?.target ?? 'start']);
+  }
+
+  // Les messages attendent le départ du champ entier, calendrier compris : passer de « du » à « au » ne réclame pas la fin.
+  @Listen('focusout')
+  onLeave(event: FocusEvent) {
+    if (!this.open && !this.el.contains(event.relatedTarget as Node | null)) afterPress(() => (this.touched = true));
   }
 
   // Une date posée de l'extérieur réécrit sa saisie ; celle qui vient de la saisie la laisse telle quelle.
@@ -93,23 +92,18 @@ export class CrDateRange extends Mixin(fieldProps) {
   }
 
   componentDidLoad() {
-    this.popup = calendarPopup(this.el, this.panel!, this.toggle, () => ((this.open = false), (this.hover = undefined)));
+    this.createCalendar(() => (this.hover = undefined));
   }
 
   componentDidRender() {
     const problem = this.problem();
     this.internals.setFormValue(rangeFormData(this.name, this.value()), toState(this, [this.start, this.end]));
     setFieldValidity(this, problem ? { [problem.flag]: true } : {}, problem?.message ?? '', this.inputs[problem?.target ?? 'start']);
-    if (this.open && !this.popup?.isOpen()) {
-      this.popup?.open();
-      this.focusDay = true;
-    }
-    if (this.focusDay) this.panel?.querySelector<HTMLElement>('.day[tabindex="0"]')?.focus();
-    this.focusDay = false;
+    this.calendarRendered();
   }
 
   disconnectedCallback() {
-    this.popup?.destroy();
+    this.destroyCalendar();
   }
 
   formResetCallback() {
@@ -124,44 +118,21 @@ export class CrDateRange extends Mixin(fieldProps) {
 
   locale = () => t(this.el).locale;
   private textsOf = (value: DateRangeValue) => textsOf(this.locale(), value);
-  private bounds = () => [fromIso(this.min), fromIso(this.max)] as const;
-  private problem = () => rangeProblem(this.texts.start, this.texts.end, this.locale(), t(this.el), this.required, ...this.bounds());
+  bounds = () => [fromIso(this.min), fromIso(this.max)] as const;
+  private problem = () => rangeProblem(this.texts.start, this.texts.end, this.locale(), t(this.el), this.required, ...this.bounds(), this.unavailableTest());
   private value = (): DateRangeValue => ({ start: this.start, end: this.end });
 
-  private show = () => {
-    this.focused = clampDate(fromIso(this.start) ?? today(), ...this.bounds());
-    this.direction = undefined;
-    this.open = true;
-  };
-
-  private move(date: Date) {
-    const next = clampDate(date, ...this.bounds());
-    this.direction = monthDirection(this.focused, next) ?? this.direction;
-    this.focused = next;
-  }
-
-  private pick = (date: Date) => {
+  pick = (date: Date) => {
     const next = pickDay({ start: fromIso(this.start), end: fromIso(this.end) }, date);
     setRange(this, { start: toIso(next.start), end: toIso(next.end) });
-    this.focused = date;
+    this.calendar = goTo(this.calendar, date, this.calendarView());
     if (next.done) this.popup?.close();
     else this.focusDay = true;
-  };
-
-  private onGridKeyDown = (event: KeyboardEvent) => {
-    // Entrée et Espace choisissent le jour focalisé de l'état, même si le rendu qui déplace le focus n'a pas encore eu lieu.
-    if (event.key === 'Enter' || event.key === ' ') return event.preventDefault(), this.pick(this.focused);
-    const target = dateForKey(event.key, this.focused, event.shiftKey, t(this.el).firstDay, this.el);
-    if (!target) return;
-    event.preventDefault();
-    this.move(target);
-    this.focusDay = true;
   };
 
   render() {
     const m = t(this.el);
     const locale = this.locale();
-    const [min, max] = this.bounds();
     const hint = [this.hint, m.dateHint(datePattern(locale, m.dateLetters))].filter(Boolean).join(' ');
     const problem = this.touched ? this.problem() : undefined;
     const error = this.error || problem?.message || '';
@@ -178,15 +149,17 @@ export class CrDateRange extends Mixin(fieldProps) {
           onChange={() => reformat(this)}
           onLeave={() => commit(this)}
           onEnter={() => (commit(this), this.internals.form?.requestSubmit())}
-          onToggle={() => (this.popup?.isOpen() ? this.popup.close() : this.show())}
+          onToggle={() => this.toggleCalendar(fromIso(this.start))}
         />
         <RangeCalendar
-          {...{ focused: this.focused, min, max, locale, m, direction: this.direction, toggle: this.toggle, label: m.range.choose, hover: this.hover }}
+          {...this.calendar}
+          {...this.calendarView()}
+          {...{ unavailable: this.unavailableTest(), locale, m, toggle: this.toggle, label: m.range.choose, hover: this.hover }}
           range={{ start: fromIso(this.start), end: fromIso(this.end) }}
           presets={presetsOf(this.el, this.presets, m, today())}
           panelRef={(el) => (this.panel = el)}
           onClose={() => this.popup?.close()}
-          onMonth={(step) => this.move(addMonths(this.focused, step))}
+          onMonth={this.onMonth}
           onPick={this.pick}
           onPreset={([start, end]) => (setRange(this, { start: toIso(start), end: toIso(end) }), this.popup?.close())}
           onHover={(date) => (this.hover = date)}

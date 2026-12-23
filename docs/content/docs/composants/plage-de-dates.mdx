@@ -21,13 +21,19 @@ In the calendar, the start and the end are full discs and the days between a lig
 
 `presets` adds ready-made shortcuts, computed from today: `today`, `last-7-days` (today included), `last-30-days`, `this-month` (from the 1st to today) and `last-month` (the whole previous month). Yours are `<option>` elements, with the period as value: `<option value="2026-01-07/2026-02-03">Winter sales</option>`.
 
-A shortcut fills both dates and closes the calendar. The one matching the chosen period is marked, those outside `min`–`max` are disabled.
+A shortcut fills both dates and closes the calendar. The one matching the chosen period is marked, those outside `min`–`max`, or that start or end on an unavailable day, are disabled.
+
+## Unavailable days and two months
+
+`unavailable` blocks days, as in the [date picker](/docs/composants/selecteur-de-date#unavailable-days): `unavailable="saturday sunday 2026-12-25"`. The period can neither start nor end on one of these days, but it may cross them.
+
+`months={2}` shows two months side by side: a period from March 20 to April 10 takes two clicks. Below 660 px wide, only one month is shown.
 
 ## In a form
 
 `start`, `end`, `min` and `max` use the ISO format `YYYY-MM-DD`. The form receives `name-start` and `name-end` (for instance `period-start=2026-03-01`). `onCrChange` gives `{ start, end }` when the person leaves the field, picks in the calendar or takes a shortcut.
 
-Submitting is blocked by an impossible or out-of-range date, an end before the start, or, with `required`, a missing date; the message targets the input to fix. A one-day period is valid.
+Submitting is blocked by an impossible or out-of-range date, an end before the start, or, with `required`, a missing date; the message targets the input to fix. It appears when the person leaves the field, not when they move from "from" to "to". A one-day period is valid.
 
 ## Accessibility
 

@@ -4,6 +4,7 @@ description: Champ de date, saisi au clavier ou choisi dans un calendrier. Balis
 ---
 
 import DatePickerBasic from '@/demos/date-picker-basic';
+import DatePickerUnavailable from '@/demos/date-picker-unavailable';
 
 ## Exemple
 
@@ -16,6 +17,22 @@ Les noms des mois et des jours viennent de `Intl.DateTimeFormat`, dans la langue
 </Preview>
 
 <include>../../../demos/date-picker-basic.tsx</include>
+
+## Jours indisponibles
+
+`unavailable` bloque des jours de la semaine, en anglais (`monday` à `sunday`), et des dates précises `AAAA-MM-JJ`, séparés par des espaces. Pour tous les week-ends, `unavailable="saturday sunday"` suffit. Pour les jours fériés, ajoutez leurs dates : Cristal n'en calcule aucune, car elles changent selon le pays, la région et l'entreprise.
+
+<Preview>
+  <DatePickerUnavailable />
+</Preview>
+
+<include>../../../demos/date-picker-unavailable.tsx</include>
+
+Un jour indisponible est barré et ne se choisit pas. Tapé au clavier ou posé par le code, il reste affiché, et le champ devient invalide avec le message « Cette date n'est pas disponible. Choisissez un autre jour. ». `unavailable` s'ajoute à `min` et `max`.
+
+## Deux mois
+
+`months={2}` affiche deux mois côte à côte. Sur un écran de moins de 660 px de large, le calendrier n'en montre qu'un. Au clavier, les jours se suivent d'un mois à l'autre.
 
 ## Dans un formulaire
 
@@ -35,6 +52,7 @@ Une date impossible (31/02), hors de l'intervalle `min`–`max`, ou absente avec
 - Le bouton du calendrier est nommé « Choisir une date », puis « Changer la date, » suivi de la date choisie en toutes lettres ; il porte `aria-haspopup="dialog"` et `aria-expanded`.
 - Le calendrier suit le motif Date Picker Dialog de l'APG : un dialogue modal (le focus y reste, Tab tourne entre mois précédent, mois suivant et la grille), une grille de boutons nommés par la date complète (« vendredi 14 mars 2025 »), le mois affiché annoncé à chaque changement.
 - Au clavier dans la grille : flèches gauche et droite pour un jour, haut et bas pour une semaine, Page précédente et Page suivante pour un mois (avec Maj, une année), Début et Fin pour le début et la fin de la semaine, Entrée ou Espace pour choisir, Échap pour fermer ; le focus revient alors au bouton.
+- Un jour indisponible reste atteignable avec les flèches et porte `aria-disabled` : le lecteur d'écran l'annonce comme indisponible au lieu de le sauter sans rien dire.
 - Le jour choisi est un disque plein, aujourd'hui porte un point sous le chiffre (`aria-current="date"`), les jours hors de l'intervalle sont barrés et désactivés : rien n'est indiqué par la seule couleur.
 
 Les réglages communs à tous les champs (taille, aide, erreur, obligatoire, lecture seule, événements, zones stylables) sont décrits dans [Formulaires](/docs/formulaires).

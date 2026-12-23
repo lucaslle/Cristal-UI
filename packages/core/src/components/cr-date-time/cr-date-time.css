@@ -1,0 +1,38 @@
+/* Date et heure côte à côte ; l'heure passe dessous quand la place manque. */
+.moment {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cr-spacing-sm);
+  max-width: 420px;
+}
+
+.half {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.half.time {
+  flex-basis: 150px;
+}
+
+.half .box {
+  max-width: none;
+}
+
+.moment .control {
+  width: 0;
+}
+
+/* « date » et « heure » : lus avec le libellé, jamais affichés. */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.list {
+  font-variant-numeric: tabular-nums;
+}

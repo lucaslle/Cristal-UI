@@ -1,0 +1,43 @@
+---
+title: Date et heure
+description: "Une date et une heure sous un seul libellé, envoyées en une seule valeur. Balise cr-date-time, composant React CrDateTime."
+---
+
+import DateTimeBasic from '@/demos/date-time-basic';
+
+## Exemple
+
+`cr-date-time` réunit le [sélecteur de date](/docs/composants/selecteur-de-date) et le [sélecteur d'heure](/docs/composants/selecteur-d-heure) pour un rendez-vous, un retrait ou une publication programmée. Chaque saisie garde son format, sa tolérance et son panneau : calendrier pour la date, liste d'horaires pour l'heure.
+
+<Preview>
+  <DateTimeBasic />
+</Preview>
+
+<include>../../../demos/date-time-basic.tsx</include>
+
+## Moments possibles
+
+- `min` et `max` : le premier et le dernier moment, `2027-01-12T14:00`. Une date seule vaut pour la journée entière.
+- `min-time` et `max-time` : les heures d'ouverture, les mêmes chaque jour.
+- `step` : l'intervalle entre deux horaires proposés, en minutes (30 par défaut). Une heure tapée hors de la liste reste acceptée.
+- `unavailable` et `months` : les [jours indisponibles](/docs/composants/selecteur-de-date#jours-indisponibles) et les deux mois du sélecteur de date.
+
+La liste ne propose que les horaires possibles le jour choisi. Un jour qui n'en a plus aucun est barré dans le calendrier.
+
+## Dans un formulaire
+
+La valeur s'écrit `AAAA-MM-JJTHH:MM`, sur 24 heures et sans fuseau horaire, quelle que soit la langue : c'est l'heure affichée. Elle est vide tant que la date ou l'heure manque. Le formulaire la reçoit sous le `name` du champ.
+
+L'envoi est bloqué par un moment impossible, un jour indisponible ou une moitié manquante, même sans `required`. Le message dit quoi corriger, et le focus va sur la saisie en cause. Si la date change et rend l'heure impossible, l'heure reste affichée avec un message.
+
+## Accessibilité
+
+- Les deux saisies sont nommées par le libellé suivi de « date » ou « heure » ; le format attendu est rappelé et relié aux deux.
+- Tout se tape au clavier, sans ouvrir ni calendrier ni liste. Les panneaux suivent les motifs de l'APG, avec les touches des deux champs d'origine.
+- Une moitié manquante n'est réclamée qu'en quittant le champ, pas en passant de la date à l'heure.
+
+Les réglages communs à tous les champs (taille, aide, erreur, obligatoire, lecture seule, événements, zones stylables) sont décrits dans [Formulaires](/docs/formulaires).
+
+## API
+
+<ApiReference tag="cr-date-time" />

@@ -4,7 +4,18 @@ import { createPopup } from './popup';
 import { Affix } from './field';
 import { iconCalendar } from '../icons/paths';
 
-interface DateBoxProps {
+/** Pour deux boîtes sous un même libellé (cr-date-time) ; sans ces réglages, la boîte est seule dans son champ. */
+export interface HalfProps {
+  id?: string;
+  part?: string;
+  labelledBy?: string;
+  /** Seul contenu placé dans la boîte ; les deux sans précision. */
+  affix?: 'start' | 'end';
+  /** Faux : l'erreur du champ concerne l'autre boîte, celle-ci ne s'anime pas. */
+  frame?: boolean;
+}
+
+interface DateBoxProps extends HalfProps {
   inputRef: (el: HTMLInputElement) => void;
   toggleRef: (el: HTMLButtonElement) => void;
   text: string;
@@ -24,27 +35,28 @@ interface DateBoxProps {
 
 /** Champ de saisie de la date et bouton qui ouvre le calendrier. */
 export const DateBox = (props: DateBoxProps) => (
-  <div class="box error-frame">
+  <div class={{ box: true, 'error-frame': props.frame ?? true }}>
     <span class="affixed" ref={watchAffixes}>
-    <Affix side="start" />
+    {props.affix !== 'end' && <Affix side="start" />}
     <input
       ref={props.inputRef}
-      id="control"
+      id={props.id ?? 'control'}
       class="control"
-      part="control"
+      part={props.part ?? 'control'}
       type="text"
       autocomplete="off"
       value={props.text}
       required={props.required}
       readOnly={props.readonly}
       disabled={props.disabled}
+      aria-labelledby={props.labelledBy}
       aria-invalid={props.error ? 'true' : undefined}
       aria-describedby={props.describedBy}
       onInput={props.onInput}
       onChange={props.onChange}
       onKeyDown={(event) => event.key === 'Enter' && props.onEnter()}
     />
-    <Affix side="end" />
+    {props.affix !== 'start' && <Affix side="end" />}
     </span>
     <button
       ref={props.toggleRef}

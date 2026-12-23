@@ -9,6 +9,7 @@ const fields: [tag: string, attributes: string, text: string, content?: string][
   ['cr-date-picker', '', 'zz'],
   ['cr-date-range', '', 'zz'],
   ['cr-time-picker', '', 'zz'],
+  ['cr-date-time', '', 'zz'],
   ['cr-color-picker', '', 'zz'],
   ['cr-rich-text', 'value="<p>a</p>"', ''],
   ['cr-otp', '', '1'],
