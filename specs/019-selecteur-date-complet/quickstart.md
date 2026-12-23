@@ -24,7 +24,7 @@ Attendu : zéro échec, aucun test écarté.
 pnpm --filter playground-next browser --project=e2e --project=firefox --project=webkit --workers=2 tests/date-picker.spec.ts tests/date-range.spec.ts tests/time-picker.spec.ts tests/temporal-a11y.spec.ts
 ```
 
-Attendu : zéro échec, et `git diff main` ne montre aucun test existant modifié dans les trois premiers fichiers (SC-007) ; `date-range.spec.ts` en gagne un, sur le message affiché trop tôt. Les captures existantes ne changent pas.
+Attendu : zéro échec, et `git diff main` ne montre aucun test existant modifié dans les trois premiers fichiers (SC-007) ; `date-range.spec.ts` en gagne un, sur le message affiché trop tôt. Les captures existantes ne changent pas, sauf `cr-color-picker` et `cr-context-menu` ouverts, qui défilent autrement dans une page plus longue.
 
 ## 4. À la main
 
