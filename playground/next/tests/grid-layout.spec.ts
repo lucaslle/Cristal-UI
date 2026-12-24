@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from './fixtures';
+import { expect, motionDone, test, type Page } from './fixtures';
 
 const dash = (page: Page) => page.locator('cr-grid-layout');
 const widget = (page: Page, id: string) => page.locator(`cr-grid-item#${id}`);
@@ -100,7 +100,7 @@ test('others slide into place, except with reduced motion', async ({ page }) => 
   await page.keyboard.press('Shift+ArrowDown');
   expect(await widget(page, 'visites').evaluate((el) => el.getAnimations().length)).toBeGreaterThan(0);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.waitForTimeout(400);
+  await motionDone(page);
   await page.keyboard.press('Shift+ArrowDown');
   expect(await widget(page, 'visites').evaluate((el) => el.getAnimations().length)).toBe(0);
 });
@@ -145,13 +145,14 @@ test('resize-handle="edges": the right edge changes the width only, the bottom e
 test('the knob and the corner arc resize in both directions', async ({ page }) => {
   for (const handle of ['knob', 'corner']) {
     await page.evaluate(() => localStorage.clear());
-    await page.reload();
+    await page.goto('/');
     await pick(page, 'Agrandir', handle);
     await expect(widget(page, 'revenus')).toHaveAttribute('resize-handle', handle);
+    await motionDone(page);
     const corner = (await widget(page, 'revenus').locator('.resize').boundingBox())!;
     expect(corner.width).toBeGreaterThanOrEqual(24);
     await dragBy(page, corner.x + 12, corner.y + 12, 120, 100);
-    expect(await area(page, 'revenus')).toBe('1 / span 5 | 1 / span 3');
+    await expect.poll(() => area(page, 'revenus')).toBe('1 / span 5 | 1 / span 3');
   }
 });
 

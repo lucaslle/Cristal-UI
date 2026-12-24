@@ -1,0 +1,43 @@
+---
+title: Browsers
+description: "Minimum versions, what changes on an older browser, and the known differences between Chrome, Firefox and Safari."
+---
+
+## Supported browsers
+
+| Browser | Minimum version |
+|---|---|
+| Chrome, Edge | 122 |
+| Firefox | 128 |
+| Safari (macOS, iPhone, iPad) | 17 |
+
+On iPhone and iPad, every browser uses Safari's engine: the system version is what counts.
+
+These versions come from the features the components cannot do without: `popover` to open lists and menus (Firefox 125, Safari 17), `:dir()` for right-to-left reading (Chrome 120), and `oklch(from …)` computed colors, which keep the contrast with your theme's colors (Chrome 122, Firefox 128).
+
+## Below a more recent version
+
+In a supported but older browser, these details are missing without blocking anything:
+
+| Feature | Available from | Otherwise |
+|---|---|---|
+| Styleable states `:state()` | Chrome 125, Firefox 126, Safari 17.4 | the component keeps its base style |
+| Animated entry of panels and the drawer | Chrome 117, Firefox 129, Safari 17.5 | they appear at once |
+| End of scrolling in the carousel | Chrome 114, Firefox 109, Safari 26.2 | it is recognized after a short pause |
+
+## How it is tested
+
+On every change, the same test suite (keyboard, forms, focus, right-to-left reading and accessibility audit) runs in three engines: Chromium (Chrome, Edge), Firefox and WebKit, Safari's engine.
+
+These tests do not cover everything: WebKit runs on Linux, which is not the Safari application; no real iPhone or iPad is used; only recent versions are tested, not the minimum ones.
+
+## Known differences
+
+| Component | Browser | What changes |
+|---|---|---|
+| [Drawer](/docs/composants/drawer) | Firefox, Safari | It slides in, but closes at once: these browsers cannot keep a window displayed while it leaves ([bug reported to Firefox](https://bugzil.la/1882408)). |
+| [Form fields](/docs/formulaires) | Firefox | After going back through history, a form with several fields often returns to its default values, in full or in part. |
+
+## Safari and the Tab key
+
+By default, Safari on macOS skips links when you press Tab. This is a browser setting, not the page: Option + Tab reaches them, and the "Press Tab to highlight each item on a webpage" option (Settings, Advanced) puts them back in the order. Keep it in mind before reporting a component that "does not take focus".

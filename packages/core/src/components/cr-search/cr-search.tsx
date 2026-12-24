@@ -4,7 +4,7 @@ import { FieldText, RequiredMark, describedBy } from '../../utils/field';
 import { t } from '../../utils/i18n';
 import { handleInvalid, setFieldValidity } from '../../utils/validation';
 import { MAX_ROLLS, MorphIcon, NoResults, ROLL_MS, RecentSearches, RollingPlaceholder, flyTo, reducedMotion } from '../../utils/search-views';
-import { byField, restore } from '../../utils/field-memory';
+import { byField, restore, toState } from '../../utils/field-memory';
 
 /**
  * Champ de recherche. En entrant dans le champ, la loupe devient une flèche qui efface la recherche.
@@ -77,7 +77,7 @@ export class CrSearch extends Mixin(fieldProps) {
   }
 
   formStateRestoreCallback(state: string) {
-    restore(this, () => (this.value = state));
+    restore(this, state, (own) => (this.value = own));
   }
 
   componentDidLoad() {
@@ -96,7 +96,7 @@ export class CrSearch extends Mixin(fieldProps) {
   }
 
   componentDidRender() {
-    this.internals.setFormValue(this.value);
+    this.internals.setFormValue(this.value, toState(this, this.value));
     const missing = this.required && !this.value;
     setFieldValidity(this, { valueMissing: missing }, missing ? t(this.el).required : '', this.input);
   }

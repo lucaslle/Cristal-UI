@@ -49,8 +49,8 @@ test('the pause button stops the CSS animations, and the play button starts them
 test('the particles stop drawing when paused', async ({ page }) => {
   await page.goto('/');
   await block(page, 'particles').scrollIntoViewIfNeeded();
-  const [before, after] = await canvasFrames(page);
-  expect(after).not.toBe(before);
+  // L'animation ne démarre qu'une fois le fond vu à l'écran.
+  await expect.poll(async () => new Set(await canvasFrames(page)).size).toBe(2);
   await pause(page, 'particles').click();
   await expect(pause(page, 'particles')).toHaveAttribute('aria-pressed', 'true');
   const [first, second] = await canvasFrames(page);

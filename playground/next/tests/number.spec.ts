@@ -47,9 +47,11 @@ test('the server HTML already shows the formatted value, and hydration logs no e
 
 test('screen readers read the final value right away, never the animated digits', async ({ page }) => {
   await page.goto('/');
-  await change(page);
-  // Deux images après le clic : les animations durent bien plus longtemps.
-  await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  // Clic et deux images dans la page : un clic simulé par l'outil peut prendre plus de temps que le comptage.
+  await page.getByRole('button', { name: 'Changer les nombres' }).evaluate(async (button: HTMLElement) => {
+    button.click();
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
   expect(await visible(page, 'count')).not.toBe(fr('10 315'));
   for (const animation of animations) {
     expect(clean(await spoken(page, animation))).toBe(fr('10 315'));
@@ -92,8 +94,9 @@ test('with reduced motion the value changes at once, with no animation', async (
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await change(page);
-  await page.waitForTimeout(50);
   for (const animation of animations) {
+    // La première valeur différente est déjà la bonne.
+    await expect.poll(() => visible(page, animation)).not.toBe(fr('6 482'));
     expect(await visible(page, animation)).toBe(fr('10 315'));
     expect(await number(page, animation).evaluate((el) => el.shadowRoot!.getAnimations().length)).toBe(0);
   }

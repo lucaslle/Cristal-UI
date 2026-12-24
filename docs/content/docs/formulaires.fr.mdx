@@ -182,7 +182,7 @@ Quatre champs ne sont jamais restaurés, et rien de leur contenu n'est confié a
 
 En React, un champ qui reçoit `value` (ou `checked`) suit la page : la valeur passée par le composant est reposée après la restauration et l'emporte, comme pour un champ natif contrôlé. Pour profiter de la restauration, ne passez pas de valeur contrôlée.
 
-La restauration ne concerne pas le retour instantané, où le navigateur garde la page entière en mémoire, ni la navigation interne d'une application d'une seule page.
+La restauration ne concerne pas le retour instantané, où le navigateur garde la page entière en mémoire, ni la navigation interne d'une application d'une seule page. Firefox perd souvent les valeurs d'un formulaire de plusieurs champs : ils reviennent alors à leur valeur de départ (voir [Navigateurs](/docs/navigateurs)).
 
 **Groupe de champs.** Les 18 champs se désactivent avec le `fieldset` qui les contient, et se réactivent avec lui.
 

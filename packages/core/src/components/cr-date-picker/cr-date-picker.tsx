@@ -1,5 +1,5 @@
 import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, Watch, h } from '@stencil/core';
-import { byField, restore } from '../../utils/field-memory';
+import { byField, restore, toState } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { CalendarPanel } from '../../utils/calendar-view';
 import { addMonths, clampDate, dateForKey, datePattern, dateProblem, formatDate, formatLong, fromIso, monthDirection, parseDate, toIso, today } from '../../utils/date';
@@ -7,7 +7,7 @@ import { DateBox, calendarPopup, settle } from '../../utils/date-field';
 import { FieldHeader, describedBy } from '../../utils/field';
 import { t } from '../../utils/i18n';
 import type { Popup } from '../../utils/popup';
-import { handleInvalid, setFieldValidity } from '../../utils/validation';
+import { afterPress, handleInvalid, setFieldValidity } from '../../utils/validation';
 
 /**
  * Champ de date : saisie au clavier dans le format de la langue (JJ/MM/AAAA en français, MM/DD/YYYY en anglais),
@@ -85,7 +85,7 @@ export class CrDatePicker extends Mixin(fieldProps) {
 
   componentDidRender() {
     const [flag, message] = this.problem();
-    this.internals.setFormValue(this.value || null);
+    this.internals.setFormValue(this.value || null, toState(this, this.value || null));
     setFieldValidity(this, flag ? { [flag]: true } : {}, message, this.input);
     if (this.open && !this.popup?.isOpen()) {
       delete this.panel!.dataset.picked;
@@ -107,7 +107,7 @@ export class CrDatePicker extends Mixin(fieldProps) {
   }
 
   formStateRestoreCallback(state: string) {
-    restore(this, () => (this.value = state));
+    restore(this, state, (own) => (this.value = own));
   }
 
   private locale = () => t(this.el).locale;
@@ -124,7 +124,7 @@ export class CrDatePicker extends Mixin(fieldProps) {
   };
 
   private onChange = () => {
-    this.touched = true;
+    afterPress(() => (this.touched = true));
     this.text = settle(this.input, formatDate(this.locale(), parseDate(this.locale(), this.text)) || this.text);
     if (this.valueBeforeTyping !== undefined && this.valueBeforeTyping !== this.value) this.crChange.emit(this.value);
     this.valueBeforeTyping = undefined;

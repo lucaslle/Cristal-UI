@@ -112,7 +112,10 @@ test('a Word paste keeps only the allowed formats, and Ctrl+Z undoes it (US4-4)'
     const data = new DataTransfer();
     data.setData('text/html', html);
     data.setData('text/plain', 'Tasse');
-    el.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
+    // Firefox vide le clipboardData donné au constructeur : on le pose sur l'événement.
+    const event = new ClipboardEvent('paste', { bubbles: true, cancelable: true });
+    Object.defineProperty(event, 'clipboardData', { value: data });
+    el.dispatchEvent(event);
   }, word);
   await expect.poll(() => value(page)).toContain('Tasse en grès');
   expect(await value(page)).not.toMatch(/style|class|<img|<h1|<table|<span/);

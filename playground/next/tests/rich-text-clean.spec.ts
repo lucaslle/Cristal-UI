@@ -52,3 +52,8 @@ test('the text of headings, cells and lists is kept, not that of scripts and sty
   expect(attacks).toContain('lien script');
   expect(attacks).not.toContain('href');
 });
+
+test('bare text becomes a paragraph and the break left at the end of a line goes away, a wanted empty line stays', async ({ page }) => {
+  expect(await clean(page, 'Une <b>tasse</b><ul><li>30 cl<br></li></ul>')).toBe('<p>Une <strong>tasse</strong></p><ul><li>30 cl</li></ul>');
+  expect(await clean(page, '<p>Tasse<br></p><p><br></p><p>Fin<br><br></p>')).toBe('<p>Tasse</p><p><br></p><p>Fin<br><br></p>');
+});

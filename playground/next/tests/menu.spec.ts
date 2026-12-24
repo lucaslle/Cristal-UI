@@ -1,4 +1,4 @@
-import { expect, test } from './fixtures';
+import { expect, motionDone, test } from './fixtures';
 
 const animations = ['fade', 'anchor-pop', 'turn-over', 'card-deal', 'drum-roll', 'outline-trace', 'tile-build'];
 
@@ -86,9 +86,12 @@ test('opening a menu never scrolls the page', async ({ page }) => {
   await page.evaluate(() => (document.body.style.width = '3000px'));
   const trigger = page.getByRole('button', { name: 'fade', exact: true });
   await trigger.focus();
+  // WebKit fait défiler la page jusqu'au bouton après focus(), pas pendant.
+  await expect(trigger).toBeInViewport();
   const before = await page.evaluate(() => [window.scrollX, window.scrollY]);
   await page.keyboard.press('Enter');
   await page.keyboard.press('End');
+  await motionDone(page);
   expect(await page.evaluate(() => [window.scrollX, window.scrollY])).toEqual(before);
 });
 

@@ -149,7 +149,7 @@
 }
 
 /* zigzag : le trait suit le bas droit de la pastille, entre ses deux arrondis. */
-:host([error-animation='zigzag']) .field:has(> .error) .error-frame::before {
+:host([error-animation='zigzag']) :is(.field:has(> .error) .error-frame)::before {
   inset-inline-end: calc(var(--size) / 2);
   inset-inline-start: calc(var(--size) / 2);
 }

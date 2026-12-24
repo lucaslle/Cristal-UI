@@ -1,9 +1,9 @@
 import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, Watch, h } from '@stencil/core';
-import { byField, restore } from '../../utils/field-memory';
+import { byField, restore, toState } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { t } from '../../utils/i18n';
 import { FieldHeader, describedBy } from '../../utils/field';
-import { handleInvalid, setFieldValidity } from '../../utils/validation';
+import { afterPress, handleInvalid, setFieldValidity } from '../../utils/validation';
 import { QuantityAnimation, clamp, formatter, parse, precision, keyTarget, limits, quantityValidity, replayStep, stepBy } from '../../utils/quantity';
 import { NumberView, StepButton } from '../../utils/quantity-views';
 
@@ -91,12 +91,12 @@ export class CrQuantity extends Mixin(fieldProps) {
   }
 
   formStateRestoreCallback(state: string) {
-    restore(this, () => (this.value = this.committed = Number(state)));
+    restore(this, state, (own) => (this.value = this.committed = Number(own)));
   }
 
   componentDidRender() {
     const [flags, message] = this.check();
-    this.internals.setFormValue(this.value === undefined ? null : String(this.value));
+    this.internals.setFormValue(this.value === undefined ? null : String(this.value), toState(this, this.value));
     setFieldValidity(this, flags, message, this.input);
     if (this.input && this.draft === undefined) this.input.value = this.shown();
     if (this.replay) replayStep(this.el);
@@ -134,7 +134,7 @@ export class CrQuantity extends Mixin(fieldProps) {
     if (this.draft === undefined) return false;
     const typed = parse(this.draft);
     this.draft = undefined;
-    this.touched = true;
+    afterPress(() => (this.touched = true));
     this.dir = 0;
     this.set(typed === undefined ? undefined : Number.isNaN(typed) ? this.committed : clamp(typed, this.bounds()), true);
     return true;

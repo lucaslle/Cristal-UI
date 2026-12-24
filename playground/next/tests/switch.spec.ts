@@ -12,7 +12,7 @@ test('click, label and Space toggle the switch, emit crChange and fill the form'
   await wifi.click();
   await expect(wifi).toBeChecked();
   await expect(page.getByTestId('switch-value')).toHaveText('activé');
-  expect(await sent()).toBe('on');
+  await expect.poll(sent).toBe('on');
   await page.keyboard.press('Space');
   await expect(wifi).not.toBeChecked();
   await page.getByText('Wi-Fi', { exact: true }).click();

@@ -1,5 +1,5 @@
 import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, Watch, h } from '@stencil/core';
-import { listFromState, restore } from '../../utils/field-memory';
+import { listFromState, restore, toState } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { addMonths, clampDate, dateForKey, datePattern, fromIso, monthDirection, parseDate, toIso, today } from '../../utils/date';
 import { type DateRangeValue, pickDay, rangeFormData, rangeProblem } from '../../utils/date-range';
@@ -98,7 +98,7 @@ export class CrDateRange extends Mixin(fieldProps) {
 
   componentDidRender() {
     const problem = this.problem();
-    this.internals.setFormValue(rangeFormData(this.name, this.value()), JSON.stringify([this.start, this.end]));
+    this.internals.setFormValue(rangeFormData(this.name, this.value()), toState(this, [this.start, this.end]));
     setFieldValidity(this, problem ? { [problem.flag]: true } : {}, problem?.message ?? '', this.inputs[problem?.target ?? 'start']);
     if (this.open && !this.popup?.isOpen()) {
       this.popup?.open();
@@ -119,8 +119,7 @@ export class CrDateRange extends Mixin(fieldProps) {
   }
 
   formStateRestoreCallback(state: string) {
-    const [start = '', end = ''] = listFromState(state) ?? [];
-    restore(this, () => ((this.start = start), (this.end = end)));
+    restore(this, state, (own) => ([this.start = '', this.end = ''] = listFromState(own) ?? []));
   }
 
   locale = () => t(this.el).locale;

@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Locator, type Page } from './fixtures';
+import { expect, motionDone, test, type Locator, type Page } from './fixtures';
 
 const group = (page: Page, id: string) => page.getByTestId(id);
 const set = (locator: Locator, name: string, value: unknown) => locator.evaluate((el, [name, value]) => ((el as any)[name as string] = value), [name, value] as const);
@@ -73,7 +73,7 @@ for (const theme of ['light', 'dark']) {
       if (theme === 'dark') await page.evaluate(() => (document.documentElement.dataset.theme = 'dark'));
       for (const [name, value] of settings) await set(group(page, 'birth-group'), name, value);
       await page.evaluate(() => new Promise(requestAnimationFrame));
-      await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)));
+      await motionDone(page);
       const results = await new AxeBuilder({ page }).include('cr-fieldset').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
       expect(results.violations).toEqual([]);
     });

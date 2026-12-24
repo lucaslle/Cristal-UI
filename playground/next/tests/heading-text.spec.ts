@@ -22,7 +22,10 @@ test('a paragraph has the font, size and line height of the theme', async ({ pag
   const text = inner(page.getByTestId('text'), 'text');
   expect(await style(text, 'font-size')).toBe('14px');
   expect(await style(text, 'line-height')).toBe('21px');
-  expect(await style(text, 'font-family')).toBe(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--cr-font-family').trim()));
+  // Les guillemets autour d'une police sont gardés ou retirés selon le navigateur.
+  const unquoted = (family: string) => family.replaceAll('"', '');
+  const themeFont = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--cr-font-family').trim());
+  expect(unquoted(await style(text, 'font-family'))).toBe(unquoted(themeFont));
   const muted = await page.evaluate(() => {
     const probe = document.createElement('span');
     probe.style.color = 'var(--cr-color-text-muted)';

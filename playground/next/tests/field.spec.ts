@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Locator, type Page } from './fixtures';
+import { expect, motionDone, test, type Locator, type Page } from './fixtures';
 
 const form = (page: Page) => page.getByTestId('generic-form');
 const field = (page: Page, id: string) => page.getByTestId(id);
@@ -69,7 +69,7 @@ for (const theme of ['light', 'dark']) {
     await set(input, 'error', 'Erreur');
     await set(field(page, 'color-field'), 'error', 'Erreur');
     await frame(page);
-    await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)));
+    await motionDone(page);
     const inner = (selector: string) => input.locator(selector).first();
     expect(await styles(field(page, 'color-field').locator('.label'))).toBe(await styles(inner('label.label')));
     expect(await styles(field(page, 'color-field').locator('.hint'))).toBe(await styles(inner('.hint')));
@@ -103,7 +103,7 @@ for (const theme of ['light', 'dark']) {
       if (theme === 'dark') await page.evaluate(() => (document.documentElement.dataset.theme = 'dark'));
       for (const id of ['color-field', 'terms-field', 'third-party-field']) for (const [name, value] of settings) await set(field(page, id), name, value);
       await frame(page);
-      await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)));
+      await motionDone(page);
       const results = await new AxeBuilder({ page }).include('cr-field').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
       expect(results.violations).toEqual([]);
     });

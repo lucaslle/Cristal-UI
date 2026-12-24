@@ -45,6 +45,8 @@
   align-items: center;
   transform: translateY(calc(var(--digit) * -10%));
   transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  /* WebKit ne coupe pas les clics au masque : la colonne, haute de dix lignes, couvrirait ses voisins. */
+  pointer-events: none;
 }
 
 /* Un rang qui apparaît (999 → 1 000) roule depuis 0. */

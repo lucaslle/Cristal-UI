@@ -4,7 +4,7 @@ import { fieldProps } from '../../utils/field-props';
 import { t } from '../../utils/i18n';
 import { FieldHeader, describedBy } from '../../utils/field';
 import { reducedMotion } from '../../utils/popup';
-import { handleInvalid, setFieldValidity } from '../../utils/validation';
+import { afterPress, handleInvalid, setFieldValidity } from '../../utils/validation';
 import { iconClose } from '../../icons/paths';
 
 /**
@@ -70,13 +70,13 @@ export class CrTagInput extends Mixin(fieldProps) {
   }
 
   formStateRestoreCallback(state: string) {
-    restore(this, () => (this.values = listFromState(state) ?? this.values));
+    restore(this, state, (own) => (this.values = listFromState(own) ?? this.values));
   }
 
   componentDidRender() {
     const data = new FormData();
     if (this.name) this.values.forEach((value) => data.append(this.name!, value));
-    this.internals.setFormValue(this.values.length ? data : null, toState(this.values));
+    this.internals.setFormValue(this.values.length ? data : null, toState(this, this.values));
     const missing = this.required && !this.values.length;
     setFieldValidity(this, missing ? { valueMissing: true } : {}, missing ? t(this.el).tagsMissing : '', this.input);
   }
@@ -154,7 +154,7 @@ export class CrTagInput extends Mixin(fieldProps) {
             aria-describedby={[describedBy({ id, hint: this.hint, error }), `${id}-help`].filter(Boolean).join(' ')}
             onKeyDown={this.onKeyDown}
             onPaste={this.onPaste}
-            onBlur={(event) => ((this.touched = true), (event.target as HTMLInputElement).value.trim() && (this.add((event.target as HTMLInputElement).value), ((event.target as HTMLInputElement).value = '')))}
+            onBlur={(event) => (afterPress(() => (this.touched = true)), (event.target as HTMLInputElement).value.trim() && (this.add((event.target as HTMLInputElement).value), ((event.target as HTMLInputElement).value = '')))}
           />
         </div>
         <span id={`${id}-help`} class="sr-only">

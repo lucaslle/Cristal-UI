@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from './fixtures';
+import { expect, motionDone, test } from './fixtures';
 
 const audit = (page: import('@playwright/test').Page) =>
   new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
@@ -59,6 +59,8 @@ test('animated fields have no WCAG 2.1 AA violations detectable by axe', async (
   await form.getByLabel('Nouveau mot de passe').fill('Sunset42');
   await form.getByLabel('Adresse de contact').pressSequentially('mia@mail.co');
   await page.waitForTimeout(800);
+  // Les champs de la carte entrent en fondu : les contrastes se mesurent une fois l'animation finie.
+  await motionDone(page);
   expect((await audit(page)).violations).toEqual([]);
 });
 

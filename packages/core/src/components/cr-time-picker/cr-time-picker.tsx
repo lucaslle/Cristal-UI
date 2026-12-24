@@ -1,5 +1,5 @@
 import { AttachInternals, Component, Element, Event, EventEmitter, Listen, Mixin, Prop, State, Watch, h } from '@stencil/core';
-import { byField, restore } from '../../utils/field-memory';
+import { byField, restore, toState } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { FieldHeader, describedBy } from '../../utils/field';
 import { t } from '../../utils/i18n';
@@ -10,7 +10,7 @@ import { PopupPanel } from '../../utils/popup-view';
 import { formatTime, nearestSlot, parseTime, timeProblem, timeSlots } from '../../utils/time';
 import { TimeBox } from '../../utils/time-view';
 import { settle } from '../../utils/date-field';
-import { handleInvalid, setFieldValidity } from '../../utils/validation';
+import { afterPress, handleInvalid, setFieldValidity } from '../../utils/validation';
 
 /**
  * Sélecteur d'heure : heure tapée dans le format de la langue (14:30 en français, 2:30 PM en anglais, saisie libre)
@@ -88,7 +88,7 @@ export class CrTimePicker extends Mixin(fieldProps) {
 
   componentDidRender() {
     const [flag, message] = this.problem();
-    this.internals.setFormValue(this.value || null);
+    this.internals.setFormValue(this.value || null, toState(this, this.value || null));
     setFieldValidity(this, flag ? { [flag]: true } : {}, message, this.input);
     if (this.open) revealInList(this.panel?.querySelector<HTMLElement>('[data-active]'));
   }
@@ -104,7 +104,7 @@ export class CrTimePicker extends Mixin(fieldProps) {
   }
 
   formStateRestoreCallback(state: string) {
-    restore(this, () => (this.value = state));
+    restore(this, state, (own) => (this.value = own));
   }
 
   private locale = () => t(this.el).locale;
@@ -127,7 +127,7 @@ export class CrTimePicker extends Mixin(fieldProps) {
   };
 
   private onChange = () => {
-    this.touched = true;
+    afterPress(() => (this.touched = true));
     this.text = settle(this.input, formatTime(this.locale(), parseTime(this.text) ?? '') || this.text);
     if (this.valueBeforeTyping !== undefined && this.valueBeforeTyping !== this.value) this.crChange.emit(this.value);
     this.valueBeforeTyping = undefined;

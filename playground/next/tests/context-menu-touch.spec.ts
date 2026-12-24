@@ -1,7 +1,8 @@
-import { expect, test, type Page } from './fixtures';
+import { expect, skipOn, test, type Page } from './fixtures';
 import { action, checkMenuKeys, menu } from './context-menu-keys';
 
 test.use({ hasTouch: true });
+skipOn(['firefox', 'webkit'], "l'outil de test ne simule un doigt tenu ou qui glisse que dans Chromium (protocole CDP)");
 
 /** Un doigt posé au centre de la ligne, tenu hold ms, en glissant de slide px vers le bas s'il le faut. */
 const press = async (page: Page, testId: string, hold: number, slide = 0) => {

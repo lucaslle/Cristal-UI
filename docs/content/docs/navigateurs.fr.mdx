@@ -1,0 +1,43 @@
+---
+title: Navigateurs
+description: "Les versions minimales, ce qui change sur un navigateur plus ancien, et les différences connues entre Chrome, Firefox et Safari."
+---
+
+## Navigateurs pris en charge
+
+| Navigateur | Version minimale |
+|---|---|
+| Chrome, Edge | 122 |
+| Firefox | 128 |
+| Safari (macOS, iPhone, iPad) | 17 |
+
+Sur iPhone et iPad, tous les navigateurs utilisent le moteur de Safari : c'est la version du système qui compte.
+
+Ces versions viennent des fonctions dont les composants ne peuvent pas se passer : `popover` pour ouvrir les listes et les menus (Firefox 125, Safari 17), `:dir()` pour la lecture de droite à gauche (Chrome 120), et les couleurs calculées `oklch(from …)`, qui gardent le contraste avec les couleurs de votre thème (Chrome 122, Firefox 128).
+
+## En dessous d'une version plus récente
+
+Dans un navigateur pris en charge mais ancien, ces détails manquent sans rien bloquer :
+
+| Fonction | Présente à partir de | Sinon |
+|---|---|---|
+| États stylables `:state()` | Chrome 125, Firefox 126, Safari 17.4 | le composant garde son style de base |
+| Entrée animée des panneaux et du tiroir | Chrome 117, Firefox 129, Safari 17.5 | ils s'affichent d'un coup |
+| Fin de défilement du carrousel | Chrome 114, Firefox 109, Safari 26.2 | elle est reconnue après une courte pause |
+
+## Comment c'est testé
+
+À chaque modification, la même suite de tests (clavier, formulaires, focus, lecture de droite à gauche et audit d'accessibilité) passe dans trois moteurs : Chromium (Chrome, Edge), Firefox et WebKit, le moteur de Safari.
+
+Ces tests ne couvrent pas tout : WebKit tourne sous Linux, ce n'est pas l'application Safari ; aucun iPhone ni iPad réel n'est utilisé ; seules les versions récentes sont testées, pas les versions minimales.
+
+## Différences connues
+
+| Composant | Navigateur | Ce qui change |
+|---|---|---|
+| [Tiroir](/docs/composants/drawer) | Firefox, Safari | Il glisse à l'ouverture, mais se ferme d'un coup : ces navigateurs ne savent pas garder une fenêtre affichée pendant sa sortie ([défaut signalé à Firefox](https://bugzil.la/1882408)). |
+| [Champs de formulaire](/docs/formulaires) | Firefox | Après un retour par l'historique, un formulaire de plusieurs champs revient souvent à ses valeurs de départ, en tout ou en partie. |
+
+## Safari et la touche Tab
+
+Par défaut, Safari sur macOS saute les liens quand on appuie sur Tab. C'est un réglage du navigateur, pas de la page : Option + Tab les atteint, et l'option « Appuyer sur Tab pour mettre en surbrillance chaque élément d'une page web » (Réglages, Avancés) les remet dans l'ordre. Pensez-y avant de signaler un composant qui « ne prend pas le focus ».

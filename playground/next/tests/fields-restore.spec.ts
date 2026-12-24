@@ -1,4 +1,4 @@
-import { expect, test, type Page } from './fixtures';
+import { expect, skipOn, test, type Page } from './fixtures';
 import { a11yState, field, fields, form, formEntries, interactions, recordedEvents } from './fields';
 
 const extras = (page: Page) => page.getByTestId('extras');
@@ -36,17 +36,6 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/champs/restauration');
 });
 
-test('after going back, the 15 restorable fields show and send what the person had entered', async ({ page }) => {
-  const before = await fillLeaveAndComeBack(page);
-  await expect.poll(async () => keep(await after(page), false)).toEqual(keep(before, false));
-  await expect(field(page, 'cr-input').getByRole('textbox')).toHaveValue('Ada Lovelace');
-  await expect(field(page, 'cr-textarea').getByRole('textbox')).toHaveValue('Livrer le matin');
-  await expect(field(page, 'cr-search').getByRole('searchbox')).toHaveValue('lampe');
-  await expect(field(page, 'cr-date-picker').getByRole('textbox')).toHaveValue('12/05/2026');
-  await expect(extras(page).locator('cr-date-picker').getByRole('textbox')).toHaveValue('05/12/2026');
-  expect((await after(page))['r-multi']).toEqual(['fr', 'de']);
-});
-
 test('after going back, the card, the code, the files and the password are empty', async ({ page }) => {
   const before = await fillLeaveAndComeBack(page);
   expect(Object.keys(keep(before, true)).length).toBeGreaterThan(0);
@@ -56,17 +45,32 @@ test('after going back, the card, the code, the files and the password are empty
   await expect(extras(page).locator('cr-input').getByRole('textbox')).toHaveValue('');
 });
 
-test('a restoration shows no error and emits no event', async ({ page }) => {
-  await fillLeaveAndComeBack(page);
-  await expect(field(page, 'cr-input').getByRole('textbox')).toHaveValue('Ada Lovelace');
-  for (const { tag } of fields) expect((await a11yState(page, tag)).error, tag).toBe('');
-  expect(await recordedEvents(page)).toEqual([]);
-});
+test.describe('restoration', () => {
+  skipOn(['firefox'], "Firefox retrouve l'état d'un champ par son rang parmi les éléments déjà définis : il perd ou mélange les états d'un formulaire de composants");
 
-test('a reset after a restoration goes back to the default values, not to the restored ones', async ({ page }) => {
-  const initial = await formEntries(page);
-  await fillLeaveAndComeBack(page);
-  await expect(field(page, 'cr-input').getByRole('textbox')).toHaveValue('Ada Lovelace');
-  await form(page).evaluate((el) => (el as HTMLFormElement).reset());
-  await expect.poll(() => formEntries(page)).toEqual(initial);
+  test('after going back, the 15 restorable fields show and send what the person had entered', async ({ page }) => {
+    const before = await fillLeaveAndComeBack(page);
+    await expect.poll(async () => keep(await after(page), false)).toEqual(keep(before, false));
+    await expect(field(page, 'cr-input').getByRole('textbox')).toHaveValue('Ada Lovelace');
+    await expect(field(page, 'cr-textarea').getByRole('textbox')).toHaveValue('Livrer le matin');
+    await expect(field(page, 'cr-search').getByRole('searchbox')).toHaveValue('lampe');
+    await expect(field(page, 'cr-date-picker').getByRole('textbox')).toHaveValue('12/05/2026');
+    await expect(extras(page).locator('cr-date-picker').getByRole('textbox')).toHaveValue('05/12/2026');
+    expect((await after(page))['r-multi']).toEqual(['fr', 'de']);
+  });
+
+  test('a restoration shows no error and emits no event', async ({ page }) => {
+    await fillLeaveAndComeBack(page);
+    await expect(field(page, 'cr-input').getByRole('textbox')).toHaveValue('Ada Lovelace');
+    for (const { tag } of fields) expect((await a11yState(page, tag)).error, tag).toBe('');
+    expect(await recordedEvents(page)).toEqual([]);
+  });
+
+  test('a reset after a restoration goes back to the default values, not to the restored ones', async ({ page }) => {
+    const initial = await formEntries(page);
+    await fillLeaveAndComeBack(page);
+    await expect(field(page, 'cr-input').getByRole('textbox')).toHaveValue('Ada Lovelace');
+    await form(page).evaluate((el) => (el as HTMLFormElement).reset());
+    await expect.poll(() => formEntries(page)).toEqual(initial);
+  });
 });

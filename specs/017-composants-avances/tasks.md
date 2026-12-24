@@ -251,7 +251,7 @@ Règles pour toutes les tâches :
 - [x] T036 [US4] Créer packages/core/src/components/cr-rich-text/ (tsx, css) et utils/rich-text-view.tsx (barre, formulaire de lien), selon data-model.md et research R9 à R11 ; faire passer T035.
   - Tous les appels à `execCommand` passent par un seul `format(command, value?)`.
   - Zones `label`, `toolbar`, `control`, `link-form`, `hint`, `error`.
-- [ ] T037 [US4] Essayer l'éditeur à la main dans Firefox, et dans Safari si une machine est disponible. Consigner le résultat dans « Écarts » ; en cas d'échec, appliquer le repli du plan (zone dans le DOM léger).
+- [x] T037 [US4] Essayer l'éditeur à la main dans Firefox, et dans Safari si une machine est disponible. Consigner le résultat dans « Écarts » ; en cas d'échec, appliquer le repli du plan (zone dans le DOM léger). Fait par la spec 018 : l'éditeur est testé automatiquement dans Firefox et dans WebKit, le moteur de Safari ; Safari sur macOS et iOS n'a pas été essayé.
 - [x] T038 [US4] Ajouter `rich-dirty` à `/avances/serveur` et un test à advanced-ssr.spec.ts : « Texte » et « Titre » visibles JavaScript coupé, aucune image ni script dans le HTML.
 - [x] T039 [US4] Ajouter `CrRichText` à components.ts. Puis :
   - un cadre de capture (contenu formaté, formulaire de lien ouvert) dans advanced.tsx ;
@@ -275,7 +275,7 @@ Règles pour toutes les tâches :
   - captures (images d'avant inchangées) ;
   - toute la suite e2e ;
   - build de la doc, pages vérifiées en français et en anglais.
-- [ ] T044 [P] Passer la ligne 017 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
+- [x] T044 [P] Passer la ligne 017 à « Livrée » dans specs/feuille-de-route.md une fois la PR fusionnée.
 
 ---
 

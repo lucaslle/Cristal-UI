@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from './fixtures';
+import { expect, motionDone, test, type Page } from './fixtures';
 import { open, type Theme } from './visual/capture';
 
 /** Spec 010, SC-004 : la lecture de droite à gauche n'ajoute aucune violation axe, dans les deux thèmes. */
@@ -14,6 +14,7 @@ const audit = async (page: Page, only?: string) => {
 for (const theme of ['light', 'dark'] as Theme[]) {
   test(`no axe violation on the right-to-left captures, ${theme} theme`, async ({ page }) => {
     await open(page, theme, 'rtl');
+    await motionDone(page);
     expect(await audit(page)).toEqual([]);
   });
 }

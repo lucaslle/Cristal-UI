@@ -1,5 +1,5 @@
 import { AttachInternals, Build, Component, Element, Event, EventEmitter, Host, Listen, Mixin, Prop, State, Watch, h } from '@stencil/core';
-import { byField, restore } from '../../utils/field-memory';
+import { byField, restore, toState } from '../../utils/field-memory';
 import { fieldProps } from '../../utils/field-props';
 import { FieldText, RequiredMark } from '../../utils/field';
 import { ListOption, watchOptions } from '../../utils/listbox';
@@ -91,7 +91,7 @@ export class CrSegmented extends Mixin(fieldProps) {
   }
 
   componentDidRender() {
-    this.internals.setFormValue(this.tabs() ? null : this.selected());
+    this.internals.setFormValue(this.tabs() ? null : this.selected(), this.tabs() ? null : toState(this, this.selected()));
     // Un choix est toujours fait : seul un message error rend le contrôle invalide (jamais en mode onglets).
     if (this.tabs()) this.internals.setValidity({});
     else setFieldValidity(this, {}, '', this.group?.querySelector<HTMLElement>('button.checked') ?? undefined);
@@ -111,7 +111,7 @@ export class CrSegmented extends Mixin(fieldProps) {
   @Listen('invalid') onInvalid() { this.touched = true; }
 
   formStateRestoreCallback(state: string) {
-    restore(this, () => (this.value = state));
+    restore(this, state, (own) => (this.value = own));
   }
 
   private tabs = () => tabPanels(this.el).length > 0;
